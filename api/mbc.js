@@ -20,6 +20,7 @@ const DAILY_LIMIT = 3; // metered actions per visitor per day
 const CACHE_MS = 24 * 3600 * 1000;
 
 let bookieCache = null; // { at, data }
+let histCache = null; // { at, data } short-lived history feed
 
 function key() {
   // Strip accidental surrounding quotes/whitespace from the saved value.
@@ -145,6 +146,17 @@ module.exports = async (req, res) => {
       const st = String(body.status || "active");
       const r = await fetch(BASE + "/tracks?status=" + encodeURIComponent(st), { headers: headers() });
       return forward(res, r, "tracks");
+    }
+
+    if (a === "history") {
+      if (!key()) { res.status(503).json({ error: "not_configured", message: "The bet-code service is not connected yet." }); return; }
+      // Free upstream (0 credits). Cached 60 s so page loads never hammer it.
+      if (histCache && Date.now() - histCache.at < 60000) { res.status(200).json({ data: histCache.data }); return; }
+      const r = await fetch(BASE + "/history?limit=20", { headers: headers() });
+      const j = await r.json().catch(function () { return null; });
+      if (r.ok && j) { histCache = { at: Date.now(), data: j }; res.status(200).json({ data: j }); }
+      else { res.status(r.status || 502).json(j || { error: "Could not load the conversion history." }); }
+      return;
     }
 
     if (a === "track_stop") {
