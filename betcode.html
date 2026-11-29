@@ -88,6 +88,14 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
 .raw{white-space:pre-wrap;font-size:11.5px;color:var(--mu);background:var(--s2);border-radius:10px;padding:10px;margin-top:10px;word-break:break-word;max-height:200px;overflow:auto}
+/* recent conversions feed */
+#hsec{margin:0 0 14px}
+#hist .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+#hist .hrow:last-child{border-bottom:0;padding-bottom:2px}
+#hist .hl{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+#hist small{color:var(--mu);white-space:nowrap;flex:none}
+.hcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--band);color:var(--amb);padding:2px 8px;border-radius:8px;font-weight:800;font-size:12.5px}
+#hist .arr{color:var(--mu)}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -120,6 +128,11 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <p class="tglab">Directory</p>
 <button class="tcard" data-p="bookies"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0z"/><path d="M12 5v13"/></svg></span><span class="ttxt"><b>Supported Bookmakers</b><span>51 African &amp; international bookies</span></span></button>
 </div>
+<section class="card" id="hsec">
+<h3><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>Recent conversions</h3>
+<p class="note" style="margin-top:0">Conversions done on Fixturio, newest first. Codes are partly hidden to protect each punter's slip.</p>
+<div id="hist"><p class="note" style="margin:0">Loading&hellip;</p></div>
+</section>
 <button class="addrow" id="backbtn" style="display:none">&larr; All tools</button>
 <main id="app">
 
@@ -265,7 +278,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
   /* ---- tool grid + section switching ---- */
   var cards=document.querySelectorAll("#tgrid button.tcard"), SECS=["conv","view","merge","split","book","track","bookies"];
-  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"block":"none"; }
+  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"block":"none"; var h=$("hsec"); if(h) h.style.display=on?"block":"none"; }
   function openSec(p,mode){
     for(var j=0;j<SECS.length;j++) document.getElementById("p-"+SECS[j]).style.display="none";
     document.getElementById("p-"+p).style.display="block";
@@ -277,6 +290,24 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   $("backbtn").addEventListener("click",function(){ showGrid(true); window.scrollTo(0,0); });
   for(var j=0;j<SECS.length;j++) document.getElementById("p-"+SECS[j]).style.display="none";
   showGrid(true);
+
+  /* ---- recent conversions feed (free upstream, server-cached) ---- */
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
+  function mask(c){c=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(!c)return"";return c.length<=4?c.slice(0,2)+"\u00b7\u00b7":c.slice(0,3)+"\u00b7\u00b7";}
+  function ago(ts){var t=Date.parse(String(ts||"").length>10?ts+"Z":ts);if(isNaN(t))return"";var sec=(Date.now()-t)/1000;if(sec<0)sec=0;if(sec<60)return"just now";var m=Math.floor(sec/60);if(m<60)return m+"m ago";var h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago";}
+  function loadHist(){
+    var box=$("hist"); if(!box) return;
+    fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"history"})}).then(function(r){return r.json();}).then(function(d){
+      var items=(d&&d.data&&d.data.items&&Array.isArray(d.data.items))?d.data.items:[];
+      items=items.filter(function(it){return it&&it.success!==false&&it.source&&it.target;});
+      if(!items.length){box.innerHTML='<p class="note" style="margin:0">No conversions yet. Be the first and yours shows up here.</p>';return;}
+      box.innerHTML=items.map(function(it){
+        var c=it.counts||{};
+        return '<div class="hrow"><div class="hl">'+esc(it.source.name||it.source.key)+' <span class="hcode">'+esc(mask(it.source.code))+'</span> <span class="arr">&rarr;</span> '+esc(it.target.name||it.target.key)+' <span class="hcode">'+esc(mask(it.target.code))+'</span></div><small>'+esc(String(c.converted||0))+' sel &middot; '+ago(it.created_at)+'</small></div>';
+      }).join("");
+    }).catch(function(){ var b=$("hist"); if(b) b.innerHTML='<p class="note" style="margin:0">History is unavailable right now.</p>'; });
+  }
+  loadHist();
 
   /* ---- bookmaker selects ---- */
   function name(b){ return b.name || b.key; }
