@@ -83,6 +83,23 @@ async function mbcResolveOnce(payload) {
   return r.ok && j && Array.isArray(j.picks) ? j : null;
 }
 
+// The picker writes "Double chance" and "BTTS"; MBC's canonical market
+// names are "Double Chance" and "Both Teams To Score". Normalize before
+// anything is sent upstream, typed picks included.
+function canonPick(p) {
+  const q = Object.assign({}, p);
+  const m = String(q.market || "").trim().toLowerCase();
+  const o = String(q.outcome || "").trim();
+  if (m === "double chance") q.market = "Double Chance";
+  else if (m === "btts" || m === "both teams to score") {
+    q.market = "Both Teams To Score";
+    if (/^y/i.test(o)) q.outcome = "Yes";
+    else if (/^n/i.test(o)) q.outcome = "No";
+  }
+  return q;
+}
+function canonPicks(list) { return (Array.isArray(list) ? list : []).map(canonPick); }
+
 // MBC's event index holds duplicate entries for the same fixture (same teams,
 // league and kickoff, but one copy carries markets and the other is empty),
 // so a plain resolve returns "ambiguous" even for an exact match. Retry each
@@ -201,6 +218,7 @@ module.exports = async (req, res) => {
 
     if (a === "resolve") {
       if (!key()) { res.status(503).json({ error: "not_configured", message: "The bet-code service is not connected yet." }); return; }
+      body.picks = canonPicks(body.picks);
       const r = await fetch(BASE + "/resolve", { method: "POST", headers: headers(), body: JSON.stringify({
         bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
         picks: Array.isArray(body.picks) ? body.picks : [],
@@ -341,7 +359,7 @@ module.exports = async (req, res) => {
     if (a === "book") {
       const payload = { bookmaker: bk, strict: body.strict !== false, accept_odds_change: !!body.accept_odds_change };
       if (body.plan_id) payload.plan_id = String(body.plan_id);
-      else if (Array.isArray(body.picks) && body.picks.length) payload.picks = body.picks;
+      else if (Array.isArray(body.picks) && body.picks.length) payload.picks = canonPicks(body.picks);
       else { res.status(400).json({ error: "Nothing to book yet." }); return; }
       if (Array.isArray(body.to) && body.to.length) payload.to = body.to.map(String);
       const r = await fetch(BASE + "/book", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
