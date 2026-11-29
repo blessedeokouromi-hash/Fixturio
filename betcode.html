@@ -572,14 +572,26 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         if(j0>i0){ var seg=shuffle(cands.slice(i0,j0+1)); for(var k0=0;k0<seg.length;k0++) cands[i0+k0]=seg[k0]; }
         i0=j0+1;
       }
-      var perM={}, perLg={}, perCo={}, legs=[];
-      for(var i=0;i<cands.length&&legs.length<n;i++){
-        var x=cands[i], mk=x.r.id, lk=x.r.lg||"?", ck=x.r.co||"?";
-        if(perM[mk]) continue;
-        if((perLg[lk]||0)>=2) continue;
-        if((perCo[ck]||0)>=3) continue;
-        perM[mk]=1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
-        legs.push(x);
+      /* mix market families: one pick per family first (1X2, double chance, BTTS, totals, team goals, first half), then relax if the pool is thin */
+      var legs=[], famCap=1;
+      while(legs.length<n && famCap<=3){
+        var perM={}, perF={}, perLg={}, perCo={};
+        legs.forEach(function(x){
+          perM[x.r.id]=1;
+          var f=aiFam(x.c.market); perF[f]=(perF[f]||0)+1;
+          var lk=x.r.lg||"?"; perLg[lk]=(perLg[lk]||0)+1;
+          var ck=x.r.co||"?"; perCo[ck]=(perCo[ck]||0)+1;
+        });
+        for(var i=0;i<cands.length&&legs.length<n;i++){
+          var x=cands[i], mk=x.r.id, f=aiFam(x.c.market), lk=x.r.lg||"?", ck=x.r.co||"?";
+          if(perM[mk]) continue;
+          if((perF[f]||0)>=famCap) continue;
+          if((perLg[lk]||0)>=2) continue;
+          if((perCo[ck]||0)>=3) continue;
+          perM[mk]=1; perF[f]=(perF[f]||0)+1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
+          legs.push(x);
+        }
+        famCap++;
       }
       if(!legs.length){
         $("aisum").textContent="No safe picks found for that right now. Tap a different market type, or check back after the next build.";
@@ -589,7 +601,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         legs.forEach(function(x){ tot*= x.c.odd!=null?Number(x.c.odd):Math.max(1.05,(100/x.c.prob)*0.92); });
         tot=Math.round(tot*100)/100;
         var hadOdds=legs.filter(function(x){ return x.c.odd!=null; }).length;
-        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Games rotate between builds. Resolve is free and shows the real prices before you book.";
+        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Markets are mixed and games rotate between builds. Resolve is free and shows the real prices before you book.";
         legs.forEach(function(x){ if(mem.used.indexOf(x.r.id)===-1) mem.used.push(x.r.id); });
         aiSaveUsed(mem);
         bRender($("bq").value.trim().toLowerCase());
