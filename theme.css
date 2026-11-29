@@ -11,7 +11,7 @@ html:root{
   --badbg:#FCE9E9;--badbd:#F3B0B0;--badfg:#A31C1C;
   --sigoff:#D7DEE9;--g3:#0E9C6E;--g2:#C98A1B;--g1:#C62828;
   --t3:#0B7D57;--t2:#9A6400;--t1:#C62828;
-  --radius:14px;
+  --radius:14px;--topbg:#FFFFFF;
   --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -24,7 +24,7 @@ html:root{
     --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
     --badbg:#3A1A1E;--badbd:#7A2F38;--badfg:#FF9AA4;
     --sigoff:#263450;--g3:#19C98A;--g2:#F5B544;--g1:#FF6B6B;
-    --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;
+    --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0C1626;
     color-scheme:dark;
   }
 }
@@ -36,7 +36,7 @@ html[data-theme="dark"]{
   --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
   --badbg:#3A1A1E;--badbd:#7A2F38;--badfg:#FF9AA4;
   --sigoff:#263450;--g3:#19C98A;--g2:#F5B544;--g1:#FF6B6B;
-  --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;
+  --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0C1626;
   color-scheme:dark;
 }
 
@@ -49,7 +49,7 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
 input::placeholder,textarea::placeholder{color:var(--mu)}
 
 /* Header: deep navy band, gradient edge */
-body .top{background:linear-gradient(180deg,var(--sink),var(--ink));border-bottom:1px solid var(--line);padding-bottom:14px}
+body .top{background:linear-gradient(180deg,var(--topbg),var(--ink));border-bottom:1px solid var(--line);padding-bottom:14px}
 body .tabs{background:transparent;border-bottom:0}
 body .logo b{color:var(--tx)}
 body .logo small,body .tabs span{color:var(--hmu)}
@@ -155,6 +155,11 @@ html[data-theme="dark"] body .seg button.on{background:var(--amb);border-color:v
 /* heading icon tiles (Nov 28 design pass) */
 h1 .tico,h2 .tico,h3 .tico{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--band);color:var(--amb);align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;flex:none}
 h1 .tico svg,h2 .tico svg,h3 .tico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Desktop: the pill row wraps so nothing is cut off at the viewport edge */
+@media (min-width:768px){
+  body .tabs{flex-wrap:wrap;justify-content:center;row-gap:8px}
+}
 
 /* Bottom tab bar: glassy navy rail */
 body .tabbar{background:rgba(12,22,38,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
