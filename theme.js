@@ -15,7 +15,7 @@
   btn.setAttribute("aria-label", "Switch between light and dark mode");
   function meta(t) {
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", t === "dark" ? "#0A3D2A" : "#0B5A3C");
+    if (m) m.setAttribute("content", t === "dark" ? "#0C1626" : "#F2F5FA");
   }
   function set(t, store) {
     theme = t;
