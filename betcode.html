@@ -488,6 +488,25 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(m.indexOf("First Half")===0) return "firsthalf";
     return m;
   }
+  /* AI builder only draws from recognised professional competitions (name+country pairs),
+     so local third divisions and obscure regional leagues never make the ticket. */
+  var AIPRO={
+    "premier league":"england", "la liga":"spain", "la liga 2":"spain", "segunda divisi\u00f3n":"spain", "segunda division":"spain",
+    "serie a":"italy,brazil", "serie b":"italy,brazil", "bundesliga":"germany,austria", "2. bundesliga":"germany",
+    "ligue 1":"france", "ligue 2":"france", "eredivisie":"netherlands", "primeira liga":"portugal",
+    "jupiler pro league":"belgium", "s\u00fcper lig":"turkey", "super league":"greece,switzerland",
+    "premiership":"scotland", "ekstraklasa":"poland", "allsvenskan":"sweden", "eliteserien":"norway",
+    "superliga":"denmark", "mls":"usa,united states", "liga mx":"mexico", "liga profesional argentina":"argentina",
+    "j1 league":"japan", "k league 1":"south korea", "a-league":"australia", "saudi pro league":"saudi arabia",
+    "chinese super league":"china pr,china", "uefa champions league":"world", "uefa europa league":"world", "uefa conference league":"world", "copa libertadores":"world"
+  };
+  function aiPro(r){
+    var lg=String(r.lg||"").toLowerCase(), co=String(r.co||"").toLowerCase();
+    if(/reserve|youth|u1[4-9]\b|u2[0-3]\b|amateur|regional|district|tercera|primera b|primera c|primera d|segunda b|third league|fourth league|second amateur|friendly|women| cup\b|playoff|qualification/i.test(lg)) return false;
+    var want=AIPRO[lg]; if(!want) return false;
+    if(want==="world") return true;
+    return want.split(",").indexOf(co)>-1;
+  }
   function aiCands(r){
     var c=[], p=r.p||{};
     function add(market, outcome, line, odd, prob){
@@ -561,6 +580,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       var cands=[];
       BROWS.forEach(function(r){ aiCands(r).forEach(function(c){ cands.push({r:r,c:c}); }); });
       if(AIMK!=="any") cands=cands.filter(function(x){ return AIMK[aiFam(x.c.market)]; });
+      cands=cands.filter(function(x){ return aiPro(x.r); });
       /* skip games already used today so builds rotate across the full slate */
       var mem=aiUsed(), fresh=cands.filter(function(x){ return mem.used.indexOf(x.r.id)===-1; });
       if(fresh.length>=n){ cands=fresh; } else { mem.used=[]; }
