@@ -96,6 +96,19 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 #hist small{color:var(--mu);white-space:nowrap;flex:none}
 .hcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--band);color:var(--amb);padding:2px 8px;border-radius:8px;font-weight:800;font-size:12.5px}
 #hist .arr{color:var(--mu)}
+/* pick-from-matches builder */
+#bpick{margin:12px 0 2px}
+#bq{margin:6px 0 8px}
+.blist{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--s2)}
+.bm{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-bottom:1px solid var(--line);font:inherit;color:var(--tx);cursor:pointer}
+.bm b{display:block;font-size:14px}
+.bm small{color:var(--mu);font-size:12px}
+.bm .addn{color:var(--amb);font-weight:800}
+.mrow{display:none;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--s1)}
+.mrow.open{display:flex}
+.mchip{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--s1);font:inherit;font-size:13px;font-weight:700;color:var(--tx);cursor:pointer}
+.mchip.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
+.mchip small{font-weight:600;opacity:.7}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -211,6 +224,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <div class="card res" id="p-book">
 <h3>Book a fresh code<span class="cost">resolve free, book 2 cr</span></h3>
 <p class="note" style="margin-top:0">Type your picks, resolve the prices (free), then book a brand-new code on your bookmaker. One pick per line:<br><b>Home vs Away | Market | Outcome | line | odds</b><br>Line and odds are optional, e.g. <span style="color:var(--tx)">Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90</span></p>
+<div id="bpick">
+<label for="bq">Or pick today's matches directly</label>
+<input id="bq" autocomplete="off" placeholder="Search a team, league or country">
+<p class="note" style="margin:2px 0 6px">Tap a match, then tap the markets you want and they fill the picks box below.</p>
+<div class="blist" id="blist"><p class="note" style="padding:10px 12px;margin:0">Tap here to load today's matches.</p></div>
+</div>
 <label for="bpicks">Your picks</label>
 <textarea id="bpicks" placeholder="Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90&#10;Real Madrid vs Sevilla | 1X2 | Home"></textarea>
 <label for="bkbook">Bookmaker</label><select id="bkbook"><option value="">Select bookmaker</option></select>
@@ -308,6 +327,99 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     }).catch(function(){ var b=$("hist"); if(b) b.innerHTML='<p class="note" style="margin:0">History is unavailable right now.</p>'; });
   }
   loadHist();
+
+  /* ---- pick-from-matches builder (fills the Book picks box) ---- */
+  var BDAY=null, BFIX=null, BROWS=[], BSHOW=80, BOPEN={}, BLOADED=false;
+  function bTime(t){ var d=new Date(t); if(isNaN(d)) return ""; return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+  function bChips(r){
+    var out=[], dm=r.dm;
+    function push(label, market, outcome, line, odd, pct){
+      var lab=label+(pct!=null&&pct!==""?" <small>"+pct+"%</small>":"")+(odd!=null?" <small>@"+odd+"</small>":"");
+      var ln=r.home+" vs "+r.away+" | "+market+" | "+outcome+(line?" | "+line:"")+(odd!=null?" | "+odd:"");
+      out.push({lab:lab, ln:ln});
+    }
+    var H=r.p.h, D=r.p.d, A=r.p.a, O=r.p.o, B=r.p.b;
+    if(dm){
+      (dm.markets||[]).forEach(function(mk){
+        if(mk.skip) return;
+        var mo=mk.market, od=(mk.odd!=null?mk.odd:null), pc=(mk.prob!=null?Math.round(mk.prob*100):null);
+        if(mo==="Home win") push("Home","1X2","Home",null,od,pc);
+        else if(mo==="Draw") push("Draw","1X2","Draw",null,od,pc);
+        else if(mo==="Away win") push("Away","1X2","Away",null,od,pc);
+        else if(mo==="Over 2.5 goals") push("Over 2.5","Over/Under","Over","2.5",od,O);
+        else if(mo==="Under 2.5 goals") push("Under 2.5","Over/Under","Under","2.5",od,100-O);
+        else if(mo==="Both teams to score") push("BTTS Yes","BTTS","Yes",null,od,B);
+        else if(mo==="Both teams not to score") push("BTTS No","BTTS","No",null,od,100-B);
+        else if(mo.indexOf("Double chance 1X")===0) push("Double chance 1X","Double chance","1X",null,od,pc);
+        else if(mo.indexOf("Double chance 12")===0) push("Double chance 12","Double chance","12",null,od,pc);
+        else if(mo.indexOf("Double chance X2")===0) push("Double chance X2","Double chance","X2",null,od,pc);
+      });
+      return out.slice(0,12);
+    }
+    if(H!=null) push("Home","1X2","Home",null,null,H);
+    if(D!=null) push("Draw","1X2","Draw",null,null,D);
+    if(A!=null) push("Away","1X2","Away",null,null,A);
+    if(O!=null){ push("Over 2.5","Over/Under","Over","2.5",null,O); push("Under 2.5","Over/Under","Under","2.5",null,100-O); }
+    if(B!=null){ push("BTTS Yes","BTTS","Yes",null,null,B); push("BTTS No","BTTS","No",null,null,100-B); }
+    return out;
+  }
+  function bRender(q){
+    var box=$("blist"); if(!box) return;
+    var hits=BROWS.filter(function(r){ return !q || (r.home+" "+r.away+" "+r.lg+" "+r.co).toLowerCase().indexOf(q)>-1; });
+    if(!hits.length){ box.innerHTML='<p class="note" style="padding:10px 12px;margin:0">'+(q?"No matches found for that search.":"No upcoming matches with predictions right now.")+'</p>'; return; }
+    var shown=hits.slice(0,BSHOW), cur=$("bpicks").value.split(/\n+/);
+    var html=shown.map(function(r,i){
+      var open=BOPEN[r.id]?" open":"";
+      var chips=bChips(r).map(function(c){
+        var on=cur.indexOf(c.ln)>-1?" on":"";
+        return '<button class="mchip'+on+'" data-ln="'+esc(c.ln)+'">'+c.lab+'</button>';
+      }).join("");
+      return '<button class="bm" data-mi="'+r.id+'"><b>'+esc(r.home)+' vs '+esc(r.away)+'</b><small>'+esc(r.lg)+(r.co?" \u00b7 "+esc(r.co):"")+" \u00b7 "+bTime(r.t)+(r.dm?' \u00b7 <span class="addn">priced</span>':"")+'</small></button><div class="mrow'+open+'">'+chips+'</div>';
+    }).join("");
+    if(hits.length>shown.length) html+='<button class="bm" id="bmore">Show '+(hits.length-shown.length)+' more matches</button>';
+    box.innerHTML=html;
+  }
+  function bLoad(){
+    if(BLOADED) return; BLOADED=true;
+    fetch("/daily.json").then(function(r){ return r.json(); }).then(function(d){
+      BDAY={}; (d.matches||[]).forEach(function(m){ BDAY[m.id]=m; });
+      return fetch("/api/matches?date="+d.date).then(function(r){ return r.json(); });
+    }).then(function(fx){
+      BFIX={}; ((fx&&fx.response)||[]).forEach(function(f){ if(f&&f.fixture&&f.fixture.id&&f.teams) BFIX[f.fixture.id]=f; });
+      return fetch("/all.json").then(function(r){ return r.json(); });
+    }).then(function(a){
+      var pr=(a&&a.m)||{};
+      BROWS=Object.keys(pr).map(function(id){
+        var f=BFIX[id], p=pr[id];
+        if(!f||!p) return null;
+        var st=(f.fixture.status&&f.fixture.status.short)||"NS";
+        if(st!=="NS") return null;
+        return {id:id, home:f.teams.home.name, away:f.teams.away.name, lg:(f.league&&f.league.name)||"", co:(f.league&&f.league.country)||"", t:f.fixture.date, p:p, dm:BDAY[id]};
+      }).filter(Boolean);
+      BROWS.sort(function(x,y){ var fx=x.dm?0:1, fy=y.dm?0:1; if(fx!==fy) return fx-fy; return x.t<y.t?-1:1; });
+      bRender("");
+    }).catch(function(){ var b=$("blist"); if(b) b.innerHTML='<p class="note" style="padding:10px 12px;margin:0">Could not load matches. You can still type picks below.</p>'; });
+  }
+  $("bq").addEventListener("focus",bLoad);
+  $("bq").addEventListener("input",function(){ BSHOW=80; bRender(this.value.trim().toLowerCase()); });
+  $("blist").addEventListener("click",function(e){
+    var c=e.target.closest?e.target.closest(".mchip"):null;
+    if(c){
+      var ln=c.getAttribute("data-ln"), ta=$("bpicks"), cur=ta.value.replace(/\n+$/,"");
+      if(cur.split(/\n+/).indexOf(ln)>-1){ c.classList.add("on"); return; }
+      ta.value=(cur?cur+"\n":"")+ln;
+      c.classList.add("on");
+      return;
+    }
+    var m=e.target.closest?e.target.closest(".bm[data-mi]"):null;
+    if(m){
+      var id=m.getAttribute("data-mi"), w=m.nextElementSibling;
+      BOPEN[id]=!BOPEN[id];
+      if(w) w.classList.toggle("open",!!BOPEN[id]);
+      return;
+    }
+    if(e.target.id==="bmore"||e.target.closest("#bmore")){ BSHOW+=80; bRender($("bq").value.trim().toLowerCase()); }
+  });
 
   /* ---- bookmaker selects ---- */
   function name(b){ return b.name || b.key; }
