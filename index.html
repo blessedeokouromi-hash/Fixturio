@@ -201,6 +201,35 @@ body.tm .dock{display:block}
 #wem li b{color:var(--tx);font-weight:700}
 #wem button{width:100%;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
 .fxmsg{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#101d30;color:#f4f6fa;font:700 14px Manrope,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:99999;max-width:88vw;text-align:center}
+
+/* Stage 3: homepage dashboard */
+.dash{padding:12px 16px 0}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dt{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.dt small{display:block;font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.02em;text-transform:uppercase}
+.dt b{display:block;margin-top:3px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.dt b.livel{color:var(--live)}
+.dquick{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.dquick::-webkit-scrollbar{display:none}
+.dq{flex:none;min-width:112px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--tx);display:block}
+.dq em{font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.dq small{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
+.lgc{box-shadow:0 1px 2px rgba(2,8,14,.08)}
+@media(min-width:768px){
+  .wrap{max-width:940px}
+  .dk{max-width:940px}
+  nav.tabs{gap:10px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:13px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .m:hover{background:var(--s2)}
+  .dquick{flex-wrap:wrap;overflow:visible}
+  .dq{min-width:140px}
+  .chips,.mkt{scrollbar-width:none}
+  .chips::-webkit-scrollbar,.mkt::-webkit-scrollbar{display:none}
+  .lg{padding:12px 18px}
+  .m{padding-left:20px}
+}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261124-01">
   <link rel="stylesheet" href="/fix.css">
 </head><body>
@@ -212,8 +241,24 @@ body.tm .dock{display:block}
   </div>
   <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
 </header>
-<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><span id="upd"></span><a href="/wallet.html">Wallet</a><a href="/saved.html">Saved</a></nav>
+<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
+<section class="dash" aria-label="Today at a glance">
+  <div class="dstats">
+    <div class="dt"><small>Matches</small><b id="st-m">–</b></div>
+    <div class="dt"><small>Live now</small><b id="st-l" class="livel">–</b></div>
+    <div class="dt"><small>Top picks</small><b id="st-p">–</b></div>
+    <div class="dt"><small>Leagues</small><b id="st-lg">–</b></div>
+  </div>
+  <div class="dquick">
+    <a class="dq" href="/picks.html"><em>⭐ Top 15</em><small>Best picks + acca</small></a>
+    <a class="dq" href="/basketball.html"><em>🏀 Basketball</em><small>Today's games</small></a>
+    <a class="dq" href="/betcode.html"><em>🎟️ Codes</em><small>Convert &amp; book</small></a>
+    <a class="dq" href="/builder.html"><em>🧩 Builder</em><small>Build a ticket</small></a>
+    <a class="dq" href="/community.html"><em>💬 Community</em><small>Share slips</small></a>
+    <a class="dq" href="/tools.html"><em>🧮 Tools</em><small>Calculators</small></a>
+  </div>
+</section>
 <div id="days" class="days"></div>
 <div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
 <div id="chips" class="chips"></div>
@@ -377,6 +422,14 @@ function setDay(o){
 function setQ(v){q=v;render();}
 function toggleMore(){moreOpen=!moreOpen;render();}
 
+function updHero(){
+  var m=$("st-m");if(!m)return;
+  m.textContent=data.length||"\u2013";
+  var nl=0,na2=0;data.forEach(function(x){if(isLive(x))nl++;if(ana(x.fixture.id))na2++;});
+  $("st-l").textContent=data.length?nl:"\u2013";
+  $("st-p").textContent=na2||"\u2013";
+  $("st-lg").textContent=(cov&&cov.leagues)?cov.leagues:"\u2013";
+}
 function chips(){
   const nl=data.filter(isLive).length,nf=data.filter(m=>DONE.includes(m.fixture.status.short)).length,nu=data.filter(m=>m.fixture.status.short==="NS").length,na=data.filter(m=>ana(m.fixture.id)).length;
   const c=[["all","All",data.length],["live","Live",nl],["fin","Finished",nf],["up","Upcoming",nu]];
@@ -384,7 +437,8 @@ function chips(){
   if(!c.some(x=>x[0]===filter))filter="all";
   $("chips").innerHTML=c.map(x=>'<button class="chip'+(x[0]==="live"?" lc":"")+(filter===x[0]?" on":"")+'" onclick="setFilter(\''+x[0]+'\')">'+x[1]+(x[2]&&x[0]!=="all"?" ("+x[2]+")":"")+"</button>").join("");
   const n=Object.keys(pred).length;
-  $("cov").textContent=(cov&&day===0&&n&&data.length)?"Best market and confidence bars for "+n+" matches in "+cov.leagues+" leagues. More green bars means more confident.":"";
+  $("cov").textContent=(cov&&day===0&&n&&data.length)?"Best market and confidence bars for "+n+" matches in "+cov.leagues+" leagues. More green bars means more confident.":"";;
+  updHero();
 }
 function setFilter(f){filter=f;moreOpen=false;render();}
 
