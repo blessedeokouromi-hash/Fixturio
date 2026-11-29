@@ -543,6 +543,15 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(r.dm&&Array.isArray(r.dm.markets)) sc+=5;
     return sc;
   }
+  /* rotation memory: matches already used today, so each build shows fresh games */
+  function aiUsed(){
+    try{ var d=JSON.parse(localStorage.getItem("fx:aiused")||"null");
+      if(d && d.date===new Date().toDateString() && Array.isArray(d.used)) return d;
+    }catch(e){}
+    return {date:new Date().toDateString(),used:[]};
+  }
+  function aiSaveUsed(d){ try{ localStorage.setItem("fx:aiused",JSON.stringify({date:d.date,used:d.used.slice(-150)})); }catch(e){} }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   $("aigo").addEventListener("click",function(){
     var b=$("aigo");
     var n=parseInt($("ainum").value,10); if(!(n>0)) n=3; if(n>10) n=10;
@@ -552,7 +561,17 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       var cands=[];
       BROWS.forEach(function(r){ aiCands(r).forEach(function(c){ cands.push({r:r,c:c}); }); });
       if(AIMK!=="any") cands=cands.filter(function(x){ return AIMK[aiFam(x.c.market)]; });
+      /* skip games already used today so builds rotate across the full slate */
+      var mem=aiUsed(), fresh=cands.filter(function(x){ return mem.used.indexOf(x.r.id)===-1; });
+      if(fresh.length>=n){ cands=fresh; } else { mem.used=[]; }
       cands.sort(function(a,b){ return aiScore(b.c,b.r)-aiScore(a.c,a.r); });
+      /* shuffle inside equal-score bands: equally safe games take turns */
+      for(var i0=0;i0<cands.length;){
+        var j0=i0;
+        while(j0+1<cands.length && aiScore(cands[j0+1].c,cands[j0+1].r)===aiScore(cands[i0].c,cands[i0].r)) j0++;
+        if(j0>i0){ var seg=shuffle(cands.slice(i0,j0+1)); for(var k0=0;k0<seg.length;k0++) cands[i0+k0]=seg[k0]; }
+        i0=j0+1;
+      }
       var perM={}, perLg={}, perCo={}, legs=[];
       for(var i=0;i<cands.length&&legs.length<n;i++){
         var x=cands[i], mk=x.r.id, lk=x.r.lg||"?", ck=x.r.co||"?";
@@ -570,7 +589,9 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         legs.forEach(function(x){ tot*= x.c.odd!=null?Number(x.c.odd):Math.max(1.05,(100/x.c.prob)*0.92); });
         tot=Math.round(tot*100)/100;
         var hadOdds=legs.filter(function(x){ return x.c.odd!=null; }).length;
-        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Resolve is free and shows the real prices before you book.";
+        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Games rotate between builds. Resolve is free and shows the real prices before you book.";
+        legs.forEach(function(x){ if(mem.used.indexOf(x.r.id)===-1) mem.used.push(x.r.id); });
+        aiSaveUsed(mem);
         bRender($("bq").value.trim().toLowerCase());
       }
       b.disabled=false; b.textContent="Build my ticket";
