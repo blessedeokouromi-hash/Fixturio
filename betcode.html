@@ -495,7 +495,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       prob=Number(prob);
       if(prob<50) return;
       if(odd!=null){ if(prob<100/Number(odd)-8) return; }
-      else if(prob<62) return;
+      else if(prob<65) return;
       var ln=r.home+" vs "+r.away+" | "+market+" | "+outcome+(line?" | "+line:"")+(odd!=null?" | "+odd:"");
       c.push({ln:ln, market:market, prob:prob, odd:odd});
     }
@@ -535,12 +535,13 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(p.h!=null&&p.d!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","1X",null,null,p.h+p.d);
     if(p.h!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","12",null,null,p.h+p.a);
     if(p.d!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","X2",null,null,p.d+p.a);
-    if(p.x!=null&&p.y!=null){
-      var l=Number(p.x)+Number(p.y), c0=bpois(l,0), c1=c0+bpois(l,1), c3=c1+bpois(l,2)+bpois(l,3);
-      add("Over/Under","Over","1.5",null,100-c1); add("Over/Under","Under","1.5",null,c1);
-      add("Over/Under","Over","3.5",null,100-c3); add("Over/Under","Under","3.5",null,c3);
-    }
     return c;
+  }
+  function aiScore(c,r){
+    var sc=c.prob;
+    if(/U1[4-9]\b|U2[0-3]\b|Youth|Reserve|Friendly|Women|Diski|Primavera/i.test(r.lg)) sc-=28;
+    if(r.dm&&Array.isArray(r.dm.markets)) sc+=5;
+    return sc;
   }
   $("aigo").addEventListener("click",function(){
     var b=$("aigo");
@@ -551,7 +552,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       var cands=[];
       BROWS.forEach(function(r){ aiCands(r).forEach(function(c){ cands.push({r:r,c:c}); }); });
       if(AIMK!=="any") cands=cands.filter(function(x){ return AIMK[aiFam(x.c.market)]; });
-      cands.sort(function(a,b){ return b.c.prob-a.c.prob; });
+      cands.sort(function(a,b){ return aiScore(b.c,b.r)-aiScore(a.c,a.r); });
       var perM={}, perLg={}, perCo={}, legs=[];
       for(var i=0;i<cands.length&&legs.length<n;i++){
         var x=cands[i], mk=x.r.id, lk=x.r.lg||"?", ck=x.r.co||"?";
@@ -569,7 +570,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         legs.forEach(function(x){ tot*= x.c.odd!=null?Number(x.c.odd):Math.max(1.05,(100/x.c.prob)*0.92); });
         tot=Math.round(tot*100)/100;
         var hadOdds=legs.filter(function(x){ return x.c.odd!=null; }).length;
-        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+(hadOdds?"":" (no prices in our data yet, resolve shows the real ones)")+". Resolve is free and prices every leg before you book.";
+        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Resolve is free and shows the real prices before you book.";
         bRender($("bq").value.trim().toLowerCase());
       }
       b.disabled=false; b.textContent="Build my ticket";
