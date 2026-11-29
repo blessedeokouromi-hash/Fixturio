@@ -71,7 +71,7 @@ h3.sec{margin:20px 16px 8px;font-size:15px;font-weight:800}
 <header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo" style="width:32px;height:32px;flex:none;border-radius:8px"><b>Fixturio</b></a><a href="/">All matches</a></header>
 <nav class="tabs tabsx"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div><main id="app"><p class="msg">Loading team…</p></main><div id="ad-native"></div>
-<p class="fine">Results cover the last three days we store plus the next two. Full season fixtures come in the next update.</p>
+<p class="fine">Results cover yesterday, today and tomorrow. Full season fixtures come in the next update.</p>
 </div>
 
 <script>
@@ -102,7 +102,7 @@ function render(){
   $("app").innerHTML=h;
 }
 function collect(){
-  const offs=["-1","0","1"];
+  const offs=[-1,0,1].map(o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10));
   let i=0;
   function next(){
     if(i>=offs.length){render();return;}
@@ -112,7 +112,7 @@ function collect(){
         let opp=null,home=false;
         if(m.teams.home.id===tid){opp=m.teams.away.name;home=true;logo=logo||m.teams.home.logo;}
         else if(m.teams.away.id===tid){opp=m.teams.home.name;logo=logo||m.teams.away.logo;}
-        if(opp){m.opponent=opp;m.home=home;m.dayOff=off;m.dayLbl=off==="0"?"Today":off==="-1"?"Yesterday":"Tomorrow";found.push(m);league=league||m.league;}
+        if(opp&&!found.some(f=>f.fixture.id===m.fixture.id)){m.opponent=opp;m.home=home;m.dayOff=off;m.dayLbl=i===1?"Yesterday":i===2?"Today":"Tomorrow";found.push(m);league=league||m.league;}
       });
       next();
     }).catch(()=>next());
