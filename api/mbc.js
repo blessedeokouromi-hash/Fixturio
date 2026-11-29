@@ -100,6 +100,67 @@ function canonPick(p) {
 }
 function canonPicks(list) { return (Array.isArray(list) ? list : []).map(canonPick); }
 
+// Pre-match picks to events with one batched events/search call (0 credits):
+// each pick that has exactly one head-to-head event carrying its market gets
+// that event_id pinned, with odds dropped (our prices come from a different
+// feed than the bookmaker's). Picks that don't match cleanly go to resolve
+// unmatched, and autoResolve handles whatever comes back ambiguous.
+async function preSearch(body) {
+  const picks = Array.isArray(body.picks) ? body.picks : [];
+  if (!picks.length) return picks;
+  const day = 86400000;
+  const from = new Date(Date.now() - day).toISOString().slice(0, 10);
+  const to = new Date(Date.now() + 2 * day).toISOString().slice(0, 10);
+  const queries = picks.slice(0, 20).map(function (p) {
+    return { q: normTeam(p.home_team) + " vs " + normTeam(p.away_team), from: from, to: to, limit: 6 };
+  });
+  const r = await fetch(BASE + "/events/search", { method: "POST", headers: headers(), body: JSON.stringify({
+    bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
+    sport: "football",
+    queries: queries,
+    include_markets: true,
+    include_unbookable: false,
+    detail: "agent"
+  }) });
+  const txt = await r.text();
+  let j = null;
+  try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+  const results = j && Array.isArray(j.results) ? j.results : [];
+  if (!results.length) return picks;
+  const out = picks.map(function (p) { return Object.assign({}, p); });
+  results.forEach(function (res, qi) {
+    const p = out[qi];
+    if (!p) return;
+    const events = Array.isArray(res.events) ? res.events : [];
+    const ok = events.filter(function (ev) {
+      if (!teamMatch(ev.home, p.home_team) || !teamMatch(ev.away, p.away_team)) return false;
+      const ms = Array.isArray(ev.markets) ? ev.markets : [];
+      return ms.some(function (m) {
+        if (String(m.canonical_market || "").toLowerCase() !== String(p.market || "").toLowerCase()) return false;
+        if (p.line != null && m.line && String(p.line) !== String(m.line)) return false;
+        return true;
+      });
+    });
+    if (!ok.length) return;
+    let pick_ev = ok[0];
+    if (ok.length > 1 && p.odds != null) {
+      let bestd = Infinity;
+      ok.forEach(function (ev) {
+        const m = (ev.markets || []).filter(function (mm) { return String(mm.canonical_market || "").toLowerCase() === String(p.market || "").toLowerCase(); })[0];
+        const oc = m && (m.outcomes || []).filter(function (oo) { return String(oo.canonical_outcome || "").toLowerCase() === String(p.outcome || "").toLowerCase(); })[0];
+        const od = oc && parseFloat(oc.odds);
+        if (od) {
+          const d = Math.abs(od - parseFloat(p.odds));
+          if (d < bestd) { bestd = d; pick_ev = ev; }
+        }
+      });
+    }
+    p.event_id = pick_ev.event_id;
+    delete p.odds;
+  });
+  return out;
+}
+
 // MBC's event index holds duplicate entries for the same fixture (same teams,
 // league and kickoff, but one copy carries markets and the other is empty),
 // so a plain resolve returns "ambiguous" even for an exact match. Retry each
@@ -108,8 +169,8 @@ function canonPicks(list) { return (Array.isArray(list) ? list : []).map(canonPi
 // the winners pinned. Odds are dropped on retried picks: our prices come from
 // a different feed than the bookmaker, so keeping them would flip the pick to
 // odds_changed even when the right event was found.
-async function autoResolve(body, first) {
-  const orig = Array.isArray(body.picks) ? body.picks : [];
+async function autoResolve(body, first, base) {
+  const orig = Array.isArray(base) && base.length ? base : (Array.isArray(body.picks) ? body.picks : []);
   const cands = {}; // pick index -> candidate event_ids that match both teams
   first.picks.forEach(function (p) {
     if (p.status !== "ambiguous") return;
@@ -219,9 +280,11 @@ module.exports = async (req, res) => {
     if (a === "resolve") {
       if (!key()) { res.status(503).json({ error: "not_configured", message: "The bet-code service is not connected yet." }); return; }
       body.picks = canonPicks(body.picks);
+      let picks0 = body.picks;
+      try { picks0 = await preSearch(body); } catch (e) { picks0 = body.picks; }
       const r = await fetch(BASE + "/resolve", { method: "POST", headers: headers(), body: JSON.stringify({
         bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
-        picks: Array.isArray(body.picks) ? body.picks : [],
+        picks: picks0,
         strict: body.strict !== false,
         accept_odds_change: !!body.accept_odds_change,
         detail: "agent"
@@ -230,7 +293,7 @@ module.exports = async (req, res) => {
       let j = null;
       try { j = text ? JSON.parse(text) : null; } catch (e) {}
       if (r.ok && j && Array.isArray(j.picks) && j.summary && (j.summary.ambiguous || 0) > 0) {
-        j = await autoResolve(body, j).catch(function () { return j; });
+        j = await autoResolve(body, j, picks0).catch(function () { return j; });
       }
       return sendParsed(res, r.status, j);
     }
@@ -408,5 +471,5 @@ async function sendParsed(res, status, data, listKey, left) {
   res.status(200).json(Object.assign({ error: friendly + (msg ? " (" + msg.slice(0, 140) + ")" : ""), detail: data || text.slice(0, 400) }, extra));
 }
 
-// Auto-disambiguation adds a few free resolve round-trips.
-module.exports.maxDuration = 30;
+// Search + resolve + retry rounds all run inside one request.
+module.exports.maxDuration = 60;
