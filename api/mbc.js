@@ -54,6 +54,84 @@ function listOf(d, ...names) {
   return [];
 }
 
+function normTeam(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// Both sides must match: "Sassuolo" matches "Sassuolo Calcio", but
+// "Liverpool" does not match 1xBet's novelty "Cody Gakpo" fixtures.
+function teamMatch(a, b) {
+  a = normTeam(a); b = normTeam(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const A = a.split(" "), B = b.split(" ");
+  const S = A.length <= B.length ? A : B, L = A.length <= B.length ? B : A;
+  return S.every(function (t) { return L.indexOf(t) !== -1; });
+}
+
+async function mbcResolveOnce(payload) {
+  const r = await fetch(BASE + "/resolve", { method: "POST", headers: headers(), body: JSON.stringify({
+    bookmaker: String(payload.bookmaker || "sportybet").toLowerCase(),
+    picks: payload.picks,
+    strict: payload.strict !== false,
+    accept_odds_change: !!payload.accept_odds_change,
+    detail: "agent"
+  }) });
+  const t = await r.text();
+  let j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  return r.ok && j && Array.isArray(j.picks) ? j : null;
+}
+
+// MBC's event index holds duplicate entries for the same fixture (same teams,
+// league and kickoff, but one copy carries markets and the other is empty),
+// so a plain resolve returns "ambiguous" even for an exact match. Retry each
+// ambiguous pick with its candidate event_ids (resolve costs 0 credits),
+// pinning the first candidate that resolves, then return one final plan with
+// the winners pinned. Odds are dropped on retried picks: our prices come from
+// a different feed than the bookmaker, so keeping them would flip the pick to
+// odds_changed even when the right event was found.
+async function autoResolve(body, first) {
+  const orig = Array.isArray(body.picks) ? body.picks : [];
+  const cands = {}; // pick index -> candidate event_ids that match both teams
+  first.picks.forEach(function (p) {
+    if (p.status !== "ambiguous") return;
+    const req = orig[p.index] || {};
+    const ok = (p.candidates || []).filter(function (c) {
+      return teamMatch(c.home, req.home_team) && teamMatch(c.away, req.away_team);
+    }).map(function (c) { return c.event_id; }).slice(0, 3);
+    if (ok.length) cands[p.index] = ok;
+  });
+  const idxs = Object.keys(cands);
+  if (!idxs.length) return first;
+  const rounds = Math.max.apply(null, idxs.map(function (i) { return cands[i].length; }));
+  const pinned = {}; // pick index -> winning event_id
+  let last = first;
+  for (let round = 0; round < rounds; round++) {
+    const picks = orig.map(function (p, i) {
+      const q = Object.assign({}, p);
+      if (pinned[i]) { q.event_id = pinned[i]; delete q.odds; }
+      else if (cands[i] && cands[i][round]) { q.event_id = cands[i][round]; delete q.odds; }
+      return q;
+    });
+    const rr = await mbcResolveOnce(Object.assign({}, body, { picks: picks }));
+    if (!rr) break;
+    last = rr;
+    rr.picks.forEach(function (p) {
+      const i = p.index;
+      if (cands[i] && !pinned[i] && p.status === "resolved" && p.event && p.event.id) pinned[i] = p.event.id;
+    });
+    if (idxs.every(function (i) { return pinned[i]; })) break;
+  }
+  const picks = orig.map(function (p, i) {
+    const q = Object.assign({}, p);
+    if (pinned[i]) { q.event_id = pinned[i]; delete q.odds; }
+    return q;
+  });
+  const fin = await mbcResolveOnce(Object.assign({}, body, { picks: picks }));
+  return fin || last;
+}
+
 module.exports = async (req, res) => {
   const ip = supa.clientIp(req);
 
@@ -130,7 +208,13 @@ module.exports = async (req, res) => {
         accept_odds_change: !!body.accept_odds_change,
         detail: "agent"
       }) });
-      return forward(res, r);
+      const text = await r.text();
+      let j = null;
+      try { j = text ? JSON.parse(text) : null; } catch (e) {}
+      if (r.ok && j && Array.isArray(j.picks) && j.summary && (j.summary.ambiguous || 0) > 0) {
+        j = await autoResolve(body, j).catch(function () { return j; });
+      }
+      return sendParsed(res, r.status, j);
     }
 
     if (a === "track_get") {
@@ -274,16 +358,20 @@ async function forward(res, r, listKey, left) {
   const text = await r.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  return sendParsed(res, r.status, data, listKey, left);
+}
+
+async function sendParsed(res, status, data, listKey, left) {
   const extra = typeof left === "number" ? { left: left } : {};
-  if (r.ok) {
+  if (status < 400) {
     res.status(200).json(Object.assign({ ok: true, data: data }, extra));
     return;
   }
-  if (r.status === 401 || r.status === 403) {
+  if (status === 401 || status === 403) {
     res.status(502).json(Object.assign({ error: "The bet-code service is not accepting our key right now." }, extra));
     return;
   }
-  if (r.status === 402 || r.status === 429) {
+  if (status === 402 || status === 429) {
     res.status(429).json(Object.assign({ error: "The bet-code service's daily credits are used up. Actions unlock again when the credits reset.", quota: true }, extra));
     return;
   }
@@ -301,3 +389,6 @@ async function forward(res, r, listKey, left) {
   else if (/bookmaker_unavailable/i.test(msg)) friendly = "That bookmaker is unreachable right now. Try again in a moment.";
   res.status(200).json(Object.assign({ error: friendly + (msg ? " (" + msg.slice(0, 140) + ")" : ""), detail: data || text.slice(0, 400) }, extra));
 }
+
+// Auto-disambiguation adds a few free resolve round-trips.
+module.exports.maxDuration = 30;
