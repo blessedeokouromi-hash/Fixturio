@@ -60,6 +60,9 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .cbx b{font-size:24px;letter-spacing:.16em;font-weight:800;color:var(--amb);word-break:break-all}
 .copybtn{flex:none;border:1px solid var(--bar);background:var(--s1);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;color:var(--amb)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.aicard{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--s2)}
+.airrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.airrow input{width:80px}
 .chip2{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mu);background:var(--s1)}
 .chip2.ok{color:#4ADE9C;border-color:rgba(74,222,156,.5)}
 .chip2.bad{color:var(--live);border-color:rgba(255,99,99,.5)}
@@ -230,6 +233,22 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <p class="note" style="margin:2px 0 6px">Tap a match, then tap the markets you want and they fill the picks box below.</p>
 <div class="blist" id="blist"><p class="note" style="padding:10px 12px;margin:0">Tap here to load today's matches.</p></div>
 </div>
+<div class="aicard" id="aicard">
+<b>Let the AI build your ticket</b>
+<p class="note" style="margin:4px 0 0">Tell it how many games you want and (optionally) which market types. It picks the safest markets from our prediction engine, then resolve prices them free before you book. Prefer picking yourself? Ignore this and use the list above.</p>
+<div class="airrow"><label for="ainum">Games</label><input id="ainum" type="number" min="1" max="10" value="3"></div>
+<div class="chips" id="aimk">
+<button class="mchip on" data-f="any">AI chooses</button>
+<button class="mchip" data-f="1X2">1X2</button>
+<button class="mchip" data-f="Double chance">Double chance</button>
+<button class="mchip" data-f="BTTS">BTTS</button>
+<button class="mchip" data-f="Over/Under">Over/Under</button>
+<button class="mchip" data-f="totgoal">Team goals</button>
+<button class="mchip" data-f="firsthalf">First half</button>
+</div>
+<button class="post" id="aigo" style="margin-top:10px">Build my ticket</button>
+<p class="note" id="aisum" style="margin:8px 0 0"></p>
+</div>
 <label for="bpicks">Your picks</label>
 <textarea id="bpicks" placeholder="Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90&#10;Real Madrid vs Sevilla | 1X2 | Home"></textarea>
 <label for="bkbook">Bookmaker</label><select id="bkbook"><option value="">Select bookmaker</option></select>
@@ -331,6 +350,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   /* ---- pick-from-matches builder (fills the Book picks box) ---- */
   var BDAY=null, BFIX=null, BROWS=[], BSHOW=80, BOPEN={}, BLOADED=false;
   function bTime(t){ var d=new Date(t); if(isNaN(d)) return ""; return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+  function bfact(n){ var r=1; for(var i=2;i<=n;i++) r*=i; return r; }
+  function bpois(l,k){ return Math.exp(-l)*Math.pow(l,k)/bfact(k); }
   function bChips(r){
     var out=[], dm=r.dm;
     function push(label, market, outcome, line, odd, pct){
@@ -353,14 +374,39 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         else if(mo.indexOf("Double chance 1X")===0) push("Double chance 1X","Double chance","1X",null,od,pc);
         else if(mo.indexOf("Double chance 12")===0) push("Double chance 12","Double chance","12",null,od,pc);
         else if(mo.indexOf("Double chance X2")===0) push("Double chance X2","Double chance","X2",null,od,pc);
+        else if(mo==="Home team over 0.5 goals") push("Home over 0.5","Home Total","Over","0.5",od,pc);
+        else if(mo==="Home team over 1.5 goals") push("Home over 1.5","Home Total","Over","1.5",od,pc);
+        else if(mo==="Home team under 1.5 goals") push("Home under 1.5","Home Total","Under","1.5",od,pc);
+        else if(mo==="Away team over 0.5 goals") push("Away over 0.5","Away Total","Over","0.5",od,pc);
+        else if(mo==="Away team over 1.5 goals") push("Away over 1.5","Away Total","Over","1.5",od,pc);
+        else if(mo==="Away team under 1.5 goals") push("Away under 1.5","Away Total","Under","1.5",od,pc);
+        else if(mo==="First half home") push("1H Home","First Half 1X2","Home",null,od,pc);
+        else if(mo==="First half draw") push("1H Draw","First Half 1X2","Draw",null,od,pc);
+        else if(mo==="First half away") push("1H Away","First Half 1X2","Away",null,od,pc);
+        else if(mo==="First half over 1.5") push("1H Over 1.5","First Half Total","Over","1.5",od,pc);
+        else if(mo==="First half under 1.5") push("1H Under 1.5","First Half Total","Under","1.5",od,pc);
       });
-      return out.slice(0,12);
+      ((r.dm.csList||[]).slice(0,3)).forEach(function(cs){ if(cs&&cs.s) push("Score "+cs.s,"Correct Score",cs.s,null,null,cs.p); });
+      if(r.p&&r.p.x!=null&&r.p.y!=null){
+        var l=Number(r.p.x)+Number(r.p.y), c0=bpois(l,0), c1=c0+bpois(l,1), c3=c1+bpois(l,2)+bpois(l,3);
+        push("Over 1.5","Over/Under","Over","1.5",null,100-c1); push("Under 1.5","Over/Under","Under","1.5",null,c1);
+        push("Over 3.5","Over/Under","Over","3.5",null,100-c3); push("Under 3.5","Over/Under","Under","3.5",null,c3);
+      }
+      return out.slice(0,16);
     }
     if(H!=null) push("Home","1X2","Home",null,null,H);
     if(D!=null) push("Draw","1X2","Draw",null,null,D);
     if(A!=null) push("Away","1X2","Away",null,null,A);
     if(O!=null){ push("Over 2.5","Over/Under","Over","2.5",null,O); push("Under 2.5","Over/Under","Under","2.5",null,100-O); }
     if(B!=null){ push("BTTS Yes","BTTS","Yes",null,null,B); push("BTTS No","BTTS","No",null,null,100-B); }
+    if(H!=null&&D!=null) push("Double chance 1X","Double chance","1X",null,null,H+D);
+    if(H!=null&&A!=null) push("Double chance 12","Double chance","12",null,null,H+A);
+    if(D!=null&&A!=null) push("Double chance X2","Double chance","X2",null,null,D+A);
+    if(r.p&&r.p.x!=null&&r.p.y!=null){
+      var l2=Number(r.p.x)+Number(r.p.y), m0=bpois(l2,0), m1=m0+bpois(l2,1), m3=m1+bpois(l2,2)+bpois(l2,3);
+      push("Over 1.5","Over/Under","Over","1.5",null,100-m1); push("Under 1.5","Over/Under","Under","1.5",null,m1);
+      push("Over 3.5","Over/Under","Over","3.5",null,100-m3); push("Under 3.5","Over/Under","Under","3.5",null,m3);
+    }
     return out;
   }
   function bRender(q){
@@ -379,9 +425,10 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(hits.length>shown.length) html+='<button class="bm" id="bmore">Show '+(hits.length-shown.length)+' more matches</button>';
     box.innerHTML=html;
   }
+  var BPROM=null;
   function bLoad(){
-    if(BLOADED) return; BLOADED=true;
-    fetch("/daily.json").then(function(r){ return r.json(); }).then(function(d){
+    if(BLOADED) return BPROM||Promise.resolve(); BLOADED=true;
+    BPROM=fetch("/daily.json").then(function(r){ return r.json(); }).then(function(d){
       BDAY={}; (d.matches||[]).forEach(function(m){ BDAY[m.id]=m; });
       return fetch("/api/matches?date="+d.date).then(function(r){ return r.json(); });
     }).then(function(fx){
@@ -419,6 +466,116 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       return;
     }
     if(e.target.id==="bmore"||e.target.closest("#bmore")){ BSHOW+=80; bRender($("bq").value.trim().toLowerCase()); }
+  });
+
+  /* ---- AI ticket builder (uses the same prediction data, zero extra API cost) ---- */
+  var AIMK="any";
+  $("aimk").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".mchip"):null; if(!b) return;
+    var f=b.getAttribute("data-f");
+    var kids=$("aimk").querySelectorAll(".mchip");
+    if(f==="any"){ AIMK="any"; for(var i=0;i<kids.length;i++) kids[i].classList.toggle("on",kids[i].getAttribute("data-f")==="any"); return; }
+    AIMK=AIMK==="any"?{}:AIMK;
+    if(AIMK[f]) delete AIMK[f]; else AIMK[f]=1;
+    b.classList.toggle("on");
+    var any=false; for(var k in AIMK) any=true;
+    if(!any){ AIMK="any"; for(var i2=0;i2<kids.length;i2++) kids[i2].classList.toggle("on",kids[i2].getAttribute("data-f")==="any"); }
+    else { for(var i3=0;i3<kids.length;i3++){ if(kids[i3].getAttribute("data-f")==="any") kids[i3].classList.remove("on"); } }
+  });
+  function aiFam(m){
+    if(m==="Home Total"||m==="Away Total") return "totgoal";
+    if(m.indexOf("First Half")===0) return "firsthalf";
+    return m;
+  }
+  function aiCands(r){
+    var c=[], p=r.p||{};
+    function add(market, outcome, line, odd, prob){
+      if(prob==null) return;
+      prob=Number(prob);
+      if(prob<50) return;
+      if(odd!=null){ if(prob<100/Number(odd)-8) return; }
+      else if(prob<62) return;
+      var ln=r.home+" vs "+r.away+" | "+market+" | "+outcome+(line?" | "+line:"")+(odd!=null?" | "+odd:"");
+      c.push({ln:ln, market:market, prob:prob, odd:odd});
+    }
+    if(r.dm&&Array.isArray(r.dm.markets)){
+      r.dm.markets.forEach(function(mk){
+        if(mk.skip) return;
+        var mo=mk.market, od=(mk.odd!=null?mk.odd:null), pc=(mk.prob!=null?mk.prob*100:null);
+        if(mo==="Home win") add("1X2","Home",null,od,pc);
+        else if(mo==="Draw") add("1X2","Draw",null,od,pc);
+        else if(mo==="Away win") add("1X2","Away",null,od,pc);
+        else if(mo.indexOf("Double chance 1X")===0) add("Double chance","1X",null,od,pc);
+        else if(mo.indexOf("Double chance 12")===0) add("Double chance","12",null,od,pc);
+        else if(mo.indexOf("Double chance X2")===0) add("Double chance","X2",null,od,pc);
+        else if(mo==="Over 2.5 goals") add("Over/Under","Over","2.5",od,pc);
+        else if(mo==="Under 2.5 goals") add("Over/Under","Under","2.5",od,pc);
+        else if(mo==="Both teams to score") add("BTTS","Yes",null,od,pc);
+        else if(mo==="Both teams not to score") add("BTTS","No",null,od,pc);
+        else if(mo==="Home team over 0.5 goals") add("Home Total","Over","0.5",od,pc);
+        else if(mo==="Home team over 1.5 goals") add("Home Total","Over","1.5",od,pc);
+        else if(mo==="Home team under 1.5 goals") add("Home Total","Under","1.5",od,pc);
+        else if(mo==="Away team over 0.5 goals") add("Away Total","Over","0.5",od,pc);
+        else if(mo==="Away team over 1.5 goals") add("Away Total","Over","1.5",od,pc);
+        else if(mo==="Away team under 1.5 goals") add("Away Total","Under","1.5",od,pc);
+        else if(mo==="First half home") add("First Half 1X2","Home",null,od,pc);
+        else if(mo==="First half draw") add("First Half 1X2","Draw",null,od,pc);
+        else if(mo==="First half away") add("First Half 1X2","Away",null,od,pc);
+        else if(mo==="First half over 1.5") add("First Half Total","Over","1.5",od,pc);
+        else if(mo==="First half under 1.5") add("First Half Total","Under","1.5",od,pc);
+      });
+    } else {
+      if(p.h!=null) add("1X2","Home",null,null,p.h);
+      if(p.d!=null) add("1X2","Draw",null,null,p.d);
+      if(p.a!=null) add("1X2","Away",null,null,p.a);
+      if(p.o!=null){ add("Over/Under","Over","2.5",null,p.o); add("Over/Under","Under","2.5",null,100-p.o); }
+      if(p.b!=null){ add("BTTS","Yes",null,null,p.b); add("BTTS","No",null,null,100-p.b); }
+    }
+    if(p.h!=null&&p.d!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","1X",null,null,p.h+p.d);
+    if(p.h!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","12",null,null,p.h+p.a);
+    if(p.d!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","X2",null,null,p.d+p.a);
+    if(p.x!=null&&p.y!=null){
+      var l=Number(p.x)+Number(p.y), c0=bpois(l,0), c1=c0+bpois(l,1), c3=c1+bpois(l,2)+bpois(l,3);
+      add("Over/Under","Over","1.5",null,100-c1); add("Over/Under","Under","1.5",null,c1);
+      add("Over/Under","Over","3.5",null,100-c3); add("Over/Under","Under","3.5",null,c3);
+    }
+    return c;
+  }
+  $("aigo").addEventListener("click",function(){
+    var b=$("aigo");
+    var n=parseInt($("ainum").value,10); if(!(n>0)) n=3; if(n>10) n=10;
+    b.disabled=true; b.textContent="Picking the safest games...";
+    $("aisum").textContent="";
+    (bLoad()||Promise.resolve()).then(function(){
+      var cands=[];
+      BROWS.forEach(function(r){ aiCands(r).forEach(function(c){ cands.push({r:r,c:c}); }); });
+      if(AIMK!=="any") cands=cands.filter(function(x){ return AIMK[aiFam(x.c.market)]; });
+      cands.sort(function(a,b){ return b.c.prob-a.c.prob; });
+      var perM={}, perLg={}, perCo={}, legs=[];
+      for(var i=0;i<cands.length&&legs.length<n;i++){
+        var x=cands[i], mk=x.r.id, lk=x.r.lg||"?", ck=x.r.co||"?";
+        if(perM[mk]) continue;
+        if((perLg[lk]||0)>=2) continue;
+        if((perCo[ck]||0)>=3) continue;
+        perM[mk]=1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
+        legs.push(x);
+      }
+      if(!legs.length){
+        $("aisum").textContent="No safe picks found for that right now. Tap a different market type, or check back after the next build.";
+      } else {
+        $("bpicks").value=legs.map(function(x){ return x.c.ln; }).join("\n");
+        var tot=1;
+        legs.forEach(function(x){ tot*= x.c.odd!=null?Number(x.c.odd):Math.max(1.05,(100/x.c.prob)*0.92); });
+        tot=Math.round(tot*100)/100;
+        var hadOdds=legs.filter(function(x){ return x.c.odd!=null; }).length;
+        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+(hadOdds?"":" (no prices in our data yet, resolve shows the real ones)")+". Resolve is free and prices every leg before you book.";
+        bRender($("bq").value.trim().toLowerCase());
+      }
+      b.disabled=false; b.textContent="Build my ticket";
+    }).catch(function(){
+      $("aisum").textContent="Could not load today's matches for the AI. Check your connection and try again.";
+      b.disabled=false; b.textContent="Build my ticket";
+    });
   });
 
   /* ---- bookmaker selects ---- */
