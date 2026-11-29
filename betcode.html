@@ -687,7 +687,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       });
       $("brows").innerHTML=rows.join("");
       if(PLAN&&(s.resolved||0)>0&&(s.failed||0)===0){ $("bgo").style.display="block"; }
-      else if(PLAN){ $("bgo").style.display="none"; err("berr","Fix or remove the failed picks, then resolve again."); }
+      else if(PLAN){ $("bgo").style.display="none"; err("berr","Fix or remove the failed picks, then resolve again. A different bookmaker often prices them, and resolving can take up to a minute when the service is busy."); }
     });
   });
   $("bgo").addEventListener("click",function(){
