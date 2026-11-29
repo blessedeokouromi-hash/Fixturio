@@ -47,6 +47,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
 
+/* Deposit flow */
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.amts button{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--s2);font-weight:800;font-size:13px}
+.amts button.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+.dep input{width:100%;margin-top:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--tx);font:inherit}
+.his{margin-top:12px}
+.his .t{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.his .t:last-child{border-bottom:0}
+.his .t span{color:var(--mu)}
+.his .t.in b{color:var(--bar)}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13.5px;display:none}
+.msg.ok{display:block;border:1px solid var(--bar);color:var(--bar);background:rgba(74,222,156,.08)}
+.msg.err{display:block;border:1px solid #ef4444;color:#f87171;background:rgba(239,68,68,.08)}
+
 /* Stage 5 polish */
 @media(min-width:768px){
   .wrap{max-width:720px}
@@ -79,7 +93,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <h3><span class="tico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h3"/></svg></span>Your wallet</h3>
 <p class="note">Pay only for what you use. Top up once, spend it bit by bit: every extra conversion or generated booking code takes a little from your balance. Everything you see today stays free.</p>
 <div class="bal"><span>Wallet balance</span><b id="bal">&mdash;</b></div>
-<p class="note" id="balnote">Sign in on Fixturio to open a wallet. Deposits open soon.</p>
+<p class="note" id="balnote">Sign in on Fixturio to open a wallet.</p>
+<div class="his" id="his"></div>
 </section>
 <section class="card">
 <h3><span class="tico"><svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.4"/><circle cx="16.5" cy="16.5" r="2.4"/></svg></span>Prices</h3>
@@ -87,8 +102,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="price"><span>Booking-code generation <b>(coming soon)</b></span><i>&#8358;300</i></div>
 <div class="price"><span>Minimum deposit</span><i>&#8358;500</i></div>
 <div class="price"><span>Money you don't use</span><i>stays yours</i></div>
-<button class="post" disabled>Deposit &mdash; payments open soon</button>
-<div class="soon"><b>Why the wait?</b> We are setting up Paystack so your payment is safe. Until then, everything stays free and no money moves.</div>
+<div class="dep">
+<div class="amts" id="amts"><button data-a="50000">&#8358;500</button><button data-a="100000">&#8358;1,000</button><button data-a="200000">&#8358;2,000</button><button data-a="500000">&#8358;5,000</button></div>
+<input id="amt" type="number" inputmode="numeric" min="500" max="20000" step="50" placeholder="or type an amount (&#8358;500 to &#8358;20,000)">
+<button class="post" id="depbtn" disabled>Deposit</button>
+<div class="msg" id="msg"></div>
+<p class="note">You pay on Paystack's secure page with card, transfer or USSD. Test payments run first; no real money moves until we switch to live mode.</p>
+</div>
 </section>
 <section class="card">
 <h3><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>How it works</h3>
@@ -101,6 +121,57 @@ button{font:inherit;color:inherit;cursor:pointer}
 </main>
 <p class="fine">18+ only. The wallet pays for features, not for wins: predictions are probabilities, not guarantees, and betting always carries risk. Please gamble responsibly. <a href="/info.html#responsible">Read more</a>.</p>
 </div>
+<script src="/auth.js" defer></script>
 <script src="/affiliate.js" defer></script>
+<script>
+(function(){
+  var fmt=function(k){return "\u20a6"+((k||0)/100).toLocaleString("en-NG");};
+  var balEl=document.getElementById("bal"),btn=document.getElementById("depbtn"),amt=document.getElementById("amt"),msg=document.getElementById("msg"),his=document.getElementById("his"),balnote=document.getElementById("balnote");
+  function setAmt(a){amt.value=(a/100);[].forEach.call(document.querySelectorAll("#amts button"),function(b){b.classList.toggle("on",+b.dataset.a===a);});}
+  function paint(data){
+    if(data&&typeof data.balance==="number")balEl.textContent=fmt(data.balance);
+    if(data&&Array.isArray(data.txns)&&data.txns.length){
+      his.innerHTML=data.txns.map(function(t){var d="";try{d=new Date(t.created_at).toLocaleDateString("en-NG",{month:"short",day:"numeric"});}catch(e){}
+        return '<div class="t '+(t.kind==="deposit"?"in":"out")+'"><span>'+(t.kind==="deposit"?"Deposit":"Charge")+" \u00b7 "+d+"</span><b>"+(t.kind==="deposit"?"+":"\u2212")+fmt(t.amount)+"</b></div>";}).join("");
+    } else if(data&&data.txns) his.innerHTML="";
+  }
+  function say(txt,ok){msg.className=ok?"msg ok":"msg err";msg.textContent=txt;}
+  function busy(b){btn.disabled=b;btn.textContent=b?"Opening Paystack\u2026":"Deposit";}
+  document.getElementById("amts").addEventListener("click",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.a)setAmt(+t.dataset.a);});
+  btn.addEventListener("click",function(){
+    if(btn.dataset.signin){location.href="/auth.html";return;}
+    var a=Math.floor((parseFloat(amt.value)||0)*100);
+    if(a<50000){say("Minimum deposit is \u20a6500.",false);return;}
+    if(a>2000000){say("Maximum deposit is \u20a620,000.",false);return;}
+    fxAuth.token().then(function(tok){
+      if(!tok){location.href="/auth.html";return;}
+      busy(true);
+      return fetch("/api/paystack-init",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:a,token:tok})}).then(function(r){return r.json();}).then(function(d){
+        if(d&&d.authorization_url){location.href=d.authorization_url;}
+        else{busy(false);say((d&&d.error)||"Could not start the payment. Try again.",false);}
+      });
+    }).catch(function(){busy(false);});
+  });
+  var qs=new URLSearchParams(location.search),ref=qs.get("reference")||qs.get("trxref");
+  fxAuth.on(function(u){
+    if(!u){balnote.textContent="Sign in on Fixturio to open a wallet.";btn.textContent="Sign in to deposit";btn.disabled=false;btn.dataset.signin="1";return;}
+    if(btn.dataset.signin){delete btn.dataset.signin;btn.textContent="Deposit";}
+    fxAuth.token().then(function(tok){
+      if(!tok)return;
+      if(ref){
+        history.replaceState(null,"","/wallet.html");
+        fetch("/api/paystack-verify?reference="+encodeURIComponent(ref)+"&token="+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){
+          if(d&&d.ok)say("Deposit confirmed. Wallet balance: "+fmt(d.balance)+".",true);
+          else say((d&&d.error)||"Payment not confirmed yet. If you were charged, the wallet updates automatically in a minute.",false);
+          return fetch("/api/wallet?token="+encodeURIComponent(tok));
+        }).then(function(r){return r?r.json():null;}).then(paint).catch(function(){});
+      } else {
+        fetch("/api/wallet?token="+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){paint(d);}).catch(function(){});
+      }
+    });
+  });
+  setAmt(50000);
+})();
+</script>
 <script src="/ads.js" defer></script>
 </body></html>
