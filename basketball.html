@@ -110,6 +110,22 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
 .morelist a{padding:10px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;color:var(--tx);text-decoration:none;text-align:center}
 @media (max-width:767px){nav.tabs{display:none}.tabbar{display:flex}body{padding-bottom:72px}}
 @media (prefers-reduced-motion:reduce){.lg img,header img[src="/logo.png"]{animation:none}}
+
+/* Stage 4 polish */
+.lgc{box-shadow:0 1px 2px rgba(2,8,14,.08)}
+@media(min-width:768px){
+  .wrap{max-width:940px}
+  .dk{max-width:940px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .m:hover{background:var(--s2)}
+  .chips{scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .lg{padding:12px 18px}
+  .m{padding-left:20px}
+}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -131,7 +147,7 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
   </a>
   <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
 </header>
-<nav class="tabs tabsx"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html" class="on">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/wallet.html">Wallet</a><a href="/saved.html">Saved</a></nav>
+<nav class="tabs tabsx"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html" class="on">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <div id="days" class="days" hidden><button class="darr" disabled aria-label="Previous day" onclick="step(-1)">&#8249;</button><div class="dlab"><b id="dlab">Today</b><small id="dshort"></small></div><button class="darr" disabled aria-label="Next day" onclick="step(1)">&#8250;</button></div>
 <div class="sr" id="srrow"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search basketball games" autocomplete="off"></div>

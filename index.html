@@ -685,7 +685,7 @@ days();
 function weShow(){const w=$("wem");if(w)w.classList.add("open");}
 function weDone(){try{localStorage.setItem("fx_welcome","1");}catch(e){}const w=$("wem");if(w)w.classList.remove("open");}
 function slipNameSave(){const i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
-document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{if(!localStorage.getItem("fx_welcome"))weShow();}catch(e){}});
+document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{if(!localStorage.getItem("fx_welcome")&&location.search.indexOf("clean=1")<0)weShow();}catch(e){}});
 slipLoad();
 load();
 setTimeout(function(){if(!loaded){var a=$("app");if(a)a.innerHTML='<p class="msg pad">Still loading slowly or the connection dropped. <button class="more" onclick="location.reload()">Tap to reload</button></p>';}},20000);

@@ -54,7 +54,7 @@ body.hasdock .wrap{padding-bottom:96px}
 .rl .w{color:#19c98a;font-weight:700}
 .rl .l{color:#FF6B6B;font-weight:700}
 .rl .v{color:var(--mu)}
-.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:12px 16px 4px;padding:18px;border:1px solid var(--amb);border-radius:14px;background:linear-gradient(160deg,#17233B,#16223a)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:12px 16px 4px;padding:18px;border:1px solid var(--amb);border-radius:14px;background:linear-gradient(160deg,var(--s2),var(--s1))}
 .hero small{display:block;color:var(--amb);font-weight:700;font-size:13px}
 .hero .mt{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-top:4px}
 .hero .mk{font-size:17px;margin-top:8px}
@@ -118,6 +118,22 @@ body.hasdock .wrap{padding-bottom:96px}
 .f5 .vs{color:var(--mu)}
 .fb{font-style:normal;display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:4px;font-size:9px;font-weight:800;color:#fff}
 .fb.w{background:#0e9c6e}.fb.d{background:#A87B00}.fb.l{background:#d64550}
+
+/* Stage 4 polish */
+.lgc{box-shadow:0 1px 2px rgba(2,8,14,.08)}
+@media(min-width:768px){
+  .wrap{max-width:860px}
+  .dk{max-width:860px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .m:hover{background:var(--s2)}
+  .chips{scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .lg{padding:12px 18px}
+  .m{padding-left:20px}
+}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/picks.html">
 <meta property="og:title" content="Top 15 Football Predictions Today & Weekend Picks | Fixturio">
@@ -169,7 +185,7 @@ function formRow(mid){
 
 function dial(p,size){
   const h=size/2,r=h-7,c=2*Math.PI*r,o=c*(1-p/100);
-  return '<svg class="dial" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+" "+size+'" role="img" aria-label="'+p+' percent chance"><circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" stroke="#263650" stroke-width="9"/><circle class="arc" cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" stroke="#F5B544" stroke-width="9" stroke-linecap="round" style="--c:'+c.toFixed(1)+";stroke-dashoffset:"+o.toFixed(1)+'" transform="rotate(-90 '+h+" "+h+')"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle">'+p+"%</text></svg>";
+  return '<svg class="dial" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+" "+size+'" role="img" aria-label="'+p+' percent chance"><circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" style="stroke:var(--line)" stroke-width="9"/><circle class="arc" cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" stroke="#F5B544" stroke-width="9" stroke-linecap="round" style="--c:'+c.toFixed(1)+";stroke-dashoffset:"+o.toFixed(1)+'" transform="rotate(-90 '+h+" "+h+')"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle">'+p+"%</text></svg>";
 }
 
 function chips(p){
