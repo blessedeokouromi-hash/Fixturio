@@ -446,6 +446,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       BROWS.sort(function(x,y){ var fx=x.dm?0:1, fy=y.dm?0:1; if(fx!==fy) return fx-fy; return x.t<y.t?-1:1; });
       bRender("");
     }).catch(function(){ var b=$("blist"); if(b) b.innerHTML='<p class="note" style="padding:10px 12px;margin:0">Could not load matches. You can still type picks below.</p>'; });
+    return BPROM;
   }
   $("bq").addEventListener("focus",bLoad);
   $("bq").addEventListener("input",function(){ BSHOW=80; bRender(this.value.trim().toLowerCase()); });
