@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .intro h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
 .intro p{margin:8px 0 0;color:var(--mu);max-width:46ch}
 .card{margin:18px 16px 0;padding:18px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px}
-.add{margin-top:16px;display:inline-block;padding:11px 18px;border:0;border-radius:10px;background:var(--pitch);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.add{margin-top:16px;display:inline-block;padding:11px 18px;border:0;border-radius:10px;background:var(--amb);color:#101d30;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
 .link{margin-top:12px}
 .fine{margin:16px 0 0;font-size:12px;color:var(--mu)}
 .logo svg{width:32px;height:32px;flex:none}
@@ -27,12 +27,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs2 button{flex:1;border:1px solid var(--line,#d9e1ee);background:transparent;color:var(--mu,#7a8a84);font:inherit;font-weight:700;padding:10px;border-radius:10px;cursor:pointer}
 .tabs2 button.on{background:var(--acc,#101d30);color:#fff;border-color:var(--acc,#101d30)}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid var(--line,#d9e1ee);border-radius:10px;background:var(--bg2,#f4f6f5)}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid var(--line,#d9e1ee);border-radius:10px;background:var(--s1,#f4f6f5);color:var(--tx,#101d30)}
 .add{margin-top:16px}
 .link{border:0;background:transparent;color:var(--mu,#7a8a84);font:inherit;font-size:13px;padding:0;margin-top:12px;cursor:pointer;text-decoration:underline}
 .acctin{display:flex;flex-direction:column;gap:10px}
 .acctin[hidden]{display:none}
 #formbox[hidden]{display:none}
+
+/* Stage 5 polish */
+@media(min-width:768px){
+  .wrap{max-width:560px}
+  .dk{max-width:560px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+}
 </style>
 <script src="/theme.js" defer></script>
 <link rel="canonical" href="https://fixturio.vercel.app/auth.html">

@@ -83,6 +83,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fb{font-style:normal;display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:4px;font-size:10px;font-weight:800;color:#fff}
 .fb.w{background:#0e9c6e}.fb.d{background:#A87B00}.fb.l{background:#d64550}
 .fxmsg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#101d30;color:#f4f6fa;font:700 14px Manrope,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:99999;max-width:88vw;text-align:center}
+
+/* Stage 5 polish */
+@media(min-width:768px){
+  .wrap{max-width:960px}
+  .dk{max-width:960px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/match.html">
 <meta property="og:title" content="Match | Fixturio">

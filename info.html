@@ -31,6 +31,18 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:24px 0 6px}
 .card a{color:var(--amb)}
 footer{margin-top:26px;text-align:center;color:var(--mu);font-size:13px;padding:0 16px}
 footer a{color:var(--mu)}
+
+/* Stage 5 polish */
+@media(min-width:768px){
+  .wrap{max-width:760px}
+  .dk{max-width:760px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+}
 </style>
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/info.html">

@@ -112,6 +112,18 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .mchip{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--s1);font:inherit;font-size:13px;font-weight:700;color:var(--tx);cursor:pointer}
 .mchip.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
 .mchip small{font-weight:600;opacity:.7}
+
+/* Stage 5 polish */
+@media(min-width:768px){
+  .wrap{max-width:860px}
+  .dk{max-width:860px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
