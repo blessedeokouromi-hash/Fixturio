@@ -4,7 +4,7 @@
    Tokens keep their historical names so every page re-skins without edits. */
 html:root{
   --ink:#F2F5FA;--s1:#FFFFFF;--s2:#EDF1F8;--line:#D9E1EE;
-  --tx:#101D30;--mu:#5B6C88;--amb:#0E9C6E;--live:#D64550;
+  --tx:#101D30;--mu:#4A5A76;--amb:#0E9C6E;--live:#D64550;
   --slip:#F5B544;--sink:#101D30;--pitch:#FFFFFF;
   --band:#EAF0F8;--bar:#0E9C6E;--hmu:#5B6C88;--shadow:rgba(16,29,48,.08);
   --okbg:#E3F6ED;--okbd:#A7DCC0;--okfg:#0B6B47;
@@ -170,3 +170,6 @@ body .morelist{background:var(--s1);box-shadow:0 -8px 24px var(--shadow)}
   body .tabbar{background:rgba(255,255,255,.96)}
 }
 html[data-theme="light"] body .tabbar{background:rgba(255,255,255,.96)}
+
+/* Light mode: header utility links (All matches etc.) readable on white */
+html:not([data-theme="dark"]) body header.top > a[href="/"]:not(.logo){color:var(--amb)}
