@@ -8,6 +8,20 @@ module.exports = async (req, res) => {
     if (Math.abs(diff) > 1) { diff = 0; date = today; }
     const base = "https://" + req.headers.host;
 
+    // League badges: build rows carry team crests but no league logo, and
+    // KickoffAPI serves one per league id. Inject it for any row missing it
+    // so league headers and match panels render a badge. Broken links are
+    // hidden client-side, so a league without an image just shows no badge.
+    function addLeagueLogos(j) {
+      if (j && Array.isArray(j.response)) j.response.forEach(function (m) {
+        const lg = m.league || {};
+        if (!lg.logo && typeof lg.id === "string" && lg.id.indexOf("lg_") === 0) {
+          lg.logo = "https://images.kickoffapi.com/images/leagues/" + lg.id + ".webp?format=webp";
+        }
+      });
+      return j;
+    }
+
     // TODAY'S LIVE LAYER (BigBalls): the whole day comes from the live
     // provider, paced inside lib/bbs.js: full day every 10 minutes, live
     // matches merged in every minute while anything is playing, zero
@@ -22,7 +36,7 @@ module.exports = async (req, res) => {
           const anyLive = snap.response.some(x => x.fixture && bbs.LIVE_SHORTS.has(x.fixture.status.short));
           const sec = anyLive ? 60 : 300;
           res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
-          return res.status(200).json(snap);
+          return res.status(200).json(addLeagueLogos(snap));
         }
       } catch (e) {}
     }
@@ -55,7 +69,7 @@ module.exports = async (req, res) => {
       (diff === -1 ? await fromFile(0, 0) : null);
     if (saved) {
       res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-      return res.status(200).json(saved);
+      return res.status(200).json(addLeagueLogos(saved));
     }
 
     let live = null;
@@ -87,7 +101,7 @@ module.exports = async (req, res) => {
 
     const older = await fromFile(0);
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=300");
-    if (older) return res.status(200).json(older);
+    if (older) return res.status(200).json(addLeagueLogos(older));
     return res.status(200).json({ response: [], errors: { data: "Match data is temporarily unavailable" } });
   } catch (e) {
     res.status(500).json({ error: "load failed" });

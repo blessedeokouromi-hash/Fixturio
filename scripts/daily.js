@@ -97,7 +97,8 @@ function normalizeFixture(f) {
   return {
     fixture: { id: f.id, date: f.date, status: f.status },
     league: { id: f.league.id, name: f.league.name, season: f.league.season,
-      country: f.league.country || COUNTRY[f.league.id] || "" },
+      country: f.league.country || COUNTRY[f.league.id] || "",
+      logo: "https://images.kickoffapi.com/images/leagues/" + f.league.id + ".webp?format=webp" },
     teams: { home: f.home, away: f.away },
     goals: { home: f.score.home, away: f.score.away },
     score: { fulltime: { home: f.score.home, away: f.score.away }, halftime: f.score.halftime }
