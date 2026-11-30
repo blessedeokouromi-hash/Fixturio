@@ -29,3 +29,26 @@ create table if not exists public.community_follows (
 --    read; all writes go through the server with the service-role key.
 alter table public.community_follows enable row level security;
 grant select on public.community_follows to anon;
+
+-- 5) Profiles: one optional bio row per member.
+create table if not exists public.community_profiles (
+  uid uuid primary key,
+  bio text default '',
+  created timestamptz not null default now()
+);
+alter table public.community_profiles enable row level security;
+grant select on public.community_profiles to anon;
+
+-- 6) Notifications: comment on your post, new follower.
+create table if not exists public.community_notifs (
+  id text primary key,
+  uid uuid not null,
+  type text not null,
+  actor text default '',
+  ref text default '',
+  read boolean not null default false,
+  created timestamptz not null default now()
+);
+create index if not exists community_notifs_uid_idx on public.community_notifs (uid);
+alter table public.community_notifs enable row level security;
+grant select on public.community_notifs to anon;

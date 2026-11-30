@@ -40,15 +40,23 @@ module.exports = async (req, res) => {
   const host = req.headers.host;
   try {
     if (req.method === "GET") {
-      let posts = [], chat = [];
+      let posts = [], chat = [], follows = [];
       if (supa.configured()) {
         try {
-          const pr = await supa.sbSelect("community_posts", {
+          let pr = await supa.sbSelect("community_posts", {
+            select: "id,uid,name,code,games,odds,note,bk,likes,reports,created,kind,title,body,cat,mj",
+            created: "gte." + monthAgo(), reports: "lt.3", order: "created.desc", limit: "100"
+          });
+          if (!pr.ok) pr = await supa.sbSelect("community_posts", {
             select: "id,uid,name,code,games,odds,note,bk,likes,reports,created",
             created: "gte." + monthAgo(), reports: "lt.3", order: "created.desc", limit: "100"
           });
           if (pr.ok && Array.isArray(pr.data)) posts = pr.data;
-          const cr = await supa.sbSelect("community_comments", {
+          let cr = await supa.sbSelect("community_comments", {
+            select: "id,post_id,uid,name,text,likes,parent,edited,created,reports",
+            created: "gte." + monthAgo(), reports: "lt.3", order: "created.asc", limit: "500"
+          });
+          if (!cr.ok) cr = await supa.sbSelect("community_comments", {
             select: "id,post_id,uid,name,text,created,reports",
             created: "gte." + monthAgo(), reports: "lt.3", order: "created.asc", limit: "500"
           });
@@ -66,6 +74,10 @@ module.exports = async (req, res) => {
             created: "gte." + monthAgo(), reports: "lt.3", order: "created.desc", limit: "100"
           });
           if (ch.ok && Array.isArray(ch.data)) chat = ch.data;
+          try {
+            const fr = await supa.sbSelect("community_follows", { select: "follower,followee", limit: "5000" });
+            if (fr.ok && Array.isArray(fr.data)) follows = fr.data;
+          } catch (e2) {}
         } catch (e) {}
       } else {
         try {
@@ -79,7 +91,7 @@ module.exports = async (req, res) => {
           .sort(function (a, b) { return new Date(b.created) - new Date(a.created); }).slice(0, 100);
       }
       res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ posts: posts, chat: chat });
+      return res.status(200).json({ posts: posts, chat: chat, follows: follows });
     }
 
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST" });
@@ -92,7 +104,32 @@ module.exports = async (req, res) => {
 
     if (action === "post") {
       const me = await supa.who(b.token, host);
-      if (!me) return res.status(401).json({ error: "Sign in to post a slip." });
+      if (!me) return res.status(401).json({ error: "Sign in to post." });
+      const kind = String(b.kind || "slip");
+      const KINDCAT = { discussion: "discussions", football: "football", basketball: "basketball", analysis: "predictions", reaction: "discussions", news: "discussions", question: "discussions" };
+      if (kind !== "slip") {
+        if (!KINDCAT[kind]) return res.status(400).json({ error: "Unknown post type." });
+        const title = String(b.title || "").replace(/\s+/g, " ").trim().slice(0, 120);
+        const body = String(b.body || "").trim().slice(0, 2000);
+        if (body.replace(/\s+/g, " ").length < 5) return res.status(400).json({ error: "Write a little more than that." });
+        if (BANNED.test(title) || BANNED.test(body)) return res.status(400).json({ error: "Keep it honest: nothing here is guaranteed. Rephrase without the sure-win claim." });
+        if (await supa.hitRate("cpost", ip, 10, 3600)) return res.status(429).json({ error: "Too many posts right now. Try again later." });
+        const mine = await supa.sbSelect("community_posts", { select: "id", uid: "eq." + me.id, created: "gte." + dayStart(), limit: "10" });
+        if (mine.ok && Array.isArray(mine.data) && mine.data.length >= 6) return res.status(429).json({ error: "That is 6 posts today. Come back tomorrow." });
+        let mj = null;
+        if (b.mj && typeof b.mj === "object" && !Array.isArray(b.mj)) {
+          mj = { lg: String(b.mj.lg || "").slice(0, 80), h: String(b.mj.h || "").slice(0, 60), a: String(b.mj.a || "").slice(0, 60), ht: String(b.mj.ht || "").slice(0, 24) };
+          if (!mj.h || !mj.a) mj = null;
+        }
+        const ins = await supa.sbInsert("community_posts", [{
+          id: newId(), uid: me.id, name: nameOf(me), code: "", games: 0, odds: 0, note: "", bk: "",
+          likes: [], reports: 0, created: new Date().toISOString(),
+          kind: kind, title: title, body: body, cat: KINDCAT[kind], mj: mj
+        }]);
+        if (!ins.ok) return res.status(502).json({ error: "This post type needs the database upgrade: run supabase-community-phase2.sql in the Supabase SQL editor, then try again." });
+        pruneOld();
+        return res.status(200).json({ ok: true });
+      }
       const code = String(b.code || "").toUpperCase().replace(/\s+/g, "");
       if (!/^[A-Z0-9]{4,32}$/.test(code)) return res.status(400).json({ error: "Booking codes are 4-32 letters or digits." });
       const games = Math.floor(Number(b.games));
@@ -127,8 +164,17 @@ module.exports = async (req, res) => {
       if (mine.ok && Array.isArray(mine.data) && mine.data.length >= 30) return res.status(429).json({ error: "That is 30 comments today. Come back tomorrow." });
       const ex = await supa.sbSelect("community_posts", { select: "id", id: "eq." + id, limit: "1" });
       if (!ex.ok || !Array.isArray(ex.data) || !ex.data[0]) return res.status(404).json({ error: "Slip not found." });
-      const ins = await supa.sbInsert("community_comments", [{ id: newId(), post_id: id, uid: me.id, name: nameOf(me), text: text, created: new Date().toISOString(), reports: 0 }]);
-      if (!ins.ok) return res.status(502).json({ error: "Could not save the comment. Try again shortly." });
+      const parent = String(b.parent || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 40);
+      const row = { id: newId(), post_id: id, uid: me.id, name: nameOf(me), text: text, created: new Date().toISOString(), reports: 0 };
+      if (parent) { row.parent = parent; row.edited = false; row.likes = []; }
+      const ins = await supa.sbInsert("community_comments", [row]);
+      if (!ins.ok) return res.status(502).json({ error: parent ? "Replying needs the database upgrade: run supabase-community-phase2.sql in Supabase." : "Could not save the comment. Try again shortly." });
+      try {
+        const own = await supa.sbSelect("community_posts", { select: "uid", id: "eq." + id, limit: "1" });
+        if (own.ok && Array.isArray(own.data) && own.data[0] && String(own.data[0].uid) !== String(me.id)) {
+          await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(own.data[0].uid), type: "comment", actor: nameOf(me), ref: id, created: new Date().toISOString(), read: false }]);
+        }
+      } catch (e3) {}
       return res.status(200).json({ ok: true });
     }
 
@@ -226,6 +272,60 @@ module.exports = async (req, res) => {
       if (!row) return res.status(404).json({ error: "Comment not found." });
       if (!isAdmin && String(row.uid) !== me.id) return res.status(403).json({ error: "You can only delete your own comments." });
       await supa.sbDelete("community_comments", { id: "eq." + cid });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === "clike") {
+      const me = await supa.who(b.token, host);
+      if (!me) return res.status(401).json({ error: "Sign in to like." });
+      const cid = String(b.cid || "").replace(/[^a-zA-Z0-9]/g, "");
+      if (!cid) return res.status(400).json({ error: "cid required" });
+      const g = await supa.sbSelect("community_comments", { select: "likes", id: "eq." + cid, limit: "1" });
+      if (!g.ok || !Array.isArray(g.data) || !g.data[0]) return res.status(404).json({ error: "Comment not found." });
+      const likes = Array.isArray(g.data[0].likes) ? g.data[0].likes : [];
+      const i = likes.indexOf(me.id);
+      if (i >= 0) likes.splice(i, 1); else likes.push(me.id);
+      const u = await supa.sbUpdate("community_comments", { id: "eq." + cid }, { likes: likes });
+      if (!u.ok) return res.status(502).json({ error: "Liking comments needs the database upgrade: run supabase-community-phase2.sql in Supabase." });
+      return res.status(200).json({ ok: true, liked: i < 0 });
+    }
+
+    if (action === "editcomment") {
+      const me = await supa.who(b.token, host);
+      if (!me) return res.status(401).json({ error: "Sign in first." });
+      const cid = String(b.cid || "").replace(/[^a-zA-Z0-9]/g, "");
+      const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 280);
+      if (!cid || !text) return res.status(400).json({ error: "Write something first." });
+      if (BANNED.test(text)) return res.status(400).json({ error: "Keep it honest: nothing here is guaranteed." });
+      const g = await supa.sbSelect("community_comments", { select: "uid", id: "eq." + cid, limit: "1" });
+      const row = g.ok && Array.isArray(g.data) && g.data[0];
+      if (!row) return res.status(404).json({ error: "Comment not found." });
+      if (String(row.uid) !== String(me.id)) return res.status(403).json({ error: "You can only edit your own comments." });
+      const u = await supa.sbUpdate("community_comments", { id: "eq." + cid }, { text: text, edited: true });
+      if (!u.ok) return res.status(502).json({ error: "Editing needs the database upgrade: run supabase-community-phase2.sql in Supabase." });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === "follow" || action === "unfollow") {
+      const me = await supa.who(b.token, host);
+      if (!me) return res.status(401).json({ error: "Sign in first." });
+      const f = String(b.followee || "").replace(/[^a-zA-Z0-9-]/g, "");
+      if (!f || f === String(me.id)) return res.status(400).json({ error: "Pick someone else to follow." });
+      if (action === "follow") {
+        const ins = await supa.sbInsert("community_follows", [{ follower: String(me.id), followee: f }], true);
+        if (!ins.ok) return res.status(502).json({ error: "Following needs the database upgrade: run supabase-community-phase2.sql in Supabase." });
+      } else {
+        await supa.sbDelete("community_follows", { follower: "eq." + String(me.id), followee: "eq." + f });
+      }
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === "profile") {
+      const me = await supa.who(b.token, host);
+      if (!me) return res.status(401).json({ error: "Sign in first." });
+      const bio = String(b.bio || "").replace(/\s+/g, " ").trim().slice(0, 200);
+      const up = await supa.sbInsert("community_profiles", [{ uid: String(me.id), bio: bio }], true);
+      if (!up.ok) return res.status(502).json({ error: "Profiles need the database upgrade: run supabase-community-phase2.sql in Supabase." });
       return res.status(200).json({ ok: true });
     }
 
