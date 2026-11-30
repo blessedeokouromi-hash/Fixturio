@@ -13,6 +13,22 @@ const DRY = process.argv.includes("--dry");
 const DATA = p => path.join(__dirname, "..", p);
 const MAX_PER_RUN = 12;
 
+// Read push subscriptions from Supabase (same table push-send.js uses).
+// Zero API-Football calls. Without a service key it returns no subscribers.
+const SB_URL = (process.env.SUPABASE_URL || "https://ncpquoviqczrxupiihvv.supabase.co").replace(/\/$/, "");
+const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+function pushSubs() {
+  if (!SB_KEY) return Promise.resolve([]);
+  return fetch(SB_URL + "/rest/v1/push_subs?select=endpoint,keys&order=added.desc&limit=5000", {
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }
+  }).then(function (r) {
+    if (!r.ok) throw new Error("Supabase read failed: " + r.status);
+    return r.json();
+  }).then(function (rows) {
+    return (rows || []).map(function (s) { return { endpoint: s.endpoint, keys: s.keys || {} }; });
+  });
+}
+
 function load(file, fallback) {
   try { return JSON.parse(fs.readFileSync(DATA(file), "utf8")); }
   catch (e) { return fallback; }
@@ -66,7 +82,7 @@ if (DRY) {
     console.log("DRY RUN day", day, "watch", watch.length, "subs", subs.length);
     console.log(JSON.stringify(send, null, 1) || "no events");
     process.exit(0);
-  });
+  }).catch(function () { console.log("subs 0 (subscription read failed)"); process.exit(0); });
   return;
 }
 if (send.length && !process.env.VAPID_PRIVATE_KEY) {
