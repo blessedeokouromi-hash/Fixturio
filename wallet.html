@@ -154,8 +154,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
   var qs=new URLSearchParams(location.search),ref=qs.get("reference")||qs.get("trxref");
   fxAuth.on(function(u){
-    if(!u){balnote.textContent="Sign in on Fixturio to open a wallet.";btn.textContent="Sign in to deposit";btn.disabled=false;btn.dataset.signin="1";return;}
+    if(!u){balnote.style.display="";balnote.textContent="Sign in on Fixturio to open a wallet.";btn.textContent="Sign in to deposit";btn.disabled=false;btn.dataset.signin="1";return;}
     if(btn.dataset.signin){delete btn.dataset.signin;btn.textContent="Deposit";}
+    balnote.style.display="none";
     fxAuth.token().then(function(tok){
       if(!tok)return;
       if(ref){
