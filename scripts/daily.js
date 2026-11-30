@@ -58,16 +58,50 @@ function pickScore(id, ph, pd, pa){
   return { s: pick.i + "-" + pick.j, st: pool.slice(0, 3).map(c => c.i + "-" + c.j).join(", ") };
 }
 
-const KEY = process.env.API_FOOTBALL_KEY;
-const TOP = [1,2,4,5,6,3,848,39,140,135,78,61,88,94,144,203,40,253,71,128,179,29,32,10,12];
+// Provider: KickoffAPI (Hobby free plan, 100 requests/day, 60/min). Its v2
+// API mirrors the old provider's shape ({data, meta}) but with string ids
+// (fx_, lg_, tm_) and no country on the league object. normalizeFixture()
+// below lifts each fixture into the nesting the rest of the pipeline reads
+// (fixture/league/teams/goals/score), so d0.json and the site keep their shape.
+const KEY = process.env.KICKOFF_KEY;
+const TOP = ["lg_9ed0aeddf5af56ff","lg_d548b10a0b846982","lg_9ec1b71fa4b99c77","lg_28c51d9d71e82d0e","lg_c1958bd7ffe641c1","lg_cd2f59fab77d5926","lg_5c84052c0556ae36","lg_49706223160bbba4","lg_477d5ab0437209c9","lg_2a010108fe26cce9","lg_242d3c36bb1e0f35","lg_444b286b0830664e","lg_05f16e4f2064c8ce","lg_2d153f23d90cbbb0","lg_e118c1784a5aceb5","lg_c6314f9aec1b777c","lg_168c94663224007f","lg_1e51e3f4f7834cf3","lg_19ea1e91cf55c8bd","lg_50630ddbf289249a","lg_d854bc4a19b6a17f","lg_b66c59f83ce7c4a0","lg_cc7f8f775eb01b5d","lg_83d5ddf4dfef1a5b","lg_8910e22501241de0"];
+// The provider's league catalog leaves country blank on several of these;
+// filled from known fact so cards and the acca country caps keep working.
+const COUNTRY = {
+  "lg_9ed0aeddf5af56ff": "World", "lg_d548b10a0b846982": "Europe", "lg_9ec1b71fa4b99c77": "Europe",
+  "lg_28c51d9d71e82d0e": "Europe", "lg_c1958bd7ffe641c1": "Africa", "lg_cd2f59fab77d5926": "Europe",
+  "lg_5c84052c0556ae36": "Europe", "lg_49706223160bbba4": "England", "lg_477d5ab0437209c9": "Spain",
+  "lg_2a010108fe26cce9": "Italy", "lg_242d3c36bb1e0f35": "Germany", "lg_444b286b0830664e": "France",
+  "lg_05f16e4f2064c8ce": "Netherlands", "lg_2d153f23d90cbbb0": "Portugal", "lg_e118c1784a5aceb5": "Belgium",
+  "lg_c6314f9aec1b777c": "Turkey", "lg_168c94663224007f": "England", "lg_1e51e3f4f7834cf3": "United States",
+  "lg_19ea1e91cf55c8bd": "Brazil", "lg_50630ddbf289249a": "Argentina", "lg_d854bc4a19b6a17f": "Scotland",
+  "lg_b66c59f83ce7c4a0": "Africa", "lg_cc7f8f775eb01b5d": "Europe", "lg_83d5ddf4dfef1a5b": "International",
+  "lg_8910e22501241de0": "Africa"
+};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function api(path) {
-  const r = await fetch("https://v3.football.api-sports.io" + path,
-    { headers: { "x-apisports-key": KEY } });
+  const r = await fetch("https://api.kickoffapi.com/api/v2" + path,
+    { headers: { "x-api-key": KEY } });
   const d = await r.json();
-  await sleep(7000);
-  return d;
+  await sleep(1200);
+  if (!r.ok || (d && d.error)) {
+    const msg = (d && (d.message || d.error))
+      || (r.status === 429 ? "rate limit reached" : "HTTP " + r.status);
+    return { errors: { message: msg } };
+  }
+  return { response: d && d.data !== undefined ? d.data : d, errors: {} };
+}
+
+function normalizeFixture(f) {
+  return {
+    fixture: { id: f.id, date: f.date, status: f.status },
+    league: { id: f.league.id, name: f.league.name, season: f.league.season,
+      country: f.league.country || COUNTRY[f.league.id] || "" },
+    teams: { home: f.home, away: f.away },
+    goals: { home: f.score.home, away: f.score.away },
+    score: { fulltime: { home: f.score.home, away: f.score.away }, halftime: f.score.halftime }
+  };
 }
 
 function twoWay(bet, k1, k2) {
@@ -79,8 +113,20 @@ function twoWay(bet, k1, k2) {
   return [x / (x + y), y / (x + y)];
 }
 
+// KickoffAPI odds come back as one flat row per market per bookmaker
+// ({bookmaker, betType, betTypeId, values}); the betType ids keep the old
+// numbering the markets code reads (1 Match Winner, 5 Goals Over/Under,
+// 8 Both Teams Score), so rows are grouped per bookmaker into that shape.
 function pickBets(od) {
-  const bms = ((od.response || [])[0] || {}).bookmakers || [];
+  const rows = od.response || [];
+  const byBm = {};
+  rows.forEach(r => {
+    if (!r || !r.bookmaker || !r.betType || !Array.isArray(r.values)) return;
+    const k = r.bookmaker.id;
+    byBm[k] = byBm[k] || { id: r.bookmaker.id, name: r.bookmaker.name, bets: [] };
+    byBm[k].bets.push({ id: r.betTypeId, name: r.betType.name, values: r.values });
+  });
+  const bms = Object.values(byBm);
   const bm = bms.find(b => (b.bets || []).some(x => x.id === 1)) || bms[0];
   return bm ? (bm.bets || []) : [];
 }
@@ -217,12 +263,16 @@ function reason(m) {
 
 (async () => {
   const date = new Date().toISOString().slice(0, 10);
-  let fx;
+  let fx, freshList = false;
   try {
     const f = JSON.parse(fs.readFileSync("data/d0.json", "utf8"));
     if (f.date === date && f.response) fx = { response: f.response };
   } catch (e) {}
-  if (!fx) fx = await api("/fixtures?date=" + date);
+  if (!fx) {
+    fx = await api("/fixtures?date=" + date);
+    freshList = true;
+    if (Array.isArray(fx.response)) fx.response = fx.response.map(normalizeFixture);
+  }
   if (fx.errors && Object.keys(fx.errors).length) {
     const msg = JSON.stringify(fx.errors);
     if (/request limit|rate/i.test(msg)) {
@@ -231,6 +281,15 @@ function reason(m) {
     }
     console.error(msg);
     process.exit(1);
+  }
+  // Fresh provider fetch: persist the whole day's list so the wide pool below
+  // and the site's matches feed both read today's fixtures (the old match-list
+  // step no longer runs against the suspended provider).
+  if (freshList) {
+    try {
+      fs.writeFileSync("data/d0.json", JSON.stringify({ date, response: fx.response }));
+      console.log("Saved " + fx.response.length + " today fixtures to data/d0.json");
+    } catch (e) { console.log("d0.json write skipped: " + e.message); }
   }
   const rank = m => { const i = TOP.indexOf(m.league.id); return i === -1 ? 99 : i; };
   const cands = (fx.response || [])
@@ -553,7 +612,10 @@ function reason(m) {
   // match, one API request each, saved into all.json for the match pages.
   try {
     const aj = JSON.parse(fs.readFileSync("all.json", "utf8"));
-    if (aj && aj.date === date && aj.m) {
+    // Paused on the KickoffAPI switch: its h2h rows carry no team sides, so
+    // the home/draw/away win counts cannot be split. Revisit with the model
+    // stage, which reworks the match-page data anyway.
+    if (false && aj && aj.date === date && aj.m) {
       const MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
       const fmt = d => { const D = new Date(d); return D.getUTCDate() + " " + MO[D.getUTCMonth()] + " " + D.getUTCFullYear(); };
       let got = 0;
@@ -561,7 +623,7 @@ function reason(m) {
         const slot = aj.m[c.fixture.id];
         if (!slot || slot.h2h) continue;
         if (got >= 10) break;
-        const hh = await api("/fixtures/headtohead?h2h=" + c.teams.home.id + "-" + c.teams.away.id);
+        const hh = await api("/headtohead?h2h=" + c.teams.home.id + "-" + c.teams.away.id);
         if (hh.errors && Object.keys(hh.errors).length) { console.log("H2H stopped: " + JSON.stringify(hh.errors)); break; }
         const done = (hh.response || []).filter(x => x.fixture.status.short === "FT").slice(-5);
         if (!done.length) continue;
