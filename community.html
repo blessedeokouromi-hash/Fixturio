@@ -252,8 +252,9 @@ fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  card.appendChild(mk("Most liked posters",top(byLike,5),"likes"));
  card.appendChild(mk("Most active posters",top(byPost,5),"posts"));
  card.appendChild(mk("Biggest talkers",top(byCom,5),"comments"));
- const anchor=document.getElementById("plist");const pc=anchor?anchor.closest(".card"):null;
- if(pc)host.insertBefore(card,pc);else host.appendChild(card);
+ const anchor=document.getElementById("plist");const pc=anchor&&anchor.closest?anchor.closest(".card"):null;
+ const si=document.querySelector('input[placeholder^="Search posts"]');const sc=si&&si.closest?si.closest(".card"):null;
+ if(pc)host.insertBefore(card,pc);else if(sc&&sc.nextSibling)host.insertBefore(card,sc.nextSibling);else host.appendChild(card);
 }).catch(()=>{});
 if(new URLSearchParams(location.search).get("admin")==="1"){
  const t=window.prompt("Admin token:");
