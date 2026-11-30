@@ -3,12 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1626">
-<title>Community slips | Fixturio</title>
-<meta name="description" content="The Fixturio community: share booking codes, comment and chat with other predictors. 18+.">
+<title>Fixturio Community | Football and basketball talk, slips and analysis</title>
+<meta name="description" content="The Fixturio community: discuss matches, share predictions and betting slips, comment and chat with other sports fans. 18+.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transparent 65%),var(--ink)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--amb);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
@@ -21,49 +22,65 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a.on{color:#fff;border-color:var(--amb)}
-.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);box-shadow:0 8px 24px var(--shadow)}
 .card h3{margin:0 0 10px;font-size:16px;font-weight:800}
-.card h3::after{content:"";display:block;width:38px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
+.card h3::after{content:"";display:block;width:36px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
 .note{font-size:13px;color:var(--mu);margin:8px 0 0}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 input,textarea{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
 textarea{resize:vertical;min-height:56px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.post{margin-top:14px;width:100%;padding:12px;background:var(--amb);border:1px solid var(--amb);color:var(--ink);border-radius:10px;font-weight:800;font-size:15px}
+.post{margin-top:14px;width:100%;padding:12px;background:linear-gradient(135deg,var(--amb),var(--bar));border:0;color:var(--ink);border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 4px 14px var(--shadow)}
 .post[disabled]{opacity:.55}
-.slip{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
-.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.who{font-size:13px;font-weight:700;color:var(--mu);word-break:break-all}
-.bkb{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--bar);color:#fff;padding:5px 10px;border-radius:8px}
-:root:not([data-theme="light"]) .bkb,html[data-theme="dark"] .bkb{color:#0c1626}
-.when{font-size:12px;color:var(--mu)}
-.cbx{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px dashed var(--amb);border-radius:12px;padding:10px 12px}
-.cbx b{font-size:22px;letter-spacing:.08em;font-weight:800;color:var(--amb);word-break:break-all}
-.copybtn{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip2{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mu)}
-.chip2.odds{color:var(--amb);border-color:rgba(255,213,74,.35)}
-.chip2.note{max-width:100%;white-space:normal}
-.prow{display:flex;align-items:center;gap:8px;margin-top:10px}
-.ava{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bar);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+/* community hero */
+.hero{padding:18px 16px 16px}
+.hero h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.hero .lead{margin:6px 0 0;font-size:13.5px;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:18px;font-weight:800}
+.stat small{font-size:11px;color:var(--mu);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.search{margin-top:14px}
+.search input{border-radius:24px;padding:11px 16px}
+/* feed tabs */
+.ftabs{display:flex;gap:8px;padding:2px 16px 0;overflow-x:auto;scrollbar-width:none;position:sticky;top:67px;z-index:3;background:transparent}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:none;border:1px solid var(--line);background:var(--s1);color:var(--hmu);border-radius:999px;padding:8px 14px;font-weight:800;font-size:12.5px}
+.ftabs button.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
+/* post cards */
+.pcard{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 3px 12px var(--shadow)}
+.ph{display:flex;align-items:flex-start;gap:10px}
+.ava{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bar);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--shadow)}
 :root:not([data-theme="light"]) .ava,html[data-theme="dark"] .ava{color:#0c1626}
-.pname{font-size:13.5px;font-weight:800;word-break:break-all}
-.likebtn{border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 12px;font-weight:800;font-size:13px}
-.likebtn.on{background:var(--bar);border-color:var(--bar);color:#fff}
-:root:not([data-theme="light"]) .likebtn.on,html[data-theme="dark"] .likebtn.on{color:#0c1626}
-.meta{font-size:13px;color:var(--mu);margin-top:4px}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pwho{min-width:0;flex:1}
+.pname{font-size:14px;font-weight:800;word-break:break-all}
+.pwhen{font-size:12px;color:var(--mu)}
+.pcat{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--bar);color:#fff;padding:5px 10px;border-radius:999px}
+:root:not([data-theme="light"]) .pcat,html[data-theme="dark"] .pcat{color:#0c1626}
+.ptitle{font-size:16px;font-weight:800;margin:10px 0 0;word-break:break-word}
+.pbody{font-size:14.5px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.cbx{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px dashed var(--amb);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--s1)}
+.cbx b{font-size:22px;letter-spacing:.12em;font-weight:800;color:var(--amb);word-break:break-all}
+.copybtn{flex:none;border:1px solid var(--bar);background:var(--s1);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;color:var(--amb)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip2{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mu);background:var(--s1)}
+.chip2.odds{color:var(--amb);border-color:rgba(255,213,74,.55)}
+.chip2.note{max-width:100%;white-space:normal}
+.acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .acts button{border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 12px;font-weight:700;font-size:13px}
+.likebtn.on{background:var(--bar);border-color:var(--bar);color:#fff;box-shadow:0 2px 8px var(--shadow)}
+:root:not([data-theme="light"]) .likebtn.on,html[data-theme="dark"] .likebtn.on{color:#0c1626}
 .flag{color:var(--mu)}
 .err{color:var(--live);font-size:13px;margin-top:8px}
 .empty{color:var(--mu);margin:6px 0 0}
 .fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
 .adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
+/* room */
 .chatrow{display:flex;flex-direction:column;align-items:flex-start;padding:5px 0}
 .chatrow.own{align-items:flex-end}
 .chatrow .who{font-size:11px;margin:0 12px 3px}
-.bub{max-width:80%;background:var(--s2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:14.5px;word-break:break-word}
+.bub{max-width:80%;background:var(--s2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:14.5px;word-break:break-word;box-shadow:0 1px 5px var(--shadow)}
 .own .bub{background:var(--bar);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
 :root:not([data-theme="light"]) .own .bub,html[data-theme="dark"] .own .bub{color:#0c1626}
 .cacts{display:flex;gap:2px}
@@ -75,53 +92,27 @@ textarea{resize:vertical;min-height:56px}
 .cw{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 .cw .bub{background:var(--s1)}
 .crow{display:flex;gap:8px;margin-top:10px}
-.crow input{flex:1;min-width:0}
-.crow button{flex:none;border:0;background:var(--amb);color:var(--ink);border-radius:10px;font-weight:800;padding:10px 16px}
-.compose{display:flex;align-items:center;gap:6px;margin-top:12px;background:var(--s2);border:1px solid var(--line);border-radius:26px;padding:4px 4px 4px 16px}
+.crow input{flex:1;min-width:0;padding:8px 12px;font-size:13.5px;border-radius:20px}
+.crow button{flex:none;border:0;background:var(--amb);color:var(--ink);border-radius:20px;font-weight:800;padding:7px 14px;font-size:13px}
+.compose{display:flex;align-items:center;gap:6px;margin-top:12px;background:var(--s2);border:1px solid var(--line);border-radius:26px;padding:4px 4px 4px 16px;box-shadow:0 4px 14px var(--shadow)}
 .compose input{border:0;background:transparent;padding:9px 0;flex:1;min-width:0}
 .compose input:focus{outline:none}
 .compose button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--bar);color:#fff;display:flex;align-items:center;justify-content:center}
 :root:not([data-theme="light"]) .compose button,html[data-theme="dark"] .compose button{color:#0c1626}
-.ctoggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:5px 12px;font-weight:800;font-size:12px;color:var(--mu)}
-.crow input{padding:8px 12px;font-size:13.5px;border-radius:20px}
-.crow button{padding:7px 14px;font-size:13px}
-
-/* polish pass */
-body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transparent 65%),var(--ink)}
-.card{box-shadow:0 8px 24px var(--shadow);border-radius:16px}
-.card h3::after{width:36px}
-.slip{box-shadow:0 3px 12px var(--shadow)}
-.bkb{border-radius:999px;letter-spacing:.08em;padding:5px 12px}
-.cbx{background:var(--s1);box-shadow:inset 0 1px 3px rgba(0,0,0,.05)}
-.cbx b{font-size:24px;letter-spacing:.16em}
-.copybtn{border-color:var(--bar);color:var(--amb);font-weight:800}
-.chip2{background:var(--s1)}
-.chip2.odds{border-color:rgba(255,213,74,.55)}
-.ava{box-shadow:0 2px 6px var(--shadow)}
-.likebtn.on{box-shadow:0 2px 8px var(--shadow)}
-.ctoggle{color:var(--amb)}
-.bub{box-shadow:0 1px 5px var(--shadow)}
-.compose{box-shadow:0 4px 14px var(--shadow)}
-.post{background:linear-gradient(135deg,var(--amb),var(--bar));border-color:transparent;border-radius:12px;box-shadow:0 4px 14px var(--shadow)}
-.post[disabled]{opacity:.55}
-
-/* Stage 5 polish */
+.ctoggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:5px 12px;font-weight:800;font-size:12px;color:var(--amb)}
 @media(min-width:768px){
   .wrap{max-width:860px}
-  .dk{max-width:860px}
   nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
   nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
   nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
-  .tabs span{position:absolute;left:-9999px}
-  .tabs{scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
+  .stats{grid-template-columns:repeat(4,1fr)}
 }
 </style><link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/community.html">
-<meta property="og:title" content="Community slips | Fixturio">
-<meta property="og:description" content="The Fixturio community: share booking codes, comment and chat with other predictors. 18+.">
+<meta property="og:title" content="Fixturio Community | Football and basketball talk, slips and analysis">
+<meta property="og:description" content="Discuss matches, share predictions and betting slips, comment and chat with other sports fans. 18+.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fixturio.vercel.app/community.html">
 <meta property="og:image" content="https://fixturio.vercel.app/logo.png">
@@ -132,11 +123,17 @@ body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transpare
 <nav class="tabs"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html" class="on">Community</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <main id="app">
-<div class="card">
-<h3><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4z"/></svg></span>Community slips</h3>
-<p class="note" style="margin-top:0">Share the booking codes you built with today's games, and copy other people's slips into your bookmaker. Sign in to post.</p>
-<div id="signed-out"><button class="post" onclick="location.href='/auth.html'">Sign in to post a slip</button></div>
-<button class="post" id="showform" style="display:none">Post your slip</button>
+<div class="card hero">
+<h1>Fixturio Community</h1>
+<p class="lead">Talk football and basketball, share your predictions and betting slips, and follow the sharpest voices here. 18+.</p>
+<div class="stats">
+<div class="stat"><b id="st-members">–</b><small>Members</small></div>
+<div class="stat"><b id="st-active">–</b><small>Active 7d</small></div>
+<div class="stat"><b id="st-posts">–</b><small>Posts</small></div>
+<div class="stat"><b id="st-comments">–</b><small>Comments</small></div>
+</div>
+<div id="signed-out"><button class="post" onclick="location.href='/auth.html'">Sign in to post</button></div>
+<button class="post" id="showform" style="display:none">Create post</button>
 <div id="post-form" style="display:none">
 <label for="code">Booking code</label>
 <input id="code" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP">
@@ -150,11 +147,25 @@ body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transpare
 <textarea id="note" maxlength="140" placeholder="One line about your slip. No guaranteed-win claims."></textarea>
 <button class="post" id="submit">Post slip</button>
 <p class="err" id="err" style="display:none"></p>
-</div>
 <p class="note">Fixturio cannot look inside a booking code, so slips are never verified and never guaranteed. By posting you confirm you are 18+. Max 3 slips a day.</p>
 </div>
+</div>
+<div class="ftabs" id="ftabs">
+<button data-t="foryou" class="on">For You</button>
+<button data-t="latest">Latest</button>
+<button data-t="trending">Trending</button>
+<button data-t="following">Following</button>
+<button data-t="football">Football</button>
+<button data-t="basketball">Basketball</button>
+<button data-t="predictions">Predictions</button>
+<button data-t="discussions">Discussions</button>
+<button data-t="slips">Betting Slips</button>
+<button data-t="saved">Saved</button>
+</div>
+<div class="search card" style="padding:10px 16px 14px"><input id="q" autocomplete="off" placeholder="Search posts, people or teams"></div>
+<div class="card" style="padding:14px 16px 16px"><p class="empty" id="list" style="margin:0">Loading the feed…</p></div>
 <div class="card">
-<h3><span class="tico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.3.4 4 2.2 4 5.4"/></svg></span>The room</h3>
+<h3>The room</h3>
 <p class="note" style="margin-top:0">Open chat for members. Banter, reactions, questions. Same house rules: no guaranteed-win claims.</p>
 <div id="chatbox"><p class="empty">Loading…</p></div>
 <div id="chat-signout"><button class="post" onclick="location.href='/auth.html'">Sign in to join the room</button></div>
@@ -163,72 +174,124 @@ body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transpare
 <p class="err" id="chaterr" style="display:none"></p>
 </div>
 </div>
-<div class="card"><h3><span class="tico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10"/></svg></span>Latest slips</h3><p class="empty" id="list">Loading…</p></div>
 <div class="bet-cta" data-banner="1"></div>
-<p class="fine">Slips are posted by community members, not by Fixturio. Predictions on this site are estimates, not guarantees. 18+ only.</p>
+<p class="fine">Posts are made by community members, not by Fixturio. Predictions on this site are estimates, not guarantees. 18+ only.</p>
 </main>
 </div>
 <script src="/auth.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let me=null,posts=[],chat=[];
-
-function fmtDate(s){
-  const d=new Date(s);
-  return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+let me=null,posts=[],chat=[],curTab="foryou",q="";
+const CATS={football:"Football",basketball:"Basketball",predictions:"Predictions",discussions:"Discussions",slips:"Betting slip"};
+const EMPTYT={
+ following:"Following arrives with member profiles in the next update. Your feed will show posts from the people you follow here.",
+ football:"No football posts yet. When members start football discussions, they land here.",
+ basketball:"No basketball posts yet. When members start basketball discussions, they land here.",
+ predictions:"No prediction posts yet. When members share predictions with analysis, they land here.",
+ discussions:"No general discussions yet. When members start conversations, they land here."};
+function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function savedIds(){try{return JSON.parse(localStorage.getItem("fx-saved-posts")||"[]");}catch(e){return[];}}
+function toggleSave(id){const a=savedIds();const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.unshift(id);localStorage.setItem("fx-saved-posts",JSON.stringify(a.slice(0,200)));render();}
+function tabFilter(){
+  let out=posts;
+  if(curTab==="trending"){out=posts.slice().sort((a,b)=>((b.likes||[]).length+(b.c||[]).length)-((a.likes||[]).length+(a.c||[]).length));}
+  else if(curTab==="saved"){const s=savedIds();out=posts.filter(p=>s.indexOf(p.id)>=0);}
+  else if(curTab==="slips"){out=posts.filter(p=>(p.kind||"slip")==="slip");}
+  else if(curTab==="football"||curTab==="basketball"||curTab==="predictions"||curTab==="discussions"){out=posts.filter(p=>p.cat===curTab&&(p.kind||"slip")!=="slip");}
+  else if(curTab==="following"){out=[];}
+  if(q){const t=q.toLowerCase();out=out.filter(p=>((p.name||"")+" "+(p.note||"")+" "+(p.body||"")+" "+(p.title||"")+" "+(p.code||"")+" "+(p.bk||"")).toLowerCase().indexOf(t)>=0);}
+  return out;
 }
-function render(){
-  const box=$("list");
-  if(!posts.length){box.textContent=loadErr?"Could not load the slips. Check your connection and reload the page.":"No slips posted yet. Be the first.";return;}
-  box.innerHTML="";
-  posts.forEach(p=>{
-    const own=me&&me.id===p.uid;
-    const likes=p.likes||[];
-    const liked=me&&likes.indexOf(me.id)>=0;
-    const div=document.createElement("div");
-    div.className="slip";
-    const top=document.createElement("div");top.className="sh";
-    top.innerHTML='<span class="bkb">'+esc(p.bk||"Booking code")+"</span"+">"+'<span class="when">'+esc(fmtDate(p.created))+"</span"+">";
-    div.appendChild(top);
+function stats(){
+  const ids=new Set();
+  posts.forEach(p=>ids.add(p.uid));
+  chat.forEach(m=>ids.add(m.uid));
+  const wk=Date.now()-7*864e5;
+  const act=new Set();
+  posts.forEach(p=>{if(new Date(p.created).getTime()>wk)act.add(p.uid);});
+  chat.forEach(m=>{if(new Date(m.created).getTime()>wk)act.add(m.uid);});
+  let c=0;posts.forEach(p=>c+=(p.c||[]).length);
+  $("st-members").textContent=ids.size;
+  $("st-active").textContent=act.size;
+  $("st-posts").textContent=posts.length;
+  $("st-comments").textContent=c;
+}
+function postCard(p){
+  const own=me&&me.id===p.uid;
+  const likes=p.likes||[];const liked=me&&likes.indexOf(me.id)>=0;
+  const div=document.createElement("div");div.className="pcard";
+  const ph=document.createElement("div");ph.className="ph";
+  ph.innerHTML='<span class="ava">'+esc(String(p.name||"?").charAt(0).toUpperCase())+'</span><span class="pwho"><span class="pname">'+esc(p.name)+'</span><br><span class="pwhen">'+esc(fmtDate(p.created))+'</span></span><span class="pcat">'+esc(CATS[p.cat]||"Betting slip")+'</span>';
+  div.appendChild(ph);
+  if(p.title){const t=document.createElement("p");t.className="ptitle";t.textContent=p.title;div.appendChild(t);}
+  if(p.body){const b=document.createElement("p");b.className="pbody";b.textContent=p.body;div.appendChild(b);}
+  if((p.kind||"slip")==="slip"){
     const cbx=document.createElement("div");cbx.className="cbx";
     const cb=document.createElement("b");cb.textContent=p.code;cbx.appendChild(cb);
     const cp=document.createElement("button");cp.className="copybtn";cp.textContent="Copy";cp.dataset.code=p.code;
     cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(cp.dataset.code).then(()=>{cp.textContent="Copied";setTimeout(()=>{cp.textContent="Copy";},1200);}).catch(()=>{});};
-    cbx.appendChild(cp);
-    div.appendChild(cbx);
+    cbx.appendChild(cp);div.appendChild(cbx);
     const chips=document.createElement("div");chips.className="chips";
-    chips.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
+    chips.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
     div.appendChild(chips);
-    const prow=document.createElement("div");prow.className="prow";
-    prow.innerHTML='<span class="ava">'+esc(String(p.name||"?").charAt(0).toUpperCase())+"</span"+">"+'<span class="pname">'+esc(p.name)+"</span"+">";
-    div.appendChild(prow);
-    const ac=document.createElement("div");ac.className="acts";
-    const lk=document.createElement("button");lk.className="likebtn"+(liked?" on":"");
-    lk.textContent=(liked?"Liked":"Like")+(likes.length?" · "+likes.length:"");
-    lk.onclick=function(){token().then(tok=>{if(!tok)return;return fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,action:"like",id:p.id})});}).then(()=>load()).catch(()=>{});};
-    ac.appendChild(lk);
-    const rp=document.createElement("button");rp.className="flag";rp.textContent="Report";
-    rp.onclick=function(){fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tokCache,action:"report",id:p.id})}).then(()=>load()).catch(()=>{});};
-    ac.appendChild(rp);
-    if(own){const dl=document.createElement("button");dl.className="flag";dl.textContent="Delete";dl.onclick=function(){del(p.id);};ac.appendChild(dl);}
-    div.appendChild(ac);
-    const tg=document.createElement("button");tg.className="ctoggle";
-    tg.textContent="Comments"+((p.c||[]).length?" \u00b7 "+(p.c||[]).length:"");
-    tg.onclick=function(){
-      const open=cw.style.display!=="none";
-      cw.style.display=open?"none":"";
-      if(!open&&!cw.dataset.f){cw.dataset.f="1";fillC(p,cw);}
-      if(open)openC.delete(p.id);else openC.add(p.id);
-    };
-    div.appendChild(tg);
-    const cw=document.createElement("div");cw.className="cw";cw.style.display="none";div.appendChild(cw);
-    if(openC.has(p.id)){cw.style.display="";cw.dataset.f="1";fillC(p,cw);}
-    box.appendChild(div);
-  });
+  }
+  const ac=document.createElement("div");ac.className="acts";
+  const lk=document.createElement("button");lk.className="likebtn"+(liked?" on":"");
+  lk.textContent="Like"+(likes.length?" · "+likes.length:"");
+  lk.onclick=function(){token().then(tok=>{if(!tok)return;return fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,action:"like",id:p.id})});}).then(()=>load()).catch(()=>{});};
+  ac.appendChild(lk);
+  const cm=document.createElement("button");cm.className="ctoggle";cm.style.border="0";cm.style.padding="6px 4px";
+  cm.textContent="Comments"+((p.c||[]).length?" · "+(p.c||[]).length:"");
+  ac.appendChild(cm);
+  const sh=document.createElement("button");sh.textContent="Share";
+  sh.onclick=function(){
+    const url=location.origin+"/community.html#post-"+p.id;
+    const txt=(p.name?p.name+" posted on Fixturio":"Fixturio community post");
+    if(navigator.share){navigator.share({title:txt,url:url}).catch(()=>{});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>{sh.textContent="Link copied";setTimeout(()=>{sh.textContent="Share";},1200);}).catch(()=>{});}
+  };
+  ac.appendChild(sh);
+  const sv=document.createElement("button");const isS=savedIds().indexOf(p.id)>=0;sv.textContent=isS?"Saved":"Save";
+  sv.onclick=function(){toggleSave(p.id);};
+  ac.appendChild(sv);
+  const rp=document.createElement("button");rp.className="flag";rp.textContent="Report";
+  rp.onclick=function(){fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tokCache,action:"report",id:p.id})}).then(()=>load()).catch(()=>{});};
+  ac.appendChild(rp);
+  if(own){const dl=document.createElement("button");dl.className="flag";dl.textContent="Delete";dl.onclick=function(){del(p.id);};ac.appendChild(dl);}
+  div.appendChild(ac);
+  const cw=document.createElement("div");cw.className="cw";cw.style.display="none";div.appendChild(cw);
+  cm.onclick=function(){
+    const open=cw.style.display!=="none";
+    cw.style.display=open?"none":"";
+    if(!open&&!cw.dataset.f){cw.dataset.f="1";fillC(p,cw);}
+    if(open)openC.delete(p.id);else openC.add(p.id);
+  };
+  if(openC.has(p.id)){cw.style.display="";cw.dataset.f="1";fillC(p,cw);}
+  return div;
 }
-const openC=new Set();
-let tokCache=null;
+function render(){
+  stats();
+  const box=$("list");
+  const out=tabFilter();
+  box.innerHTML="";
+  if(!out.length){
+    let msg;
+    if(loadErr)msg="Could not load the feed. Check your connection and reload the page.";
+    else if(q)msg="Nothing matches your search in this tab.";
+    else if(curTab==="saved")msg="No saved posts yet. Tap Save on a post to keep it here.";
+    else if(curTab==="foryou"||curTab==="latest"||curTab==="slips")msg=posts.length?"":"No posts yet. Be the first to post.";
+    else msg=EMPTYT[curTab]||"Nothing here yet.";
+    box.innerHTML='<p class="empty" style="margin:0">'+esc(msg)+"</p>";
+    return;
+  }
+  out.forEach(p=>box.appendChild(postCard(p)));
+}
+Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"),b=>{
+  b.onclick=function(){curTab=b.dataset.t;Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"),x=>x.classList.toggle("on",x===b));render();};
+});
+$("q").addEventListener("input",function(){q=this.value.trim();render();});
+const openC=new Set();let tokCache=null;
 function token(){return me?fxAuth.token().then(t=>{tokCache=t;return t;}):Promise.resolve(null);}
 var loadErr=false;
 function load(){
@@ -250,11 +313,9 @@ function post(){
     if(!out.ok){fail(out.d&&out.d.error||"Could not post. Try again.");return;}
     $("code").value="";$("games").value="";$("odds").value="";$("note").value="";$("bk").value="";
     $("err").style.display="none";
-    load();
+    $("post-form").style.display="none";
+    curTab="latest";load();
   }).catch(()=>{$("submit").disabled=false;fail("Could not post. Try again.");});
-}
-function report(id){
-  fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tokCache,action:"report",id})}).then(()=>load()).catch(()=>{});
 }
 function del(id){
   token().then(tok=>{
@@ -345,7 +406,7 @@ function fillC(p,cw){
   }
 }
 $("submit").onclick=post;
-$("showform").onclick=function(){const f=$("post-form");const open=f.style.display!=="none";f.style.display=open?"none":"";$("showform").textContent=open?"Post your slip":"Close";};
+$("showform").onclick=function(){const f=$("post-form");const open=f.style.display!=="none";f.style.display=open?"none":"";$("showform").textContent=open?"Create post":"Close";if(open)f.scrollIntoView({behavior:"smooth",block:"start"});};
 $("chatsend").onclick=sendChat;
 if(window.fxAuth){
   var ltf=setTimeout(load,4000);
