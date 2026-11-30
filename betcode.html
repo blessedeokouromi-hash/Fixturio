@@ -751,9 +751,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     }); };
     /* wallet gate: sign in, 1 free conversion a day, then the wallet pays */
     var T=window.fxAuth;
-    if(!T||!T.user()){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return; }
-    T.token().then(function(t){
-      if(!t){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return null; }
+    if(!T){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return; }
+    T.ready().then(function(){
+      if(!T.user()){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return null; }
+      return T.token();
+    }).then(function(t){
+      if(!t){ return; }
       window.__convTok=t;
       return fetch("/api/pay?op=gate&kind=convert&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});});
     }).then(function(g){
