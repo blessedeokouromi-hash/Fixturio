@@ -16,7 +16,8 @@ module.exports = async (req, res) => {
     if (diff === 0) {
       try {
         const bbs = require("../lib/bbs");
-        const snap = await bbs.snapshot(date);
+        const base = await fromFile(0);
+        const snap = await bbs.snapshot(date, base ? base.response : null);
         if (snap && snap.response && snap.response.length) {
           const anyLive = snap.response.some(x => x.fixture && bbs.LIVE_SHORTS.has(x.fixture.status.short));
           const sec = anyLive ? 60 : 300;
