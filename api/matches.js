@@ -22,24 +22,36 @@ module.exports = async (req, res) => {
       return j;
     }
 
-    // TODAY'S LIVE LAYER (BigBalls): the whole day comes from the live
-    // provider, paced inside lib/bbs.js: full day every 10 minutes, live
-    // matches merged in every minute while anything is playing, zero
-    // provider calls when nobody is visiting. The CDN cache mirrors that:
-    // 60s while a match is live, 5 minutes otherwise.
+    // TODAY'S LIVE LAYER: the day comes from the live provider, paced inside
+    // lib/lfa.js: one credit-metered call returns the whole day WITH live
+    // status and scores, at most once every 10 minutes (the live rule), and
+    // zero calls when nothing is playing or nobody is visiting. BigBalls
+    // stays as the free fallback if the live provider is unavailable. The
+    // CDN cache mirrors the cadence: 60s while a match is live, 5 minutes
+    // otherwise.
     if (diff === 0) {
+      let snap = null, shorts = null, diag = null;
       try {
-        const bbs = require("../lib/bbs");
-        const base = await fromFile(0);
-        const snap = await bbs.snapshot(date, base ? base.response : null);
-        if (req.query.debug === "1" && snap) snap._diag = bbs.diag();
-        if (snap && snap.response && snap.response.length) {
-          const anyLive = snap.response.some(x => x.fixture && bbs.LIVE_SHORTS.has(x.fixture.status.short));
-          const sec = anyLive ? 60 : 300;
-          res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
-          return res.status(200).json(addLeagueLogos(snap));
-        }
+        const lfa = require("../lib/lfa");
+        const base0 = await fromFile(0);
+        snap = await lfa.snapshot(date, base0 ? base0.response : null);
+        shorts = lfa.LIVE_SHORTS; diag = lfa.diag;
       } catch (e) {}
+      if (!snap || !snap.response || !snap.response.length) {
+        try {
+          const bbs = require("../lib/bbs");
+          const base1 = await fromFile(0);
+          snap = await bbs.snapshot(date, base1 ? base1.response : null);
+          shorts = bbs.LIVE_SHORTS; diag = bbs.diag;
+        } catch (e) {}
+      }
+      if (req.query.debug === "1" && snap && diag) snap._diag = diag();
+      if (snap && snap.response && snap.response.length) {
+        const anyLive = snap.response.some(x => x.fixture && shorts.has(x.fixture.status.short));
+        const sec = anyLive ? 60 : 300;
+        res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
+        return res.status(200).json(addLeagueLogos(snap));
+      }
     }
 
     async function fromFile(fileIdx, maxAgeMin) {
