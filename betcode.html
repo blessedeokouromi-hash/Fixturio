@@ -375,7 +375,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     document.getElementById("p-"+p).style.display="block";
     if(mode&&p==="conv"){ var mb=document.querySelector('#cseg button[data-m="'+mode+'"]'); if(mb&&!mb.classList.contains("on")) mb.click(); }
     showGrid(false); window.scrollTo(0,0);
-    if(p==="track") loadTracks();
+    if(p==="track") loadTracks(); if(p==="bookies") renderBk();
   }
   for(var i=0;i<cards.length;i++) cards[i].addEventListener("click",function(){ openSec(this.getAttribute("data-p"),this.getAttribute("data-m")); });
   $("backbtn").addEventListener("click",function(){ showGrid(true); window.scrollTo(0,0); });
@@ -697,7 +697,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     list.forEach(function(b){ var o=document.createElement("option"); o.value=b.key; o.textContent=name(b); el.appendChild(o); });
   }
   fetch("/api/mbc?action=bookies").then(function(r){return r.json()}).then(function(d){
-    if(d.bookies&&d.bookies.length){ BOOKIES=d.bookies; ["from","to","bkview","bksplit","bkbook"].forEach(function(s){fill(s,false)}); fill("bktrack",true); fillMt(); }
+    if(d.bookies&&d.bookies.length){ BOOKIES=d.bookies; ["from","to","bkview","bksplit","bkbook"].forEach(function(s){fill(s,false)}); fill("bktrack",true); fillMt(); renderBk(); }
     if(d.configured===false) notConfigured();
     if(typeof d.left==="number"){ LEFT=d.left; LIMIT=d.limit||LIMIT; quota(); }
   }).catch(function(){});
@@ -1049,7 +1049,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   $("trefresh").addEventListener("click",loadTracks);
 
   /* ================= BOOKIES ================= */
-  setTimeout(function(){
+  function renderBk(){
     var rows=BOOKIES.map(function(b){
       var fl=[];
       fl.push('<span class="chip2 '+(b.book!==false?"ok":"")+'">Convert '+(b.book!==false?"&#10003;":"&ndash;")+"</span>");
@@ -1058,7 +1058,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       return '<div class="bkrow"><b>'+name(b)+'</b><span class="fl">'+fl.join("")+"</span></div>";
     }).join("");
     $("bkrows").innerHTML = rows ? rows + '<p class="note">'+BOOKIES.length+" bookmakers supported. Bookmakers without the green tick cannot take converted or booked codes.</p>" : '<p class="note">Could not load the list. Refresh the page to try again.</p>';
-  }, 1200);
+  }
+  renderBk();
 })();
 </script>
 <script src="/affiliate.js" defer></script>
