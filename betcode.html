@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1626">
-<title>Bet code tools: convert, view, merge, split, book &amp; track | Fixturio</title>
+<title>Sports Tools Hub: convert, merge, split, book &amp; track bet codes | Fixturio</title>
 <meta name="description" content="Convert, view, merge and split booking codes, generate a fresh code from your picks, and track slips live. SportyBet, Bet9ja, 1xBet, MSport, BetKing and 46 more, free on Fixturio.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
 <script src="/auth.js"></script>
@@ -114,9 +114,30 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .mchip.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
 .mchip small{font-weight:600;opacity:.7}
 
+/* Sports Tools Hub */
+.hub{margin:14px 16px 0}
+.hub h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.hub .hsub{margin:6px 0 0;color:var(--mu);font-size:14px}
+.hq{text-align:left;margin:10px 0 0}
+.tsearch{margin:12px 16px 0}
+.tsearch input{text-transform:none;letter-spacing:0;font-weight:600}
+#chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 16px 0}
+#chips button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--s1);font-size:13px;font-weight:700;color:var(--mu)}
+#chips button.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
+.tcard{transition:transform .15s ease,border-color .15s ease}
+.tcard:hover{border-color:var(--amb);transform:translateY(-1px)}
+.tcard::after{content:"\203A";margin-left:auto;color:var(--mu);font-weight:800;font-size:18px;flex:none}
+.tcard.feat{min-height:74px;border:1.5px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--s1),var(--s2))}
+.tcard.feat::after{color:var(--amb)}
+.featg{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:10px}
+#tnoresult{grid-column:1/-1;text-align:center;color:var(--mu);font-size:13.5px;padding:18px 8px;border:1px dashed var(--line);border-radius:12px}
+
 /* Stage 5 polish */
 @media(min-width:768px){
-  .wrap{max-width:860px}
+  .wrap{max-width:960px}
+  #tgrid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .featg{grid-template-columns:1fr 1fr}
+  .hub h1{font-size:30px}
   .dk{max-width:860px}
   nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
   nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
@@ -130,7 +151,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/betcode.html">
-<meta property="og:title" content="Bet code tools: convert, view, merge, split, book &amp; track | Fixturio">
+<meta property="og:title" content="Sports Tools Hub: convert, merge, split, book &amp; track bet codes | Fixturio">
 <meta property="og:description" content="Convert, view, merge and split booking codes, generate a fresh code from your picks, and track slips live. SportyBet, Bet9ja, 1xBet, MSport, BetKing and 46 more, free on Fixturio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fixturio.vercel.app/betcode.html">
@@ -142,20 +163,41 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <nav class="tabs"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/builder.html">Builder</a><a href="/betcode.html" class="on">Codes</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <div class="cfg" id="cfg">The bet-code tools need the service key, which is not connected yet. Everything here is ready and switches on once it is saved.</div>
+<div id="hubtop">
+<section class="hub">
+<h1><span class="tico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.8 5.1L4 16.3V20h3.7l4.9-4.9a4.2 4.2 0 0 0 5.1-5.8l-2.9 2.9-2.4-.6-.6-2.4z"/></svg></span>Sports Tools</h1>
+<p class="hsub">Everything you need to manage, convert and track your betting activities.</p>
+<p class="quota hq" id="quota">Loading your free actions...</p>
+</section>
+<div class="tsearch"><input id="tsearchq" autocomplete="off" placeholder="Search tools: convert, merge, tracker&hellip;" aria-label="Search tools"></div>
+<div id="chips">
+<button class="on" data-cat="all">All</button>
+<button data-cat="featured">Featured</button>
+<button data-cat="betcodes">Bet Codes</button>
+<button data-cat="match">Match Tools</button>
+<button data-cat="directory">Directory</button>
+</div>
 <div id="tgrid">
-<p class="tglab">Primary tools</p>
-<button class="tcard" data-p="conv" data-m="one"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 20l-3-3 3-3"/></svg></span><span class="ttxt"><b>Convert</b><span>Move a code to one bookmaker</span></span></button>
-<a class="tcard ext" href="https://managebetcodes.app/dashboard/ai-editor" target="_blank" rel="noopener"><span class="tico"><svg viewBox="0 0 24 24"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6z"/><path d="M18 15l.7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="ttxt"><b>AI Edit</b><span>AI slip editing, opens Manage Bet Codes</span></span></a>
+<p class="tglab" data-cat="featured">Featured tools</p>
+<div class="featg">
+<button class="tcard feat" data-cat="featured" data-p="conv" data-m="one"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 20l-3-3 3-3"/></svg></span><span class="ttxt"><b>Convert</b><span>Move a code to one bookmaker</span></span></button>
+<a class="tcard feat ext" data-cat="featured" href="https://managebetcodes.app/dashboard/ai-editor" target="_blank" rel="noopener"><span class="tico"><svg viewBox="0 0 24 24"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6z"/><path d="M18 15l.7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="ttxt"><b>AI Edit</b><span>AI slip editing, opens Manage Bet Codes</span></span></a></div>
 <p class="tglab">More betting tools</p>
-<button class="tcard" data-p="merge"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5h5l4 7 4-7h3M13 12v8M10 17l3 3 3-3"/></svg></span><span class="ttxt"><b>Merge Bet Codes</b><span>Combine slips into one code</span></span></button>
-<button class="tcard" data-p="split"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2-6 8M12 9c0 3 6 2 6 8M4 20h4M16 20h4"/></svg></span><span class="ttxt"><b>Split Bet Codes</b><span>Cut a slip into smaller parts</span></span></button>
-<button class="tcard" data-p="conv" data-m="all"><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.5V12M12 12l-5.5 5M12 12l5.5 5"/></svg></span><span class="ttxt"><b>Convert to All</b><span>Fan one code to every bookmaker</span></span></button>
-<button class="tcard" data-p="conv" data-m="bulk"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="ttxt"><b>Bulk Convert</b><span>2 to 4 codes in one run</span></span></button>
-<button class="tcard" data-p="track"><span class="tico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="ttxt"><b>Live Match Tracker</b><span>Follow a ticket live <i>1 cr</i></span></span></button>
-<button class="tcard" data-p="view"><span class="tico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><span class="ttxt"><b>View Bet Slip</b><span>Games, odds, live status <i>1 cr</i></span></span></button>
-<button class="tcard" data-p="book"><span class="tico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg></span><span class="ttxt"><b>Book a code</b><span>Fresh code from your picks <i>2 cr</i></span></span></button>
+<p class="tglab" data-cat="betcodes">Bet code management</p>
+<button class="tcard" data-cat="betcodes" data-p="merge"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5h5l4 7 4-7h3M13 12v8M10 17l3 3 3-3"/></svg></span><span class="ttxt"><b>Merge Bet Codes</b><span>Combine slips into one code</span></span></button>
+<button class="tcard" data-cat="betcodes" data-p="split"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2-6 8M12 9c0 3 6 2 6 8M4 20h4M16 20h4"/></svg></span><span class="ttxt"><b>Split Bet Codes</b><span>Cut a slip into smaller parts</span></span></button>
+<button class="tcard" data-cat="betcodes" data-p="conv" data-m="all"><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.5V12M12 12l-5.5 5M12 12l5.5 5"/></svg></span><span class="ttxt"><b>Convert to All</b><span>Fan one code to every bookmaker</span></span></button>
+<button class="tcard" data-cat="betcodes" data-p="conv" data-m="bulk"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="ttxt"><b>Bulk Convert</b><span>2 to 4 codes in one run</span></span></button>
+<button class="tcard" data-cat="betcodes" data-p="book"><span class="tico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg></span><span class="ttxt"><b>Book a code</b><span>Fresh code from your picks <i>2 cr</i></span></span></button>
+<p class="tglab" data-cat="match">Match and bet slip tools</p>
+<button class="tcard" data-cat="match" data-p="track"><span class="tico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="ttxt"><b>Live Match Tracker</b><span>Follow a ticket live <i>1 cr</i></span></span></button>
+<button class="tcard" data-cat="match" data-p="view"><span class="tico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><span class="ttxt"><b>View Bet Slip</b><span>Games, odds, live status <i>1 cr</i></span></span></button>
+
 <p class="tglab">Directory</p>
-<button class="tcard" data-p="bookies"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0z"/><path d="M12 5v13"/></svg></span><span class="ttxt"><b>Supported Bookmakers</b><span>51 African &amp; international bookies</span></span></button>
+<p class="tglab" data-cat="directory">Bookmaker directory</p>
+<button class="tcard" data-cat="directory" data-p="bookies"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0z"/><path d="M12 5v13"/></svg></span><span class="ttxt"><b>Supported Bookmakers</b><span>51 African &amp; international bookies</span></span></button>
+<div id="tnoresult" style="display:none">No tool matches that search. Try &ldquo;convert&rdquo;, &ldquo;merge&rdquo; or &ldquo;tracker&rdquo;.</div>
+</div>
 </div>
 <section class="card" id="hsec">
 <h3><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>Recent conversions</h3>
@@ -299,7 +341,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <div class="rows" id="bkrows"><p class="note">Loading...</p></div>
 </div>
 
-<p class="quota" id="quota">Loading your free actions...</p>
+
 </main>
 <p class="fine">Powered by the Manage Bet Codes API. Selections can differ between bookmakers, so always check the slip on the target bookmaker before you stake. Codes here are tools, not recommendations, and nothing is guaranteed. 18+.</p>
 </div>
@@ -329,7 +371,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
   /* ---- tool grid + section switching ---- */
   var cards=document.querySelectorAll("#tgrid button.tcard"), SECS=["conv","view","merge","split","book","track","bookies"];
-  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"block":"none"; var h=$("hsec"); if(h) h.style.display=on?"block":"none"; }
+  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"block":"none"; var h=$("hsec"); if(h) h.style.display=on?"block":"none"; var hu=$("hubtop"); if(hu) hu.style.display=on?"block":"none"; }
   function openSec(p,mode){
     for(var j=0;j<SECS.length;j++) document.getElementById("p-"+SECS[j]).style.display="none";
     document.getElementById("p-"+p).style.display="block";
@@ -1023,4 +1065,41 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var grid=$("tgrid"); if(!grid) return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".tcard"));
+  var labels=Array.prototype.slice.call(grid.querySelectorAll(".tglab"));
+  var groups=Array.prototype.slice.call(grid.querySelectorAll(".featg"));
+  var chips=Array.prototype.slice.call(document.querySelectorAll("#chips button"));
+  var cur="all", q="";
+  function norm(s){return String(s||"").toLowerCase();}
+  function apply(){
+    var any=false;
+    cards.forEach(function(c){
+      var okC=(cur==="all"||c.getAttribute("data-cat")===cur);
+      var okQ=!q||norm(c.textContent).indexOf(q)>=0;
+      var show=okC&&okQ; c.style.display=show?"":"none"; if(show)any=true;
+    });
+    groups.forEach(function(g){
+      var vis=cards.some(function(c){return g.contains(c)&&c.style.display!=="none";});
+      g.style.display=vis?"":"none";
+    });
+    labels.forEach(function(l){
+      var cat=l.getAttribute("data-cat"); if(!cat) return;
+      var vis=cards.some(function(c){return c.getAttribute("data-cat")===cat&&c.style.display!=="none";});
+      l.style.display=vis?"":"none";
+    });
+    var nr=$("tnoresult"); if(nr) nr.style.display=any?"none":"block";
+  }
+  chips.forEach(function(b){ b.addEventListener("click",function(){
+    chips.forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    cur=b.getAttribute("data-cat")||"all"; apply();
+  });});
+  var si=$("tsearchq");
+  if(si) si.addEventListener("input",function(){ q=norm(this.value).trim(); apply(); });
+})();
+</script>
 </body></html>
