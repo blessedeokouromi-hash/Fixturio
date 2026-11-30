@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    { "source": "/api/wallet", "destination": "/api/pay.js?op=balance" },
+    { "source": "/api/paystack-init", "destination": "/api/pay.js?op=init" },
+    { "source": "/api/paystack-verify", "destination": "/api/pay.js?op=verify" },
+    { "source": "/api/paystack-webhook", "destination": "/api/pay.js?op=webhook" }
+  ],
   "headers": [
     {
       "source": "/sw.js",
