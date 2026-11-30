@@ -366,7 +366,18 @@ module.exports = async (req, res) => {
     if (codes.length < 2 || codes.length > 4) { res.status(400).json({ error: "Bulk convert takes 2 to 4 codes per run." }); return; }
   }
 
-  if (await supa.hitRate("mbc", ip, DAILY_LIMIT, 86400)) {
+  // Signed-in users pay per action from their wallet (frontend gate + charge),
+  // so the anonymous 3/day IP meter does not apply to them; they get their own
+  // abuse ceiling of 30 metered actions a day instead.
+  let walletUser = null;
+  const tok = String(body.token || req.query.token || "");
+  if (tok) { try { walletUser = await supa.who(tok, req.headers.host); } catch (e) { walletUser = null; } }
+  if (walletUser) {
+    if (await supa.hitRate("mbcu", walletUser.id, 30, 86400)) {
+      res.status(429).json({ error: "You've reached today's action ceiling. Come back tomorrow.", left: 0, limit: 30 });
+      return;
+    }
+  } else if (await supa.hitRate("mbc", ip, DAILY_LIMIT, 86400)) {
     res.status(429).json({ error: "You've used your 3 free bet-code actions for today. Come back tomorrow.", left: 0, limit: DAILY_LIMIT });
     return;
   }

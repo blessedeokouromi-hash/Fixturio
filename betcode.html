@@ -348,14 +348,17 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   var $=function(id){return document.getElementById(id)};
   var BOOKIES=[], LEFT=null, LIMIT=3, CONFIGURED=true, PLAN=null;
   var savedTracks="fx:mbc:tracks";
+  try{ if(window.fxAuth){ window.fxAuth.ready().then(function(){ return window.fxAuth.token(); }).then(function(t){ if(t){ window.__mbcTok=t; quota(); } }).catch(function(){}); } }catch(e){}
 
   function post(action,payload,cb){
     var body=payload||{}; body.action=action;
+    if(window.__mbcTok) body.token=window.__mbcTok;
     fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){ if(d&&typeof d.left==="number"){LEFT=d.left;quota();} cb(d||{}); })
       .catch(function(){ cb({error:"Network hiccup. Check your connection and try again."}); });
   }
   function quota(){
+    if(window.__mbcTok){ $("quota").textContent = "Wallet mode: your first action each day is free, then it pays from your wallet."; return; }
     if(LEFT===null) return;
     $("quota").textContent = LEFT>0 ? (LEFT+" of "+LIMIT+" free bet-code actions left today") : "No free bet-code actions left today, come back tomorrow";
   }
@@ -388,7 +391,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   function ago(ts){var t=Date.parse(String(ts||"").length>10?ts+"Z":ts);if(isNaN(t))return"";var sec=(Date.now()-t)/1000;if(sec<0)sec=0;if(sec<60)return"just now";var m=Math.floor(sec/60);if(m<60)return m+"m ago";var h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago";}
   function loadHist(){
     var box=$("hist"); if(!box) return;
-    fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"history"})}).then(function(r){return r.json();}).then(function(d){
+    fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:"history"}, window.__mbcTok?{token:window.__mbcTok}:{}))}).then(function(r){return r.json();}).then(function(d){
       var items=(d&&d.data&&d.data.items&&Array.isArray(d.data.items))?d.data.items:[];
       items=items.filter(function(it){return it&&it.success!==false&&it.source&&it.target;});
       if(!items.length){box.innerHTML='<p class="note" style="margin:0">No conversions yet. Be the first and yours shows up here.</p>';return;}
@@ -840,7 +843,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     var code=$("vcode").value.trim(), bk=$("bkview").value;
     if(!code||!bk){ err("verr","View the slip first, then get the image."); return; }
     var b=this; b.disabled=true; b.textContent="Drawing...";
-    fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"view_image",code:code,bookmaker:bk})}).then(function(r){
+    fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:"view_image",code:code,bookmaker:bk}, window.__mbcTok?{token:window.__mbcTok}:{}))}).then(function(r){
       b.disabled=false; b.textContent="Get it as a shareable image (2 cr)";
       var ct=r.headers.get("content-type")||"";
       if(ct.indexOf("image/")===0){ return r.blob().then(function(bl){ $("vimgbox").innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="Slip image" style="width:100%;border-radius:12px;border:1px solid var(--line)">'; }); }
