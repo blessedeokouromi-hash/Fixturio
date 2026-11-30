@@ -287,7 +287,7 @@ const img=u=>u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.
 function stat(m){
   const f=m.fixture,s=f.status.short;
   if(s==="HT")return "HT";
-  if(isLive(m))return (f.status.elapsed||"")+"′";
+  if(isLive(m))return f.status.elapsed?f.status.elapsed+"′":"LIVE";
   if(s==="NS")return tm(f.date);
   return s;
 }

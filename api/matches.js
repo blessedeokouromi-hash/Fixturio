@@ -8,6 +8,24 @@ module.exports = async (req, res) => {
     if (Math.abs(diff) > 1) { diff = 0; date = today; }
     const base = "https://" + req.headers.host;
 
+    // TODAY'S LIVE LAYER (BigBalls): the whole day comes from the live
+    // provider, paced inside lib/bbs.js: full day every 10 minutes, live
+    // matches merged in every minute while anything is playing, zero
+    // provider calls when nobody is visiting. The CDN cache mirrors that:
+    // 60s while a match is live, 5 minutes otherwise.
+    if (diff === 0) {
+      try {
+        const bbs = require("../lib/bbs");
+        const snap = await bbs.snapshot(date);
+        if (snap && snap.response && snap.response.length) {
+          const anyLive = snap.response.some(x => x.fixture && bbs.LIVE_SHORTS.has(x.fixture.status.short));
+          const sec = anyLive ? 60 : 300;
+          res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
+          return res.status(200).json(snap);
+        }
+      } catch (e) {}
+    }
+
     async function fromFile(fileIdx, maxAgeMin) {
       try {
         const r = await fetch(base + "/data/d" + fileIdx + ".json");

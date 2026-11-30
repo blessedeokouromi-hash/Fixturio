@@ -1,7 +1,5 @@
 name: Live scores refresh
 on:
-  schedule:
-    - cron: "3,28,53 18-22 * * *"
   workflow_dispatch:
 permissions:
   contents: write
