@@ -6,6 +6,7 @@
 <title>Bet code tools: convert, view, merge, split, book &amp; track | Fixturio</title>
 <meta name="description" content="Convert, view, merge and split booking codes, generate a fresh code from your picks, and track slips live. SportyBet, Bet9ja, 1xBet, MSport, BetKing and 46 more, free on Fixturio.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<script src="/auth.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -166,7 +167,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
 <div class="card" id="p-conv">
 <h3>Convert a bet code<span class="cost">2 cr per target</span></h3>
-<p class="note" style="margin-top:0">Move a booking code between bookmakers. Choose one target, fan out to every bookmaker, or convert a short list at once.</p>
+<p class="note" style="margin-top:0">Move a booking code between bookmakers. Choose one target, fan out to every bookmaker, or convert a short list at once. Sign in first: your first conversion each day is free, then ₦50 from your wallet.</p>
 <div class="seg" id="cseg"><button data-m="one" class="on">One code</button><button data-m="all">To all</button><button data-m="bulk">Bulk list</button></div>
 <div id="row-code"><label for="code">Booking code</label><input id="code" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP"></div>
 <div id="row-bulk" style="display:none"><label for="bulk">Codes, one per line (2 to 4)</label><textarea id="bulk" placeholder="8XK2QP&#10;QW7D3M"></textarea></div>
@@ -680,6 +681,17 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   function codeInput(el){ el.addEventListener("input",function(){ this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,""); }); }
   codeInput($("code")); codeInput($("vcode")); codeInput($("scode")); codeInput($("tcode"));
 
+  /* wallet: 1 free conversion a day, then ₦50 from the wallet (api/pay.js) */
+  function naira(k){ return "₦"+Math.round((k||0)/100).toLocaleString("en-NG"); }
+  function walletCharge(tok,paid){
+    if(!tok) return;
+    fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,amount:paid?5000:0,kind:"convert"})})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(d){
+        if(d&&d.error){ $("cchips").innerHTML+=' <span class="chip2 bad">'+d.error+"</span>"; return; }
+        $("cchips").innerHTML+=' <span class="chip2 '+(paid?"":"ok")+'">'+(paid?("₦50 charged · balance "+naira(d.balance)):"Free daily conversion used · next one today ₦50")+"</span>";
+      }).catch(function(){});
+  }
   /* ================= CONVERT ================= */
   var cmode="one";
   var segs=document.querySelectorAll("#cseg button");
@@ -708,7 +720,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(!from){ err("cerr","Choose the bookmaker the code is from."); return; }
     var b=this; b.disabled=true; b.textContent="Converting...";
     var finish=function(){ b.disabled=false; b.textContent=cmode==="one"?"Convert code":cmode==="all"?"Convert to all bookmakers":"Bulk convert"; };
-    post(cmode==="one"?"convert":cmode==="all"?"convert_all":"bulk", payload, function(d){
+    var go=function(){ post(cmode==="one"?"convert":cmode==="all"?"convert_all":"bulk", payload, function(d){
       finish();
       if(d.error&&d.error!=="not_configured"){ err("cerr",d.error); return; }
       if(d.error){ err("cerr","The bet-code service is not connected yet."); return; }
@@ -735,7 +747,22 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       if(targetCode){ $("cviewbtn").style.display="block"; $("cviewbtn").onclick=function(){ $("vcode").value=targetCode; $("bkview").value=data.target&&data.target.key?data.target.key:$("to").value; switchTo("view"); }; }
       $("crestitle").textContent = targetCode ? "Your new code" : "Result";
       $("cres").style.display="block";
-    });
+      walletCharge(window.__convTok,window.__convPaid);
+    }); };
+    /* wallet gate: sign in, 1 free conversion a day, then the wallet pays */
+    var T=window.fxAuth;
+    if(!T||!T.user()){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return; }
+    T.token().then(function(t){
+      if(!t){ finish(); err("cerr","Sign in to convert. Your first conversion each day is free."); return null; }
+      window.__convTok=t;
+      return fetch("/api/pay?op=gate&kind=convert&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});});
+    }).then(function(g){
+      if(!g){ return; }
+      if(g.error){ finish(); err("cerr","Could not check your wallet. Try again shortly."); return; }
+      if(g.free_used&&(g.balance||0)<g.price){ finish(); err("cerr","Your wallet needs "+naira(g.price)+" for another conversion. Top up on the Wallet page."); return; }
+      window.__convPaid=!!g.free_used;
+      go();
+    }).catch(function(){ finish(); err("cerr","Network hiccup. Try again."); });
   });
   copyBtn($("ccopy"),function(){return $("ccode").textContent.trim()});
   function switchTo(p){ openSec(p); }

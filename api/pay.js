@@ -13,6 +13,59 @@ const supa = require("../lib/supa");
 const MIN = 50000, MAX = 2000000; // kobo: N500 .. N20,000
 const SITE = "https://fixturio.vercel.app";
 
+// Paid actions charged from the wallet: 1 free use per kind per user per day
+// (counted in daily_free), then the price in kobo. convert = extra bet-code
+// conversion, book = booking-code generation.
+const KINDS = { convert: "Extra conversion", book: "Booking-code generation" };
+const PRICES = { convert: 5000, book: 10000 };
+
+async function dailyCount(uid, kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  const r = await supa.sbSelect("daily_free", { select: "n", user_id: "eq." + uid, kind: "eq." + kind, day: "eq." + day, limit: "1" });
+  return r.ok && Array.isArray(r.data) && r.data[0] ? (r.data[0].n || 0) : 0;
+}
+
+// GET /api/wallet?op=gate&kind=convert&token= -> { balance, free_used, price }
+async function gate(req, res) {
+  if (req.method !== "GET") return res.status(405).json({ error: "Use GET" });
+  if (!supa.configured()) return res.status(503).json({ error: "The wallet is warming up. Try again shortly." });
+  const token = String(req.query.token || String(req.headers.authorization || "").replace(/^Bearer /i, ""));
+  const me = await supa.who(token, req.headers.host);
+  if (!me) return res.status(401).json({ error: "Sign in first." });
+  const kind = KINDS[req.query.kind] ? String(req.query.kind) : "convert";
+  const used = await dailyCount(me.id, kind);
+  const w = await supa.sbSelect("wallets", { select: "balance", user_id: "eq." + me.id, limit: "1" });
+  const bal = w.ok && Array.isArray(w.data) && w.data[0] ? (w.data[0].balance || 0) : 0;
+  return res.status(200).json({ balance: bal, free_used: used > 0, price: PRICES[kind] });
+}
+
+// POST /api/wallet?op=charge { token, amount, kind } -> { charged, balance }
+// Called by the page AFTER a paid action succeeds, so a failed action never
+// charges. amount 0 still counts the day's free use.
+async function charge(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Use POST" });
+  if (!supa.configured()) return res.status(503).json({ error: "The wallet is warming up. Try again shortly." });
+  const b = typeof req.body === "object" ? req.body : {};
+  if (typeof b.token !== "string" || !b.token) return res.status(401).json({ error: "Sign in first." });
+  const me = await supa.who(b.token, req.headers.host);
+  if (!me) return res.status(401).json({ error: "Sign in first." });
+  const kind = KINDS[b.kind] ? String(b.kind) : "convert";
+  const ip = supa.clientIp(req);
+  if (await supa.hitRate("paycharge", ip, 60, 3600)) return res.status(429).json({ error: "Too many attempts right now. Try again in a little while." });
+
+  let amount = Math.floor(Number(b.amount) || 0);
+  if (amount !== 0 && amount !== PRICES[kind]) amount = PRICES[kind];
+  if (amount > 0) {
+    const r = await supa.sbRpc("charge_wallet", { p_user: me.id, p_amount: amount, p_ref: "w-" + kind + "-" + Date.now(), p_note: KINDS[kind] });
+    const refused = !r.ok || (Array.isArray(r.data) ? (r.data[0] == null) : r.data == null);
+    if (refused) return res.status(402).json({ error: "Your wallet does not have enough for this. Top up on the Wallet page.", need_topup: true });
+  }
+  try { await supa.sbRpc("bump_daily_free", { p_user: me.id, p_kind: kind }); } catch (e) {}
+  const w = await supa.sbSelect("wallets", { select: "balance", user_id: "eq." + me.id, limit: "1" });
+  const bal = w.ok && Array.isArray(w.data) && w.data[0] ? (w.data[0].balance || 0) : 0;
+  return res.status(200).json({ charged: amount > 0, balance: bal });
+}
+
 async function balance(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Use GET" });
   if (!supa.configured()) return res.status(503).json({ error: "The wallet is warming up. Try again shortly." });
@@ -130,6 +183,8 @@ module.exports = async (req, res) => {
   try {
     const op = String(req.query.op || "");
     if (op === "balance") return await balance(req, res);
+    if (op === "gate") return await gate(req, res);
+    if (op === "charge") return await charge(req, res);
     if (op === "init") return await init(req, res);
     if (op === "verify") return await verify(req, res);
     if (op === "webhook") return await webhook(req, res);
