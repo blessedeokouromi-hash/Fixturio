@@ -208,7 +208,8 @@ textarea{resize:vertical;min-height:56px}
 <p class="fine">Posts are made by community members, not by Fixturio. Predictions on this site are estimates, not guarantees. 18+ only.</p>
 </main>
 </div>
-<style>.bell{flex:none;width:46px;border:1px solid var(--line);border-radius:14px;background:var(--s2);font-size:18px}</style>
+<script src="/auth.js"></script>
+<style>#npanel[hidden]{display:none!important}.bell{flex:none;width:46px;border:1px solid var(--line);border-radius:14px;background:var(--s2);font-size:18px}</style>
 <div id="npanel" hidden style="position:fixed;inset:0;background:rgba(2,8,20,.6);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:64px 12px">
 <div style="background:var(--s1);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:16px;max-height:70vh;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>Notifications</b><button id="nclose" style="border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:10px;padding:6px 12px;font-weight:700">Close</button></div>
@@ -269,7 +270,8 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
 }
 })();
 </script>
-<script src="/auth.js"></script>
+
+
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
