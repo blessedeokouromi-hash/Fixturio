@@ -212,16 +212,17 @@ textarea{resize:vertical;min-height:56px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let me=null,posts=[],chat=[],curTab="foryou",q="";
+let me=null,posts=[],chat=[],follows=[],profiles=[],curTab="foryou",q="";
 const CATS={football:"Football",basketball:"Basketball",predictions:"Predictions",discussions:"Discussions",slips:"Betting slip"};
 const EMPTYT={
- following:"Following arrives with member profiles in the next update. Your feed will show posts from the people you follow here.",
+ following:"Follow people from their profile pages and their posts will fill this feed.",
  football:"No football posts yet. Tap Create post, pick Football prediction, and start the conversation.",
  basketball:"No basketball posts yet. Tap Create post, pick Basketball prediction, and start the conversation.",
  predictions:"No prediction posts yet. Tap Create post, pick Match analysis, and break down a game.",
  discussions:"No general discussions yet. Tap Create post and start one."};
 function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function savedIds(){try{return JSON.parse(localStorage.getItem("fx-saved-posts")||"[]");}catch(e){return[];}}
+function followedIds(){return me?(follows||[]).filter(f=>String(f.follower)===String(me.id)).map(f=>String(f.followee)):[];}
 function toggleSave(id){const a=savedIds();const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.unshift(id);localStorage.setItem("fx-saved-posts",JSON.stringify(a.slice(0,200)));render();}
 function tabFilter(){
   let out=posts;
@@ -229,7 +230,7 @@ function tabFilter(){
   else if(curTab==="saved"){const s=savedIds();out=posts.filter(p=>s.indexOf(p.id)>=0);}
   else if(curTab==="slips"){out=posts.filter(p=>(p.kind||"slip")==="slip");}
   else if(curTab==="football"||curTab==="basketball"||curTab==="predictions"||curTab==="discussions"){out=posts.filter(p=>p.cat===curTab&&(p.kind||"slip")!=="slip");}
-  else if(curTab==="following"){out=[];}
+  else if(curTab==="following"){const fids=followedIds();out=posts.filter(p=>fids.indexOf(p.uid)>=0);}
   if(q){const t=q.toLowerCase();out=out.filter(p=>((p.name||"")+" "+(p.note||"")+" "+(p.body||"")+" "+(p.title||"")+" "+(p.code||"")+" "+(p.bk||"")).toLowerCase().indexOf(t)>=0);}
   return out;
 }
@@ -327,7 +328,7 @@ var loadErr=false;
 function load(){
   var ac=window.AbortController?new AbortController():null;
   var to=ac?setTimeout(function(){try{ac.abort();}catch(e){}},12000):null;
-  fetch("/api/community",ac?{cache:"no-store",signal:ac.signal}:{cache:"no-store"}).then(r=>r.json()).then(d=>{if(to)clearTimeout(to);loadErr=false;posts=d.posts||[];chat=d.chat||[];render();renderChat();}).catch(()=>{if(to)clearTimeout(to);loadErr=true;posts=[];chat=[];render();renderChat();});
+  fetch("/api/community",ac?{cache:"no-store",signal:ac.signal}:{cache:"no-store"}).then(r=>r.json()).then(d=>{if(to)clearTimeout(to);loadErr=false;posts=d.posts||[];chat=d.chat||[];follows=d.follows||[];profiles=d.profiles||[];render();renderChat();}).catch(()=>{if(to)clearTimeout(to);loadErr=true;posts=[];chat=[];follows=[];profiles=[];render();renderChat();});
 }
 function fail(msg){const e=$("err");e.textContent=msg;e.style.display="";}
 let postKind="discussion",mjPick=null,matches=[];

@@ -1,5 +1,8 @@
 const fs = require("fs");
-const KEY = process.env.API_FOOTBALL_KEY;
+// Provider: KickoffAPI (Hobby free plan, 100 req/day). History lives in
+// teamdata.json in KickoffAPI ids, backfilled 2026-11-30 from 40 days of
+// finished fixtures (7,119 matches). The Dixon-Coles model below is unchanged.
+const KEY = process.env.KICKOFF_KEY;
 const WINDOW = 45;        // days of stored results the model looks back on
 const MIN_GAMES = 3;      // a team with fewer weighted games is flagged thin
 const K_TEAM = 8;         // team shrinkage: about 8 games of evidence before a
@@ -21,11 +24,33 @@ const hasErr = d => d.errors && Object.keys(d.errors).length > 0;
 const iso = t => new Date(t).toISOString().slice(0, 10);
 
 async function api(path) {
-  const r = await fetch("https://v3.football.api-sports.io" + path,
-    { headers: { "x-apisports-key": KEY } });
+  const r = await fetch("https://api.kickoffapi.com/api/v2" + path,
+    { headers: { "x-api-key": KEY } });
   const d = await r.json();
-  await sleep(7000);
-  return d;
+  await sleep(1200);
+  if (!r.ok || (d && d.error)) {
+    const msg = (d && (d.message || d.error))
+      || (r.status === 429 ? "rate limit reached" : "HTTP " + r.status);
+    return { errors: { message: msg } };
+  }
+  return { response: d && d.data !== undefined ? d.data : d, errors: {} };
+}
+
+// KickoffAPI fixtures come back flat (id/date/status/league/home/away/score);
+// lift them into the nesting the model reads (fixture/league/teams/score).
+// History and today's fixtures join on normalized team and league names:
+// KickoffAPI's ids are not stable across its merged sources (the same club
+// appears under different tm_ ids on different dates), names are.
+function normName(s) { return String(s || "").toLowerCase().replace(/[^a-z]/g, ""); }
+
+function normalizeFixture(f) {
+  return {
+    fixture: { id: f.id, date: f.date, status: f.status },
+    league: { id: f.league.id, name: f.league.name, season: f.league.season, country: f.league.country || "" },
+    teams: { home: f.home, away: f.away },
+    goals: { home: f.score.home, away: f.score.away },
+    score: { fulltime: { home: f.score.home, away: f.score.away }, halftime: f.score.halftime }
+  };
 }
 
 function load() {
@@ -90,12 +115,16 @@ function model(lh, la) {
       const f = JSON.parse(fs.readFileSync("data/d" + off + ".json", "utf8"));
       if (f.date === iso(now + off * 864e5)) return { response: f.response || [] };
     } catch (e) {}
-    return api("/fixtures?date=" + iso(now + off * 864e5));
+    const d = await api("/fixtures?date=" + iso(now + off * 864e5));
+    if (Array.isArray(d.response)) d.response = d.response.map(normalizeFixture);
+    return d;
   }
 
   // Free plans can only reach the last day or two, so history grows one day per run.
   // Every day adds yesterday's finished matches, and the model gets sharper as it grows.
-  const ry = await loadDay(-1);
+  // Yesterday is usually already stored (the backfill keeps it current), so
+  // the history fetch is skipped unless the day is missing.
+  const ry = db.days[yesterday] && db.days[yesterday].length ? { response: [] } : await loadDay(-1);
   if (hasErr(ry)) {
     console.log("Yesterday unavailable: " + JSON.stringify(ry.errors));
   } else {
@@ -106,7 +135,7 @@ function model(lh, la) {
       if (!ft || ft.home === null || ft.away === null) return;
       rows.push([m.league.id, m.teams.home.id, m.teams.away.id, ft.home, ft.away]);
     });
-    db.days[yesterday] = rows;
+    if (rows.length) db.days[yesterday] = rows;
     console.log("Stored " + rows.length + " finished matches from " + yesterday);
   }
   Object.keys(db.days).forEach(d => { if (d < iso(now - WINDOW * 864e5)) delete db.days[d]; });
@@ -230,9 +259,10 @@ function model(lh, la) {
   let thin = 0;
   function predict(m) {
     if (["PST", "CANC", "ABD", "AWD", "WO"].indexOf(m.fixture.status.short) >= 0) return;
-    const av = lgAv(m.league.id);
-    const H = T[m.teams.home.id], A = T[m.teams.away.id];
-    const fH = formRatios(m.teams.home.id), fA = formRatios(m.teams.away.id);
+    const av = lgAv(normName(m.league.name));
+    const HK = normName(m.teams.home.name), AK = normName(m.teams.away.name);
+    const H = T[HK], A = T[AK];
+    const fH = formRatios(HK), fA = formRatios(AK);
     const bAttH = blend(fH, attH(H, av), "att");
     const bDefA = blend(fA, defA(A, av), "def");
     const bAttA = blend(fA, attA(A, av), "att");
@@ -245,7 +275,7 @@ function model(lh, la) {
     mod.x = +lh.toFixed(2);
     mod.y = +la.toFixed(2);
     mod.form = { h: last5(m.teams.home.id), a: last5(m.teams.away.id) };
-    mod.h2h = h2hFor(m.teams.home.id, m.teams.away.id);
+    mod.h2h = h2hFor(HK, AK);
     mod.why = formWords(m.teams.home.name, mod.form.h) + ". " + formWords(m.teams.away.name, mod.form.a) +
       ". The model expects about " + (lh + la).toFixed(1) + " goals.";
     // How much data stands behind this match: each side's weighted games.
@@ -254,7 +284,7 @@ function model(lh, la) {
     const minN = Math.min(nh, na);
     mod.q = minN < VERYTHIN_GAMES ? "very-thin" : minN < THIN_GAMES ? "thin" : "ok";
     mod.cupish = CUP_RE.test(m.league.name || "");
-    mod.lg = m.league.id;
+    mod.lg = normName(m.league.name);
     mod.kd = (m.fixture.date || "").slice(0, 10);
     if (minN < MIN_GAMES) thin++;
     out[m.fixture.id] = mod;

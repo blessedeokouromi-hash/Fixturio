@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
   const host = req.headers.host;
   try {
     if (req.method === "GET") {
-      let posts = [], chat = [], follows = [];
+      let posts = [], chat = [], follows = [], profiles = [];
       if (supa.configured()) {
         try {
           let pr = await supa.sbSelect("community_posts", {
@@ -78,6 +78,10 @@ module.exports = async (req, res) => {
             const fr = await supa.sbSelect("community_follows", { select: "follower,followee", limit: "5000" });
             if (fr.ok && Array.isArray(fr.data)) follows = fr.data;
           } catch (e2) {}
+          try {
+            const pr2 = await supa.sbSelect("community_profiles", { select: "uid,bio", limit: "2000" });
+            if (pr2.ok && Array.isArray(pr2.data)) profiles = pr2.data;
+          } catch (e4) {}
         } catch (e) {}
       } else {
         try {
@@ -91,7 +95,7 @@ module.exports = async (req, res) => {
           .sort(function (a, b) { return new Date(b.created) - new Date(a.created); }).slice(0, 100);
       }
       res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ posts: posts, chat: chat, follows: follows });
+      return res.status(200).json({ posts: posts, chat: chat, follows: follows, profiles: profiles });
     }
 
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST" });
