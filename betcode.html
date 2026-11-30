@@ -369,7 +369,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
   /* ---- tool grid + section switching ---- */
   var cards=document.querySelectorAll("#tgrid button.tcard"), SECS=["conv","view","merge","split","book","track","bookies"];
-  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"block":"none"; var h=$("hsec"); if(h) h.style.display=on?"block":"none"; var hu=$("hubtop"); if(hu) hu.style.display=on?"block":"none"; }
+  function showGrid(on){ $("tgrid").style.display=on?"grid":"none"; $("backbtn").style.display=on?"none":"block"; var h=$("hsec"); if(h) h.style.display=on?"block":"none"; var hu=$("hubtop"); if(hu) hu.style.display=on?"block":"none"; }
   function openSec(p,mode){
     for(var j=0;j<SECS.length;j++) document.getElementById("p-"+SECS[j]).style.display="none";
     document.getElementById("p-"+p).style.display="block";
