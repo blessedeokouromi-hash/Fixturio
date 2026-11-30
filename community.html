@@ -139,7 +139,7 @@ textarea{resize:vertical;min-height:56px}
 <div class="stat"><b id="st-comments">–</b><small>Comments</small></div>
 </div>
 <div id="signed-out"><button class="post" onclick="location.href='/auth.html'">Sign in to post</button></div>
-<button class="post" id="showform" style="display:none">Create post</button>
+<button class="post" id="showform" style="display:none">Create post</button><button id="bellbtn" class="bell" style="position:relative" title="Notifications">🔔<span id="nbadge" hidden style="position:absolute;top:-6px;right:-6px;background:var(--live);color:#fff;border-radius:999px;font-size:10px;font-weight:800;padding:2px 5px"></span></button>
 <div id="post-form" style="display:none">
 <div class="kinds" id="kinds">
 <button type="button" class="kbtn on" data-k="discussion">Discussion</button>
@@ -208,6 +208,67 @@ textarea{resize:vertical;min-height:56px}
 <p class="fine">Posts are made by community members, not by Fixturio. Predictions on this site are estimates, not guarantees. 18+ only.</p>
 </main>
 </div>
+<style>.bell{flex:none;width:46px;border:1px solid var(--line);border-radius:14px;background:var(--s2);font-size:18px}</style>
+<div id="npanel" hidden style="position:fixed;inset:0;background:rgba(2,8,20,.6);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:64px 12px">
+<div style="background:var(--s1);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:16px;max-height:70vh;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>Notifications</b><button id="nclose" style="border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:10px;padding:6px 12px;font-weight:700">Close</button></div>
+<div id="nlist" style="margin-top:10px"></div>
+<button id="nclear" style="margin-top:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:10px;padding:8px 14px;font-weight:700">Clear all</button>
+</div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[x]));
+const LBL={like:"liked your post",clike:"liked your comment",comment:"commented on your post",follow:"started following you"};
+let nme=null,rows=[];
+function tk(){return window.fxAuth?fxAuth.token():Promise.resolve(null);}
+function post(body,extra){return tk().then(t=>fetch("/api/community",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},extra||{}),body:JSON.stringify(Object.assign({token:t},body))})).then(r=>r.json());}
+if(window.fxAuth){fxAuth.ready().then(u=>{nme=u;if(u)loadNotifs();}).catch(()=>{});}
+function loadNotifs(){post({action:"notifs"}).then(d=>{if(d&&d.notifs){rows=d.notifs;const un=rows.filter(r=>!r.read).length;const b=$("nbadge");if(b){b.textContent=un;b.hidden=un===0;}}}).catch(()=>{});}
+const bell=$("bellbtn");if(bell)bell.onclick=function(){$("npanel").hidden=false;renderList();};
+function fmtWhen(s){try{const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}catch(e){return "";}}
+function renderList(){const el=$("nlist");if(!el)return;
+ if(!nme){el.innerHTML='<p style="color:var(--mu)">Sign in to see notifications.</p>';return;}
+ if(!rows.length){el.innerHTML='<p style="color:var(--mu)">No notifications yet. Likes, comments and new followers show up here.</p>';return;}
+ el.innerHTML=rows.map(r=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(r.actor||"Someone")+"</b> "+esc(LBL[r.type]||"interacted with your activity")+'<br><span style="font-size:12px;color:var(--mu)">'+esc(fmtWhen(r.created))+(r.read?"":" · new")+"</span></div>").join("");}
+const nc=$("nclose");if(nc)nc.onclick=function(){$("npanel").hidden=true;};
+const cl=$("nclear");if(cl)cl.onclick=function(){post({action:"clearnotifs"}).then(()=>{rows=[];const b=$("nbadge");if(b)b.hidden=true;renderList();}).catch(()=>{});};
+try{const inp=$("chatmsg");const send=$("chatsend");if(inp&&send){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send.click();}});}}catch(e){}
+fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+ const posts=d.posts||[];
+ const byLike={},byPost={},byCom={};
+ posts.forEach(p=>{
+  if(p.uid){const k=String(p.uid);byPost[k]=byPost[k]||{n:String(p.name||"Member"),v:0};byPost[k].v++;}
+  if(p.uid&&(p.likes||[]).length){const k=String(p.uid);byLike[k]=byLike[k]||{n:String(p.name||"Member"),v:0};byLike[k].v+=(p.likes||[]).length;}
+  (p.c||[]).forEach(x=>{if(x&&x.uid){const k=String(x.uid);byCom[k]=byCom[k]||{n:String(x.name||"Member"),v:0};byCom[k].v++;}});
+ });
+ const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1].v-a[1].v).slice(0,n);
+ const host=document.querySelector("main");if(!host)return;
+ const card=document.createElement("div");card.className="card";card.innerHTML="<h3>Community leaderboard</h3>";
+ const mk=(t2,list,unit)=>{const s=document.createElement("div");
+  s.innerHTML="<p class='note' style='margin-top:12px'>"+t2+"</p>"+(list.length?list.map(x=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><a style="color:inherit;text-decoration:none;font-weight:700" href="/profile.html?u='+encodeURIComponent(x[0])+'">'+esc(x[1].n)+"</a><span style='color:var(--mu)'>"+x[1].v+" "+unit+"</span></div>").join(""):"<p class='empty'>Nobody yet.</p>");
+  return s;};
+ card.appendChild(mk("Most liked posters",top(byLike,5),"likes"));
+ card.appendChild(mk("Most active posters",top(byPost,5),"posts"));
+ card.appendChild(mk("Biggest talkers",top(byCom,5),"comments"));
+ const anchor=document.getElementById("plist");const pc=anchor?anchor.closest(".card"):null;
+ if(pc)host.insertBefore(card,pc);else host.appendChild(card);
+}).catch(()=>{});
+if(new URLSearchParams(location.search).get("admin")==="1"){
+ const t=window.prompt("Admin token:");
+ if(t){post({action:"modqueue"},{"x-admin-token":t}).then(d=>{
+  const host=document.querySelector("main");if(!host)return;
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML="<h3>Moderation queue</h3>";
+  const list=(d&&d.reported)||[];
+  const body=document.createElement("div");
+  body.innerHTML=list.length?list.map(p=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(p.name||"Member")+"</b> · "+esc(p.kind||"slip")+" · "+(p.reports||0)+' reports<br><span style="font-size:13px;color:var(--mu)">'+esc((String(p.title||"")+" "+String(p.body||"")).slice(0,120))+'</span><br><button data-del="'+esc(p.id)+'" style="margin-top:6px;background:var(--live);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-weight:700">Delete post</button></div>').join(""):"<p class='empty'>No reported posts. The community is behaving.</p>";
+  card.appendChild(body);host.appendChild(card);
+  card.addEventListener("click",function(e){const b=e.target.closest("[data-del]");if(!b)return;post({action:"delete",id:b.getAttribute("data-del")},{"x-admin-token":t}).then(function(){b.closest("div").style.opacity=.4;}).catch(()=>{});});
+ }).catch(()=>{});}
+}
+})();
+</script>
 <script src="/auth.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -231,7 +292,7 @@ function tabFilter(){
   else if(curTab==="slips"){out=posts.filter(p=>(p.kind||"slip")==="slip");}
   else if(curTab==="football"||curTab==="basketball"||curTab==="predictions"||curTab==="discussions"){out=posts.filter(p=>p.cat===curTab&&(p.kind||"slip")!=="slip");}
   else if(curTab==="following"){const fids=followedIds();out=posts.filter(p=>fids.indexOf(p.uid)>=0);}
-  if(q){const t=q.toLowerCase();out=out.filter(p=>((p.name||"")+" "+(p.note||"")+" "+(p.body||"")+" "+(p.title||"")+" "+(p.code||"")+" "+(p.bk||"")).toLowerCase().indexOf(t)>=0);}
+  if(q){const t=q.toLowerCase();out=out.filter(p=>((p.name||"")+" "+(p.note||"")+" "+(p.body||"")+" "+(p.title||"")+" "+(p.code||"")+" "+(p.bk||"")+" "+JSON.stringify(p.mj||"")).toLowerCase().indexOf(t)>=0);}
   return out;
 }
 function stats(){
