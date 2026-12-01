@@ -1,4 +1,6 @@
 (function () {
+  /* share.js also injects this file; make the second copy exit quietly. */
+  if (document.getElementById("themeBtn")) return;
   var KEY = "fx-theme", root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
