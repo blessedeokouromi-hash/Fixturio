@@ -1,6 +1,31 @@
 (function(){
   var sb=null,user=null,enabled=false,readyProm=null,subs=[];
-  function emit(u){user=u;subs.forEach(function(f){try{f(u)}catch(e){}});}
+  var wbalDone=null;
+  // Header wallet pill: like bookmaker apps, the signed-in balance stays
+  // visible on every page, one cheap call to our own wallet API per page.
+  function paintWallet(){
+    try{
+      var top=document.querySelector('.top');
+      if(!top||/wallet\.html$/.test(location.pathname))return;
+      if(!user){var old=document.getElementById('wbal');if(old)old.remove();wbalDone=null;return;}
+      if(wbalDone)return;
+      wbalDone=fxAuth_token().then(function(tok){
+        if(!tok)return;
+        return fetch('/api/wallet?token='+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){
+          if(!d||typeof d.balance!=='number')return;
+          var p=document.getElementById('wbal');
+          if(!p){
+            p=document.createElement('a');p.id='wbal';p.className='wbpill';p.href='/wallet.html';p.title='Wallet balance';
+            var lnk=top.querySelector('a.authlnk');
+            if(lnk)top.insertBefore(p,lnk);else top.appendChild(p);
+          }
+          p.textContent='\u20a6'+((d.balance||0)/100).toLocaleString('en-NG');
+        });
+      }).catch(function(){wbalDone=null;});
+    }catch(e){}
+  }
+  function fxAuth_token(){return sb?sb.auth.getSession().then(function(g){return g&&g.data&&g.data.session?g.data.session.access_token:null;}):Promise.resolve(null);}
+  function emit(u){user=u;subs.forEach(function(f){try{f(u)}catch(e){}});try{paintWallet();}catch(e){}}
   function ready(){
     if(!readyProm){
       readyProm=fetch('/auth-config.json').then(function(r){return r.json();}).then(function(c){

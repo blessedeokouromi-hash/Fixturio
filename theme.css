@@ -173,3 +173,8 @@ html[data-theme="light"] body .tabbar{background:rgba(255,255,255,.96)}
 
 /* Light mode: header utility links (All matches etc.) readable on white */
 html:not([data-theme="dark"]) body header.top > a[href="/"]:not(.logo){color:var(--amb)}
+
+/* Header wallet pill: signed-in balance always visible, like a bookmaker app */
+.wbpill{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(74,222,156,.16);color:#0F9D58;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border:1px solid rgba(74,222,156,.4);text-decoration:none;white-space:nowrap}
+.wbpill:hover{background:rgba(74,222,156,.26)}
+@media (max-width:600px){.wbpill{padding:7px 11px;font-size:12.5px}}
