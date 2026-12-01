@@ -2,5 +2,18 @@
   "enabled": true,
   "url": "https://refpa-65760.com/L?tag=d_6390619m_1599c_&site=6390619&ad=1599",
   "brand": "1xBet",
-  "_docs": "Set enabled to true and paste your 1xPartners tracking link in url. A 'Bet these picks' button then appears on the Top 15 slip and the Smart ticket panel."
+  "cta_top": "Back Your Picks",
+  "cta_match": "Place Your Bet on 1xBet",
+  "cta_slip": "Take This Slip to 1xBet",
+  "cta_banner": "Place Your Bet on 1xBet",
+  "cta_inline": "Back these picks on 1xBet",
+  "banner_title": "Think you can call today's games?",
+  "banner_text": "Back your picks on 1xBet.",
+  "top_title": "Like these picks?",
+  "top_text": "Our safest legs, gathered in one slip. Take them straight to 1xBet.",
+  "match_title": "Back this call",
+  "match_text": "Like our read on this match? 1xBet has live prices on every market.",
+  "slip_text": "Slip ready. Stake it where the odds are live.",
+  "bonus_text": "",
+  "_docs": "Set enabled to true and paste your 1xPartners tracking link in url. CTAs then appear: under the Top 15 acca (Back Your Picks), under each match prediction (Place Your Bet on 1xBet), after a built slip on the Bet Builder, and the green banner card wherever data-banner is set. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim."
 }
