@@ -1,0 +1,27 @@
+// Shared bottom tab bar: the homepage's phone menu, injected on every other
+// page. The CSS hides it on desktop, so wide screens keep the top pills.
+(function(){
+  var more = '<a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/builder.html">Builder</a><a href="/betcode.html">Codes</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a>';
+  var tabs = [
+    {href:"/", label:"Matches", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/>'},
+    {href:"/picks.html", label:"Top 15", icon:'<path d="M7 4h10v4.6a5 5 0 0 1-10 0z"/><path d="M7 5H4.4a2.9 2.9 0 0 0 3 3.8M17 5h2.6a2.9 2.9 0 0 1-3 3.8"/><path d="M12 13.6V18M9.5 20.5h5"/>'},
+    {href:"/basketball.html", label:"Basketball", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.4 2.4 3.4 14.6 0 17M12 3.5c-3.4 2.4-3.4 14.6 0 17"/>'},
+    {href:"/betcode.html", label:"Codes", icon:'<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>'}
+  ];
+  var here = location.pathname.replace(/index\.html$/,"").replace(/\/+$/,"") || "/";
+  var style = document.createElement("style");
+  style.textContent = ".tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--s1);border-top:1px solid var(--line);padding:4px 6px calc(6px + env(safe-area-inset-bottom))}\n.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;font-size:11px;font-weight:800;color:var(--mu);text-decoration:none;border:0;appearance:none;-webkit-appearance:none;background:var(--s1);font-family:inherit}\n.tbi svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.tbi.on{color:var(--amb)}\n.morelist{position:fixed;left:0;right:0;bottom:58px;z-index:79;display:none;background:var(--s1);border-top:1px solid var(--line);padding:10px 14px;grid-template-columns:repeat(3,1fr);gap:8px}\n.morelist.open{display:grid}\n.morelist a{padding:10px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;color:var(--tx);text-decoration:none;text-align:center}\n@media (max-width:767px){nav.tabs,nav.tabsx{display:none}.tabbar{display:flex}body{padding-bottom:72px}}";
+  document.head.appendChild(style);
+  var sheet = document.createElement("div");
+  sheet.className = "morelist"; sheet.id = "morelist"; sheet.innerHTML = more;
+  var bar = document.createElement("nav");
+  bar.className = "tabbar"; bar.setAttribute("aria-label","Main");
+  var hit = false;
+  bar.innerHTML = tabs.map(function(t){
+    var on = t.href === here ? " on" : ""; if(on) hit = true;
+    return '<a class="tbi'+on+'" href="'+t.href+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.icon+'</svg>'+t.label+'</a>';
+  }).join("") + '<button class="tbi'+(hit?"":" on")+'" type="button" onclick="moreTgl()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>More</button>';
+  window.moreTgl = function(){var m=document.getElementById("morelist");if(m)m.classList.toggle("open");};
+  document.body.appendChild(sheet);
+  document.body.appendChild(bar);
+})();
