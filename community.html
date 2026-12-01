@@ -224,7 +224,7 @@ const LBL={like:"liked your post",clike:"liked your comment",comment:"commented 
 let nme=null,rows=[];
 function tk(){return window.fxAuth?fxAuth.token():Promise.resolve(null);}
 function post(body,extra){return tk().then(t=>fetch("/api/community",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},extra||{}),body:JSON.stringify(Object.assign({token:t},body))})).then(r=>r.json());}
-if(window.fxAuth){fxAuth.ready().then(function(){return fxAuth.user?fxAuth.user():Promise.resolve(null);}).then(function(u){nme=u;if(u)loadNotifs();}).catch(function(){});}
+if(window.fxAuth){fxAuth.on(function(u){nme=u;if(u)loadNotifs();});}
 function loadNotifs(){post({action:"notifs"}).then(d=>{if(d&&d.notifs){rows=d.notifs;const un=rows.filter(r=>!r.read).length;const b=$("nbadge");if(b){b.textContent=un;b.hidden=un===0;}}}).catch(()=>{});}
 const bell=$("bellbtn");if(bell)bell.onclick=function(){$("npanel").hidden=false;renderList();};
 function fmtWhen(s){try{const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}catch(e){return "";}}
@@ -571,12 +571,15 @@ $("showform").onclick=function(){const f=$("post-form");const open=f.style.displ
 $("chatsend").onclick=sendChat;
 if(window.fxAuth){
   var ltf=setTimeout(load,4000);
-  fxAuth.ready().then(function(){return fxAuth.user?fxAuth.user():Promise.resolve(null);}).then(u=>{
+  var lastAuthId="__none__";
+  fxAuth.on(function(u){
     clearTimeout(ltf);
+    var id=u&&u.id?u.id:null;
+    if(id===lastAuthId)return;lastAuthId=id;
     me=u;tokCache=null;
     if(u){$("signed-out").style.display="none";$("showform").style.display="";$("chat-signout").style.display="none";$("chat-compose").style.display="";}
     load();
-  }).catch(()=>{clearTimeout(ltf);load();});
+  });
 }else{load();}
 </script>
 <script src="/affiliate.js" defer></script>
