@@ -41,7 +41,14 @@ async function api(path) {
 // History and today's fixtures join on normalized team and league names:
 // KickoffAPI's ids are not stable across its merged sources (the same club
 // appears under different tm_ ids on different dates), names are.
-function normName(s) { return String(s || "").toLowerCase().replace(/[^a-z]/g, ""); }
+function normName(s) { let t = String(s || ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} return t.toLowerCase().replace(/[^a-z]/g, ""); }
+
+const AL = (function () { try { return JSON.parse(fs.readFileSync("data/aliases.json", "utf8")); } catch (e) { return { lg: {}, tm: {} }; } })();
+function keyOf(s, kind) {
+  const n = normName(s);
+  const map = kind === "lg" ? AL.lg : AL.tm;
+  return map[n] || n;
+}
 
 function normalizeFixture(f) {
   return {
@@ -56,7 +63,12 @@ function normalizeFixture(f) {
 function load() {
   try {
     const d = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
-    if (d && d.days) return d;
+    if (d && d.days) {
+      Object.keys(d.days).forEach(k => {
+        d.days[k] = d.days[k].map(r => [normName(r[0]), normName(r[1]), normName(r[2]), r[3], r[4]]);
+      });
+      return d;
+    }
   } catch (e) {}
   return { days: {} };
 }
@@ -133,7 +145,7 @@ function model(lh, la) {
       if (["FT", "AET", "PEN"].indexOf(m.fixture.status.short) < 0) return;
       const ft = m.score && m.score.fulltime && m.score.fulltime.home !== null ? m.score.fulltime : m.goals;
       if (!ft || ft.home === null || ft.away === null) return;
-      rows.push([m.league.id, m.teams.home.id, m.teams.away.id, ft.home, ft.away]);
+      rows.push([normName(m.league.name), normName(m.teams.home.name), normName(m.teams.away.name), ft.home, ft.away]);
     });
     if (rows.length) db.days[yesterday] = rows;
     console.log("Stored " + rows.length + " finished matches from " + yesterday);
@@ -174,12 +186,12 @@ function model(lh, la) {
   // team's weighted goals scored or conceded in that venue, shrunk toward the
   // league average for that venue, expressed as a ratio (1 = average).
   const T = {};
-  const mkT = () => ({ nh: 0, gh: 0, cgH: 0, na: 0, ga: 0, cgA: 0 });
+  const mkT = () => ({ nh: 0, rh: 0, gh: 0, cgH: 0, na: 0, ra: 0, ga: 0, cgA: 0 });
   all.forEach(r => {
     const H = T[r[1]] || (T[r[1]] = mkT());
     const A = T[r[2]] || (T[r[2]] = mkT());
-    H.nh += r[5]; H.gh += r[5] * r[3]; H.cgH += r[5] * r[4];
-    A.na += r[5]; A.ga += r[5] * r[4]; A.cgA += r[5] * r[3];
+    H.nh += r[5]; H.rh += 1; H.gh += r[5] * r[3]; H.cgH += r[5] * r[4];
+    A.na += r[5]; A.ra += 1; A.ga += r[5] * r[4]; A.cgA += r[5] * r[3];
   });
   const attH = (t, av) => t && t.nh > 0 ? (t.gh + K_TEAM * av.h) / (t.nh + K_TEAM) / av.h : 1;
   const defH = (t, av) => t && t.nh > 0 ? (t.cgH + K_TEAM * av.a) / (t.nh + K_TEAM) / av.a : 1;
@@ -259,8 +271,8 @@ function model(lh, la) {
   let thin = 0;
   function predict(m) {
     if (["PST", "CANC", "ABD", "AWD", "WO"].indexOf(m.fixture.status.short) >= 0) return;
-    const av = lgAv(normName(m.league.name));
-    const HK = normName(m.teams.home.name), AK = normName(m.teams.away.name);
+    const av = lgAv(keyOf(m.league.name, "lg"));
+    const HK = keyOf(m.teams.home.name, "tm"), AK = keyOf(m.teams.away.name, "tm");
     const H = T[HK], A = T[AK];
     const fH = formRatios(HK), fA = formRatios(AK);
     const bAttH = blend(fH, attH(H, av), "att");
@@ -274,17 +286,18 @@ function model(lh, la) {
     const mod = model(lh, la);
     mod.x = +lh.toFixed(2);
     mod.y = +la.toFixed(2);
-    mod.form = { h: last5(m.teams.home.id), a: last5(m.teams.away.id) };
+    mod.form = { h: last5(HK), a: last5(AK) };
     mod.h2h = h2hFor(HK, AK);
     mod.why = formWords(m.teams.home.name, mod.form.h) + ". " + formWords(m.teams.away.name, mod.form.a) +
       ". The model expects about " + (lh + la).toFixed(1) + " goals.";
     // How much data stands behind this match: each side's weighted games.
-    const nh = H ? H.nh + H.na : 0, na = A ? A.na + A.nh : 0;
-    mod.n = { h: +nh.toFixed(1), a: +na.toFixed(1) };
+    const nh = H ? H.rh + H.ra : 0, na = A ? A.ra + A.rh : 0;
+    mod.n = { h: nh, a: na };
     const minN = Math.min(nh, na);
     mod.q = minN < VERYTHIN_GAMES ? "very-thin" : minN < THIN_GAMES ? "thin" : "ok";
     mod.cupish = CUP_RE.test(m.league.name || "");
     mod.lg = normName(m.league.name);
+    mod.nm = [String(m.teams.home.name || ""), String(m.teams.away.name || "")];
     mod.kd = (m.fixture.date || "").slice(0, 10);
     if (minN < MIN_GAMES) thin++;
     out[m.fixture.id] = mod;

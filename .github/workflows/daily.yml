@@ -60,6 +60,7 @@ jobs:
         run: node scripts/all.js
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js
