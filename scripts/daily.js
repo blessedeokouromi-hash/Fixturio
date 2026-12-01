@@ -63,7 +63,13 @@ function pickScore(id, ph, pd, pa){
 // (fx_, lg_, tm_) and no country on the league object. normalizeFixture()
 // below lifts each fixture into the nesting the rest of the pipeline reads
 // (fixture/league/teams/goals/score), so d0.json and the site keep their shape.
+// Odds pricing switched to api-sports (API_FOOTBALL_KEY) on 2026-12-01:
+// d0.json now carries api-sports fixture ids (the day list is fetched by
+// scripts/matches.js from v3.football.api-sports.io), so the per-fixture
+// odds call lines up 1:1 and no KickoffAPI quota is spent on pricing.
+// KickoffAPI stays wired as the fallback provider.
 const KEY = process.env.KICKOFF_KEY;
+const AFK = process.env.API_FOOTBALL_KEY;
 const TOP = ["lg_9ed0aeddf5af56ff","lg_d548b10a0b846982","lg_9ec1b71fa4b99c77","lg_28c51d9d71e82d0e","lg_c1958bd7ffe641c1","lg_cd2f59fab77d5926","lg_5c84052c0556ae36","lg_49706223160bbba4","lg_477d5ab0437209c9","lg_2a010108fe26cce9","lg_242d3c36bb1e0f35","lg_444b286b0830664e","lg_05f16e4f2064c8ce","lg_2d153f23d90cbbb0","lg_e118c1784a5aceb5","lg_c6314f9aec1b777c","lg_168c94663224007f","lg_1e51e3f4f7834cf3","lg_19ea1e91cf55c8bd","lg_50630ddbf289249a","lg_d854bc4a19b6a17f","lg_b66c59f83ce7c4a0","lg_cc7f8f775eb01b5d","lg_83d5ddf4dfef1a5b","lg_8910e22501241de0"];
 // The provider's league catalog leaves country blank on several of these;
 // filled from known fact so cards and the acca country caps keep working.
@@ -91,6 +97,30 @@ async function api(path) {
     return { errors: { message: msg } };
   }
   return { response: d && d.data !== undefined ? d.data : d, errors: {} };
+}
+
+// Odds from api-sports v3, same provider the day list comes from.
+async function oddsAf(path) {
+  const r = await fetch("https://v3.football.api-sports.io" + path,
+    { headers: { "x-apisports-key": AFK } });
+  const d = await r.json();
+  await sleep(1300);
+  return d;
+}
+
+// api-sports v3 nests odds as {bookmaker, bets:[{id,name,values}]}; the rest
+// of this script reads the flat one-row-per-market shape, so lift it back.
+function afRows(od) {
+  const rows = od.response || [];
+  const out = [];
+  rows.forEach(r => {
+    if (!r || !r.bookmaker || !Array.isArray(r.bets)) return;
+    (r.bets || []).forEach(b => {
+      if (!b || b.id == null || !Array.isArray(b.values)) return;
+      out.push({ bookmaker: r.bookmaker, betType: { id: b.id, name: b.name }, betTypeId: b.id, values: b.values });
+    });
+  });
+  return out;
 }
 
 function normalizeFixture(f) {
@@ -320,16 +350,45 @@ function reason(m) {
     let bets = null;
     if (fixOddsLeft > 0) {
       fixOddsLeft--;
-      const od = await api("/odds?fixture=" + c.fixture.id);
-      if (od.errors && Object.keys(od.errors).length) {
-        const emsg = JSON.stringify(od.errors);
+      let od = null;
+      if (AFK) {
+        od = await oddsAf("/odds?fixture=" + c.fixture.id);
+        const errs = JSON.stringify((od && od.errors) || {});
+        if (errs.includes("limit") || errs.includes("quota")) {
+          console.log("API quota reached mid-run, keeping the existing picks.");
+          break;
+        }
+        if (od && od.response && od.response.length && (!od.errors || !Object.keys(od.errors).length)) {
+          bets = pickBets({ response: afRows(od) });
+        } else if (od && od.errors && Object.keys(od.errors).length) {
+          console.log("Odds unavailable for fixture " + c.fixture.id + " (api-sports): " + errs + "; trying the fallback provider");
+          od = null;
+        }
+        // An empty api-sports response just means the fixture is unpriced;
+        // no fallback call is spent on it.
+      }
+      if (!bets && !AFK) {
+        od = await api("/odds?fixture=" + c.fixture.id);
+        const emsg = JSON.stringify(od.errors || {});
         if (emsg.includes("limit") || emsg.includes("quota")) {
           console.log("API quota reached mid-run, keeping the existing picks.");
           break;
         }
-        console.log("Odds unavailable for fixture " + c.fixture.id + ": " + emsg);
-      } else {
-        bets = pickBets(od);
+        if (od.errors && Object.keys(od.errors).length) {
+          console.log("Odds unavailable for fixture " + c.fixture.id + ": " + emsg);
+        } else {
+          bets = pickBets(od);
+        }
+      } else if (!bets && od === null) {
+        // api-sports errored: one fallback try. A quota error on the fallback
+        // must not abort a run the primary provider is serving fine.
+        const od2 = await api("/odds?fixture=" + c.fixture.id);
+        const emsg2 = JSON.stringify(od2.errors || {});
+        if (od2.errors && Object.keys(od2.errors).length) {
+          console.log("Fallback odds unavailable for fixture " + c.fixture.id + ": " + emsg2);
+        } else {
+          bets = pickBets(od2);
+        }
       }
     }
     const q = pred && pred[c.fixture.id];
