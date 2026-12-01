@@ -404,7 +404,7 @@ function predCell(m){
 }
 
 function row(m){
-  const f=m.fixture,id=f.id,live=isLive(m);
+  const f=m.fixture,id=String(f.id),live=isLive(m);
   const done=DONE.includes(f.status.short),gh=m.goals.home,ga=m.goals.away;
   const hw=done&&gh>ga,aw=done&&ga>gh;
   const hc=done?(hw?"w":(aw?"l":"")):"",ac=done?(aw?"w":(hw?"l":"")):"";
@@ -543,7 +543,7 @@ function panel(rows,notes,pid){
   });
   return h+(notes?'<p class="note">'+esc(notes)+'</p>':"");
 }
-function savedHas(id){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s.includes(id);}
+function savedHas(id){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s.map(String).includes(String(id));}
 function starMatch(){
   if(!_ctx)return;
   let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}
@@ -665,7 +665,7 @@ function tog(id){
   if(open.has(id)){open.delete(id);el.style.display="none";return;}
   open.add(id);el.style.display="block";
   if(panels[id])return;
-  const mm=data.find(x=>x.fixture.id===id);
+  const mm=data.find(x=>String(x.fixture.id)===String(id));
   if(!mm)return;
   slipCtx[id]={home:mm.teams.home.name,away:mm.teams.away.name,lg:mm.league?mm.league.name:"",cty:mm.league&&mm.league.country?mm.league.country:"",ko:mm.fixture&&mm.fixture.date?mm.fixture.date:"",rows:null};
   const _fd=DONE.includes(mm.fixture.status.short)&&mm.goals&&mm.goals.home!=null&&mm.goals.away!=null;
