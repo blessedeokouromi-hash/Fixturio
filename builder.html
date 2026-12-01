@@ -126,6 +126,7 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
   <div class="cbx"><div><b>Book this slip as a real code</b><span id="bknote"></span></div></div>
   <button class="post" id="bookgo" style="display:none"></button>
   <div class="cbx" id="codebox" style="display:none"><div><b id="bkcode"></b><span id="bkcodenote"></span></div></div>
+<button class="copybtn" id="bpublish" style="display:none">Publish to community</button>
   <button class="copybtn" id="copy">Save as image</button>
 </div>
 <div id="ad-native"></div><div class="bet-cta" data-banner="1"></div>
@@ -382,6 +383,7 @@ $("bookgo").addEventListener("click",function(){
           $("bkcode").textContent=dd.code;
           $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 \u20a6100 charged from your wallet.";
           $("codebox").style.display="block";
+          const pb=$("bpublish");pb.style.display="block";pb.onclick=function(){try{localStorage.setItem("fx:postDraft",JSON.stringify({code:dd.code,bkKey:String(bk||""),bkName:bname(bk),games:(LAST_SLIP||[]).length,odds:dd.total_odds||0}));}catch(e){}location.href="/community.html?compose=1";};
           b.textContent="Booked \u2713";b.disabled=true;
           if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).catch(()=>{});}
         } else {

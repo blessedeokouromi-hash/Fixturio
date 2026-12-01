@@ -21,6 +21,40 @@
 // visitors see the board; writes answer with a friendly upgrade notice.
 const supa = require("../lib/supa");
 
+// ---- Booking-code verification (Dec 1 2026) ----
+// Every slip posted to the board is loaded on its own bookmaker through the
+// bet-code service (the same /view the View Bet Slip tool uses). A code that
+// does not load there is not a real code, so the post is refused. Costs one
+// upstream credit per slip post; costs the poster nothing.
+const MBC_BASE = "https://api.managebetcodes.app/v1";
+function mbcKey() {
+  return (process.env.MBC_API_KEY || "").trim().replace(/^["']+|["']+$/g, "").trim();
+}
+async function verifyCode(code, bkey) {
+  if (!mbcKey()) return { ok: true, skipped: true }; // service not connected: nothing to check against
+  let r;
+  try {
+    r = await fetch(MBC_BASE + "/view?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bkey), {
+      headers: { "X-API-Key": mbcKey(), "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(25000)
+    });
+  } catch (e) {
+    return { ok: false, message: "The code checker is not reachable right now. Try posting again in a moment." };
+  }
+  if (r.ok) {
+    let d = null;
+    try { d = await r.json(); } catch (e) {}
+    if (d && typeof d === "object" && d.data && typeof d.data === "object") d = d.data;
+    const sels = d && Array.isArray(d.selections) ? d.selections : null;
+    const od = d && d.total_odds != null ? parseFloat(d.total_odds) : NaN;
+    return { ok: true, games: sels && sels.length ? sels.length : null, odds: !isNaN(od) && od > 0 ? od : null };
+  }
+  const msg = await r.text().catch(function () { return ""; });
+  if (r.status === 402 || r.status === 429) return { ok: false, message: "The code checker's daily credits are used up. Try posting again after the credits reset." };
+  if (/slip_not_found|not found|no slip/i.test(msg)) return { ok: false, message: "That code could not be verified on " + (bkey || "that bookmaker") + ". Only real booking codes can be posted here." };
+  return { ok: false, message: "The code checker could not verify that code right now. Try again in a moment." };
+}
+
 const BANNED = /guarantee|100\s?%|sure\s?win|sure\s?game|fixed\s?match|fixed\s?game|banker\s?of\s?the\s?day/i;
 
 function nameOf(me) { return String(me.email).split("@")[0].slice(0, 20); }
@@ -44,6 +78,10 @@ module.exports = async (req, res) => {
       if (supa.configured()) {
         try {
           let pr = await supa.sbSelect("community_posts", {
+            select: "id,uid,name,code,games,odds,note,bk,likes,reports,created,kind,title,body,cat,mj,ver",
+            created: "gte." + monthAgo(), reports: "lt.3", order: "created.desc", limit: "100"
+          });
+          if (!pr.ok) pr = await supa.sbSelect("community_posts", {
             select: "id,uid,name,code,games,odds,note,bk,likes,reports,created,kind,title,body,cat,mj",
             created: "gte." + monthAgo(), reports: "lt.3", order: "created.desc", limit: "100"
           });
@@ -142,14 +180,22 @@ module.exports = async (req, res) => {
       if (!(odds >= 1.01 && odds <= 10000)) return res.status(400).json({ error: "Enter the slip's total odds." });
       const note = String(b.note || "").replace(/\s+/g, " ").trim().slice(0, 140);
       const bk = String(b.bookmaker || "").replace(/\s+/g, " ").trim().slice(0, 20);
+      const bkey = String(b.bookmaker_key || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
       if (BANNED.test(note) || BANNED.test(code) || (bk && BANNED.test(bk))) return res.status(400).json({ error: "Keep it honest: slips are never guaranteed. Rephrase without the sure-win claim." });
+      if (!bk || !bkey) return res.status(400).json({ error: "Choose the bookmaker the code is from, so it can be verified." });
       if (await supa.hitRate("cpost", ip, 10, 3600)) return res.status(429).json({ error: "Too many posts right now. Try again later." });
       const mine = await supa.sbSelect("community_posts", { select: "id", uid: "eq." + me.id, created: "gte." + dayStart(), limit: "4" });
       if (mine.ok && Array.isArray(mine.data) && mine.data.length >= 3) return res.status(429).json({ error: "You have posted 3 slips today. Come back tomorrow." });
-      const ins = await supa.sbInsert("community_posts", [{
-        id: newId(), uid: me.id, name: nameOf(me), code: code, games: games, odds: odds,
-        note: note, bk: bk, likes: [], reports: 0, created: new Date().toISOString()
-      }]);
+      const vr = await verifyCode(code, bkey);
+      if (!vr.ok) return res.status(400).json({ error: vr.message });
+      const row = {
+        id: newId(), uid: me.id, name: nameOf(me), code: code,
+        games: vr.games || games, odds: vr.odds || odds,
+        note: note, bk: bk, likes: [], reports: 0, created: new Date().toISOString(),
+        ver: !vr.skipped
+      };
+      let ins = await supa.sbInsert("community_posts", [row]);
+      if (!ins.ok) { delete row.ver; ins = await supa.sbInsert("community_posts", [row]); }
       if (!ins.ok) return res.status(502).json({ error: "Could not save the slip. Try again shortly." });
       pruneOld();
       return res.status(200).json({ ok: true });

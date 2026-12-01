@@ -181,7 +181,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <p class="tglab" data-cat="featured">Featured tools</p>
 <div class="featg">
 <button class="tcard feat" data-cat="featured" data-p="conv" data-m="one"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 20l-3-3 3-3"/></svg></span><span class="ttxt"><b>Convert</b><span>Move a code to one bookmaker</span></span></button>
-<a class="tcard feat" data-cat="featured" href="/assistant.html"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 5.7L20 9.6l-5 3.9 1.8 6-4.8-3.5-4.8 3.5L9 13.5 4 9.6l6.1-1.9z"/></svg></span><span class="ttxt"><b>Ask Fo</b><span>Build &amp; book a slip in plain words</span></span></a><a class="tcard feat ext" data-cat="featured" href="https://managebetcodes.app/dashboard/ai-editor" target="_blank" rel="noopener"><span class="tico"><svg viewBox="0 0 24 24"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6z"/><path d="M18 15l.7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="ttxt"><b>AI Edit</b><span>AI slip editing, opens Manage Bet Codes</span></span></a></div>
+<a class="tcard feat" data-cat="featured" href="/assistant.html"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 5.7L20 9.6l-5 3.9 1.8 6-4.8-3.5-4.8 3.5L9 13.5 4 9.6l6.1-1.9z"/></svg></span><span class="ttxt"><b>Ask Fo</b><span>Build &amp; book a slip in plain words</span></span></a></div>
 <p class="tglab" data-cat="betcodes">Bet code management</p>
 <button class="tcard" data-cat="betcodes" data-p="merge"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5h5l4 7 4-7h3M13 12v8M10 17l3 3 3-3"/></svg></span><span class="ttxt"><b>Merge Bet Codes</b><span>Combine slips into one code</span></span></button>
 <button class="tcard" data-cat="betcodes" data-p="split"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2-6 8M12 9c0 3 6 2 6 8M4 20h4M16 20h4"/></svg></span><span class="ttxt"><b>Split Bet Codes</b><span>Cut a slip into smaller parts</span></span></button>
@@ -222,6 +222,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <div class="chips" id="cchips"></div>
 <div class="rows" id="crows"></div>
 <button class="addrow" id="cviewbtn" type="button" style="display:none">Open it in View slip &rarr;</button>
+<button class="copybtn" id="cshare" type="button" style="display:none;margin-top:8px">Publish to community</button>
 <div class="raw" id="craw" style="display:none"></div>
 </div>
 </div>
@@ -252,6 +253,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <div class="cbx"><b id="mcode">&nbsp;</b><button class="copybtn" id="mcopy" type="button">Copy</button></div>
 <div class="chips" id="mchips"></div>
 <div class="rows" id="mrows"></div>
+<button class="copybtn" id="mshare" type="button" style="display:none;margin-top:8px">Publish to community</button>
 </div>
 </div>
 
@@ -316,6 +318,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <h3>Your new code</h3>
 <div class="cbx"><b id="bcode">&nbsp;</b><button class="copybtn" id="bcopy" type="button">Copy</button></div>
 <div class="chips" id="bchips2"></div>
+<button class="copybtn" id="bshare" type="button" style="display:none;margin-top:8px">Publish to community</button>
 </div>
 </div>
 
@@ -737,6 +740,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         $("cchips").innerHTML+=' <span class="chip2 '+(paid?"":"ok")+'">'+(paid?("₦50 charged · balance "+naira(d.balance)):"Free daily conversion used · next one today ₦50")+"</span>";
       }).catch(function(){});
   }
+  /* Publish a fresh code to the community board in one tap */
+  function pubDraft(code,bkKey,bkName,games,odds){
+    try{localStorage.setItem("fx:postDraft",JSON.stringify({code:String(code||""),bkKey:String(bkKey||""),bkName:String(bkName||""),games:Number(games)||0,odds:Number(odds)||0}));}catch(e){}
+    location.href="/community.html?compose=1";
+  }
+
   /* ================= CONVERT ================= */
   var cmode="one";
   var segs=document.querySelectorAll("#cseg button");
@@ -790,6 +799,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       if(!rows.length && !targetCode && data){ $("craw").textContent=JSON.stringify(data,null,1).slice(0,1500); $("craw").style.display="block"; }
       $("crows").innerHTML=rows.join("");
       if(targetCode){ $("cviewbtn").style.display="block"; $("cviewbtn").onclick=function(){ $("vcode").value=targetCode; $("bkview").value=data.target&&data.target.key?data.target.key:$("to").value; switchTo("view"); }; }
+      if(targetCode){ $("cshare").style.display="block"; $("cshare").onclick=function(){ pubDraft(targetCode,(data.target&&data.target.key)||$("to").value,"",data.counts&&data.counts.converted?data.counts.converted:0,data.total_odds||0); }; }
       $("crestitle").textContent = targetCode ? "Your new code" : "Result";
       $("cres").style.display="block";
       walletCharge(window.__convTok,window.__convPaid);
@@ -901,6 +911,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       });
       $("mrows").innerHTML=rows.join("");
       $("mres").style.display="block";
+      $("mshare").style.display="block"; $("mshare").onclick=function(){ pubDraft(data.target_code||$("mcode").textContent.trim(),$("mtarget").value||(pairs[0]&&pairs[0].bookmaker)||"",data.selections_count||0,data.total_odds||0); };
     });
   });
   copyBtn($("mcopy"),function(){return $("mcode").textContent.trim()});
@@ -929,13 +940,18 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       if(d.error){ err("serr",d.error); $("srows").innerHTML=""; return; }
       var data=d.data||{}, rows=[];
       (data.parts||[]).forEach(function(p){
-        rows.push('<div class="sel"><span>Part '+p.part+" &middot; "+(p.games||0)+" games &middot; odds "+(p.odds||"?")+(p.verified?" &#10003;":"")+'</span><i>'+(p.code||"failed")+"</i></div>");
+        rows.push('<div class="sel"><span>Part '+p.part+" &middot; "+(p.games||0)+" games &middot; odds "+(p.odds||"?")+(p.verified?" &#10003;":"")+'</span><i>'+(p.code||"failed")+"</i>"+(p.code?'<button type="button" data-code="'+p.code+'" data-games="'+(p.games||0)+'" data-odds="'+(p.odds||"")+'" style="margin-left:8px;border:1px solid var(--amb);background:transparent;color:var(--amb);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer">Publish</button>':"")+"</div>");
       });
       if(!rows.length&&listOf(data).length){
         listOf(data).forEach(function(p){ rows.push('<div class="sel"><span>'+(p.games||"")+"</span><i>"+(p.code||"")+"</i></div>"); });
       }
       $("srows").innerHTML=rows.length?rows.join(""):'<p class="note">No parts came back. Check the details and try again.</p>';
     });
+  });
+  $("srows").addEventListener("click",function(ev){
+    var t=ev.target;
+    while(t&&t!==this&&!(t.getAttribute&&t.getAttribute("data-code")))t=t.parentNode;
+    if(t&&t!==this&&t.getAttribute)pubDraft(t.getAttribute("data-code"),$("bksplit").value,"",t.getAttribute("data-games"),t.getAttribute("data-odds"));
   });
 
   /* ================= BOOK ================= */
@@ -1017,6 +1033,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         (data.failures||[]).slice(0,5).forEach(function(f){ chips.push('<span class="chip2 bad">'+(typeof f==="string"?f:(f.reason||"failed pick"))+"</span>"); });
         $("bchips2").innerHTML=chips.join("");
         $("bres").style.display="block";
+        $("bshare").style.display=data.code?"block":"none";
+        if(data.code)$("bshare").onclick=function(){ pubDraft(data.code,$("bkbook").value,"",(parsePicks().picks||[]).length,data.total_odds||0); };
         /* \u20a6100 booking charge, only after a real code came back */
         if(data.code){ fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).then(function(r){return r.json()}).then(function(c){
           if(c&&c.balance!=null) $("bchips2").innerHTML+='<span class="chip2 '+(c.charged?"":"ok")+'">'+(c.charged?("\u20a6100 charged \u00b7 balance "+naira(c.balance)):"")+"</span>";

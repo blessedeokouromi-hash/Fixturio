@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card h3::after{content:"";display:block;width:36px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
 .note{font-size:13px;color:var(--mu);margin:8px 0 0}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
-input,textarea{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
+input,textarea,select{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
 textarea{resize:vertical;min-height:56px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .post{margin-top:14px;width:100%;padding:12px;background:linear-gradient(135deg,var(--amb),var(--bar));border:0;color:var(--ink);border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 4px 14px var(--shadow)}
@@ -170,8 +170,8 @@ textarea{resize:vertical;min-height:56px}
 <div><label for="games">Games on the slip</label><input id="games" inputmode="numeric" maxlength="3" placeholder="1-30"></div>
 <div><label for="odds">Total odds</label><input id="odds" inputmode="decimal" maxlength="9" placeholder="e.g. 24.5"></div>
 </div>
-<label for="bk">Bookmaker (optional)</label>
-<input id="bk" autocomplete="off" maxlength="20" placeholder="e.g. SportyBet">
+<label for="bk">Bookmaker (the code is from here)</label>
+<select id="bk"><option value="">Select the bookmaker&hellip;</option></select>
 <label for="note">Note (optional)</label>
 <textarea id="note" maxlength="140" placeholder="One line about your slip. No guaranteed-win claims."></textarea>
 </div>
@@ -328,7 +328,7 @@ function postCard(p){
     cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(cp.dataset.code).then(()=>{cp.textContent="Copied";setTimeout(()=>{cp.textContent="Copy";},1200);}).catch(()=>{});};
     cbx.appendChild(cp);div.appendChild(cbx);
     const chips=document.createElement("div");chips.className="chips";
-    chips.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
+    chips.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.ver?'<span class="chip2 odds">&#10003; Verified</span>':"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
     div.appendChild(chips);
   }
   if(p.mj){const mc=document.createElement("div");mc.className="chips";mc.innerHTML='<span class="chip2">'+esc((p.mj.lg?p.mj.lg+" \u00b7 ":"")+(p.mj.h||"")+" v "+(p.mj.a||"")+(p.mj.ht?" \u00b7 "+p.mj.ht:""))+"</span>";div.appendChild(mc);}
@@ -396,9 +396,34 @@ function load(){
 }
 function fail(msg){const e=$("err");e.textContent=msg;e.style.display="";}
 let postKind="discussion",mjPick=null,matches=[];
+fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
+  const sel=$("bk");if(!sel)return;
+  (d.bookies||[]).forEach(b=>{const o=document.createElement("option");o.value=b.key;o.textContent=b.name||b.key;sel.appendChild(o);});
+  applyDraft();
+}).catch(()=>{setTimeout(applyDraft,2500);});
+
+/* A fresh code from the bet-code tools lands here prefilled */
+let __draftTries=0;
+function applyDraft(){
+  try{
+    if(new URLSearchParams(location.search).get("compose")!=="1")return;
+    const d=JSON.parse(localStorage.getItem("fx:postDraft")||"null");
+    if(!d){history.replaceState(null,"","/community.html");return;}
+    const sel=$("bk");
+    if(d.bkKey&&sel.options.length<2){if(++__draftTries<10){setTimeout(applyDraft,700);return;}localStorage.removeItem("fx:postDraft");history.replaceState(null,"","/community.html");return;}
+    localStorage.removeItem("fx:postDraft");
+    history.replaceState(null,"","/community.html");
+    setKind("slip");
+    $("code").value=d.code||"";$("games").value=d.games||"";$("odds").value=d.odds||"";
+    for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===d.bkKey){sel.selectedIndex=i;break;}}
+    if(typeof me!=="undefined"&&me){$("post-form").style.display="";$("showform").style.display="none";}
+    setTimeout(function(){$("code").scrollIntoView({behavior:"smooth",block:"center"});},300);
+  }catch(e){}
+}
+applyDraft();
 function setKind(k){postKind=k;const slip=k==="slip";
   $("sfields").style.display=slip?"":"none";$("pfields").style.display=slip?"none":"";
-  $("legal").textContent=slip?"Fixturio cannot look inside a booking code, so slips are never verified and never guaranteed. By posting you confirm you are 18+. Max 3 slips a day.":"By posting you confirm you are 18+. Keep it honest: nothing here is guaranteed. Max 6 posts a day.";
+  $("legal").textContent=slip?"Every booking code is verified on its own bookmaker before it reaches the feed, so fake codes are refused. Slips are still never guaranteed. By posting you confirm you are 18+. Max 3 slips a day.":"By posting you confirm you are 18+. Keep it honest: nothing here is guaranteed. Max 6 posts a day.";
   Array.prototype.forEach.call(document.querySelectorAll(".kbtn"),b=>b.classList.toggle("on",b.dataset.k===k));}
 Array.prototype.forEach.call(document.querySelectorAll(".kbtn"),b=>{b.onclick=function(){setKind(this.dataset.k);};});
 $("matchpick").onclick=function(){const box=$("matchbox");const open=box.style.display!=="none";box.style.display=open?"none":"";if(!open&&!matches.length)loadMatches();};
@@ -420,7 +445,12 @@ function post(){
   token().then(tok=>{
     if(!tok){fail("Sign in again to post.");$("submit").disabled=false;return;}
     payload.token=tok;
-    if(slip){payload.code=$("code").value.trim();payload.games=parseInt($("games").value,10);payload.odds=parseFloat($("odds").value);payload.note=$("note").value.trim();payload.bookmaker=$("bk").value.trim();}
+    if(slip){
+      payload.code=$("code").value.trim();payload.games=parseInt($("games").value,10);payload.odds=parseFloat($("odds").value);payload.note=$("note").value.trim();
+      const sel=$("bk"),opt=sel.options[sel.selectedIndex];
+      if(!sel.value){fail("Choose the bookmaker the code is from, so it can be verified.");$("submit").disabled=false;return;}
+      payload.bookmaker=opt?opt.textContent:"";payload.bookmaker_key=sel.value;
+    }
     else{payload.title=$("ptitle").value.trim();payload.body=$("pbody").value.trim();payload.mj=mjPick;}
     return fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(r=>r.json().then(d=>({ok:r.ok,d})));
   }).then(out=>{
