@@ -209,18 +209,8 @@ async function preSearch(body) {
         if (!out[i] || out[i].event_id) return;
         const side = k % 2; // 0 home side, 1 away side
         const events = Array.isArray(res.events) ? res.events : [];
-        // The index carries duplicate fixture entries, some without prices;
-        // only pin an event that actually carries this market and outcome.
         const hits = events.filter(function (ev) {
-          if (side === 0 ? !teamMatch(ev.home, out[i].home_team) : !teamMatch(ev.away, out[i].away_team)) return false;
-          const ms = Array.isArray(ev.markets) ? ev.markets : [];
-          return ms.some(function (mkt) {
-            if (String(mkt.canonical_market || "").toLowerCase() !== String(out[i].market || "").toLowerCase()) return false;
-            if (out[i].line != null && mkt.line && String(out[i].line) !== String(mkt.line)) return false;
-            const ocs = Array.isArray(mkt.outcomes) ? mkt.outcomes : [];
-            if (out[i].outcome) return ocs.some(function (oc) { return String(oc.canonical_outcome || "").toLowerCase() === String(out[i].outcome || "").toLowerCase() && oc.available !== false; });
-            return true;
-          });
+          return side === 0 ? teamMatch(ev.home, out[i].home_team) : teamMatch(ev.away, out[i].away_team);
         });
         if (hits.length === 1) { out[i].event_id = hits[0].event_id; delete out[i].odds; }
         else if (hits.length > 1 && out[i].odds != null) {
@@ -374,6 +364,21 @@ module.exports = async (req, res) => {
       try { j = text ? JSON.parse(text) : null; } catch (e) {}
       if (r.ok && j && Array.isArray(j.picks) && j.summary && (j.summary.ambiguous || 0) > 0) {
         j = await autoResolve(body, j, picks0).catch(function () { return j; });
+      }
+      // The index holds duplicate fixture entries, some without prices. When
+      // a pick we pinned by team match comes back market_missing, retry it
+      // unpinned so the service's own search finds the priced copy. Free
+      // upstream action, so the retry costs nothing.
+      if (r.ok && j && Array.isArray(j.picks) && j.summary && ((j.summary.market_missing || 0) > 0 || (j.summary.failed || 0) > 0)) {
+        const retryPicks = picks0.map(function (p, i) {
+          const q = Object.assign({}, p);
+          const fp = j.picks[i] || {};
+          if (fp.status === "resolved" && fp.event && fp.event.id) { q.event_id = fp.event.id; delete q.odds; }
+          else if (q.event_id) { delete q.event_id; }
+          return q;
+        });
+        const r3 = await mbcResolveOnce(Object.assign({}, body, { picks: retryPicks })).catch(function () { return null; });
+        if (r3 && r3.summary && ((r3.summary.resolved || 0) > (j.summary.resolved || 0))) j = r3;
       }
       return sendParsed(res, r.status, j);
     }
