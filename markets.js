@@ -131,7 +131,7 @@
       grp[k].forEach(function (r) {
         if (r.p == null) { s += '<div class="mrow"><span class="nm" data-dim="1">' + esc(r.label) + "</span></div>"; return; }
         var mk = cx ? window.markFor(r, cx.home, cx.away, cx.gh, cx.ga, cx.hth != null && cx.hta != null ? { h: cx.hth, a: cx.hta } : null) : "";
-        s += '<div class="mrow' + (r === b1 ? " best" : "") + '"><span class="nm">' + esc(r.label) + '</span><span class="pv">' + r.p + '%</span><div class="tr"><i style="width:' + r.p + '%"></i></div>' + (mk ? '<span class="rmark ' + mk + '">' + (mk === "ok" ? "\u2705" : "\u274c") + '</span>' : '') + (pid != null && typeof slipAdd === "function" && slipCtx[pid] ? '<button class="mkadd" data-id="' + pid + '" data-i="' + rows.indexOf(r) + '" aria-label="Add ' + esc(r.label) + ' to slip" onclick="event.stopPropagation();slipAdd(' + pid + ',' + rows.indexOf(r) + ')">+</button>' : '') + '</div>';
+        s += '<div class="mrow' + (r === b1 ? " best" : "") + '"><span class="nm">' + esc(r.label) + '</span><span class="pv">' + r.p + '%</span><div class="tr"><i style="width:' + r.p + '%"></i></div>' + (mk ? '<span class="rmark ' + mk + '">' + (mk === "ok" ? "\u2705" : "\u274c") + '</span>' : '') + (pid != null && typeof slipAdd === "function" && slipCtx[pid] ? '<button class="mkadd" data-id="' + pid + '" data-i="' + rows.indexOf(r) + '" aria-label="Add ' + esc(r.label) + ' to slip" onclick="event.stopPropagation();slipAdd(\'' + pid + '\',' + rows.indexOf(r) + ')">+</button>' : '') + '</div>';
       });
       return s + "</div>";
     }

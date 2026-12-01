@@ -92,9 +92,9 @@ function render(){
       else{h+='<a class="row" href="/basketball.html"><div class="st">–</div><div class="n"><div>Basketball match</div><small>No longer in the day list</small></div><div class="sc"></div><button class="x2" onclick="rm(event,\''+sid+'\')" aria-label="Remove">✕</button></a>';}
       return;}
     const m=byId[id];
-    if(!m){h+='<a class="row" href="/match.html?id='+id+'"><div class="st">–</div><div class="n"><div>Match #'+id+'</div><small>No longer in the 3-day window</small></div><div class="sc"></div><button class="x2" onclick="rm(event,'+id+')">✕</button></a>';return;}
+    if(!m){h+='<a class="row" href="/match.html?id='+id+'"><div class="st">–</div><div class="n"><div>Match #'+id+'</div><small>No longer in the 3-day window</small></div><div class="sc"></div><button class="x2" onclick="rm(event,\''+id+'\')">✕</button></a>';return;}
     const live=LIVE.includes(m.fixture.status.short);
-    h+='<a class="row" href="/match.html?id='+id+'"><div class="st'+(live?" live":"")+'">'+esc(stTxt(m))+'</div><div class="n"><div>'+esc(m.teams.home.name)+" – "+esc(m.teams.away.name)+'</div><small>'+esc(m.league.name)+" · "+esc(m.league.country)+'</small></div><div class="sc">'+(m.goals.home===null?"":m.goals.home+" – "+m.goals.away)+'</div><button class="x2" onclick="rm(event,'+id+')" aria-label="Remove">✕</button></a>';
+    h+='<a class="row" href="/match.html?id='+id+'"><div class="st'+(live?" live":"")+'">'+esc(stTxt(m))+'</div><div class="n"><div>'+esc(m.teams.home.name)+" – "+esc(m.teams.away.name)+'</div><small>'+esc(m.league.name)+" · "+esc(m.league.country)+'</small></div><div class="sc">'+(m.goals.home===null?"":m.goals.home+" – "+m.goals.away)+'</div><button class="x2" onclick="rm(event,\''+id+'\')" aria-label="Remove">✕</button></a>';
   });
   h+='</div>';
   $("app").innerHTML=h;
