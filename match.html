@@ -189,7 +189,7 @@ function render(){
     const all=window.modelRows?modelRows(pred,h.name,a.name):[{g:"Match result",label:h.name+" win",p:pred.h},{g:"Match result",label:"Draw",p:pred.d},{g:"Match result",label:a.name+" win",p:pred.a},{g:"Total goals",label:"Over 2.5",p:pred.o},{g:"Total goals",label:"Under 2.5",p:100-pred.o},{g:"Both teams to score",label:"Yes",p:pred.b},{g:"Both teams to score",label:"No",p:100-pred.b}];
     const grp={},order=[];all.forEach(r=>{if(!grp[r.g]){grp[r.g]=[];order.push(r.g);}grp[r.g].push([r.label,r.p]);});
     let moreHtml="";
-    order.forEach(g=>{const blk=grp[g].map(x=>'<div class="mrow"><span class="nm">'+esc(x[0])+'</span><span class="pv">'+x[1]+'%</span><div class="tr"><i style="width:'+x[1]+'%"></i></div></div>').join("");
+    order.forEach(g=>{const blk=grp[g].map(x=>x[1]==null?'<div class="mrow"><span class="nm" style="opacity:.7">'+esc(x[0])+'</span></div>':'<div class="mrow"><span class="nm">'+esc(x[0])+'</span><span class="pv">'+x[1]+'%</span><div class="tr"><i style="width:'+x[1]+'%"></i></div></div>').join("");
       if(MAIN.indexOf(g)>=0){html+='<div class="note" style="margin-top:12px">'+esc(g)+"</div>"+blk;}
       else{if(!moreHtml)moreHtml='<details class="more"><summary>More markets</summary>';moreHtml+='<div class="note" style="margin-top:12px">'+esc(g)+"</div>"+blk;}});
     if(moreHtml)html+=moreHtml+"</details>";
