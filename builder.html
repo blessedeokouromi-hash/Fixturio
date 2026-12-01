@@ -129,7 +129,7 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
   <button class="copybtn" id="copy">Copy slip</button>
 </div>
 <div id="ad-native"></div><div class="bet-cta" data-banner="1"></div>
-<p class="fine">Selections come from today's featured matches and our prediction engine. Odds are the latest prices from the daily build and can move before kickoff. 18+ only. Nothing here is guaranteed; always check the slip on your bookmaker before you stake. Please gamble responsibly.</p>
+<p class="fine">Selections come from today's matches and our prediction engine. Odds are the latest prices from the daily build and can move before kickoff. 18+ only. Nothing here is guaranteed; always check the slip on your bookmaker before you stake. Please gamble responsibly.</p>
 </main>
 </div>
 <script>
@@ -141,6 +141,10 @@ const CN={ng:"Nigeria",gh:"Ghana",ke:"Kenya",tz:"Tanzania",ug:"Uganda",zm:"Zambi
 function bname(k){const s=String(k).split("|")[0];return BN[s]||s.charAt(0).toUpperCase()+s.slice(1);}
 function cdisp(k){const c=String(k).split("|")[1]||"";return CN[c]||c.toUpperCase();}
 fetch("/daily.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{D=d;}).catch(()=>{});
+let A=null;
+fetch("/all.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{A=d;}).catch(()=>{});
+let W=null;
+fetch("/api/matches?date="+new Date().toISOString().slice(0,10)).then(r=>r.ok?r.json():null).then(d=>{W=d;}).catch(()=>{});
 fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
   const sel=$("bk"); sel.innerHTML="";
   const seen={},list=[];
@@ -155,11 +159,12 @@ fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
 }).catch(()=>{$("bk").innerHTML='<option value="">Any bookmaker</option>';});
 
 function pool(marketSel){
-  const out=[],now=Date.now();
+  const out=[],now=Date.now(),taken={};
   ((D&&D.matches)||[]).forEach(m=>{
     if(!m||!m.markets)return;
     const ko=m.kickoff?new Date(m.kickoff).getTime():0;
     if(ko&&ko<now)return;
+    taken[String(m.home||"")+"|"+String(m.away||"")]=1;
     m.markets.forEach(r=>{
       if(r.skip===true)return;
       if(marketSel){
@@ -184,6 +189,37 @@ function pool(marketSel){
       out.push({id:m.id,match:(m.home||"")+" vs "+(m.away||""),league:m.league||"",country:m.country||"",kickoff:m.kickoff||"",market:r.market,odd:odd,prob:p*100,est:est});
     });
   });
+  /* wide slate: every future match the engine has at least thin data for,
+     carrying honest model estimates flagged est, so a rebuild can rotate
+     through far more games than the featured slate alone */
+  if(A&&A.m&&W&&W.response){
+    (W.response||[]).forEach(f=>{
+      const id=f&&f.fixture&&String(f.fixture.id||"");
+      if(!id)return;
+      const mod=A.m[id];
+      if(!mod||!mod.nm||mod.nm.length!==2||mod.q==="very-thin")return;
+      const st=(f.fixture.status&&f.fixture.status.short)||"";
+      if(["NS","PST"].indexOf(st)<0)return;
+      const ko=f.fixture.date?new Date(f.fixture.date).getTime():0;
+      if(ko&&ko<now)return;
+      if(taken[String(mod.nm[0]||"")+"|"+String(mod.nm[1]||"")])return;
+      const lg=(f.league&&f.league.name)||mod.lg||"";
+      const rows=[
+        ["Home win",mod.h],["Draw",mod.d],["Away win",mod.a],
+        ["Over 2.5 goals",mod.o],["Under 2.5 goals",100-(mod.o||0)],
+        ["Both teams to score",mod.b],["Both teams not to score",100-(mod.b||0)],
+        ["Double chance 1X (home or draw)",(mod.h||0)+(mod.d||0)],
+        ["Double chance 12 (home or away)",(mod.h||0)+(mod.a||0)],
+        ["Double chance X2 (away or draw)",(mod.d||0)+(mod.a||0)]
+      ];
+      rows.forEach(function(rw){
+        const p=(rw[1]||0)/100;
+        if(!(p>=0.55))return;
+        const odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
+        out.push({id:"w_"+id,match:mod.nm[0]+" vs "+mod.nm[1],league:lg,country:"",kickoff:f.fixture.date||"",market:rw[0],odd:odd,prob:p*100,est:true});
+      });
+    });
+  }
   return out;
 }
 function buildSlip(){
