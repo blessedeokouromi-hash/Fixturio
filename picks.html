@@ -204,7 +204,7 @@ function chips(p){
 function rowHTML(i){
   const p=picks[i];
   var lgx=(window.flagName?window.flagName(p.country)+" ":"")+esc(p.league)+(p.country?" · "+esc(p.country):"")+" · "+tm(p.kickoff);
-  return '<a class="pk" href="/match.html?id='+p.fixture+'">'<div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+"</div><div>"+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+"%</b>"+"</div></div>";
+  return '<a class="pk" href="/match.html?id='+p.fixture+'"><div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+'</div><div>'+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+'%</b></div></a>';
 }
 
 function draw(){
