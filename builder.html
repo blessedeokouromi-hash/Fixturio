@@ -172,15 +172,37 @@ function buildSlip(){
   const g=Math.pow(T,1/N),maxOdd=Math.min(7,Math.max(2.6,g*2.2));
   const P2=cand.filter(l=>l.odd<=maxOdd);
   P2.sort((a,b)=>b.prob-a.prob||a.odd-b.odd);
-  const slip=[],fx={},lg={},co={};
-  for(let i=0;i<P2.length&&slip.length<N;i++){
-    const c=P2[i];
-    if(fx[c.id])continue;
-    if((lg[c.league]||0)>=2)continue;
-    if((co[c.country]||0)>=4)continue;
-    slip.push(c);fx[c.id]=1;lg[c.league]=(lg[c.league]||0)+1;co[c.country]=(co[c.country]||0)+1;
-  }
   const prod=s=>s.reduce((a,l)=>a*l.odd,1);
+  const cprob=s=>s.reduce((a,l)=>a*(l.prob/100),1);
+  /* One leg per match; a league holds at most 2 legs and a country at most 4.
+     The provider often leaves country blank, so an empty country never counts
+     toward its cap (otherwise the whole slate reads as one country and the
+     slip stops at 4 legs). The h-sweep then mixes h highest-priced legs with
+     the safest rest and keeps the mix that reaches the target with the best
+     joint chance, so a bigger target costs the least confidence it has to. */
+  function pick(h){
+    const s=[],fx={},lg={},co={};
+    const put=c=>{s.push(c);fx[c.id]=1;if(c.league)lg[c.league]=(lg[c.league]||0)+1;if(c.country)co[c.country]=(co[c.country]||0)+1;};
+    const ok=c=>!fx[c.id]&&(!c.league||(lg[c.league]||0)<2)&&(!c.country||(co[c.country]||0)<4);
+    const hi=P2.slice().sort((a,b)=>b.odd-a.odd||b.prob-a.prob);
+    for(const c of hi){if(s.length>=h)break;if(ok(c))put(c);}
+    for(const c of P2){if(s.length>=N)break;if(ok(c))put(c);}
+    return s;
+  }
+  let slip=null;
+  const base=pick(0);
+  if(prod(base)>=T){slip=base;}
+  else{
+    let reach=null,maxc=null;
+    for(let h=1;h<=N;h++){
+      const s=pick(h),p=prod(s);
+      if(p>=T){if(!reach||cprob(s)>cprob(reach))reach=s;}
+      if(!maxc||p>prod(maxc))maxc=s;
+    }
+    slip=reach||maxc;
+  }
+  const fx={},lg={},co={};
+  slip.forEach(c=>{fx[c.id]=1;if(c.league)lg[c.league]=(lg[c.league]||0)+1;if(c.country)co[c.country]=(co[c.country]||0)+1;});
   let P=prod(slip);
   function trySwap(reach){
     let best=null;
@@ -189,28 +211,23 @@ function buildSlip(){
         if(c2===out)continue;
         const sameFx=c2.id===out.id;
         if(!sameFx&&fx[c2.id])continue;
-        if(!sameFx&&(lg[c2.league]||0)-(out.league===c2.league?1:0)>=2)continue;
-        if(!sameFx&&(co[c2.country]||0)-(out.country===c2.country?1:0)>=4)continue;
+        if(!sameFx&&c2.league&&(lg[c2.league]||0)-(out.league===c2.league?1:0)>=2)continue;
+        if(!sameFx&&c2.country&&(co[c2.country]||0)-(out.country===c2.country?1:0)>=4)continue;
         const newP=P/out.odd*c2.odd;
-        if(reach){
-          if(newP>=T&&(!best||c2.prob>best.c2.prob))best={out:out,c2:c2,newP:newP};
-        }else{
-          if(newP>=T){if(!best||10000+c2.prob>best.score)best={out:out,c2:c2,newP:newP,score:10000+c2.prob};}
-          else if(newP>P&&(!best||newP>best.score))best={out:out,c2:c2,newP:newP,score:newP};
-        }
+        if(newP>=T&&(!best||c2.prob>best.c2.prob))best={out:out,c2:c2,newP:newP};
       }
     }
     return best;
   }
   function apply(sw){
-    fx[sw.out.id]=0;lg[sw.out.league]=(lg[sw.out.league]||1)-1;co[sw.out.country]=(co[sw.out.country]||1)-1;
+    if(sw.out.league)lg[sw.out.league]=(lg[sw.out.league]||1)-1;
+    if(sw.out.country)co[sw.out.country]=(co[sw.out.country]||1)-1;
     slip[slip.indexOf(sw.out)]=sw.c2;
-    fx[sw.c2.id]=1;lg[sw.c2.league]=(lg[sw.c2.league]||0)+1;co[sw.c2.country]=(co[sw.c2.country]||0)+1;
+    if(sw.c2.league)lg[sw.c2.league]=(lg[sw.c2.league]||0)+1;
+    if(sw.c2.country)co[sw.c2.country]=(co[sw.c2.country]||0)+1;
     P=sw.newP;
   }
   let guard=0;
-  while(P<T&&guard++<300){const s1=trySwap(false);if(!s1)break;apply(s1);}
-  guard=0;
   while(P>=T&&guard++<300){const s2=trySwap(true);if(!s2)break;apply(s2);}
   const legs=slip.slice().sort((a,b)=>(a.kickoff||"").localeCompare(b.kickoff||""));
   let h="";
