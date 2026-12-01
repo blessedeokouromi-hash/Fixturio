@@ -1,0 +1,12 @@
+name: API-Football probe
+on: workflow_dispatch
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check account status
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          curl -s "https://v3.football.api-sports.io/status" -H "x-apisports-key: $API_FOOTBALL_KEY" | head -c 900
