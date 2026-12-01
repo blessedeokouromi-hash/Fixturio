@@ -55,7 +55,9 @@ function listOf(d, ...names) {
 }
 
 function normTeam(s) {
-  return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  // Fold accented letters first (Công -> Cong) so Vietnamese and other
+  // diacritic names match the plain-ASCII names bookmakers list.
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 // Both sides must match: "Sassuolo" matches "Sassuolo Calcio", but
@@ -158,6 +160,45 @@ async function preSearch(body) {
     p.event_id = pick_ev.event_id;
     delete p.odds;
   });
+  // Fallback: per-side search. Some bookmaker names differ from ours
+  // (1xBet lists Shanghai SIPG as "Shanghai Port", Cong An Nhan Dan as
+  // "Hanoi Police"), so a head-to-head query finds nothing even though
+  // the fixture is bookable. Search each team on its own; when exactly
+  // one in-window event carries that team, pin it and let resolve
+  // validate the market.
+  const missing = [];
+  out.forEach(function (p, i) { if (!p.event_id) missing.push(i); });
+  if (missing.length) {
+    const q2 = [];
+    missing.forEach(function (i) {
+      q2.push({ q: normTeam(out[i].home_team), from: from, to: to, limit: 6 });
+      q2.push({ q: normTeam(out[i].away_team), from: from, to: to, limit: 6 });
+    });
+    try {
+      const r2 = await fetch(BASE + "/events/search", { method: "POST", headers: headers(), body: JSON.stringify({
+        bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
+        sport: "football",
+        queries: q2.slice(0, 40),
+        include_markets: false,
+        include_unbookable: false,
+        detail: "agent"
+      }) });
+      const t2 = await r2.text();
+      let j2 = null;
+      try { j2 = t2 ? JSON.parse(t2) : null; } catch (e) {}
+      const res2 = j2 && Array.isArray(j2.results) ? j2.results : [];
+      res2.forEach(function (res, k) {
+        const i = missing[Math.floor(k / 2)];
+        if (!out[i] || out[i].event_id) return;
+        const side = k % 2; // 0 home side, 1 away side
+        const events = Array.isArray(res.events) ? res.events : [];
+        const hits = events.filter(function (ev) {
+          return side === 0 ? teamMatch(ev.home, out[i].home_team) : teamMatch(ev.away, out[i].away_team);
+        });
+        if (hits.length === 1) { out[i].event_id = hits[0].event_id; delete out[i].odds; }
+      });
+    } catch (e) { /* fallback is best-effort */ }
+  }
   return out;
 }
 

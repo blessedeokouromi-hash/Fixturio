@@ -949,7 +949,9 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       if(teams.length!==2){ bad.push(i+1); return; }
       var p={home_team:teams[0],away_team:teams[1],market:parts[1],outcome:parts[2]};
       var nums=parts.slice(3).filter(Boolean);
-      if(nums.length===1){ p.odds=nums[0]; }
+      // A single trailing number on a line market (totals, handicap) is the
+      // line, not the odds: "Home Total | Over | 0.5" has no odds at all.
+      if(nums.length===1){ if(/total|over|under|handicap|asian/i.test(parts[1])){ p.line=nums[0]; } else { p.odds=nums[0]; } }
       else if(nums.length>=2){ p.line=nums[0]; p.odds=nums[1]; }
       picks.push(p);
     });
