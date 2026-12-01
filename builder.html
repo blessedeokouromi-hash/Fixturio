@@ -252,8 +252,10 @@ function buildSlip(){
      joint chance, so a bigger target costs the least confidence it has to. */
   function pick(h){
     const s=[],fx={},lg={},co={};
-    const put=c=>{s.push(c);fx[c.id]=1;if(c.league)lg[c.league]=(lg[c.league]||0)+1;if(c.country)co[c.country]=(co[c.country]||0)+1;};
-    const ok=c=>!fx[c.id]&&(!c.league||(lg[c.league]||0)<2)&&(!c.country||(co[c.country]||0)<4);
+    const put=c=>{s.push(c);fx[fkey(c)]=1;fx["n:"+nkey(c)]=1;if(c.league)lg[c.league]=(lg[c.league]||0)+1;if(c.country)co[c.country]=(co[c.country]||0)+1;};
+    const fkey=c=>String(c.id||"").replace(/^w_/,"");
+    const nkey=c=>String(c.match||"").toLowerCase().replace(/\s+/g," ").trim();
+    const ok=c=>!fx[fkey(c)]&&!fx["n:"+nkey(c)]&&(!c.league||(lg[c.league]||0)<2)&&(!c.country||(co[c.country]||0)<4);
     const hi=P2.slice().sort((a,b)=>(used[a.id]&&!used[b.id])?1:(!used[a.id]&&used[b.id])?-1:b.odd-a.odd||b.prob-a.prob);
     for(const c of hi){if(s.length>=h)break;if(ok(c))put(c);}
     for(const c of P2){if(s.length>=N)break;if(ok(c))put(c);}
@@ -280,7 +282,7 @@ function buildSlip(){
       for(const c2 of P2){
         if(c2===out)continue;
         const sameFx=c2.id===out.id;
-        if(!sameFx&&fx[c2.id])continue;
+        if(!sameFx&&(fx[fkey(c2)]||fx["n:"+nkey(c2)]))continue;
         if(!sameFx&&c2.league&&(lg[c2.league]||0)-(out.league===c2.league?1:0)>=2)continue;
         if(!sameFx&&c2.country&&(co[c2.country]||0)-(out.country===c2.country?1:0)>=4)continue;
         const newP=P/out.odd*c2.odd;
@@ -378,7 +380,7 @@ $("bookgo").addEventListener("click",async function(){
     const picks=slip.map(legToPick).filter(Boolean);
     if(picks.length!==slip.length){reset();e2("One of these markets is not supported by the code service yet. Try rebuilding the slip.");return;}
     const d=await new Promise(res=>post("resolve",{bookmaker:bk,picks:picks,strict:true,accept_odds_change:true},res)).catch(()=>null);
-    if(!d||d.error){reset();e2((d&&d.error)||"Network hiccup. Try again.");return;}
+    if(!d||d.error){reset();e2(d&&d.quota?(d.error+" Booking will work again once the service credits reset."):((d&&d.error)||"Network hiccup. Try again."));return;}
     const data=d.data||{};const sum=data.summary||{};
     const bad=(Array.isArray(data.picks)?data.picks:[]).map((p,i)=>p&&p.status&&p.status!=="resolved"?i:-1).filter(i=>i>=0);
     if(data.plan_id&&sum.resolved&&!bad.length){fin={plan:data.plan_id};break;}
