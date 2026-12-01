@@ -126,7 +126,7 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
   <div class="cbx"><div><b>Book this slip as a real code</b><span id="bknote"></span></div></div>
   <button class="post" id="bookgo" style="display:none"></button>
   <div class="cbx" id="codebox" style="display:none"><div><b id="bkcode"></b><span id="bkcodenote"></span></div></div>
-  <button class="copybtn" id="copy">Copy slip</button>
+  <button class="copybtn" id="copy">Save as image</button>
 </div>
 <div id="ad-native"></div><div class="bet-cta" data-banner="1"></div>
 <p class="fine">Selections come from today's matches and our prediction engine. Odds are the latest prices from the daily build and can move before kickoff. 18+ only. Nothing here is guaranteed; always check the slip on your bookmaker before you stake. Please gamble responsibly.</p>
@@ -391,17 +391,18 @@ $("bookgo").addEventListener("click",function(){
     });
   }).catch(()=>{b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Network hiccup. Try again.");});
 });
-$("copy").addEventListener("click",function(){
-  const rows=[...document.querySelectorAll("#legs .legrow")].map((el,i)=>{
-    const t=el.querySelector("b").textContent, s=el.querySelector(".sub").textContent;
-    return (i+1)+". "+t.replace(/^\d+\.\s*/,"")+" ["+s+"]";
-  });
-  const txt="Fixturio slip builder: "+$("n").value+" games, total odds "+$("tot").textContent+"\n"+rows.join("\n")+"\nPicked free on fixturio.vercel.app - 18+, bet responsibly";
-  const done=()=>{this.textContent="Copied!";const b=this;setTimeout(function(){b.textContent="Copy slip";},1600);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{});}
-  else{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){}document.body.removeChild(ta);}
-});
+// Save as image: renders the slip with the same TikTok-ready design as the
+// site's other share images (share-image.js), then hands it to the phone's
+// share sheet or saves it to downloads.
+function slipImage(){
+  if(!LAST_SLIP||!LAST_SLIP.length){e2("Build a slip first, then save it as an image.");return;}
+  const items=LAST_SLIP.map(l=>({match:l.match,mkt:l.market+(l.est?" (est price)":""),p:Math.round(l.prob||0),odd:l.odd,league:l.league||"",country:l.country||"",ko:l.kickoff||""}));
+  if(window.shareSlip)window.shareSlip(items,"My builder slip","My builder slip");
+  else e2("The image builder is still loading. Tap again in a moment.");
+}
+$("copy").addEventListener("click",slipImage);
 </script>
+<script src="/share-image.js" defer></script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
 <script src="/tabbar.js" defer></script>
