@@ -158,6 +158,15 @@ fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
   if(!list.length) sel.innerHTML='<option value="">Any bookmaker</option>';
 }).catch(()=>{$("bk").innerHTML='<option value="">Any bookmaker</option>';});
 
+function mkOk(marketSel,mk){
+  if(!marketSel)return true;
+  const lo=String(mk||"").toLowerCase();
+  if(marketSel==="Double chance")return lo.indexOf("double chance")>-1;
+  if(marketSel==="BTTS")return lo.indexOf("both teams")>-1;
+  if(marketSel==="Over 2.5 goals")return lo.indexOf("over 2.5")>-1;
+  if(marketSel==="Under 2.5 goals")return lo.indexOf("under 2.5")>-1;
+  return lo===marketSel.toLowerCase();
+}
 function pool(marketSel){
   const out=[],now=Date.now(),taken={};
   ((D&&D.matches)||[]).forEach(m=>{
@@ -167,15 +176,7 @@ function pool(marketSel){
     taken[String(m.home||"")+"|"+String(m.away||"")]=1;
     m.markets.forEach(r=>{
       if(r.skip===true)return;
-      if(marketSel){
-        const lo=String(r.market||"").toLowerCase();
-        const keep= marketSel==="Double chance" ? lo.indexOf("double chance")>-1
-          : marketSel==="BTTS" ? lo.indexOf("both teams")>-1
-          : marketSel==="Over 2.5 goals" ? lo.indexOf("over 2.5")>-1
-          : marketSel==="Under 2.5 goals" ? lo.indexOf("under 2.5")>-1
-          : lo===marketSel.toLowerCase();
-        if(!keep)return;
-      }
+      if(!mkOk(marketSel,r.market))return;
       const p=r.prob>1?r.prob/100:r.prob;
       if(!(p>=0.2))return;
       /* bookmaker prices first; when the build has none, fall back to an
@@ -213,6 +214,7 @@ function pool(marketSel){
         ["Double chance X2 (away or draw)",(mod.d||0)+(mod.a||0)]
       ];
       rows.forEach(function(rw){
+        if(!mkOk(marketSel,rw[0]))return;
         const p=(rw[1]||0)/100;
         if(!(p>=0.55))return;
         const odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
