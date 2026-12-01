@@ -177,10 +177,13 @@ module.exports = async (req, res) => {
       }
       const code = String(b.code || "").toUpperCase().replace(/\s+/g, "");
       if (!/^[A-Z0-9]{4,32}$/.test(code)) return res.status(400).json({ error: "Booking codes are 4-32 letters or digits." });
-      const games = Math.floor(Number(b.games));
-      if (!(games >= 1 && games <= 30)) return res.status(400).json({ error: "Games must be between 1 and 30." });
-      const odds = Math.round(Number(b.odds) * 100) / 100;
-      if (!(odds >= 1.01 && odds <= 10000)) return res.status(400).json({ error: "Enter the slip's total odds." });
+      // Games and total odds are optional: the code check below reads the real
+      // values off the slip on its bookmaker, so posters who do not know them
+      // can leave both blank.
+      const gamesIn = Math.floor(Number(b.games));
+      const games = gamesIn >= 1 && gamesIn <= 30 ? gamesIn : 0;
+      const oddsIn = Math.round(Number(b.odds) * 100) / 100;
+      const odds = oddsIn >= 1.01 && oddsIn <= 10000 ? oddsIn : 0;
       const note = String(b.note || "").replace(/\s+/g, " ").trim().slice(0, 140);
       const bk = String(b.bookmaker || "").replace(/\s+/g, " ").trim().slice(0, 20);
       const bkey = String(b.bookmaker_key || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
@@ -191,9 +194,14 @@ module.exports = async (req, res) => {
       if (mine.ok && Array.isArray(mine.data) && mine.data.length >= 3) return res.status(429).json({ error: "You have posted 3 slips today. Come back tomorrow." });
       const vr = await verifyCode(code, bkey);
       if (!vr.ok) return res.status(400).json({ error: vr.message });
+      const games2 = vr.games || games;
+      const odds2 = vr.odds || odds;
+      if (!(games2 >= 1) || !(odds2 > 0)) {
+        return res.status(400).json({ error: "That code loaded, but its games and total odds could not be read. Enter them and try again." });
+      }
       const row = {
         id: newId(), uid: me.id, name: nameOf(me), code: code,
-        games: vr.games || games, odds: vr.odds || odds,
+        games: games2, odds: odds2,
         note: note, bk: bk, likes: [], reports: 0, created: new Date().toISOString(),
         ver: !vr.skipped
       };
