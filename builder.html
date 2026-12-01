@@ -206,6 +206,7 @@ function pool(marketSel){
       const ko=f.fixture.date?new Date(f.fixture.date).getTime():0;
       if(ko&&ko<now)return;
       if(taken[String(mod.nm[0]||"")+"|"+String(mod.nm[1]||"")])return;
+      taken[String(mod.nm[0]||"")+"|"+String(mod.nm[1]||"")]=1;
       const lg=(f.league&&f.league.name)||mod.lg||"";
       const rows=[
         ["Home win",mod.h],["Draw",mod.d],["Away win",mod.a],
