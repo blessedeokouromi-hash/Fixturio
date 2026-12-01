@@ -70,7 +70,13 @@ function pickScore(id, ph, pd, pa){
 // KickoffAPI stays wired as the fallback provider.
 const KEY = process.env.KICKOFF_KEY;
 const AFK = process.env.API_FOOTBALL_KEY;
-const TOP = ["lg_9ed0aeddf5af56ff","lg_d548b10a0b846982","lg_9ec1b71fa4b99c77","lg_28c51d9d71e82d0e","lg_c1958bd7ffe641c1","lg_cd2f59fab77d5926","lg_5c84052c0556ae36","lg_49706223160bbba4","lg_477d5ab0437209c9","lg_2a010108fe26cce9","lg_242d3c36bb1e0f35","lg_444b286b0830664e","lg_05f16e4f2064c8ce","lg_2d153f23d90cbbb0","lg_e118c1784a5aceb5","lg_c6314f9aec1b777c","lg_168c94663224007f","lg_1e51e3f4f7834cf3","lg_19ea1e91cf55c8bd","lg_50630ddbf289249a","lg_d854bc4a19b6a17f","lg_b66c59f83ce7c4a0","lg_cc7f8f775eb01b5d","lg_83d5ddf4dfef1a5b","lg_8910e22501241de0"];
+// Priority slate as api-sports league ids (the day list now comes from
+// scripts/matches.js on api-sports, so the KickoffAPI lg_ ids no longer
+// match). Verified against the provider's own league catalog on 2026-12-01:
+// 39/40 England, 140 Spain, 135 Italy, 78 Germany, 61 France, 2/3/848 UEFA,
+// 88 NL, 94 PT, 144 BE, 203 TR, 253 US, 71 Brazil, 128 Argentina, 179 Scotland,
+// 10 friendlies, 12 CAF, 17 AFC, 200 Morocco, 113 SE, 103 NO, 400 GR.
+const TOP = [39,140,135,78,61,2,3,848,40,88,94,144,203,253,71,128,179,10,12,17,200,113,103,400];
 // The provider's league catalog leaves country blank on several of these;
 // filled from known fact so cards and the acca country caps keep working.
 const COUNTRY = {
@@ -108,16 +114,21 @@ async function oddsAf(path) {
   return d;
 }
 
-// api-sports v3 nests odds as {bookmaker, bets:[{id,name,values}]}; the rest
-// of this script reads the flat one-row-per-market shape, so lift it back.
+// api-sports v3 nests odds per fixture as {league, fixture, bookmakers:
+// [{id,name,bets:[{id,name,values}]}]}; the rest of this script reads the
+// flat one-row-per-market shape, so lift it back (verified live 2026-12-01
+// on fixture 1557491: William Hill, bet 1 Match Winner 2.30/3.40/2.90).
 function afRows(od) {
   const rows = od.response || [];
   const out = [];
   rows.forEach(r => {
-    if (!r || !r.bookmaker || !Array.isArray(r.bets)) return;
-    (r.bets || []).forEach(b => {
-      if (!b || b.id == null || !Array.isArray(b.values)) return;
-      out.push({ bookmaker: r.bookmaker, betType: { id: b.id, name: b.name }, betTypeId: b.id, values: b.values });
+    if (!r || !Array.isArray(r.bookmakers)) return;
+    (r.bookmakers || []).forEach(bm => {
+      if (!bm || bm.id == null) return;
+      (bm.bets || []).forEach(b => {
+        if (!b || b.id == null || !Array.isArray(b.values)) return;
+        out.push({ bookmaker: bm, betType: { id: b.id, name: b.name }, betTypeId: b.id, values: b.values });
+      });
     });
   });
   return out;
