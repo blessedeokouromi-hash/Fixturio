@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
 <style>
-:root{--ink:#101d30;--s1:#16223a;--s2:#1c2a46;--line:#263650;--tx:#f4f6fa;--mu:#93a4c2;--amb:#F5B544;--slip:#f5b544;--sink:#1D1B12;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--ink:#0B1220;--s1:#121B2E;--s2:#18233A;--card:#18233A;--line:#24334F;--tx:#F4F7FA;--mu:#A7B3C5;--em:#16A66A;--lime:#A3F76A;--amb:#F5B544;--slip:#f5b544;--sink:#1D1B12;--live:#FF5B5B;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
@@ -45,14 +45,14 @@ body.hasdock .wrap{padding-bottom:96px}
 .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .dots i.w{background:#19c98a}
-.dots i.l{background:#FF6B6B}
+.dots i.l{background:var(--live)}
 .tr2{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mu)}
 .tr2 b{color:var(--tx)}
 .link{margin-top:12px;border:0;background:none;color:var(--amb);font-weight:700;padding:0}
 .rl{margin-top:8px}
 .rl>div{display:grid;grid-template-columns:48px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
 .rl .w{color:#19c98a;font-weight:700}
-.rl .l{color:#FF6B6B;font-weight:700}
+.rl .l{color:var(--live);font-weight:700}
 .rl .v{color:var(--mu)}
 .hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:12px 16px 4px;padding:18px;border:1px solid var(--amb);border-radius:14px;background:linear-gradient(160deg,var(--s2),var(--s1))}
 .hero small{display:block;color:var(--amb);font-weight:700;font-size:13px}
@@ -67,15 +67,17 @@ body.hasdock .wrap{padding-bottom:96px}
 .tier header{margin:0 16px 10px;padding-left:12px;border-left:4px solid var(--tc)}
 .tier h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .tier header p{margin:2px 0 0;font-size:13px;color:var(--mu)}
-.rows{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pk{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.pk{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:background .18s ease}
 .pk:first-child{border-top:0}
+.pk:hover,.pk:focus-visible{background:rgba(255,255,255,.03)}
+.rows{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:14px;margin:0 16px;overflow:hidden;box-shadow:0 1px 2px rgba(2,8,14,.35)}
+.tier header{margin:26px 16px 10px}
 .mt{font-weight:700}
 .lgn{font-size:13px;color:var(--mu);margin-top:1px}
-.mk{margin-top:7px;font-weight:800;color:var(--amb)}
+.mk{margin-top:7px;font-weight:800;color:var(--em)}
 .cp{display:inline-block;margin:7px 6px 0 0;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mu)}
 .pr{text-align:right}
-.pr b{display:block;font-size:22px;font-weight:800;margin-bottom:8px}
+.pr b{display:block;font-size:22px;font-weight:800;margin-bottom:8px;color:var(--amb)}
 .add{border:1px solid var(--tx);background:transparent;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}
 .add[aria-pressed=true]{background:var(--amb);border-color:var(--amb);color:var(--ink)}
 .advt{margin:22px 16px 18px;padding:16px;border:1px dashed var(--line);color:var(--mu);font-size:12px;text-align:center}
@@ -202,7 +204,7 @@ function chips(p){
 function rowHTML(i){
   const p=picks[i];
   var lgx=(window.flagName?window.flagName(p.country)+" ":"")+esc(p.league)+(p.country?" · "+esc(p.country):"")+" · "+tm(p.kickoff);
-  return '<div class="pk"><div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+"</div><div>"+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+"%</b>"+"</div></div>";
+  return '<a class="pk" href="/match.html?id='+p.fixture+'">'<div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+"</div><div>"+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+"%</b>"+"</div></div>";
 }
 
 function draw(){
