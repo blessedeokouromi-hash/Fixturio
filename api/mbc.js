@@ -196,7 +196,7 @@ async function preSearch(body) {
         bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
         sport: "football",
         queries: q2.slice(0, 40),
-        include_markets: false,
+        include_markets: true,
         include_unbookable: false,
         detail: "agent"
       }) });
@@ -209,10 +209,32 @@ async function preSearch(body) {
         if (!out[i] || out[i].event_id) return;
         const side = k % 2; // 0 home side, 1 away side
         const events = Array.isArray(res.events) ? res.events : [];
+        // The index carries duplicate fixture entries, some without prices;
+        // only pin an event that actually carries this market and outcome.
         const hits = events.filter(function (ev) {
-          return side === 0 ? teamMatch(ev.home, out[i].home_team) : teamMatch(ev.away, out[i].away_team);
+          if (side === 0 ? !teamMatch(ev.home, out[i].home_team) : !teamMatch(ev.away, out[i].away_team)) return false;
+          const ms = Array.isArray(ev.markets) ? ev.markets : [];
+          return ms.some(function (mkt) {
+            if (String(mkt.canonical_market || "").toLowerCase() !== String(out[i].market || "").toLowerCase()) return false;
+            if (out[i].line != null && mkt.line && String(out[i].line) !== String(mkt.line)) return false;
+            const ocs = Array.isArray(mkt.outcomes) ? mkt.outcomes : [];
+            if (out[i].outcome) return ocs.some(function (oc) { return String(oc.canonical_outcome || "").toLowerCase() === String(out[i].outcome || "").toLowerCase() && oc.available !== false; });
+            return true;
+          });
         });
         if (hits.length === 1) { out[i].event_id = hits[0].event_id; delete out[i].odds; }
+        else if (hits.length > 1 && out[i].odds != null) {
+          // Several events carry the market: keep the one whose price is
+          // closest to the odds the pick came with.
+          let bestd = Infinity, best = hits[0];
+          hits.forEach(function (ev) {
+            const mkt = (ev.markets || []).filter(function (mm) { return String(mm.canonical_market || "").toLowerCase() === String(out[i].market || "").toLowerCase(); })[0];
+            const oc = mkt && (mkt.outcomes || []).filter(function (oo) { return String(oo.canonical_outcome || "").toLowerCase() === String(out[i].outcome || "").toLowerCase(); })[0];
+            const od = oc && parseFloat(oc.odds);
+            if (od) { const d = Math.abs(od - parseFloat(out[i].odds)); if (d < bestd) { bestd = d; best = ev; } }
+          });
+          out[i].event_id = best.event_id; delete out[i].odds;
+        }
       });
     } catch (e) { /* fallback is best-effort */ }
   }
