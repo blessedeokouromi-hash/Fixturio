@@ -194,8 +194,13 @@ function buildSlip(){
   const cand=pool($("mk").value);
   if(!cand.length){e.textContent=(($("#mk").value)?"No upcoming matches still have this market safe enough to pick. Try another market, or pick Any (safest available).":"No upcoming matches left to build from right now. The next slate lands after tonight's build.");e.style.display="block";return;}
   const g=Math.pow(T,1/N),maxOdd=Math.min(7,Math.max(2.6,g*2.2));
+  /* rotation: matches used in recent builds rank last, and near-equal picks
+     are shuffled, so a rebuild returns a fresh set instead of the same slip */
+  let used={};
+  try{JSON.parse(localStorage.getItem("fx:bldused")||"[]").forEach(x=>{used[x.id]=1;});}catch(e){}
+  const jit=l=>l.prob+Math.random()*2.5;
   const P2=cand.filter(l=>l.odd<=maxOdd);
-  P2.sort((a,b)=>b.prob-a.prob||a.odd-b.odd);
+  P2.sort((a,b)=>(used[a.id]&&!used[b.id])?1:(!used[a.id]&&used[b.id])?-1:(jit(b)-jit(a))||a.odd-b.odd);
   const prod=s=>s.reduce((a,l)=>a*l.odd,1);
   const cprob=s=>s.reduce((a,l)=>a*(l.prob/100),1);
   /* One leg per match; a league holds at most 2 legs and a country at most 4.
@@ -208,7 +213,7 @@ function buildSlip(){
     const s=[],fx={},lg={},co={};
     const put=c=>{s.push(c);fx[c.id]=1;if(c.league)lg[c.league]=(lg[c.league]||0)+1;if(c.country)co[c.country]=(co[c.country]||0)+1;};
     const ok=c=>!fx[c.id]&&(!c.league||(lg[c.league]||0)<2)&&(!c.country||(co[c.country]||0)<4);
-    const hi=P2.slice().sort((a,b)=>b.odd-a.odd||b.prob-a.prob);
+    const hi=P2.slice().sort((a,b)=>(used[a.id]&&!used[b.id])?1:(!used[a.id]&&used[b.id])?-1:b.odd-a.odd||b.prob-a.prob);
     for(const c of hi){if(s.length>=h)break;if(ok(c))put(c);}
     for(const c of P2){if(s.length>=N)break;if(ok(c))put(c);}
     return s;
@@ -254,6 +259,11 @@ function buildSlip(){
   let guard=0;
   while(P>=T&&guard++<300){const s2=trySwap(true);if(!s2)break;apply(s2);}
   const legs=slip.slice().sort((a,b)=>(a.kickoff||"").localeCompare(b.kickoff||""));
+  try{
+    const arr=JSON.parse(localStorage.getItem("fx:bldused")||"[]").filter(x=>!legs.some(l=>l.id===x.id));
+    legs.forEach(l=>arr.push({id:l.id,ts:Date.now()}));
+    localStorage.setItem("fx:bldused",JSON.stringify(arr.slice(-60)));
+  }catch(e){}
   let h="";
   legs.forEach((l,i)=>{
     const t=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
