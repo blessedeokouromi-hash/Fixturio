@@ -97,7 +97,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const U=new URLSearchParams(location.search).get("u")||"";
+let U=new URLSearchParams(location.search).get("u")||"";
 let me=null,data=null;
 const CATS={football:"Football",basketball:"Basketball",predictions:"Prediction",discussions:"Discussion",slips:"Betting slip"};
 function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
@@ -167,9 +167,9 @@ function render(){
 function load(){
   fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;render();}).catch(()=>{$("plist").textContent="Could not load this profile. Check your connection and reload the page.";});
 }
-if(!U){$("pn").textContent="Member not found";$("plist").textContent="Open a profile from a post in the Community.";}
-else if(window.fxAuth){fxAuth.ready().then(u=>{me=u;load();}).catch(()=>load());}
-else{load();}
+if(window.fxAuth){fxAuth.ready().then(u=>{me=u;if(u&&!U)U=String(u.id);if(U){load();}else{$("pn").textContent="Your profile";$("plist").textContent="Sign in first and this page becomes your profile: bio, posts and followers.";}}).catch(()=>{if(U){load();}else{$("pn").textContent="Your profile";$("plist").textContent="Sign in first and this page becomes your profile: bio, posts and followers.";}});}
+else if(U){load();}
+else{$("pn").textContent="Member not found";$("plist").textContent="Sign in to see your profile, or open one from the Community.";}
 </script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
