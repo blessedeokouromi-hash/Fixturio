@@ -17,26 +17,26 @@ html:root{
 }
 @media (prefers-color-scheme:dark){
   html:root:not([data-theme="light"]){
-    --ink:#101D30;--s1:#16223A;--s2:#1C2A46;--line:#263653;
-    --tx:#F4F6FA;--mu:#93A4C2;--amb:#19C98A;--live:#FF6B6B;
-    --slip:#F5B544;--sink:#0C1626;--pitch:#0C1626;
-    --band:#15213A;--bar:#19C98A;--hmu:#8CA2C6;--shadow:rgba(2,8,20,.5);
+    --ink:#0B1220;--s1:#18233A;--s2:#121B2E;--line:#233150;
+    --tx:#F4F7FA;--mu:#A7B3C5;--amb:#16A66A;--live:#FF5B5B;
+    --slip:#F5B544;--sink:#0B1220;--pitch:#0B1220;
+    --band:#121B2E;--bar:#16A66A;--hmu:#8CA2C6;--shadow:rgba(2,6,18,.55);
     --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
     --badbg:#3A1A1E;--badbd:#7A2F38;--badfg:#FF9AA4;
-    --sigoff:#263450;--g3:#19C98A;--g2:#F5B544;--g1:#FF6B6B;
-    --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0C1626;
+    --sigoff:#263450;--g3:#16A66A;--g2:#F5B544;--g1:#FF5B5B;
+    --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0B1220;
     color-scheme:dark;
   }
 }
 html[data-theme="dark"]{
-  --ink:#101D30;--s1:#16223A;--s2:#1C2A46;--line:#263653;
-  --tx:#F4F6FA;--mu:#93A4C2;--amb:#19C98A;--live:#FF6B6B;
-  --slip:#F5B544;--sink:#0C1626;--pitch:#0C1626;
-  --band:#15213A;--bar:#19C98A;--hmu:#8CA2C6;--shadow:rgba(2,8,20,.5);
+  --ink:#0B1220;--s1:#18233A;--s2:#121B2E;--line:#233150;
+  --tx:#F4F7FA;--mu:#A7B3C5;--amb:#16A66A;--live:#FF5B5B;
+  --slip:#F5B544;--sink:#0B1220;--pitch:#0B1220;
+  --band:#121B2E;--bar:#16A66A;--hmu:#8CA2C6;--shadow:rgba(2,6,18,.55);
   --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
   --badbg:#3A1A1E;--badbd:#7A2F38;--badfg:#FF9AA4;
-  --sigoff:#263450;--g3:#19C98A;--g2:#F5B544;--g1:#FF6B6B;
-  --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0C1626;
+  --sigoff:#263450;--g3:#16A66A;--g2:#F5B544;--g1:#FF5B5B;
+  --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#0B1220;
   color-scheme:dark;
 }
 
@@ -178,3 +178,26 @@ html:not([data-theme="dark"]) body header.top > a[href="/"]:not(.logo){color:var
 .wbpill{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(74,222,156,.16);color:#0F9D58;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border:1px solid rgba(74,222,156,.4);text-decoration:none;white-space:nowrap}
 .wbpill:hover{background:rgba(74,222,156,.26)}
 @media (max-width:600px){.wbpill{padding:7px 11px;font-size:12.5px}}
+
+/* Premium identity (Dec 2026 redesign): layered backdrop, motion, shared components */
+@media (prefers-color-scheme:dark){
+  html:root:not([data-theme="light"]) body{
+    background-image:radial-gradient(1100px 480px at 88% -8%,rgba(22,166,106,.08),transparent 60%),radial-gradient(900px 420px at -12% -4%,rgba(245,181,68,.05),transparent 55%);
+  }
+}
+html[data-theme="dark"] body{
+  background-image:radial-gradient(1100px 480px at 88% -8%,rgba(22,166,106,.08),transparent 60%),radial-gradient(900px 420px at -12% -4%,rgba(245,181,68,.05),transparent 55%);
+}
+.fx-in{animation:fxin .35s ease both}
+@keyframes fxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fx-in{animation:none}}
+.skel{position:relative;overflow:hidden;background:var(--s2);border-radius:10px}
+.skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(167,179,197,.14),transparent);animation:fxsk 1.4s infinite}
+@keyframes fxsk{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.skel::after{animation:none}}
+.empty{padding:26px 16px;text-align:center;color:var(--mu)}
+.empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.badge.live{background:rgba(255,91,91,.14);color:#FF8A8A;border:1px solid rgba(255,91,91,.4)}
+.badge.gold{background:rgba(245,181,68,.14);color:var(--slip);border:1px solid rgba(245,181,68,.4)}
+.badge.ok{background:rgba(22,166,106,.14);color:#3DDCA4;border:1px solid rgba(22,166,106,.4)}
