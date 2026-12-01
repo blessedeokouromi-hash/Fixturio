@@ -33,7 +33,7 @@ async function api(path) {
       || (r.status === 429 ? "rate limit reached" : "HTTP " + r.status);
     return { errors: { message: msg } };
   }
-  return { response: d && d.data !== undefined ? d.data : d, errors: {} };
+  return { response: d && d.data !== undefined ? d.data : d, meta: (d && d.meta) || null, errors: {} };
 }
 
 // KickoffAPI fixtures come back flat (id/date/status/league/home/away/score);
@@ -122,14 +122,33 @@ function model(lh, la) {
 
   // matches.js saves the day lists at the start of this build, so read those
   // files and only fall back to the API when one is missing or stale.
-  async function loadDay(off) {
+  // One day of fixtures, every page: /fixtures?date= returns 200 rows per page
+// and KickoffAPI merges sources, so a single page can miss whole leagues and
+// which leagues land on page 1 shifts between calls.
+async function fetchDay(date) {
+  const seen = new Set();
+  const rows = [];
+  let cursor = "";
+  for (let page = 0; page < 10; page++) {
+    const d = await api("/fixtures?date=" + date + (cursor ? "&cursor=" + cursor : ""));
+    if (hasErr(d)) break;
+    const list = d.response || [];
+    for (const f of list) {
+      if (f && f.id && !seen.has(f.id)) { seen.add(f.id); rows.push(f); }
+    }
+    const next = d.meta && d.meta.nextCursor;
+    if (!next || !list.length) break;
+    cursor = String(next);
+  }
+  return rows;
+}
+
+async function loadDay(off) {
     try {
       const f = JSON.parse(fs.readFileSync("data/d" + off + ".json", "utf8"));
       if (f.date === iso(now + off * 864e5)) return { response: f.response || [] };
     } catch (e) {}
-    const d = await api("/fixtures?date=" + iso(now + off * 864e5));
-    if (Array.isArray(d.response)) d.response = d.response.map(normalizeFixture);
-    return d;
+    return { response: (await fetchDay(iso(now + off * 864e5))).map(normalizeFixture), errors: {} };
   }
 
   // Free plans can only reach the last day or two, so history grows one day per run.
