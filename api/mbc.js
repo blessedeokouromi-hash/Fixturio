@@ -349,6 +349,9 @@ module.exports = async (req, res) => {
 
     if (a === "resolve") {
       if (!key()) { res.status(503).json({ error: "not_configured", message: "The bet-code service is not connected yet." }); return; }
+      const rt0 = Date.now(); // time budget: the upstream service can take a
+      // minute per call when busy, so skip the extra fix-up rounds rather
+      // than let the whole request hang past what a browser will wait for.
       body.picks = canonPicks(body.picks);
       let picks0 = body.picks;
       try { picks0 = await preSearch(body); } catch (e) { picks0 = body.picks; }
@@ -362,14 +365,14 @@ module.exports = async (req, res) => {
       const text = await r.text();
       let j = null;
       try { j = text ? JSON.parse(text) : null; } catch (e) {}
-      if (r.ok && j && Array.isArray(j.picks) && j.summary && (j.summary.ambiguous || 0) > 0) {
+      if (r.ok && j && Array.isArray(j.picks) && j.summary && (j.summary.ambiguous || 0) > 0 && Date.now() - rt0 < 20000) {
         j = await autoResolve(body, j, picks0).catch(function () { return j; });
       }
       // The index holds duplicate fixture entries, some without prices. When
       // a pick we pinned by team match comes back market_missing, retry it
       // unpinned so the service's own search finds the priced copy. Free
       // upstream action, so the retry costs nothing.
-      if (r.ok && j && Array.isArray(j.picks) && j.summary && ((j.summary.market_missing || 0) > 0 || (j.summary.failed || 0) > 0)) {
+      if (r.ok && j && Array.isArray(j.picks) && j.summary && ((j.summary.market_missing || 0) > 0 || (j.summary.failed || 0) > 0) && Date.now() - rt0 < 45000) {
         const retryPicks = picks0.map(function (p, i) {
           const q = Object.assign({}, p);
           const fp = j.picks[i] || {};
