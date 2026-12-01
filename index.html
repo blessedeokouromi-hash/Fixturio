@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d30">
+<meta name="10fbb89abfff5123aaf7f004ac8531ac1143e49c" content="10fbb89abfff5123aaf7f004ac8531ac1143e49c">
+<title>Football Predictions Today: Live Scores, Predicted Scores & Top Picks | Fixturio</title>
+<meta name="description" content="Free football predictions for today and this weekend, worldwide. Live scores, predicted scores, over/under 2.5 and BTTS chances for 1,500+ daily matches, plus standings and news.">
+<link rel="canonical" href="https://fixturio.vercel.app/">
+<meta property="og:title" content="Fixturio | Live football scores and predictions">
+<meta property="og:description" content="Predicted scores and confidence bars for 1,500+ matches every day. Free, fast and mobile friendly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fixturio","url":"https://fixturio.vercel.app/","description":"Live football scores, predictions and top picks"}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js" defer></script>
+<script src="/auth.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
+<style>
+:root{--ink:#101d30;--s1:#16223a;--s2:#1c2a46;--line:#263650;--tx:#f4f6fa;--mu:#93a4c2;--amb:#F5B544;--live:#ff6b6b;--slip:#f5b544;--sink:#1D1B12;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto}
+body.tm .wrap{padding-bottom:180px}
+body.slipshow .wrap{padding-bottom:200px}
+.top{position:sticky;top:0;z-index:4;background:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:32px;height:32px;flex:none}
+.logo b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font-size:12px;color:var(--mu)}
+.tbtn{border:0;padding:11px 20px;background:var(--slip);color:var(--sink);font-weight:700;font-size:15px;-webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 97%,#000) left/52% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 97%,#000) right/52% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,transparent 97%,#000) left/52% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 97%,#000) right/52% 100% no-repeat}
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;border-bottom:1px solid var(--line)}
+.tabs a{padding:11px 0;color:var(--mu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--tx);border-color:var(--amb)}
+
+.tabs span{margin-left:auto;font-size:12px;color:var(--mu)}
+.days{display:flex;align-items:stretch;gap:8px;padding:12px 16px 0}
+.darr{width:42px;border:1px solid var(--line);background:var(--s1);border-radius:10px;font-size:22px;font-weight:800;color:var(--tx);flex:none}
+.darr:disabled{opacity:.3}
+.dlab{flex:1;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:7px 6px;text-align:center}
+.dlab b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.dlab small{display:block;font-weight:600;font-size:11px;color:var(--mu)}
+.sr{padding:10px 16px 0}
+.sr input{width:100%;padding:11px 14px;background:var(--s1);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
+.sr input::placeholder{color:var(--mu)}
+.chips{display:flex;gap:8px;padding:12px 16px 8px;overflow-x:auto}
+.chip{flex:none;border:1px solid var(--line);background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.chip.lc{color:var(--live);border-color:rgba(255,91,91,.45)}
+.chip.lc.on{background:var(--live);color:#fff;border-color:var(--live)}
+.cov{margin:0;padding:0 16px 6px;font-size:12px;color:var(--mu)}
+.cov:empty{display:none}
+.lgc{margin:12px 16px 0;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lg{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);cursor:pointer}
+.lg.static{cursor:default}
+.lg img{width:22px;height:22px;object-fit:contain;flex:none}
+.lgt{min-width:0;flex:1}
+.lg b{font-weight:800;font-size:15px;display:block;line-height:1.2}
+.lg small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
+.cnt{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mu)}
+.chev{flex:none;width:0;height:0;border-left:6px solid var(--mu);border-top:5px solid transparent;border-bottom:5px solid transparent;transform:rotate(90deg);transition:transform .15s}
+.chev.rot{transform:rotate(0)}
+.lg.hot b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--live);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--s1);border-top:1px solid var(--line);padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;font-size:11px;font-weight:800;color:var(--mu);text-decoration:none;border:0;appearance:none;-webkit-appearance:none;background:var(--s1);font-family:inherit}.tbi svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14px;border-radius:999px;background:#f5b544;color:#101d30;font-weight:800;font-size:13px;text-decoration:none;border:0}@media(max-width:767px){.top>span{font-size:11px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.authlnk{padding:6px 11px;font-size:12px}}
+.tbi.on{color:var(--amb)}
+.morelist{position:fixed;left:0;right:0;bottom:58px;z-index:79;display:none;background:var(--s1);border-top:1px solid var(--line);padding:10px 14px;grid-template-columns:repeat(3,1fr);gap:8px}
+.morelist.open{display:grid}
+.morelist a{padding:10px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;color:var(--tx);text-decoration:none;text-align:center}
+@media (max-width:767px){nav.tabs a{display:none}.tabbar{display:flex}body{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){.lg.hot b::after{animation:none}}
+.grp{background:var(--s1)}
+.mw{border-top:1px solid var(--line)}
+.mw:first-child{border-top:0}
+.mw.dim{opacity:.45}
+.m{display:grid;grid-template-columns:46px 1fr auto auto 30px;column-gap:10px;align-items:center;padding:11px 12px 11px 16px;cursor:pointer}
+body.tm .m{grid-template-columns:24px 46px 1fr auto auto 30px}
+.wrap.np .m{grid-template-columns:46px 1fr auto 30px}
+body.tm .wrap.np .m{grid-template-columns:24px 46px 1fr auto 30px}
+.fav{width:30px;height:30px;border:0;background:transparent;font-size:18px;line-height:1;color:var(--mu);padding:0;justify-self:center}
+.fav.on{color:var(--amb)}
+.st{text-align:center;font-size:13px;font-weight:700;color:var(--mu);line-height:1.2}
+.st.live{color:var(--live)}
+.dot{display:block;width:6px;height:6px;margin:5px auto 0;border-radius:50%;background:var(--amb)}
+.tn{min-width:0}
+.tn>div{display:flex;align-items:center;gap:8px;height:24px;font-size:15px;font-weight:600;min-width:0}
+.tn img{width:18px;height:18px;object-fit:contain;flex:none}
+.tn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn .w{font-weight:800}
+.tn .l{color:var(--mu);font-weight:500}
+.pr{display:grid;justify-items:center;gap:5px;min-width:66px}
+.pill{font-weight:800;font-size:14px;padding:3px 9px;border-radius:7px;background:var(--s2);border:1px solid var(--line)}
+.val{align-self:center;font-size:10px;font-weight:800;letter-spacing:.03em;color:#101d30;background:#F5B544;border-radius:6px;padding:2px 6px;margin-left:4px}
+.pill.ok{background:#1D4D33;border-color:#2F7F52;color:#8CE6B0}
+.rmark{font-size:13px;margin-left:4px;vertical-align:middle}
+.pill.bad{background:#4A1F27;border-color:#8A3340;color:#FF9AA4}
+.sig{display:flex;gap:2px;align-items:flex-end;height:10px}
+.sig i{display:block;width:4px;border-radius:1px;background:var(--line)}
+.sig i:nth-child(1){height:4px}
+.sig i:nth-child(2){height:7px}
+.sig i:nth-child(3){height:10px}
+.sig.s1 i:nth-child(1){background:#ff6b6b}
+.sig.s2 i:nth-child(-n+2){background:var(--amb)}
+.sig.s3 i{background:#19c98a}
+.sc{text-align:right;font-weight:800;font-size:15px;min-width:20px}
+.fbs{display:inline-flex;gap:2px;margin-left:5px;flex:none}
+.fb{font-style:normal;display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:4px;font-size:9px;font-weight:800;color:#fff}
+.fb.w{background:#0e9c6e}.fb.d{background:#A87B00}.fb.l{background:#d64550}
+.sc div{height:24px;line-height:24px}
+.sc.live div{color:var(--live)}
+.sc .l{color:var(--mu);font-weight:600}
+.ck{width:22px;height:22px;border:2px solid var(--mu);border-radius:5px;display:grid;place-items:center;font-size:14px;font-weight:800;color:transparent}
+.ck.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
+.pn{display:none;padding:2px 16px 18px;background:var(--s2);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.two>div{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.two small{display:block;font-size:12px;color:var(--mu)}
+.two b{display:block;margin-top:2px;font-weight:700}
+.two em{font-style:normal;font-weight:800;color:var(--amb);font-size:20px}
+.sec{margin-top:16px}
+.sec h4{margin:0;font-size:13px;font-weight:700;color:var(--mu)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;margin-top:9px}
+.mrow .nm{font-weight:600}
+.mrow .pv{font-weight:800}
+.mrow .tr{grid-column:1/-1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;background:var(--mu);border-radius:3px}
+.mrow.best .nm,.mrow.best .pv{color:var(--amb)}
+.mrow.best .tr i{background:var(--amb)}
+.note{margin:14px 0 0;font-size:13px;color:var(--mu)}
+.hint{display:none;margin:12px 16px 0;padding:12px 14px;background:var(--s1);border-left:4px solid var(--amb);font-size:14px}
+.more{display:block;width:calc(100% - 32px);margin:18px 16px 0;padding:13px;border:1px solid var(--line);background:var(--s1);border-radius:10px;font-weight:700}
+.pad{padding:24px 16px}
+.msg{margin:14px 0 0}
+.fine{margin:10px 0 0;font-size:12px;color:var(--mu)}
+.foot{padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+.dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--s1);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+body.tm .dock{display:block}
+.dk{max-width:560px;margin:0 auto}
+.dk1{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 12px;font-weight:600;font-size:14px}
+.seg button.on{background:var(--tx);color:var(--ink)}
+.go{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:8px;background:var(--slip);color:var(--sink);font-weight:800;font-size:16px}
+.slip{display:none;position:relative;margin:16px;padding:28px 18px 24px;background:var(--slip);color:var(--sink)}
+.slip::before,.slip::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 10px 0,var(--ink) 6px,transparent 6.5px) 0 0/20px 10px repeat-x}
+.slip::before{top:0}
+.slip::after{bottom:0;transform:scaleY(-1)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--sink)}
+.sh b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sh span{font-size:13px}
+.leg{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(29,27,18,.4)}
+.leg .mt{font-weight:700}
+.leg .mk{font-weight:600;margin-top:2px}
+.leg .rs{font-size:13px;margin-top:3px;color:#7a5c14}
+.slip .pc{font-size:22px;font-weight:800;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.tot span{font-weight:700}
+.tot b{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.slip .fine{color:#7a5c14}
+.ad-infeed{display:block;margin:10px auto 2px;max-width:760px;text-align:center}.mrow{grid-template-columns:1fr auto 30px}
+.mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0}
+.mkadd.on{background:var(--bar,#19c98a);border-color:var(--bar,#19c98a);color:#0c1626}
+#slipdock{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:60;max-width:528px;margin:0 auto;background:var(--slip);color:var(--sink);border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#slipdock.show{display:flex}
+#slipdock b{font-size:15px;font-weight:800}
+#slipdock small{font-size:12px;font-weight:600;opacity:.75}
+#slipdock button{border:0;background:var(--sink);color:var(--slip);font-weight:800;font-size:14px;padding:9px 16px;border-radius:10px;margin-left:auto;flex:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+#slipsheet{position:fixed;inset:0;z-index:70;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli:first-of-type{border-top:0}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .go{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
+.slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
+#slipname{width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:600 15px var(--f)}
+#slipname::placeholder{color:var(--mu)}
+.sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
+#wem{position:fixed;inset:0;z-index:200;display:none;background:rgba(2,8,14,.72)}
+#wem.open{display:grid;place-items:center;padding:18px}
+#wem .wc{max-width:430px;width:100%;background:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px;max-height:86vh;overflow-y:auto}
+#wem h3{margin:14px 0 4px;font-size:18px;font-weight:800}
+#wem h3:first-child{margin-top:0}
+#wem h3 em{font-style:normal;color:var(--amb)}
+#wem p{margin:0 0 12px;font-size:14px;color:var(--mu);line-height:1.5}
+#wem p b{color:var(--tx);font-weight:700}
+#wem .fine{margin:10px 0 12px}
+#wem li{margin:0 0 6px;font-size:14px;color:var(--mu);line-height:1.5}
+#wem li b{color:var(--tx);font-weight:700}
+#wem button{width:100%;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
+.fxmsg{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#101d30;color:#f4f6fa;font:700 14px Manrope,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:99999;max-width:88vw;text-align:center}
+
+/* Stage 3: homepage dashboard */
+.dash{padding:12px 16px 0}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dt{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.dt small{display:block;font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.02em;text-transform:uppercase}
+.dt b{display:block;margin-top:3px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.dt b.livel{color:var(--live)}
+.dquick{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.dquick::-webkit-scrollbar{display:none}
+.dq{flex:none;min-width:112px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--tx);display:block}
+.dq em{font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.dq small{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
+.lgc{box-shadow:0 1px 2px rgba(2,8,14,.08)}
+@media(min-width:768px){
+  .wrap{max-width:940px}
+  .dk{max-width:940px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .m:hover{background:var(--s2)}
+  .dquick{flex-wrap:wrap;overflow:visible}
+  .dq{min-width:140px}
+  .chips,.mkt{scrollbar-width:none}
+  .chips::-webkit-scrollbar,.mkt::-webkit-scrollbar{display:none}
+  .lg{padding:12px 18px}
+  .m{padding-left:20px}
+}
+
+.trustbar{margin:10px 16px 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trustbar b{font-size:15px;font-weight:800}
+.trustbar span{font-size:13px;color:var(--mu)}
+.trustbar a{color:var(--amb);font-weight:700;text-decoration:none;font-size:13px}
+</style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261124-01">
+  <link rel="stylesheet" href="/fix.css">
+</head><body>
+<div class="wrap" id="wrap">
+<header class="top">
+  <div class="logo">
+    <img src="/logo.png" alt="Fixturio logo" style="width:32px;height:32px;flex:none;border-radius:8px">
+    <div><b>Fixturio</b><small id="date"></small></div>
+  </div>
+  <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
+</header>
+<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<div class="adslot" id="ad-banner"></div>
+<section class="dash" aria-label="Today at a glance">
+  <div class="dstats">
+    <div class="dt"><small>Matches</small><b id="st-m">–</b></div>
+    <div class="dt"><small>Live now</small><b id="st-l" class="livel">–</b></div>
+    <div class="dt"><small>Top picks</small><b id="st-p">–</b></div>
+    <div class="dt"><small>Leagues</small><b id="st-lg">–</b></div>
+  </div>
+  <div class="dquick">
+    <a class="dq" href="/picks.html"><em>⭐ Top 15</em><small>Best picks + acca</small></a>
+    <a class="dq" href="/basketball.html"><em>🏀 Basketball</em><small>Today's games</small></a>
+    <a class="dq" href="/betcode.html"><em>🎟️ Codes</em><small>Convert &amp; book</small></a>
+    <a class="dq" href="/builder.html"><em>🧩 Builder</em><small>Build a ticket</small></a>
+    <a class="dq" href="/community.html"><em>💬 Community</em><small>Share slips</small></a>
+    <a class="dq" href="/tools.html"><em>🧮 Tools</em><small>Calculators</small></a>
+  </div>
+</section>
+<div id="days" class="days"></div>
+<div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
+<div id="chips" class="chips"></div>
+<p id="cov" class="cov"></p>
+<div id="trustbar" class="trustbar" style="display:none">
+  <div><b id="tb-rate">—</b><span id="tb-detail"> Loading record…</span></div>
+  <a href="/picks.html">See full record →</a>
+</div>
+
+<main id="app"><p class="msg pad">Loading matches…</p></main>
+<div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
+</div>
+<script>
+const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
+const TOPL=[1,2,3,4,5,6,10,12,29,32,848,39,140,135,78,61,88,94,144,203,40,253,71,128,179];
+const open=new Set(),lgClosed=new Set(),panels={},info={};
+let data=[],pred={},cov=null,loaded=false,filter="all",failed="",day=0,q="",moreOpen=false,npCol=false,feedSkip=false;
+let _ctx=null,_rows=[];
+window.mkMode="main";window.mkSel="all";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const isLive=m=>LIVE.includes(m.fixture.status.short);
+const ana=id=>!!info[id];
+const hasP=id=>!!pred[id]||!!info[id];
+const tr=id=>TOPL.indexOf(id);
+const tm=d=>new Date(d).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const dateStr=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
+const img=u=>u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':"";
+
+function stat(m){
+  const f=m.fixture,s=f.status.short;
+  if(s==="HT")return "HT";
+  if(isLive(m))return f.status.elapsed?f.status.elapsed+"′":"LIVE";
+  if(s==="NS")return tm(f.date);
+  return s;
+}
+
+function valChip(id){
+  const inf=info[id];
+  if(!inf||!inf.markets)return "";
+  let ev=0;
+  (inf.markets||[]).forEach(x=>{if(x.skip)return;if(x.odd&&x.prob&&x.prob*x.odd>ev)ev=x.prob*x.odd;});
+  return ev>=1.08?'<span class="val" title="Our estimate is clearly higher than the bookmaker odds imply">Value</span>':"";
+}
+const MKLAB={"Home win":"1","Draw":"X","Away win":"2","Double chance 1X (home or draw)":"1X","Double chance X2 (away or draw)":"X2","Double chance 12 (no draw)":"12","Over 2.5 goals":"O2.5","Under 2.5 goals":"U2.5","Both teams to score":"BTTS","Both teams not to score":"No BTTS","Home team over 0.5 goals":"H O0.5","Home team over 1.5 goals":"H O1.5","Home team under 1.5 goals":"H U1.5","Away team over 0.5 goals":"A O0.5","Away team over 1.5 goals":"A O1.5","Away team under 1.5 goals":"A U1.5","Handicap home -1.5":"Hcp H-1.5","Handicap away -1.5":"Hcp A-1.5","First half home":"1H 1","First half draw":"1H X","First half away":"1H 2","First half over 0.5":"1H O0.5","First half under 0.5":"1H U0.5","First half over 1.5":"1H O1.5","First half under 1.5":"1H U1.5"};
+function mkWon(mk,g){
+  const t=g.home+g.away;
+  switch(mk){
+    case "Home win":return g.home>g.away;
+    case "Draw":return g.home===g.away;
+    case "Away win":return g.away>g.home;
+    case "Double chance 1X (home or draw)":return g.home>=g.away;
+    case "Double chance X2 (away or draw)":return g.away>=g.home;
+    case "Double chance 12 (no draw)":return g.home!==g.away;
+    case "Over 2.5 goals":return t>2;
+    case "Under 2.5 goals":return t<3;
+    case "Both teams to score":return g.home>0&&g.away>0;
+    case "Both teams not to score":return !(g.home>0&&g.away>0);
+    case "Home team over 0.5 goals":return g.home>0;
+    case "Home team over 1.5 goals":return g.home>1;
+    case "Home team under 1.5 goals":return g.home<2;
+    case "Away team over 0.5 goals":return g.away>0;
+    case "Away team over 1.5 goals":return g.away>1;
+    case "Away team under 1.5 goals":return g.away<2;
+    case "Handicap home -1.5":return g.home-g.away>=2;
+    case "Handicap away -1.5":return g.away-g.home>=2;
+  }
+  return null;
+}
+function mkList(id){
+  const p=pred[id];if(!p)return[];
+  const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
+  const l=[
+    {market:"Home win",p:H},{market:"Draw",p:D},{market:"Away win",p:A},
+    {market:"Double chance 1X (home or draw)",p:H+D},{market:"Double chance X2 (away or draw)",p:D+A},{market:"Double chance 12 (no draw)",p:H+A}
+  ];
+  if(O!=null&&!isNaN(O)){l.push({market:"Over 2.5 goals",p:O});l.push({market:"Under 2.5 goals",p:1-O});}
+  if(B!=null&&!isNaN(B)){l.push({market:"Both teams to score",p:B});l.push({market:"Both teams not to score",p:1-B});}
+  if(p.x>0&&p.y>0){
+    const N=9,pois=(lam,k)=>{let s=Math.exp(-lam);for(let i=1;i<=k;i++)s*=lam/i;return s;};
+    const mk=(lh,la)=>{const g=[];let t=0;for(let i=0;i<=N;i++){g[i]=[];for(let j=0;j<=N;j++){g[i][j]=pois(lh,i)*pois(la,j);t+=g[i][j];}}for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)g[i][j]/=t;return g;};
+    const sm=(g,f)=>{let s=0;for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)if(f(i,j))s+=g[i][j];return s;};
+    const g=mk(+p.x,+p.y);
+    l.push({market:"Home team over 0.5 goals",p:sm(g,(i)=>i>0)},{market:"Home team over 1.5 goals",p:sm(g,(i)=>i>1)},{market:"Home team under 1.5 goals",p:sm(g,(i)=>i<2)},{market:"Away team over 0.5 goals",p:sm(g,(i,j)=>j>0)},{market:"Away team over 1.5 goals",p:sm(g,(i,j)=>j>1)},{market:"Away team under 1.5 goals",p:sm(g,(i,j)=>j<2)},{market:"Handicap home -1.5",p:sm(g,(i,j)=>i-j>=2)},{market:"Handicap away -1.5",p:sm(g,(i,j)=>j-i>=2)});
+    if(p.fh&&p.fh.q!=="no"){l.push({market:"First half home",p:+p.fh.h/100},{market:"First half draw",p:+p.fh.d/100},{market:"First half away",p:+p.fh.a/100},{market:"First half over 0.5",p:+p.fh.o05/100},{market:"First half under 0.5",p:1-+p.fh.o05/100},{market:"First half over 1.5",p:+p.fh.o15/100},{market:"First half under 1.5",p:1-+p.fh.o15/100});}
+  }
+  return l.filter(x=>x.p!=null&&!isNaN(x.p)&&x.p>0.01&&x.p<0.999);
+}
+function bestMkt(id){
+  const inf=info[id],have={};let l=[];
+  if(inf&&inf.markets){
+    inf.markets.filter(x=>!x.skip&&x.prob>0.01&&x.prob<0.999).forEach(x=>{have[x.market]=1;l.push({market:x.market,p:x.prob,odd:x.odd||null});});
+  }
+  mkList(id).forEach(x=>{if(!have[x.market])l.push({market:x.market,p:x.p,odd:null});});
+  // Headline pick rule (same as the Top 15): near-certain one-goal filler and
+  // first-half markets are not ticket-worthy, so they never win "best market".
+  l=l.filter(x=>!/over 0\.5|under 0\.5|first half/i.test(x.market));
+  if(!l.length)return null;
+  // Fit the market to the game's shape, like a tipster would: a heavy favorite's
+  // card backs the favorite itself, a goal-heavy game backs goals, a tight
+  // low-scoring game backs unders; otherwise the safest market wins.
+  const p=pred[id];
+  if(p){
+    const H=+p.h||0,A=+p.a||0,x=+p.x||0,y=+p.y||0,goals=x+y;
+    const has=n=>l.find(m=>m.market===n);
+    const top=names=>{const s=names.map(has).filter(Boolean);return s.length?s.sort((a,b)=>b.p-a.p)[0]:null;};
+    let bm=null;
+    if(Math.max(H,A)>=55&&Math.abs(H-A)>=20){
+      bm=top(H>=A?["Double chance 1X (home or draw)","Home win","Home team over 1.5 goals","Handicap home -1.5"]:["Double chance X2 (away or draw)","Away win","Away team over 1.5 goals","Handicap away -1.5"]);
+    }
+    if(!bm&&goals>=3){
+      const c=top(["Over 2.5 goals","Both teams to score"]);if(c&&c.p>=0.58)bm=c;
+    }
+    if(!bm&&goals>0&&goals<=2.25){
+      const c=top(["Under 2.5 goals"]);if(c&&c.p>=0.60)bm=c;
+    }
+    if(bm)return bm;
+  }
+  l.sort((a,b)=>b.p-a.p);return l[0];
+}
+function predCell(m){
+  const id=m.fixture.id,bm=bestMkt(id);
+  if(!bm)return '<div class="pr"></div>';
+  const pc=Math.round(bm.p*100);
+  const lv=pc>=60?3:pc>=45?2:1;
+  let cls="",res="";
+  if(DONE.includes(m.fixture.status.short)&&m.goals.home!==null){
+    const w=mkWon(bm.market,m.goals);
+    cls=w===true?" ok":w===false?" bad":"";
+    const word=m.goals.home>m.goals.away?"Home win":m.goals.home<m.goals.away?"Away win":"Draw";
+    const mark=w===true?'<span class="rmark" role="img" aria-label="Our best pick won">\u2705</span>':w===false?'<span class="rmark" role="img" aria-label="Our best pick missed">\u274c</span>':"";
+    res='<span class="rs'+cls+'">'+word+"</span>"+mark;
+  }
+  const lab=MKLAB[bm.market]||bm.market;
+  const t="Best market: "+bm.market+(bm.odd?" at odds "+bm.odd:"")+", "+pc+"% chance. Estimates, not guarantees.";
+  return '<div class="pr" title="'+esc(t)+'"><span class="pill'+cls+'">'+esc(lab)+' '+pc+'%</span>'+res+valChip(id)+'<span class="sig s'+lv+'" role="img" aria-label="Confidence '+(lv===3?"high":lv===2?"medium":"low")+'"><i></i><i></i><i></i></span></div>';
+}
+
+function row(m){
+  const f=m.fixture,id=f.id,live=isLive(m);
+  const done=DONE.includes(f.status.short),gh=m.goals.home,ga=m.goals.away;
+  const hw=done&&gh>ga,aw=done&&ga>gh;
+  const hc=done?(hw?"w":(aw?"l":"")):"",ac=done?(aw?"w":(hw?"l":"")):"";
+  const sc=gh===null?"":'<div class="'+hc+'">'+gh+'</div><div class="'+ac+'">'+ga+"</div>";
+  const dm=info[id];
+  let fbh="",fba="";
+  if(dm&&dm.form5){
+    const ch=v=>String(v||"").slice(-5).split("").map(c=>'<i class="fb '+c.toLowerCase()+'">'+c+'</i>').join("");
+    fbh=ch(dm.form5.h);fba=ch(dm.form5.a);
+  }
+  const star='<button class="fav'+(savedHas(id)?" on":"")+'" data-fav="'+id+'" aria-label="'+(savedHas(id)?"Remove from saved":"Save match")+'" onclick="event.stopPropagation();fav(\''+id+'\')">'+(savedHas(id)?"★":"☆")+"</button>";
+  return '<div class="mw"><div class="m" role="button" tabindex="0" onclick="tap(\''+id+'\')"><div class="st'+(live?" live":"")+'">'+esc(stat(m))+(ana(id)?'<i class="dot"></i>':"")+'</div><div class="tn"><div class="'+hc+'">'+img(m.teams.home.logo)+"<span>"+esc(m.teams.home.name)+'</span>'+(fbh?'<span class="fbs">'+fbh+"</span>":"")+'</div><div class="'+ac+'">'+img(m.teams.away.logo)+"<span>"+esc(m.teams.away.name)+"</span>"+(fba?'<span class="fbs">'+fba+"</span>":"")+"</div></div>"+(npCol?"":predCell(m))+'<div class="sc'+(live?" live":"")+'">'+sc+"</div>"+star+'</div><div class="pn" id="p'+id+'"'+(open.has(id)?' style="display:block"':"")+">"+(panels[id]||"")+"</div></div>";
+}
+
+function days(){
+  const nm=["Yesterday","Today","Tomorrow"];
+  const s=new Date(Date.now()+day*864e5).toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+  $("days").innerHTML='<button class="darr" onclick="setDay('+(day-1)+')"'+(day<=-1?" disabled":"")+' aria-label="Previous day">&lsaquo;</button><div class="dlab"><b>'+nm[day+1]+"</b><small>"+esc(s)+"</small></div>"+'<button class="darr" onclick="setDay('+(day+1)+')"'+(day>=1?" disabled":"")+' aria-label="Next day">&rsaquo;</button>';
+}
+function setDay(o){
+  if(o===day)return;
+  day=o;loaded=false;data=[];failed="";moreOpen=false;filter="all";
+  $("app").innerHTML='<p class="msg pad">Loading matches…</p>';
+  days();load();
+}
+function setQ(v){q=v;render();}
+function toggleMore(){moreOpen=!moreOpen;render();}
+
+function updHero(){
+  var m=$("st-m");if(!m)return;
+  m.textContent=data.length||"\u2013";
+  var nl=0,na2=0;data.forEach(function(x){if(isLive(x))nl++;if(ana(x.fixture.id))na2++;});
+  $("st-l").textContent=data.length?nl:"\u2013";
+  $("st-p").textContent=na2||"\u2013";
+  $("st-lg").textContent=(cov&&cov.leagues)?cov.leagues:"\u2013";
+}
+function chips(){
+  const nl=data.filter(isLive).length,nf=data.filter(m=>DONE.includes(m.fixture.status.short)).length,nu=data.filter(m=>m.fixture.status.short==="NS").length,na=data.filter(m=>ana(m.fixture.id)).length;
+  const c=[["all","All",data.length],["live","Live",nl],["fin","Finished",nf],["up","Upcoming",nu]];
+  if(na)c.push(["ana","Top picks",na]);
+  if(!c.some(x=>x[0]===filter))filter="all";
+  $("chips").innerHTML=c.map(x=>'<button class="chip'+(x[0]==="live"?" lc":"")+(filter===x[0]?" on":"")+'" onclick="setFilter(\''+x[0]+'\')">'+x[1]+(x[2]&&x[0]!=="all"?" ("+x[2]+")":"")+"</button>").join("");
+  const n=Object.keys(pred).length;
+  $("cov").textContent=(cov&&day===0&&n&&data.length)?"Best market and confidence bars for "+n+" matches in "+cov.leagues+" leagues. More green bars means more confident.":"";;
+  updHero();
+}
+function setFilter(f){filter=f;moreOpen=false;render();}
+
+function render(){
+  if(!loaded)return;
+  npCol=!data.some(m=>pred[m.fixture.id]);
+  $("wrap").classList.toggle("np",npCol);
+  chips();
+  const qq=q.trim().toLowerCase();
+  const list=data.filter(m=>{
+    if(qq&&(m.teams.home.name+" "+m.teams.away.name+" "+m.league.name+" "+m.league.country).toLowerCase().indexOf(qq)<0)return false;
+    if(filter==="live")return isLive(m);
+    if(filter==="fin")return DONE.includes(m.fixture.status.short);
+    if(filter==="up")return m.fixture.status.short==="NS";
+    if(filter==="pre")return hasP(m.fixture.id);
+    if(filter==="ana")return ana(m.fixture.id);
+    if(filter==="top")return tr(m.league.id)>=0;
+    return true;
+  });
+  const mkOn=window.mkMode&&window.mkMode!=="main";
+  if(mkOn){
+    let cand=list.filter(m=>pred[m.fixture.id]);
+    if(window.tipOf&&window.mkSel&&window.mkSel!=="all"){
+      cand=cand.filter(m=>window.tipOf(pred[m.fixture.id],window.mkMode).l===window.mkSel);
+    }
+    if(window.tipOf)cand=cand.slice().sort((a,b)=>{
+      const A=window.tipOf(pred[a.fixture.id],window.mkMode).c||0;
+      const B=window.tipOf(pred[b.fixture.id],window.mkMode).c||0;
+      return B-A;
+    });
+    if(!cand.length){
+      $("app").innerHTML='<p class="msg pad">'+(data.length?"Predictions for this market are still building, or no matches lean that way yet.":"Predictions are loading…")+"</p>";
+      return;
+    }
+    $("app").innerHTML=cand.map(m=>'<div class="lgc"><div class="lg static">'+img(m.league.logo)+'<div class="lgt"><b>'+esc(m.league.name)+'</b><small>'+esc(m.league.country)+'</small></div><span class="cnt">1</span></div><div class="grp">'+row(m)+"</div></div>").join("");
+    return;
+  }
+  if(!list.length){
+    const t=!data.length?(failed||"No fixtures are listed for this day yet. Check back later."):(qq?"No matches found for that search.":filter==="live"?"No matches are live right now.":"Nothing here yet.");
+    $("app").innerHTML='<p class="msg pad">'+esc(t)+"</p>";return;
+  }
+  const g={};
+  list.forEach(m=>{const k=m.league.id+"|"+m.league.country+"|"+m.league.name;(g[k]=g[k]||[]).push(m);});
+  const keys=Object.keys(g);
+  const lid=k=>+k.split("|")[0];
+  const isTop=k=>tr(lid(k))>=0;
+  const hasLive=k=>g[k].some(isLive)?1:0,hasPr=k=>g[k].some(x=>hasP(x.fixture.id))?1:0;
+  const topK=keys.filter(isTop).sort((a,b)=>(hasLive(b)-hasLive(a))||(tr(lid(a))-tr(lid(b))));
+  const restK=keys.filter(k=>!isTop(k)).sort((a,b)=>(hasLive(b)-hasLive(a))||(hasPr(b)-hasPr(a))||(g[b].length-g[a].length));
+  const expand=filter!=="all"||!!qq;
+  let feedN=0;
+  const group=k=>{
+    const p=k.split("|");
+    const ms=g[k].sort((a,b)=>(isLive(b)-isLive(a))||(a.fixture.timestamp-b.fixture.timestamp));
+    const closed=lgClosed.has(k)&&!expand;
+    return '<div class="lgc"><div class="lg'+(hasLive(k)?" hot":"")+'" role="button" tabindex="0" data-k="'+att(k)+'" onclick="tgLg(this)">'+img(ms[0].league.logo)+'<div class="lgt"><b>'+esc(p[2])+"</b><small>"+esc(p[1])+'</small></div><span class="cnt">'+ms.length+'</span><i class="chev'+(closed?" rot":"")+'" aria-hidden="true"></i></div><div class="grp"'+(closed?' style="display:none"':"")+">"+ms.map(row).join("")+"</div></div>"+(feedSkip?"":(++feedN%3===0?'<div class="adslot ad-infeed"></div>':""));
+  };
+  let h=topK.map(group).join("");
+  const showRest=(expand||moreOpen)?restK.length:(topK.length?0:Math.min(15,restK.length));
+  h+=restK.slice(0,showRest).map(group).join("");
+  const hid=restK.slice(showRest);
+  if(hid.length){
+    const n=hid.reduce((s,k)=>s+g[k].length,0);
+    h+='<button class="more" onclick="toggleMore()">Show '+hid.length+" more leagues ("+n+" matches)</button>";
+  }else if(moreOpen&&!expand&&topK.length&&restK.length){
+    h+='<button class="more" onclick="toggleMore()">Hide other leagues</button>';
+  }
+  $("app").innerHTML=h;
+  slipRepaint();
+}
+
+function panel(rows,notes,pid){
+  if(!rows.length)return '<p class="note">'+esc(notes)+'</p>';
+  const top=(a,b)=>b.p>a.p?b:a;
+  const b1=rows.reduce(top);
+  const singles=rows.filter(r=>r.g!=="Double chance"&&r.label!=="Draw");
+  const b2=singles.length?singles.reduce(top):null;
+  let h='<div class="two"><div><small>Safest pick</small><b>'+esc(b1.label)+'</b><em>'+b1.p+'%</em></div>';
+  if(b2&&b2!==b1)h+='<div><small>Best single market</small><b>'+esc(b2.label)+'</b><em>'+b2.p+'%</em></div>';
+  h+='</div>';
+  if(_ctx)h+='<div class="pacts"><button class="star2" id="starbtn" onclick="starMatch()">'+(savedHas(_ctx.id)?"★ Saved":"☆ Save match")+'</button></div>';
+  const g={};
+  rows.forEach(r=>{(g[r.g]=g[r.g]||[]).push(r);});
+  Object.keys(g).forEach(k=>{
+    h+='<div class="sec"><h4>'+esc(k)+'</h4>';
+    g[k].forEach(r=>{
+      const idx=_rows.indexOf(r);
+      if(r.p==null){h+='<div class="mrow"><span class="nm" data-dim="1">'+esc(r.label)+'</span></div>';return;}h+='<div class="mrow'+(r===b1?" best":"")+'"><span class="nm">'+esc(r.label)+'</span><span class="pv">'+r.p+'%</span><div class="tr"><i style="width:'+r.p+'%"></i></div>'+(pid!=null?'<button class="mkadd" data-id="'+pid+'" data-i="'+idx+'" aria-label="Add '+esc(r.label)+' to slip" onclick="event.stopPropagation();slipAdd(\''+pid+'\','+idx+')">+</button>':'')+'</div>';
+    });
+    h+='</div>';
+  });
+  return h+(notes?'<p class="note">'+esc(notes)+'</p>':"");
+}
+function savedHas(id){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s.includes(id);}
+function starMatch(){
+  if(!_ctx)return;
+  let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}
+  const i2=s.indexOf(_ctx.id);
+  if(i2>=0)s.splice(i2,1);else s.unshift(_ctx.id);
+  localStorage.setItem("fixturio:saved",JSON.stringify(s.slice(0,60)));
+  const b=$("starbtn");if(b){b.classList.toggle("on",i2<0);b.textContent=i2<0?"★ Saved":"☆ Save match";}
+}
+const SLIPMAX=20;let slipItems=[],slipCtx={};
+function msg(t){const e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
+function slipLoad(){slipItems=[];try{const s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(d0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
+function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(d0),items:slipItems}));}catch(e){}}
+function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My slip \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 20 games";}}
+function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){const id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");const c=slipCtx[id];const on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(x=>x.key===id+"|"+c.rows[i].label));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+function slipAdd(id,i){const c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;const r=c.rows[i];const key=id+"|"+r.label;const ex=slipItems.findIndex(x=>x.key===key);
+  if(ex>=0){slipItems.splice(ex,1);}
+  else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 20 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
+  slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
+function slipList(){const h=slipItems.length?slipItems.map((x,i)=>'<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>').join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();}
+function slipOpen(){slipList();$("slipsheet").classList.add("open");}
+function slipClose(){$("slipsheet").classList.remove("open");}
+function slipMake(){slipClose();if(!slipItems.length){msg("Your slip is empty. Tap a match, then tap + next to a market.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}window.shareSlip(slipItems.slice(),"My picks on Fixturio");slipClose();}
+function att(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
+function tgLg(el){const k=el.getAttribute("data-k");if(!k)return;if(lgClosed.has(k))lgClosed.delete(k);else lgClosed.add(k);render();}
+function moreTgl(){const m=document.getElementById("morelist");if(m)m.classList.toggle("open");}
+function fav(id){
+  let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}
+  const i2=s.indexOf(id);
+  if(i2>=0)s.splice(i2,1);else s.unshift(id);
+  localStorage.setItem("fixturio:saved",JSON.stringify(s.slice(0,60)));
+  document.querySelectorAll('[data-fav="'+id+'"]').forEach(b=>{b.classList.toggle("on",i2<0);b.textContent=i2<0?"★":"☆";});
+}
+function fhRows(p,home,away){
+  if(!p||!p.fh)return[];
+  if(p.fh.q==="no")return[{g:"First half",label:"No half-time history stored for these teams yet, so no first-half markets",p:null}];
+  const r=[
+    {g:"First half",label:"1st half "+home+" win",p:Math.round(p.fh.h)},
+    {g:"First half",label:"1st half draw",p:Math.round(p.fh.d)},
+    {g:"First half",label:"1st half "+away+" win",p:Math.round(p.fh.a)},
+    {g:"First half",label:"1st half over 0.5",p:Math.round(p.fh.o05)},
+    {g:"First half",label:"1st half under 0.5",p:Math.round(100-p.fh.o05)},
+    {g:"First half",label:"1st half over 1.5",p:Math.round(p.fh.o15)},
+    {g:"First half",label:"1st half under 1.5",p:Math.round(100-p.fh.o15)}
+  ];
+  if(p.fh.q==="thin")r.push({g:"First half",label:"Half-time data is thin for these teams, treat these as rougher estimates",p:null});
+  return r;
+}
+function dailyRows(dm,home,away){
+  const mk={};dm.markets.forEach(x=>{mk[x.market]=Math.round(x.prob*100);});
+  const od={};dm.markets.forEach(x=>{od[x.market]=x.odd||null;});
+  const h=mk["Home win"],a=mk["Away win"],x1=mk["Double chance 1X (home or draw)"],x2=mk["Double chance X2 (away or draw)"],x12=mk["Double chance 12 (no draw)"];
+  const r=[];
+  if(h!=null)r.push({g:"Match result",label:home+" win",p:h,odd:od["Home win"]});
+  if(x1!=null&&x2!=null)r.push({g:"Match result",label:"Draw",p:Math.max(0,x1+x2-100)});
+  if(a!=null)r.push({g:"Match result",label:away+" win",p:a,odd:od["Away win"]});
+  if(x1!=null)r.push({g:"Double chance",label:home+" or draw",p:x1,odd:od["Double chance 1X (home or draw)"]});
+  if(x2!=null)r.push({g:"Double chance",label:away+" or draw",p:x2,odd:od["Double chance X2 (away or draw)"]});
+  if(x12!=null)r.push({g:"Double chance",label:home+" or "+away,p:x12,odd:od["Double chance 12 (no draw)"]});
+  if(mk["Over 2.5 goals"]!=null){
+    r.push({g:"Total goals",label:"Over 2.5 goals",p:mk["Over 2.5 goals"],odd:od["Over 2.5 goals"]});
+    r.push({g:"Total goals",label:"Under 2.5 goals",p:mk["Under 2.5 goals"]||0,odd:od["Under 2.5 goals"]});
+  }
+  if(mk["Both teams to score"]!=null){
+    r.push({g:"Both teams to score",label:"Yes",p:mk["Both teams to score"],odd:od["Both teams to score"]});
+    r.push({g:"Both teams to score",label:"No",p:mk["Both teams not to score"]||0,odd:od["Both teams not to score"]});
+  }
+  return r;
+}
+function dailyNote(dm,home,away){
+  let t="Based on "+dm.src+".";
+  if(dm.form&&dm.form.home&&dm.form.away)t+=" Recent form: "+home+" "+dm.form.home+", "+away+" "+dm.form.away+".";
+  return t+" Estimates, not guarantees.";
+}
+
+function modelRows(p,home,away){
+  return [
+    {g:"Match result",label:home+" win",p:p.h},
+    {g:"Match result",label:"Draw",p:p.d},
+    {g:"Match result",label:away+" win",p:p.a},
+    {g:"Double chance",label:home+" or draw",p:Math.min(100,p.h+p.d)},
+    {g:"Double chance",label:away+" or draw",p:Math.min(100,p.d+p.a)},
+    {g:"Double chance",label:home+" or "+away,p:Math.min(100,p.h+p.a)},
+    {g:"Total goals",label:"Over 2.5 goals",p:p.o},
+    {g:"Total goals",label:"Under 2.5 goals",p:100-p.o},
+    {g:"Both teams to score",label:"Yes",p:p.b},
+    {g:"Both teams to score",label:"No",p:100-p.b}
+  ].concat(fhRows(p,home,away));
+}
+
+function predPanel(d,home,away,pid){
+  const p=(d.response||[])[0];
+  if(!p){if(pid!=null&&slipCtx[pid])slipCtx[pid].rows=[];return panel([],"No prediction is available for this match. Predictions cover the main leagues each morning.",pid);}
+  const pr=p.predictions,pc=pr.percent||{};
+  const n=v=>parseInt(v)||0;
+  let h=n(pc.home),x=n(pc.draw),a=n(pc.away);
+  const s=h+x+a;
+  if(s>0){h=Math.round(h*100/s);x=Math.round(x*100/s);a=Math.max(0,100-h-x);}
+  const rows=[
+    {g:"Match result",label:home+" win",p:h},
+    {g:"Match result",label:"Draw",p:x},
+    {g:"Match result",label:away+" win",p:a},
+    {g:"Double chance",label:home+" or draw",p:Math.min(100,h+x)},
+    {g:"Double chance",label:away+" or draw",p:Math.min(100,x+a)},
+    {g:"Double chance",label:home+" or "+away,p:Math.min(100,h+a)}
+  ];
+  if(pr.over!=null&&!isNaN(+pr.over)){rows.push({g:"Total goals",label:"Over 2.5 goals",p:Math.round(+pr.over)});rows.push({g:"Total goals",label:"Under 2.5 goals",p:Math.max(0,100-Math.round(+pr.over))});}
+  if(pr.btts!=null&&!isNaN(+pr.btts)){rows.push({g:"Both teams to score",label:"Yes",p:Math.round(+pr.btts)});rows.push({g:"Both teams to score",label:"No",p:Math.max(0,100-Math.round(+pr.btts))});}
+  let note=pr.advice?pr.advice+". ":"";
+  const uo=pr.under_over?String(pr.under_over):"";
+  if(uo)note+="Goals lean "+(uo.charAt(0)==="-"?"under ":"over ")+uo.replace(/^[+-]/,"")+". ";
+  if(pid!=null&&slipCtx[pid])slipCtx[pid].rows=rows;
+  return panel(rows,note+"Estimates, not guarantees.",pid);
+}
+
+function tog(id){
+  const el=$("p"+id);
+  if(open.has(id)){open.delete(id);el.style.display="none";return;}
+  open.add(id);el.style.display="block";
+  if(panels[id])return;
+  const mm=data.find(x=>x.fixture.id===id);
+  if(!mm)return;
+  slipCtx[id]={home:mm.teams.home.name,away:mm.teams.away.name,lg:mm.league?mm.league.name:"",cty:mm.league&&mm.league.country?mm.league.country:"",ko:mm.fixture&&mm.fixture.date?mm.fixture.date:"",rows:null};
+  const _fd=DONE.includes(mm.fixture.status.short)&&mm.goals&&mm.goals.home!=null&&mm.goals.away!=null;
+  slipCtx[id].fin=_fd;if(_fd){slipCtx[id].gh=mm.goals.home;slipCtx[id].ga=mm.goals.away;var hts=mm.score&&mm.score.halftime;if(hts&&hts.home!=null&&hts.away!=null){slipCtx[id].hth=hts.home;slipCtx[id].hta=hts.away;}}
+  const home=mm.teams.home.name,away=mm.teams.away.name;
+  _ctx={id:id,home:home,away:away};
+  if(info[id]){_rows=dailyRows(info[id],home,away).concat(pred[id]?fhRows(pred[id],home,away):[]);slipCtx[id].rows=_rows;panels[id]=panel(_rows,dailyNote(info[id],home,away),id);el.innerHTML=panels[id];return;}
+  if(pred[id]){_rows=modelRows(pred[id],home,away);slipCtx[id].rows=_rows;panels[id]=panel(_rows,"Estimated from both teams’ results over the last 30 days. Estimates, not guarantees.",id);el.innerHTML=panels[id];return;}
+  el.innerHTML='<p class="note">Loading predictions…</p>';
+  fetch("/api/predictions?fixture="+id).then(r=>r.json()).then(d=>{
+    panels[id]=predPanel(d,home,away,id);
+    const e=$("p"+id);if(e)e.innerHTML=panels[id];
+  }).catch(()=>{const e=$("p"+id);if(e)e.innerHTML='<p class="note">Predictions could not be loaded. Try again later.</p>';});
+}
+
+function tap(id){tog(id);}
+
+function fetchMatches(d0,attempt){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
+  if(attempt===0){let c=null;try{c=JSON.parse(localStorage.getItem("fx_matches_"+dateStr(d0))||"null")}catch(e){}
+    if(c&&c.length){data=c;failed="";loaded=true;render();}}
+  fetch("/api/matches?date="+dateStr(d0),{signal:ctl.signal}).then(r=>r.json()).then(d=>{
+    clearTimeout(t);if(d0!==day)return;
+    data=d.response||[];
+    failed=(!data.length&&d.errors&&Object.keys(d.errors).length)?"Match data is temporarily unavailable. Please try again in a few minutes.":"";
+    loaded=true;render();feedSkip=false;
+    try{localStorage.setItem("fx_matches_"+dateStr(d0),JSON.stringify(d.response));}catch(e){}
+    $("upd").textContent="Updated "+tm(new Date());
+  }).catch(()=>{
+    clearTimeout(t);if(d0!==day)return;
+    if(attempt<1){setTimeout(()=>{if(d0===day)fetchMatches(d0,attempt+1);},3000);return;}
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem("fx_matches_"+dateStr(d0))||"null");}catch(e){}
+    if(saved&&saved.length){data=saved;failed="The live feed is not responding right now, showing matches saved from earlier today. Reload to try again.";loaded=true;render();}
+    else{failed="Matches could not be loaded. Check your connection and reload.";loaded=true;render();feedSkip=false;}
+  });
+}
+function load(auto){feedSkip=!!auto;fetchMatches(day,1);}
+
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("m"))e.target.click();});
+$("date").textContent=new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+days();
+function weShow(){const w=$("wem");if(w)w.classList.add("open");}
+function weDone(){try{localStorage.setItem("fx_welcome","1");}catch(e){}const w=$("wem");if(w)w.classList.remove("open");}
+function slipNameSave(){const i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
+document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{if(!localStorage.getItem("fx_welcome")&&location.search.indexOf("clean=1")<0)weShow();}catch(e){}});
+slipLoad();
+load();
+setTimeout(function(){if(!loaded){var a=$("app");if(a)a.innerHTML='<p class="msg pad">Still loading slowly or the connection dropped. <button class="more" onclick="location.reload()">Tap to reload</button></p>';}},20000);
+setInterval(()=>{if(day===0)load(true);},60000);
+fetch("/daily.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&d.matches){d.matches.forEach(m=>{info[m.id]=m;});if(d.px&&d.px.length)d.px.forEach(e=>{if(!info[e.id]||!info[e.id].markets||!info[e.id].markets.length)info[e.id]={markets:e.markets,form5:null};});render();}
+}).catch(()=>{});
+fetch("/all.json").then(r=>r.ok?r.json():null).then(d=>{
+  if(d&&d.m){pred=d.m;cov=d;render();}
+}).catch(()=>{});
+</script><script src="/markets.js"></script><script src="/share.js"></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/push.js" defer></script>
+<div id="wem" role="dialog" aria-label="How Fixturio works"><div class="wc">
+<h3>Welcome to <em>Fixturio</em></h3>
+<p>Daily <b>football and basketball predictions</b>, live scores, standings and news. Free, every day.</p>
+<h3>Reading a match card</h3>
+<p>Each card shows the kickoff time, each team&rsquo;s last five results (green <b>W</b>, grey <b>D</b>, red <b>L</b>) and our prediction: a <b>market chip</b> like <b>12 80%</b> (double chance, 80% confidence) with <b>confidence bars</b> under it. More green bars means more confident.</p>
+<p>A gold <b>Value</b> tag means our estimate is clearly higher than the bookmaker odds imply. A <b>dot</b> beside the time means a deeper analysis using bookmaker odds.</p>
+<h3>After the match</h3>
+<p>Finished matches show what happened (&ldquo;Home win&rdquo;) plus a <b>&#9989;</b> or <b>&#10060;</b> saying whether our best pick won.</p>
+<h3>Different markets</h3>
+<p>Use the row above the list to switch what every card predicts: <b>Predictions</b> (our best market for each game), <b>1X2</b> (home, draw or away), <b>Over/Under</b> (total goals), <b>Both teams to score</b>, and <b>Correct score</b> (the most likely score, from the bookmaker odds).</p>
+<h3>What each tab does</h3>
+<ul>
+<li><b>Matches</b> &mdash; today&rsquo;s games with live scores, filters and search.</li>
+<li><b>Top 15</b> &mdash; our 15 strongest picks of the day plus the daily accumulator.</li>
+<li><b>Basketball</b> &mdash; basketball predictions.</li>
+<li><b>Standings</b> &mdash; league tables and top scorers.</li>
+<li><b>News</b> &mdash; football news and transfers.</li>
+<li><b>Video</b> &mdash; official match highlights.</li>
+<li><b>Saved</b> &mdash; matches you starred, synced to your account.</li>
+<li><b>Tools</b> &mdash; accumulator calculator and odds converter.</li>
+<li><b>Community</b> &mdash; share slips, comment and chat.</li>
+</ul>
+<h3>Stay updated</h3>
+<p>Tap any match for full details, star matches to save them, and turn on <b>notifications</b> to get today&rsquo;s picks and match alerts.</p>
+<p class="fine">18+ only. Predictions are estimates, not guarantees.</p>
+<button type="button" onclick="weDone()">Got it</button></div></div>
+<div id="slipdock" role="button" tabindex="0" onclick="slipOpen()"><b id="slipcnt"></b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market to add it here, up to 20 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
+<div class="morelist" id="morelist"><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/builder.html">Builder</a><a href="/betcode.html">Codes</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a></div>
+<nav class="tabbar" aria-label="Main"><a class="tbi on" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/></svg>Matches</a><a class="tbi" href="/picks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4.6a5 5 0 0 1-10 0z"/><path d="M7 5H4.4a2.9 2.9 0 0 0 3 3.8M17 5h2.6a2.9 2.9 0 0 1-3 3.8"/><path d="M12 13.6V18M9.5 20.5h5"/></svg>Top 15</a><a class="tbi" href="/basketball.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.4 2.4 3.4 14.6 0 17M12 3.5c-3.4 2.4-3.4 14.6 0 17"/></svg>Basketball</a><a class="tbi" href="/betcode.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>Codes</a><button class="tbi" type="button" onclick="moreTgl()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>More</button></nav>
+<script>
+function loadTrust(){
+  fetch("/track.json").then(r=>r.ok?r.json():null).then(t=>{
+    const bar=document.getElementById("trustbar");
+    if(!bar||!t||!t.d7)return;
+    const r=t.d7.rate!=null?t.d7.rate:(t.d30&&t.d30.rate);
+    if(r==null)return;
+    document.getElementById("tb-rate").textContent=r+"% last 7 days";
+    const w=t.d7.won||0, l=t.d7.lost||0;
+    document.getElementById("tb-detail").textContent=" ("+w+" won / "+l+" lost). We show every result.";
+    bar.style.display="flex";
+  }).catch(()=>{});
+}
+document.addEventListener("DOMContentLoaded", loadTrust);
+</script></body></html>
