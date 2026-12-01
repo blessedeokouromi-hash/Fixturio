@@ -56,6 +56,7 @@ async function fetchDay(date) {
       if (by[k]) { r[5] = by[k][0]; r[6] = by[k][1]; filled++; }
     });
     console.log(d + ": " + rows.length + " rows, " + filled + " filled so far, " + calls + " calls");
+    if (filled === 0 && calls >= 2) { console.log("No half-time scores coming back from the provider list; stopping backfill to protect quota"); break; }
     await sleep(2100);
   }
   fs.writeFileSync("teamdata.json", JSON.stringify(db));

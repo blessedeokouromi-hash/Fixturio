@@ -527,7 +527,7 @@ function panel(rows,notes,pid){
     h+='<div class="sec"><h4>'+esc(k)+'</h4>';
     g[k].forEach(r=>{
       const idx=_rows.indexOf(r);
-      h+='<div class="mrow'+(r===b1?" best":"")+'"><span class="nm">'+esc(r.label)+'</span><span class="pv">'+r.p+'%</span><div class="tr"><i style="width:'+r.p+'%"></i></div>'+(pid!=null?'<button class="mkadd" data-id="'+pid+'" data-i="'+idx+'" aria-label="Add '+esc(r.label)+' to slip" onclick="event.stopPropagation();slipAdd(\''+pid+'\','+idx+')">+</button>':'')+'</div>';
+      if(r.p==null){h+='<div class="mrow"><span class="nm" data-dim="1">'+esc(r.label)+'</span></div>';return;}h+='<div class="mrow'+(r===b1?" best":"")+'"><span class="nm">'+esc(r.label)+'</span><span class="pv">'+r.p+'%</span><div class="tr"><i style="width:'+r.p+'%"></i></div>'+(pid!=null?'<button class="mkadd" data-id="'+pid+'" data-i="'+idx+'" aria-label="Add '+esc(r.label)+' to slip" onclick="event.stopPropagation();slipAdd(\''+pid+'\','+idx+')">+</button>':'')+'</div>';
     });
     h+='</div>';
   });
