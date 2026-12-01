@@ -979,9 +979,11 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       $("bchips").innerHTML=chips.join("");
       var rows=[];
       (data.picks||[]).forEach(function(p){
-        var st=p.status||"", cls = st==="resolved"?"ok":st==="ambiguous"?"warn":"bad";
+        var st=p.status||"";
+        var cls = st==="resolved"?"ok":st==="ambiguous"?"warn":"bad";
+        var label = st==="resolved"?"resolved":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
         var txt = p.requested||((p.event?p.event.home+" v "+p.event.away:"")+" "+(p.market?p.market.canonical||"":""));
-        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+st+"</span></i></div>");
+        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i></div>");
       });
       $("brows").innerHTML=rows.join("");
       if(PLAN&&(s.resolved||0)>0&&(s.failed||0)===0){ $("bgo").style.display="block"; }

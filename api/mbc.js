@@ -92,7 +92,24 @@ function canonPick(p) {
   const q = Object.assign({}, p);
   const m = String(q.market || "").trim().toLowerCase();
   const o = String(q.outcome || "").trim();
-  if (m === "double chance") q.market = "Double Chance";
+  // Our site writes totals in sentence form ("Home team over 0.5 goals")
+  // and double chance as "X2"; the service's canonical names are
+  // "Home Total"/"Over/Under" and "1X/12/2X". Map both before sending.
+  let mm = m.match(/^(home|away) team (over|under) ([0-9.]+) goals?$/);
+  if (mm) { q.market = mm[1] === "home" ? "Home Total" : "Away Total"; q.outcome = mm[2] === "over" ? "Over" : "Under"; q.line = q.line || mm[3]; return q; }
+  mm = m.match(/^over\/under$/);
+  if (mm && /^[0-9.]+$/.test(o) && !("line" in q)) { q.outcome = "Over"; q.line = o; return q; }
+  if (/^double chance/.test(m)) {
+    q.market = "Double Chance";
+    const blob = m + " " + o;
+    let hit = blob.match(/\b(x2|2x)\b/);
+    if (hit) q.outcome = "2X";
+    else if (/\b1x\b/.test(blob)) q.outcome = "1X";
+    else if (/\b12\b/.test(blob)) q.outcome = "12";
+    else if (/home or draw|or home/.test(blob)) q.outcome = "1X";
+    else if (/away or draw|draw or away|or away/.test(blob)) q.outcome = "2X";
+    else if (/home or away|no draw/.test(blob)) q.outcome = "12";
+  }
   else if (m === "btts" || m === "both teams to score") {
     q.market = "Both Teams To Score";
     if (/^y/i.test(o)) q.outcome = "Yes";
