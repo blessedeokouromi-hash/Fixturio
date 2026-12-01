@@ -337,8 +337,9 @@ function mkList(id){
     const N=9,pois=(lam,k)=>{let s=Math.exp(-lam);for(let i=1;i<=k;i++)s*=lam/i;return s;};
     const mk=(lh,la)=>{const g=[];let t=0;for(let i=0;i<=N;i++){g[i]=[];for(let j=0;j<=N;j++){g[i][j]=pois(lh,i)*pois(la,j);t+=g[i][j];}}for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)g[i][j]/=t;return g;};
     const sm=(g,f)=>{let s=0;for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)if(f(i,j))s+=g[i][j];return s;};
-    const g=mk(+p.x,+p.y),hg=mk(+p.x*0.45,+p.y*0.45);
-    l.push({market:"Home team over 0.5 goals",p:sm(g,(i)=>i>0)},{market:"Home team over 1.5 goals",p:sm(g,(i)=>i>1)},{market:"Home team under 1.5 goals",p:sm(g,(i)=>i<2)},{market:"Away team over 0.5 goals",p:sm(g,(i,j)=>j>0)},{market:"Away team over 1.5 goals",p:sm(g,(i,j)=>j>1)},{market:"Away team under 1.5 goals",p:sm(g,(i,j)=>j<2)},{market:"Handicap home -1.5",p:sm(g,(i,j)=>i-j>=2)},{market:"Handicap away -1.5",p:sm(g,(i,j)=>j-i>=2)},{market:"First half home",p:sm(hg,(i,j)=>i>j)},{market:"First half draw",p:sm(hg,(i,j)=>i===j)},{market:"First half away",p:sm(hg,(i,j)=>i<j)},{market:"First half over 0.5",p:sm(hg,(i,j)=>i+j>0.5)},{market:"First half under 0.5",p:sm(hg,(i,j)=>i+j<0.5)},{market:"First half over 1.5",p:sm(hg,(i,j)=>i+j>1.5)},{market:"First half under 1.5",p:sm(hg,(i,j)=>i+j<1.5)});
+    const g=mk(+p.x,+p.y);
+    l.push({market:"Home team over 0.5 goals",p:sm(g,(i)=>i>0)},{market:"Home team over 1.5 goals",p:sm(g,(i)=>i>1)},{market:"Home team under 1.5 goals",p:sm(g,(i)=>i<2)},{market:"Away team over 0.5 goals",p:sm(g,(i,j)=>j>0)},{market:"Away team over 1.5 goals",p:sm(g,(i,j)=>j>1)},{market:"Away team under 1.5 goals",p:sm(g,(i,j)=>j<2)},{market:"Handicap home -1.5",p:sm(g,(i,j)=>i-j>=2)},{market:"Handicap away -1.5",p:sm(g,(i,j)=>j-i>=2)});
+    if(p.fh&&p.fh.q!=="no"){l.push({market:"First half home",p:+p.fh.h/100},{market:"First half draw",p:+p.fh.d/100},{market:"First half away",p:+p.fh.a/100},{market:"First half over 0.5",p:+p.fh.o05/100},{market:"First half under 0.5",p:1-+p.fh.o05/100},{market:"First half over 1.5",p:+p.fh.o15/100},{market:"First half under 1.5",p:1-+p.fh.o15/100});}
   }
   return l.filter(x=>x.p!=null&&!isNaN(x.p)&&x.p>0.01&&x.p<0.999);
 }
@@ -643,7 +644,7 @@ function tog(id){
   if(!mm)return;
   slipCtx[id]={home:mm.teams.home.name,away:mm.teams.away.name,lg:mm.league?mm.league.name:"",cty:mm.league&&mm.league.country?mm.league.country:"",ko:mm.fixture&&mm.fixture.date?mm.fixture.date:"",rows:null};
   const _fd=DONE.includes(mm.fixture.status.short)&&mm.goals&&mm.goals.home!=null&&mm.goals.away!=null;
-  slipCtx[id].fin=_fd;if(_fd){slipCtx[id].gh=mm.goals.home;slipCtx[id].ga=mm.goals.away;}
+  slipCtx[id].fin=_fd;if(_fd){slipCtx[id].gh=mm.goals.home;slipCtx[id].ga=mm.goals.away;var hts=mm.score&&mm.score.halftime;if(hts&&hts.home!=null&&hts.away!=null){slipCtx[id].hth=hts.home;slipCtx[id].hta=hts.away;}}
   const home=mm.teams.home.name,away=mm.teams.away.name;
   _ctx={id:id,home:home,away:away};
   if(info[id]){_rows=dailyRows(info[id],home,away);slipCtx[id].rows=_rows;panels[id]=panel(_rows,dailyNote(info[id],home,away),id);el.innerHTML=panels[id];return;}

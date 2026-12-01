@@ -114,6 +114,22 @@ function model(lh, la) {
   };
 }
 
+// First-half Poisson matrix: result and goal lines for the opening 45 minutes.
+function model1(lh, la) {
+  let ph = 0, pd = 0, pa = 0, o05 = 0, o15 = 0;
+  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) {
+    const p = pois(lh, i) * pois(la, j);
+    if (i > j) ph += p; else if (i === j) pd += p; else pa += p;
+    if (i + j >= 1) o05 += p;
+    if (i + j >= 2) o15 += p;
+  }
+  const tot = ph + pd + pa || 1;
+  return {
+    h: Math.round(ph / tot * 100), d: Math.round(pd / tot * 100), a: Math.round(pa / tot * 100),
+    o05: Math.round(o05 * 100), o15: Math.round(o15 * 100)
+  };
+}
+
 (async () => {
   const now = Date.now();
   const today = iso(now);
@@ -164,7 +180,8 @@ async function loadDay(off) {
       if (["FT", "AET", "PEN"].indexOf(m.fixture.status.short) < 0) return;
       const ft = m.score && m.score.fulltime && m.score.fulltime.home !== null ? m.score.fulltime : m.goals;
       if (!ft || ft.home === null || ft.away === null) return;
-      rows.push([normName(m.league.name), normName(m.teams.home.name), normName(m.teams.away.name), ft.home, ft.away]);
+      const ht = m.score && m.score.halftime && m.score.halftime.home != null && m.score.halftime.away != null ? m.score.halftime : null;
+      rows.push([normName(m.league.name), normName(m.teams.home.name), normName(m.teams.away.name), ft.home, ft.away, ht ? ht.home : null, ht ? ht.away : null]);
     });
     if (rows.length) db.days[yesterday] = rows;
     console.log("Stored " + rows.length + " finished matches from " + yesterday);
@@ -176,7 +193,7 @@ async function loadDay(off) {
   const all = [];
   Object.keys(db.days).forEach(d => {
     const ago = Math.round((now - new Date(d + "T00:00:00Z").getTime()) / 864e5);
-    db.days[d].forEach(r => all.push([r[0], r[1], r[2], r[3], r[4], Math.pow(DECAY, Math.max(0, ago))]));
+    db.days[d].forEach(r => all.push([r[0], r[1], r[2], r[3], r[4], Math.pow(DECAY, Math.max(0, ago)), r[5] == null ? null : r[5], r[6] == null ? null : r[6]]));
   });
   console.log("Finished matches in history: " + all.length);
 
@@ -270,6 +287,27 @@ async function loadDay(off) {
     return { list: rows.slice(-5), hw, dr, aw };
   }
 
+  // First-half scoring history per team, from stored half-time scores. A team
+  // with no stored half-time data falls back to the league-typical share of
+  // goals scored before the break, and the match is marked accordingly.
+  const HT = {};
+  const mkHT = () => ({ n: 0, hs: 0, hc: 0, fs: 0, fc: 0 });
+  all.forEach(r => {
+    if (r[6] == null || r[7] == null) return;
+    const Hh = HT[r[1]] || (HT[r[1]] = mkHT());
+    const Ah = HT[r[2]] || (HT[r[2]] = mkHT());
+    const w = r[5];
+    Hh.n += w; Hh.hs += w * r[6]; Hh.hc += w * r[7]; Hh.fs += w * r[3]; Hh.fc += w * r[4];
+    Ah.n += w; Ah.hs += w * r[7]; Ah.hc += w * r[6]; Ah.fs += w * r[4]; Ah.fc += w * r[3];
+  });
+  const HT_SHARE = 0.45, K_HT = 8;
+  function share1(id) {
+    const t = HT[id];
+    if (!t || t.n <= 0 || t.fs + t.fc <= 0) return { s: HT_SHARE, n: 0 };
+    const s = (t.hs + t.hc + HT_SHARE * K_HT) / (t.fs + t.fc + K_HT);
+    return { s: Math.min(0.65, Math.max(0.25, s)), n: +t.n.toFixed(2) };
+  }
+
   function formWords(name, s) {
     if (!s || !s.length) return name + ": not enough recent results stored yet";
     const w = s.split("W").length - 1, d = s.split("D").length - 1, l = s.split("L").length - 1;
@@ -314,6 +352,16 @@ async function loadDay(off) {
     mod.n = { h: nh, a: na };
     const minN = Math.min(nh, na);
     mod.q = minN < VERYTHIN_GAMES ? "very-thin" : minN < THIN_GAMES ? "thin" : "ok";
+    // First-half markets come from each side's stored half-time scoring
+    // history. With none stored they are withheld rather than guessed.
+    const sH = share1(HK), sA = share1(AK);
+    if (sH.n <= 0 && sA.n <= 0) mod.fh = { q: "no" };
+    else {
+      mod.fh = model1(lh * sH.s, la * sA.s);
+      mod.fh.x = +(lh * sH.s).toFixed(2);
+      mod.fh.y = +(la * sA.s).toFixed(2);
+      mod.fh.q = Math.min(sH.n, sA.n) < THIN_GAMES ? "thin" : "ok";
+    }
     mod.cupish = CUP_RE.test(m.league.name || "");
     mod.lg = normName(m.league.name);
     mod.nm = [String(m.teams.home.name || ""), String(m.teams.away.name || "")];

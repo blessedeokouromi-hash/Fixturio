@@ -54,6 +54,12 @@ jobs:
         run: node scripts/videos.js
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Backfill half-time scores
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/ht-backfill.js
+        env:
+          KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
       - name: Predict every match
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true
