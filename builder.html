@@ -355,44 +355,87 @@ function legToPick(l){
   if(/\bdraw\b/.test(lo)){p.market="1X2";p.outcome="Draw";return p;}
   return null;
 }
-$("bookgo").addEventListener("click",function(){
+$("bookgo").addEventListener("click",async function(){
   const b=this;
   if(!LAST_SLIP||!LAST_SLIP.length)return;
   const bk=$("bk").value;
   const T=window.fxAuth;
+  const reset=()=>{b.disabled=false;b.textContent="Book this slip (\u20a6100)";};
   if(!T){e2("Sign in to book. Booking a code costs \u20a6100 from your wallet.");return;}
   b.disabled=true;b.textContent="Checking prices\u2026";e2("");
-  const picks=LAST_SLIP.map(legToPick).filter(Boolean);
-  if(picks.length!==LAST_SLIP.length){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("One of these markets is not supported by the code service yet. Try rebuilding the slip.");return;}
-  T.ready().then(()=>T.token()).then(t=>{
-    if(!t){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Sign in to book. Booking a code costs \u20a6100 from your wallet.");return null;}
-    window.__mbcTok=t;window.__bookTok=t;
-    return new Promise(res=>post("resolve",{bookmaker:bk,picks:picks,strict:true,accept_odds_change:true},res));
-  }).then(d=>{
-    if(!d)return;
-    if(d.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2(d.error);return;}
-    const data=d.data||{};PLAN=data.plan_id||null;const sum=data.summary||{};
-    if(!PLAN||!sum.resolved||sum.failed>0){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("The code service could not price "+((sum.failed||0)+(sum.ambiguous||0))+" of these legs on "+bname(bk)+". It can take up to a minute when the service is busy; try again shortly, or pick a different bookmaker.");return;}
-    return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(window.__bookTok)).then(r=>r.json().catch(()=>({}))).then(g=>{
-      if(g.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Could not check your wallet. Try again shortly.");return;}
-      if((g.balance||0)<g.price){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page.");return;}
-      b.textContent="Booking\u2026";
-      post("book",{bookmaker:bk,plan_id:PLAN,strict:true,accept_odds_change:true},function(d2){
-        if(d2.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2(d2.error);return;}
-        const dd=d2.data||{};
-        if(dd.code){
-          $("bkcode").textContent=dd.code;
-          $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 \u20a6100 charged from your wallet.";
-          $("codebox").style.display="block";
-          const pb=$("bpublish");pb.style.display="block";pb.onclick=function(){try{localStorage.setItem("fx:postDraft",JSON.stringify({code:dd.code,bkKey:String(bk||""),bkName:bname(bk),games:(LAST_SLIP||[]).length,odds:dd.total_odds||0}));}catch(e){}location.href="/community.html?compose=1";};
-          b.textContent="Booked \u2713";b.disabled=true;
-          if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).catch(()=>{});}
-        } else {
-          b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("The booking did not return a code. Try again in a moment.");
-        }
-      });
+  const t=await T.ready().then(()=>T.token()).catch(()=>null);
+  if(!t){reset();e2("Sign in to book. Booking a code costs \u20a6100 from your wallet.");return;}
+  window.__mbcTok=t;window.__bookTok=t;
+  /* Bookmaker reality check: the resolve pass (free) prices the slip on the
+     chosen bookmaker. Legs the bookmaker does not list are swapped for the
+     next-best pool candidates and resolve runs again, so one tap still ends
+     in a code instead of a dead end. Resolve and search cost the service
+     nothing, so the extra rounds are free. */
+  const MAXR=3;
+  let slip=LAST_SLIP.slice(),swapped=0,fin=null;
+  for(let round=0;round<MAXR;round++){
+    const picks=slip.map(legToPick).filter(Boolean);
+    if(picks.length!==slip.length){reset();e2("One of these markets is not supported by the code service yet. Try rebuilding the slip.");return;}
+    const d=await new Promise(res=>post("resolve",{bookmaker:bk,picks:picks,strict:true,accept_odds_change:true},res)).catch(()=>null);
+    if(!d||d.error){reset();e2((d&&d.error)||"Network hiccup. Try again.");return;}
+    const data=d.data||{};const sum=data.summary||{};
+    const bad=(Array.isArray(data.picks)?data.picks:[]).map((p,i)=>p&&p.status&&p.status!=="resolved"?i:-1).filter(i=>i>=0);
+    if(data.plan_id&&sum.resolved&&!bad.length){fin={plan:data.plan_id};break;}
+    if(round===MAXR-1||!bad.length)break;
+    const keep=[],drop=[];
+    slip.forEach((l,i)=>{bad.indexOf(i)>=0?drop.push(l):keep.push(l);});
+    if(!drop.length)break;
+    swapped+=drop.length;
+    const used={};slip.forEach(l=>used[l.id]=1);
+    let cand=pool($("mk").value).filter(c=>!used[c.id]&&c.odd<=7);
+    /* real bookmaker prices first: listed matches carry them, est estimates
+       are exactly the legs most likely to sit outside the bookmaker's list */
+    cand.sort((x,y)=>(x.est===y.est)?y.prob-x.prob:(x.est?1:-1));
+    const reps=[];
+    for(const c of cand){
+      if(reps.length>=drop.length)break;
+      if(reps.some(r=>r.id===c.id))continue;
+      reps.push(c);
+    }
+    slip=keep.concat(reps).sort((x,y)=>(x.kickoff||"").localeCompare(y.kickoff||""));
+    /* keep the on-screen slip in step with what is being priced */
+    let h="";
+    slip.forEach((l,i)=>{
+      const tm=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+      h+='<div class="legrow"><div class="top2"><b>'+(i+1)+". "+esc(l.match)+'</b><i class="mk">@'+esc(l.odd)+(l.est?" est":"")+'</i></div>';
+      h+='<div class="sub">'+esc(l.market)+" &middot; "+esc(l.league)+(tm?" &middot; "+tm:"")+"</div></div>";
     });
-  }).catch(()=>{b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Network hiccup. Try again.");});
+    $("legs").innerHTML=h;
+    const P3=slip.reduce((a,l)=>a*l.odd,1);
+    $("tot").textContent=P3.toFixed(2);
+    const ch=slip.reduce((a,l)=>a*(l.prob/100),1)*100;
+    $("chance").textContent="Our model puts the chance of every leg landing at about "+(ch<1?ch.toFixed(2):ch.toFixed(1))+"%. Bookmaker prices may differ by kickoff.";
+  }
+  if(!fin){
+    LAST_SLIP=slip;reset();
+    e2(swapped?("Some matches are not listed on "+bname(bk)+", so "+swapped+" leg"+(swapped===1?" was":"s were")+" swapped automatically, but the service still could not price the rest just now. Try again shortly or pick a different bookmaker."):"The code service could not price this slip right now. It can take up to a minute when the service is busy; try again shortly, or pick a different bookmaker.");
+    return;
+  }
+  PLAN=fin.plan;LAST_SLIP=slip;
+  return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(window.__bookTok)).then(r=>r.json().catch(()=>({}))).then(g=>{
+    if(g.error){reset();e2("Could not check your wallet. Try again shortly.");return;}
+    if((g.balance||0)<g.price){reset();e2("Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page.");return;}
+    b.textContent="Booking\u2026";
+    post("book",{bookmaker:bk,plan_id:PLAN,strict:true,accept_odds_change:true},function(d2){
+      if(d2.error){reset();e2(d2.error);return;}
+      const dd=d2.data||{};
+      if(dd.code){
+        $("bkcode").textContent=dd.code;
+        $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 \u20a6100 charged from your wallet.";
+        $("codebox").style.display="block";
+        const pb=$("bpublish");pb.style.display="block";pb.onclick=function(){try{localStorage.setItem("fx:postDraft",JSON.stringify({code:dd.code,bkKey:String(bk||""),bkName:bname(bk),games:(LAST_SLIP||[]).length,odds:dd.total_odds||0}));}catch(e){}location.href="/community.html?compose=1";};
+        b.textContent="Booked \u2713";b.disabled=true;
+        if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).catch(()=>{});}
+      } else {
+        reset();e2("The booking did not return a code. Try again in a moment.");
+      }
+    });
+  }).catch(()=>{reset();e2("Network hiccup. Try again.");});
 });
 // Save as image: renders the slip with the same TikTok-ready design as the
 // site's other share images (share-image.js), then hands it to the phone's
