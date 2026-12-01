@@ -105,12 +105,25 @@ async function api(path) {
   return { response: d && d.data !== undefined ? d.data : d, errors: {} };
 }
 
-// Odds from api-sports v3, same provider the day list comes from.
+// Odds from api-sports v3, same provider the day list comes from. The free
+// plan also caps requests per minute (10/min), so the spacing is wide enough
+// for the whole pricing loop to stay inside it, and a limit error waits out
+// one retry before the run gives up: a per-minute cap clears itself, only a
+// daily exhaustion does not.
 async function oddsAf(path) {
-  const r = await fetch("https://v3.football.api-sports.io" + path,
-    { headers: { "x-apisports-key": AFK } });
-  const d = await r.json();
-  await sleep(1300);
+  const once = async () => {
+    const r = await fetch("https://v3.football.api-sports.io" + path,
+      { headers: { "x-apisports-key": AFK } });
+    const d = await r.json();
+    await sleep(7000);
+    return d;
+  };
+  let d = await once();
+  const errs = JSON.stringify((d && d.errors) || {});
+  if (errs.includes("limit") || errs.includes("quota")) {
+    await sleep(20000);
+    d = await once();
+  }
   return d;
 }
 
