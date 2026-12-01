@@ -51,8 +51,11 @@ async function verifyCode(code, bkey) {
   }
   const msg = await r.text().catch(function () { return ""; });
   if (r.status === 402 || r.status === 429) return { ok: false, message: "The code checker's daily credits are used up. Try posting again after the credits reset." };
-  if (/slip_not_found|not found|no slip/i.test(msg)) return { ok: false, message: "That code could not be verified on " + (bkey || "that bookmaker") + ". Only real booking codes can be posted here." };
-  return { ok: false, message: "The code checker could not verify that code right now. Try again in a moment." };
+  if (r.status >= 500) return { ok: false, message: "The code checker is having trouble right now. Try posting again in a moment." };
+  // Any other refusal (4xx) means the code is not real on that bookmaker.
+  let hint = "";
+  try { const j = JSON.parse(msg); const m = j && j.detail && j.detail.error && j.detail.error.message; if (typeof m === "string" && m) hint = " " + m; } catch (e) {}
+  return { ok: false, message: "That code could not be verified on " + (bkey || "that bookmaker") + ", so it was not posted. Only real booking codes can go on the board." + hint };
 }
 
 const BANNED = /guarantee|100\s?%|sure\s?win|sure\s?game|fixed\s?match|fixed\s?game|banker\s?of\s?the\s?day/i;
