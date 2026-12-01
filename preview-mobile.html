@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixturio mobile preview</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#0B1220;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;font:14px system-ui;color:#F4F7FA}
+.frame{width:375px;height:812px;border:1px solid #24334F;border-radius:18px;overflow:hidden;background:#fff}
+iframe{width:375px;height:812px;border:0}
+</style></head><body>
+<b id="lbl">Mobile preview (375 × 812)</b>
+<div class="frame"><iframe id="f" title="Preview"></iframe></div>
+<script>
+var u=new URLSearchParams(location.search).get("u")||"/";
+if(!/^\/[A-Za-z0-9_\-./?=&%]*$/.test(u)){u="/";}
+document.getElementById("f").src=u;
+document.getElementById("lbl").textContent="Mobile preview (375 × 812): "+u;
+</script></body></html>
