@@ -6,6 +6,7 @@
 <title>Build a bet slip: safest picks for your target odds | Fixturio</title>
 <meta name="description" content="Choose how many games, your target odds and a bookmaker. Fixturio picks the safest legs from today's matches to reach your target. Free slip builder.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<script src="/auth.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -110,7 +111,9 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
   <div class="tot"><span>Total odds</span><b id="tot"></b></div>
   <p class="chance" id="chance"></p>
   <div id="warn"></div>
-  <div class="cbx"><div><b>Booking code: coming soon</b><span id="bknote"></span></div></div>
+  <div class="cbx"><div><b>Book this slip as a real code</b><span id="bknote"></span></div></div>
+  <button class="post" id="bookgo" style="display:none"></button>
+  <div class="cbx" id="codebox" style="display:none"><div><b id="bkcode"></b><span id="bkcodenote"></span></div></div>
   <button class="copybtn" id="copy">Copy slip</button>
 </div>
 <div id="ad-native"></div><div class="bet-cta" data-banner="1"></div>
@@ -242,10 +245,83 @@ function buildSlip(){
   $("chance").textContent="Our model puts the chance of every leg landing at about "+(ch<1?ch.toFixed(2):ch.toFixed(1))+"%. Bookmaker prices may differ by kickoff.";
   $("warn").innerHTML=P>=T?"":'<div class="warn">Today\'s slate could not safely reach '+T+" odds with "+N+" games. This is the strongest slip it could build at "+P.toFixed(2)+" odds. Try a lower target, more games, or check back after the next build.</div>";
   const bl=$("bk").selectedIndex>=0?bname(bk):"your bookmaker";
-  $("bknote").textContent=" Real codes for "+bl+" arrive when our code service is upgraded. Until then, copy the slip and add the picks yourself.";
+  LAST_SLIP=legs;
+  $("bknote").textContent=" Prices are checked on "+bl+" for free when you book. Booking the code costs \u20a6100 from your wallet.";
+  $("bookgo").textContent="Book this code on "+bl+" (\u20a6100)";
+  $("bookgo").style.display="block";
+  $("codebox").style.display="none";
   $("out").style.display="block";
   $("out").scrollIntoView({behavior:"smooth",block:"start"});
 }
+let LAST_SLIP=null, PLAN=null;
+const naira=k=>"\u20a6"+Math.round((k||0)/100).toLocaleString("en-NG");
+function post(action,payload,cb){
+  const body=payload||{};body.action=action;
+  if(window.__mbcTok)body.token=window.__mbcTok;
+  fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>cb(d||{})).catch(()=>cb({error:"Network hiccup. Check your connection and try again."}));
+}
+function e2(msg){const e=$("err");e.textContent=msg;e.style.display="block";}
+/* map a Builder leg (display market text) to a code-service pick */
+function legToPick(l){
+  const parts=String(l.match||"").split(/\s+vs\.?\s+/i);
+  if(parts.length!==2)return null;
+  const p={home_team:parts[0].trim(),away_team:parts[1].trim()};
+  const m=String(l.market||""), lo=m.toLowerCase(); let mm;
+  if((mm=lo.match(/double chance (1x|12|x2)/))){p.market="Double chance";p.outcome=mm[1].toUpperCase();return p;}
+  if((mm=lo.match(/^(home team|away team)?\s*(over|under)\s+([0-9.]+)\s*goal/))){
+    if(mm[1]){p.market=mm[1].indexOf("home")>-1?"Home Total":"Away Total";p.outcome=mm[2].charAt(0).toUpperCase()+mm[2].slice(1);p.line=mm[3];}
+    else {p.market="Over/Under";p.outcome=mm[2].charAt(0).toUpperCase()+mm[2].slice(1);p.line=mm[3];}
+    return p;
+  }
+  if(/both teams not/.test(lo)){p.market="BTTS";p.outcome="No";return p;}
+  if(/both teams/.test(lo)){p.market="BTTS";p.outcome="Yes";return p;}
+  if((mm=lo.match(/first half (over|under)\s+([0-9.]+)/))){p.market="First Half Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+  if(/first half home/.test(lo)){p.market="First Half 1X2";p.outcome="Home";return p;}
+  if(/first half draw/.test(lo)){p.market="First Half 1X2";p.outcome="Draw";return p;}
+  if(/first half away/.test(lo)){p.market="First Half 1X2";p.outcome="Away";return p;}
+  if(/home win/.test(lo)){p.market="1X2";p.outcome="Home";return p;}
+  if(/away win/.test(lo)){p.market="1X2";p.outcome="Away";return p;}
+  if(/\bdraw\b/.test(lo)){p.market="1X2";p.outcome="Draw";return p;}
+  return null;
+}
+$("bookgo").addEventListener("click",function(){
+  const b=this;
+  if(!LAST_SLIP||!LAST_SLIP.length)return;
+  const bk=$("bk").value;
+  const T=window.fxAuth;
+  if(!T){e2("Sign in to book. Booking a code costs \u20a6100 from your wallet.");return;}
+  b.disabled=true;b.textContent="Checking prices\u2026";e2("");
+  const picks=LAST_SLIP.map(legToPick).filter(Boolean);
+  if(picks.length!==LAST_SLIP.length){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("One of these markets is not supported by the code service yet. Try rebuilding the slip.");return;}
+  T.ready().then(()=>T.token()).then(t=>{
+    if(!t){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Sign in to book. Booking a code costs \u20a6100 from your wallet.");return null;}
+    window.__mbcTok=t;window.__bookTok=t;
+    return new Promise(res=>post("resolve",{bookmaker:bk,picks:picks,strict:true,accept_odds_change:true},res));
+  }).then(d=>{
+    if(!d)return;
+    if(d.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2(d.error);return;}
+    const data=d.data||{};PLAN=data.plan_id||null;const sum=data.summary||{};
+    if(!PLAN||!sum.resolved||sum.failed>0){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("The code service could not price "+((sum.failed||0)+(sum.ambiguous||0))+" of these legs on "+bname(bk)+". It can take up to a minute when the service is busy; try again shortly, or pick a different bookmaker.");return;}
+    return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(window.__bookTok)).then(r=>r.json().catch(()=>({}))).then(g=>{
+      if(g.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Could not check your wallet. Try again shortly.");return;}
+      if((g.balance||0)<g.price){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page.");return;}
+      b.textContent="Booking\u2026";
+      post("book",{bookmaker:bk,plan_id:PLAN,strict:true,accept_odds_change:true},function(d2){
+        if(d2.error){b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2(d2.error);return;}
+        const dd=d2.data||{};
+        if(dd.code){
+          $("bkcode").textContent=dd.code;
+          $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 \u20a6100 charged from your wallet.";
+          $("codebox").style.display="block";
+          b.textContent="Booked \u2713";b.disabled=true;
+          if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).catch(()=>{});}
+        } else {
+          b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("The booking did not return a code. Try again in a moment.");
+        }
+      });
+    });
+  }).catch(()=>{b.disabled=false;b.textContent="Book this slip (\u20a6100)";e2("Network hiccup. Try again.");});
+});
 $("copy").addEventListener("click",function(){
   const rows=[...document.querySelectorAll("#legs .legrow")].map((el,i)=>{
     const t=el.querySelector("b").textContent, s=el.querySelector(".sub").textContent;
