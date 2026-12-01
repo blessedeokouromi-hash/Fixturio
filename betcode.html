@@ -559,9 +559,11 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   function aiPro(r){
     var lg=String(r.lg||"").toLowerCase(), co=String(r.co||"").toLowerCase();
     if(/reserve|youth|u1[4-9]\b|u2[0-3]\b|amateur|regional|district|tercera|primera b|primera c|primera d|segunda b|third league|fourth league|second amateur|friendly|women| cup\b|playoff|qualification/i.test(lg)) return false;
-    var want=AIPRO[lg]; if(!want) return false;
-    if(want==="world") return true;
-    return want.split(",").indexOf(co)>-1;
+    /* gate on data, not league names: only matches where the engine has real
+       team history (quality ok) qualify, so no league-average guesses. */
+    var dm=r.dm||{};
+    if(dm.dataQ==="ok") return true;
+    return r.q==="ok";
   }
   function aiCands(r){
     var c=[], p=r.p||{};
@@ -670,7 +672,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         famCap++;
       }
       if(!legs.length){
-        $("aisum").textContent="No safe picks found for that right now. Tap a different market type, or check back after the next build.";
+        $("aisum").textContent="Nothing passed the safety bar right now. The AI builder only picks games our model has real team history for (65%+ confidence), so pools are small on quiet days and grow as the results archive backfills. Try again after the next build.";
       } else {
         $("bpicks").value=legs.map(function(x){ return x.c.ln; }).join("\n");
         var tot=1;
