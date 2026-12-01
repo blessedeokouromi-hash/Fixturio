@@ -568,6 +568,21 @@ function fav(id){
   localStorage.setItem("fixturio:saved",JSON.stringify(s.slice(0,60)));
   document.querySelectorAll('[data-fav="'+id+'"]').forEach(b=>{b.classList.toggle("on",i2<0);b.textContent=i2<0?"★":"☆";});
 }
+function fhRows(p,home,away){
+  if(!p||!p.fh)return[];
+  if(p.fh.q==="no")return[{g:"First half",label:"No half-time history stored for these teams yet, so no first-half markets",p:null}];
+  const r=[
+    {g:"First half",label:"1st half "+home+" win",p:Math.round(p.fh.h)},
+    {g:"First half",label:"1st half draw",p:Math.round(p.fh.d)},
+    {g:"First half",label:"1st half "+away+" win",p:Math.round(p.fh.a)},
+    {g:"First half",label:"1st half over 0.5",p:Math.round(p.fh.o05)},
+    {g:"First half",label:"1st half under 0.5",p:Math.round(100-p.fh.o05)},
+    {g:"First half",label:"1st half over 1.5",p:Math.round(p.fh.o15)},
+    {g:"First half",label:"1st half under 1.5",p:Math.round(100-p.fh.o15)}
+  ];
+  if(p.fh.q==="thin")r.push({g:"First half",label:"Half-time data is thin for these teams, treat these as rougher estimates",p:null});
+  return r;
+}
 function dailyRows(dm,home,away){
   const mk={};dm.markets.forEach(x=>{mk[x.market]=Math.round(x.prob*100);});
   const od={};dm.markets.forEach(x=>{od[x.market]=x.odd||null;});
@@ -607,7 +622,7 @@ function modelRows(p,home,away){
     {g:"Total goals",label:"Under 2.5 goals",p:100-p.o},
     {g:"Both teams to score",label:"Yes",p:p.b},
     {g:"Both teams to score",label:"No",p:100-p.b}
-  ];
+  ].concat(fhRows(p,home,away));
 }
 
 function predPanel(d,home,away,pid){
@@ -647,7 +662,7 @@ function tog(id){
   slipCtx[id].fin=_fd;if(_fd){slipCtx[id].gh=mm.goals.home;slipCtx[id].ga=mm.goals.away;var hts=mm.score&&mm.score.halftime;if(hts&&hts.home!=null&&hts.away!=null){slipCtx[id].hth=hts.home;slipCtx[id].hta=hts.away;}}
   const home=mm.teams.home.name,away=mm.teams.away.name;
   _ctx={id:id,home:home,away:away};
-  if(info[id]){_rows=dailyRows(info[id],home,away);slipCtx[id].rows=_rows;panels[id]=panel(_rows,dailyNote(info[id],home,away),id);el.innerHTML=panels[id];return;}
+  if(info[id]){_rows=dailyRows(info[id],home,away).concat(pred[id]?fhRows(pred[id],home,away):[]);slipCtx[id].rows=_rows;panels[id]=panel(_rows,dailyNote(info[id],home,away),id);el.innerHTML=panels[id];return;}
   if(pred[id]){_rows=modelRows(pred[id],home,away);slipCtx[id].rows=_rows;panels[id]=panel(_rows,"Estimated from both teams’ results over the last 30 days. Estimates, not guarantees.",id);el.innerHTML=panels[id];return;}
   el.innerHTML='<p class="note">Loading predictions…</p>';
   fetch("/api/predictions?fixture="+id).then(r=>r.json()).then(d=>{
