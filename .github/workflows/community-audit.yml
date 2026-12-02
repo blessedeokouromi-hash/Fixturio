@@ -1,6 +1,11 @@
 name: Community audit
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Script to run (inside scripts/)"
+        required: false
+        default: "community-audit.js"
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -9,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - name: Audit community ownership
-        run: node scripts/community-audit.js
+        run: node scripts/${{ inputs.script }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
