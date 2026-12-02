@@ -4,6 +4,7 @@
   var more = '<a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/betcode.html">Codes</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a>';
   var tabs = [
     {href:"/", label:"Matches", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/>'},
+    {href:"/live.html", label:"Live", icon:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4"/>'},
     {href:"/picks.html", label:"Top 15", icon:'<path d="M7 4h10v4.6a5 5 0 0 1-10 0z"/><path d="M7 5H4.4a2.9 2.9 0 0 0 3 3.8M17 5h2.6a2.9 2.9 0 0 1-3 3.8"/><path d="M12 13.6V18M9.5 20.5h5"/>'},
     {href:"/basketball.html", label:"Basketball", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.4 2.4 3.4 14.6 0 17M12 3.5c-3.4 2.4-3.4 14.6 0 17"/>'},
     {href:"/betcode.html", label:"Codes", icon:'<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>'}

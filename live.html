@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1626">
+<title>Live football | Fixturio</title>
+<meta name="description" content="Live football match centre on Fixturio: live scores, match minutes, upcoming fixtures, finished results and league tables, updating automatically.">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:32px;height:32px;flex:none;border-radius:8px}
+.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.top>a{color:var(--hmu);text-decoration:none;font-weight:700}
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:#fff;border-color:var(--amb)}
+
+/* live header */
+.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0}
+.lh h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#FF5B5B;display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.lh .sub{font-size:12.5px;color:var(--mu);margin-top:3px}
+.upd{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.upd small{font-size:11px;color:var(--mu)}
+#refresh{border:1px solid var(--line);background:var(--s1);color:var(--tx);border-radius:999px;padding:7px 12px;font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:6px}
+#refresh.spin svg{animation:spin .9s linear infinite}
+#refresh svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* filters */
+.fpills{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.fpills::-webkit-scrollbar{display:none}
+.fp{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--mu)}
+.fp.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
+.fp .n{opacity:.75;font-weight:800;margin-left:3px}
+.tools{display:flex;gap:8px;padding:10px 16px 0}
+.tools input{flex:1.2;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 12px;font:inherit;color:var(--tx)}
+.tools input::placeholder{color:var(--mu)}
+.tools select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 8px;font:inherit;color:var(--tx);max-width:34vw}
+
+/* league sections + cards */
+.lsec{margin:14px 16px 0}
+.lgh{display:flex;align-items:center;gap:8px;padding:10px 2px 8px;border-bottom:1px solid var(--line)}
+.lgh img{width:18px;height:18px;object-fit:contain}
+.lgh b{font-size:13.5px;font-weight:800}
+.lgh span{font-size:11.5px;color:var(--mu)}
+.lgh i{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);background:var(--s2);border-radius:999px;padding:2px 8px}
+.mcard{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:0 10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.mcard.live{border-color:rgba(255,91,91,.45);background:linear-gradient(90deg,rgba(255,91,91,.08),var(--s1) 34%)}
+.mcard.live::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#FF5B5B}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.st b{font-size:14px;font-weight:800;white-space:nowrap}
+.st small{font-size:9.5px;color:var(--mu);font-weight:700;white-space:nowrap}
+.st .red{color:#FF5B5B}
+.st .gold{color:#F5B544}
+.tm{display:flex;align-items:center;gap:8px;min-width:0;padding:3px 0}
+.tm img{width:22px;height:22px;object-fit:contain;flex:none}
+.tm b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:22px}
+.sc b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.sc.live b{color:#fff}
+.mrow2{grid-column:2;min-width:0}
+.winside{color:#fff}
+.msg{margin:24px 16px;color:var(--mu)}
+.state{margin:20px 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);text-align:center}
+.state b{display:block;margin-bottom:4px}
+.state p{margin:0 0 10px;color:var(--mu);font-size:13px}
+.state button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:9px 16px;font-weight:700}
+.sk{margin:14px 16px 0;border:1px solid var(--line);border-radius:14px;background:var(--s1);padding:12px}
+.sk .l{height:12px;border-radius:6px;background:var(--s2);margin:8px 0;animation:pulse 1.6s ease-in-out infinite}
+.sk .l.s{width:45%}
+
+/* standings */
+.xhead{display:flex;justify-content:space-between;align-items:center;padding:22px 16px 8px}
+.xhead b{font-size:16px;font-weight:800}
+.chips{display:flex;gap:8px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:8px 13px;font-weight:700;font-size:12.5px;color:var(--mu)}
+.chip.on{background:var(--grn);border-color:var(--grn);color:#08130D}
+.tblwrap{margin:8px 16px 0;border:1px solid var(--line);border-radius:14px;background:var(--s1);overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:12px;min-width:520px}
+.tbl th{position:sticky;top:0;background:var(--s2);color:var(--mu);font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:center;white-space:nowrap}
+.tbl td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.tbl th.cl,.tbl td.cl{text-align:left;padding-left:10px}
+.tbl td.cl b{display:inline-flex;align-items:center;gap:7px;font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl td.cl img{width:16px;height:16px;object-fit:contain;flex:none}
+.tbl td.pts{font-weight:800}
+.tbl tr.hl td{background:rgba(245,181,68,.08)}
+.note{margin:10px 16px 0;font-size:12.5px;color:var(--mu)}
+.fine{margin:16px;font-size:12px;color:var(--mu)}
+.adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
+.adslot:empty{display:none}
+
+@media(min-width:768px){
+  .wrap{max-width:960px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+}
+</style>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/fix.css">
+<link rel="canonical" href="https://fixturio.vercel.app/live.html">
+<meta property="og:title" content="Live football | Fixturio">
+<meta property="og:description" content="Live scores, minutes and league tables, updating automatically while the page is open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/live.html">
+<meta property="og:image" content="https://fixturio.vercel.app/logo.png">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a></header>
+<nav class="tabs tabsx"><a href="/">Matches</a><a class="on" href="/live.html">Live</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/wallet.html">Wallet</a></nav>
+<div class="adslot" id="ad-banner"></div>
+<main>
+  <div class="lh">
+    <div><h1><span class="dot" id="dot" hidden></span>Live matches</h1><div class="sub" id="sub">Loading…</div></div>
+    <div class="upd"><button id="refresh" onclick="load(true)" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Refresh</button><small id="upd"></small></div>
+  </div>
+  <div class="fpills" role="tablist">
+    <button class="fp on" data-f="all" onclick="setF('all')">All</button>
+    <button class="fp" data-f="live" onclick="setF('live')">Live<span class="n" id="n1"></span></button>
+    <button class="fp" data-f="upcoming" onclick="setF('upcoming')">Upcoming<span class="n" id="n2"></span></button>
+    <button class="fp" data-f="finished" onclick="setF('finished')">Finished<span class="n" id="n3"></span></button>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search teams" autocomplete="off" oninput="render()">
+    <select id="flg" onchange="render()"><option value="">All leagues</option></select>
+    <select id="fcn" onchange="render()"><option value="">All countries</option></select>
+  </div>
+  <div id="app"><div class="sk"><div class="l s"></div><div class="l"></div><div class="l"></div></div><div class="sk"><div class="l s"></div><div class="l"></div></div></div>
+  <section id="standsec">
+    <div class="xhead"><b>League tables</b></div>
+    <div class="chips" id="lgchips"></div>
+    <div id="lgtable"><p class="note">Tap a league to see its table.</p></div>
+  </section>
+</main>
+<div id="ad-native"></div>
+<p class="fine">18+ only. Predictions are estimates, not guarantees.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
+const LABEL={NS:"Not started","1H":"First half",HT:"Half-time","2H":"Second half",ET:"Extra time",BT:"Break in extra time",P:"Penalties",LIVE:"In play",FT:"Full-time",AET:"After extra time",PEN:"On penalties",PST:"Postponed",CANC:"Cancelled",ABD:"Abandoned",SUSP:"Suspended"};
+const COVERED=[["Premier League","epl"],["English Premier League","epl"],["La Liga","laliga"],["Bundesliga","bundesliga"],["Serie A","serie_a"],["Ligue 1","ligue1"],["UEFA Champions League","cl"],["MLS","mls"]];
+let data=[],filter="all",timer=null,anyLive=false,loaded=false,failed="";
+const $q=$("q"),$lg=$("flg"),$cn=$("fcn");
+
+function tm(t){return new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function dstr(){return new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});}
+function minuteOf(m){
+  const el=m.fixture.status.elapsed;
+  if(el!=null)return el;
+  const s=m.fixture.status.short,ko=(m.fixture.timestamp||0)*1000;
+  if(!ko||!LIVE.includes(s)||s==="HT")return null;
+  const mins=Math.floor((Date.now()-ko)/60000);
+  if(mins<0)return null;
+  if(s==="1H")return Math.min(mins,45);
+  if(s==="2H")return Math.min(45+Math.max(0,mins-60),90);
+  return null;
+}
+function stCell(m){
+  const s=m.fixture.status.short;
+  if(LIVE.includes(s)){
+    const mi=minuteOf(m);
+    const txt=s==="HT"?"HT":(mi!=null?mi+"′":"LIVE");
+    const cls=s==="HT"?"gold":"red";
+    return '<b class="'+cls+'">'+esc(txt)+'</b><small>'+esc(LABEL[s]||s)+'</small>';
+  }
+  if(DONE.includes(s))return '<b>'+esc(s==="FT"?"FT":s)+'</b><small>'+esc(LABEL[s])+'</small>';
+  if(["PST","CANC","ABD","SUSP"].includes(s))return '<b style="font-size:11px">'+esc(s)+'</b><small>'+esc(LABEL[s])+'</small>';
+  return '<b style="font-size:12.5px;color:var(--mu)">'+esc(m.fixture.timestamp?tm(m.fixture.timestamp*1000):"")+'</b><small>kick-off</small>';
+}
+function scoreCell(m){
+  const s=m.fixture.status.short;
+  const live=LIVE.includes(s);
+  const h=m.goals.home,a=m.goals.away;
+  if(h==null||a==null)return '<div class="sc"><b>–</b><b>–</b></div>';
+  return '<div class="sc'+(live?" live":"")+'"><b>'+h+'</b><b>'+a+'</b></div>';
+}
+function card(m){
+  const h=m.teams.home,a=m.teams.away,s=m.fixture.status.short;
+  const live=LIVE.includes(s);
+  const hw=live&&h.name&&m.goals.home>m.goals.away,aw=live&&m.goals.away>m.goals.home;
+  const hd=!live&&DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null;
+  return '<a class="mcard'+(live?" live":"")+'" href="/match.html?id='+encodeURIComponent(m.fixture.id)+'&h='+encodeURIComponent(h.name||"")+'&a='+encodeURIComponent(a.name||"")+'">'
+    +'<div class="st">'+stCell(m)+'</div>'
+    +'<div class="mrow2">'
+      +'<div class="tm"><img src="'+esc(h.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((hw||hd&&m.goals.home>m.goals.away)?' class="winside"':'')+'>'+esc(h.name)+'</b></div>'
+      +'<div class="tm"><img src="'+esc(a.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((aw||hd&&m.goals.away>m.goals.home)?' class="winside"':'')+'>'+esc(a.name)+'</b></div>'
+    +'</div>'
+    +scoreCell(m)
+    +'</a>';
+}
+function cat(s){if(LIVE.includes(s))return"live";if(DONE.includes(s))return"finished";if(["PST","CANC","ABD","SUSP"].includes(s))return"other";return"upcoming";}
+function render(){
+  if(!loaded){return;}
+  const qv=$q.value.trim().toLowerCase(),lv=$lg.value,cv=$cn.value;
+  const counts={all:data.length,live:0,upcoming:0,finished:0,other:0};
+  data.forEach(m=>{counts[cat(m.fixture.status.short)]++;});
+  $("n1").textContent=counts.live?" "+counts.live:"";
+  $("n2").textContent=" "+counts.upcoming;$("n3").textContent=" "+counts.finished;
+  $("dot").hidden=!counts.live;
+  const rows=data.filter(m=>{
+    const c=cat(m.fixture.status.short);
+    if(filter==="live"&&c!=="live")return false;
+    if(filter==="upcoming"&&c!=="upcoming")return false;
+    if(filter==="finished"&&c!=="finished")return false;
+    if(lv&&(m.league.name||"")!==lv)return false;
+    if(cv&&(m.league.country||"")!==cv)return false;
+    if(qv&&!((m.teams.home.name||"").toLowerCase().includes(qv)||(m.teams.away.name||"").toLowerCase().includes(qv)))return false;
+    return true;
+  });
+  const app=$("app");
+  if(!rows.length){
+    app.innerHTML='<div class="state"><b>'+(filter==="live"?"No matches are live right now":filter==="finished"?"No finished matches yet today":filter==="upcoming"?"No upcoming matches today":"No matches found")+'</b><p>'+(filter==="live"&&counts.upcoming?counts.upcoming+" matches kick off later today. Check Upcoming.":"Data comes from our live provider; try All or refresh in a moment.")+'</p><button onclick="load(true)">Refresh</button></div>';
+    return;
+  }
+  const groups=new Map();
+  rows.forEach(m=>{const k=m.league.name||"Other";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m);});
+  const arr=[...groups.entries()].sort((x,y)=>{
+    const lx=x[1].some(m=>cat(m.fixture.status.short)==="live"),ly=y[1].some(m=>cat(m.fixture.status.short)==="live");
+    if(lx!==ly)return lx?-1:1;
+    return y[1].length-x[1].length;
+  });
+  let html="";
+  arr.forEach(([name,list])=>{
+    const lgm=leagueMeta[name]||{};
+    list.sort((a,b)=>(a.fixture.timestamp||0)-(b.fixture.timestamp||0));
+    html+='<section class="lsec"><div class="lgh">'+(lgm.logo?'<img src="'+esc(lgm.logo)+'" alt="" onerror="this.remove()">':'')+'<b>'+esc(name)+'</b>'+(lgm.country?'<span>'+esc(lgm.country)+'</span>':'')+'<i>'+list.length+'</i></div>'+list.map(card).join("")+'</section>';
+  });
+  app.innerHTML=html;
+  buildChips();
+}
+let leagueMeta={};
+function buildTools(){
+  const lgs=new Map(),cns=new Map();
+  data.forEach(m=>{
+    const n=m.league.name||"Other";
+    if(!lgs.has(n))lgs.set(n,{logo:m.league.logo||"",country:m.league.country||"",n:0});
+    lgs.get(n).n++;lgs.get(n).logo=lgs.get(n).logo||m.league.logo||"";
+    if(m.league.country)cns.set(m.league.country,(cns.get(m.league.country)||0)+1);
+  });
+  leagueMeta={};lgs.forEach((v,k)=>leagueMeta[k]=v);
+  const keepL=$lg.value,keepC=$cn.value;
+  $lg.innerHTML='<option value="">All leagues</option>'+[...lgs.entries()].sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===keepL?" selected":"")+'>'+esc(k)+' ('+v.n+')</option>').join("");
+  $cn.innerHTML='<option value="">All countries</option>'+[...cns.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===keepC?" selected":"")+'>'+esc(k)+' ('+v+')</option>').join("");
+}
+function setF(f){filter=f;document.querySelectorAll(".fp").forEach(b=>b.classList.toggle("on",b.dataset.f===f));render();}
+function updStamp(){
+  const d=data.length?new Date(data[0].generated||Date.now()):null;
+  $("upd").textContent=d?"Updated "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}):"";
+  $("sub").textContent=dstr()+(anyLive?" · scores refresh every minute while matches are on":" · next check in 5 minutes");
+}
+function load(manual){
+  const btn=$("refresh");btn.classList.add("spin");
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
+  fetch("/api/matches?date=0",{signal:ctl.signal,cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+    clearTimeout(t);
+    if(!d||!d.response){failed="empty";renderErr();return;}
+    data=d.response;loaded=true;failed="";
+    anyLive=data.some(m=>LIVE.includes(m.fixture.status.short));
+    buildTools();render();updStamp();schedule();
+  }).catch(()=>{
+    clearTimeout(t);
+    if(navigator.onLine===false){failed="offline";}else{failed="net";}
+    if(!loaded)renderErr();else $("upd").textContent="Update failed, retrying…";
+  }).finally(()=>btn.classList.remove("spin"));
+}
+function renderErr(){
+  const t={empty:["No match data right now","The live provider did not return today's slate. This usually clears within minutes."],offline:["You are offline","Reconnect to the internet and the page will pick up again on its own."],net:["Could not reach the live feed","Check your connection, then tap refresh."]}[failed]||["Something went wrong","The live feed did not answer. Tap refresh."];
+  $("app").innerHTML='<div class="state"><b>'+t[0]+'</b><p>'+t[1]+'</p><button onclick="load(true)">Retry</button></div>';
+}
+function schedule(){
+  if(timer)clearInterval(timer);
+  timer=setInterval(()=>{if(!document.hidden)load(true);},anyLive?60000:300000);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)load(true);});
+window.addEventListener("online",()=>{if(loaded)load(true);});
+window.addEventListener("offline",()=>{failed="offline";if(!loaded)renderErr();});
+
+/* league tables: lazy, one request per league, cached upstream for 10 min */
+let chipBusy=null;
+function buildChips(){
+  const have=new Map();
+  data.forEach(m=>{
+    const n=(m.league.name||"").toLowerCase();
+    COVERED.forEach(([nm,code])=>{if(n===nm.toLowerCase()&&!have.has(nm))have.set(nm,code);});
+  });
+  const box=$("lgchips");
+  if(!have.size){box.innerHTML='<p class="note" style="padding:0 16px">Tables for today\'s leagues are not covered by the live provider yet.</p>';$("lgtable").innerHTML="";return;}
+  box.innerHTML=[...have.entries()].map(([nm,code])=>'<button class="chip" data-code="'+code+'" onclick="pickTable(this)">'+esc(nm)+'</button>').join("");
+}
+function pickTable(btn){
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  btn.classList.add("on");
+  const name=btn.textContent,code=btn.dataset.code;
+  const box=$("lgtable");
+  box.innerHTML='<div class="sk"><div class="l s"></div><div class="l"></div></div>';
+  if(chipBusy)chipBusy.abort();
+  chipBusy=new AbortController();
+  fetch("/api/live?action=standings&league="+encodeURIComponent(name),{signal:chipBusy.signal}).then(r=>r.json()).then(d=>{
+    box.innerHTML=renderTable(d,name);
+  }).catch(()=>{box.innerHTML='<p class="note">Could not load the table. Tap the league again.</p>';});
+}
+function renderTable(d,name){
+  if(!d||!d.ok||!d.standings||!d.standings.rows.length)return '<p class="note">No table is available for '+esc(name)+' right now.</p>';
+  const s=d.standings;
+  const up=s.updated?new Date(s.updated):null;
+  let h='<div class="tblwrap"><table class="tbl"><thead><tr><th>#</th><th class="cl">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
+  s.rows.slice(0,20).forEach(r=>{
+    const na=v=>v==null?"–":v;
+    h+='<tr'+(r.pos<=4?' class="hl"':'')+'><td>'+r.pos+'</td><td class="cl"><b>'+(r.logo?'<img src="'+esc(r.logo)+'" alt="" onerror="this.remove()">':'')+esc(r.team)+'</b></td><td>'+na(r.played)+'</td><td>'+na(r.w)+'</td><td>'+na(r.d)+'</td><td>'+na(r.l)+'</td><td>'+na(r.gf)+'</td><td>'+na(r.ga)+'</td><td>'+(r.gd==null?"–":(r.gd>0?"+":"")+r.gd)+'</td><td class="pts">'+na(r.pts)+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<p class="note">'+esc(s.league)+(s.season?" · "+esc(s.season):"")+(up?" · updated "+up.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"")+'. Table refreshes as results are confirmed. Top 4 shaded.</p>';
+  return h;
+}
+load();
+</script>
+<script src="/affiliate.js" defer></script>
+<script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js" defer></script>
+</body>
+</html>

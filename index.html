@@ -277,6 +277,7 @@ body.tm .dock{display:block}
 .vcard img{width:100%;height:110px;object-fit:cover;display:block;background:var(--s2)}
 .vcard .vt{padding:9px 10px;font-size:12.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fxfoot{margin:24px 16px 0;padding:18px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.lcount{font-style:normal;font-size:11px;font-weight:800;color:#FF6B6B;background:rgba(255,91,91,.12);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
 .fxfoot .fnav{display:flex;flex-wrap:wrap;gap:8px 14px}
 .fxfoot .fnav a{color:var(--mu);text-decoration:none;font-size:12.5px;font-weight:600}
 .fxfoot .fnav a:hover{color:var(--amb)}
@@ -294,7 +295,7 @@ body.tm .dock{display:block}
   </div>
   <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
 </header>
-<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/live.html">Live</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <section class="dash" aria-label="Today at a glance">
   <div class="dstats">
@@ -322,7 +323,7 @@ body.tm .dock{display:block}
 </div>
 
 <section id="liveWrap" class="xwrap" hidden>
-  <div class="xhead"><b><i class="dot2"></i>Live now</b><button class="xmore" type="button" onclick="setFilter('live');document.getElementById('app').scrollIntoView({behavior:'smooth'})">See all</button></div>
+  <div class="xhead"><b><i class="dot2"></i>Live now <i id="liveCount" class="lcount"></i></b><a class="xmore" href="/live.html">All live matches &rarr;</a></div>
   <div id="liveStrip" class="lstrip"></div>
 </section>
 <section id="lgWrap" class="xwrap" hidden>
@@ -808,6 +809,7 @@ function fxStrip(){
       if(!lv.length){lw.hidden=true;ls.innerHTML="";}
       else{
         lw.hidden=false;
+        var lc=$("liveCount");if(lc)lc.textContent=lv.length+(data.filter(isLive).length===lv.length?"":"+");
         ls.innerHTML=lv.map(function(m){
           var f=m.fixture,g=m.goals||{},hs=g.home==null?"\u2013":g.home,as=g.away==null?"\u2013":g.away;
           return '<a class="lcard" href="/match.html?id='+f.id+'"><span class="lmin"><i></i>'+esc(stat(m))+'</span><span class="llg">'+esc(m.league.name)+'</span><span class="lrow"><span class="lt">'+img(m.teams.home.logo)+'<span>'+esc(m.teams.home.name)+'</span></span><b class="ls">'+hs+'</b></span><span class="lrow"><span class="lt">'+img(m.teams.away.logo)+'<span>'+esc(m.teams.away.name)+'</span></span><b class="ls">'+as+'</b></span></a>';
