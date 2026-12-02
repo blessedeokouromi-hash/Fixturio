@@ -80,7 +80,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="wrap">
 <header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a></header>
 <nav class="tabs"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html" class="on">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
-<div class="adslot" id="ad-banner"></div>
 <main>
 <section class="prof">
 <div class="pav" id="pav">?</div>
@@ -101,8 +100,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </nav>
 <div id="feed-posts"></div>
 <div id="feed-slips" class="sgrid" style="display:none"></div>
-<div class="bet-cta" data-banner="1"></div>
 <p class="fine">Part of the Fixturio Community. Posts are by members, not by Fixturio. 18+ only.</p>
+<div class="bet-cta" data-banner="1"></div>
 </main>
 </div>
 <script src="/auth.js"></script>
@@ -142,7 +141,7 @@ function render(){
   $("pn").textContent=name;
   $("pbio").textContent=prof.bio||"";
   let join="";
-  if(posts.length){join="First post "+fmtDate(posts[posts.length-1].created);}
+  if(prof.joined){join="Joined "+fmtDate(prof.joined);}
   $("pjoin").textContent=join;
   $("s-posts").textContent=posts.length;
   $("s-fans").textContent=fans.length;
