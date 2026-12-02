@@ -61,6 +61,27 @@ async function verifyCode(code, bkey) {
 const BANNED = /guarantee|100\s?%|sure\s?win|sure\s?game|fixed\s?match|fixed\s?game|banker\s?of\s?the\s?day/i;
 
 function nameOf(me) { return String(me.email).split("@")[0].slice(0, 20); }
+function cleanName(v) {
+  const n = String(v || "").replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  if (n.length < 2 || BANNED.test(n)) return null;
+  return n;
+}
+// Display names and photos live in one admin_settings row (id 2) so no new
+// tables are needed; the service key reads and rewrites the whole blob.
+async function extRead() {
+  try {
+    const r = await supa.sbSelect("admin_settings", { select: "config", id: "eq.2", limit: "1" });
+    if (r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].config && typeof r.data[0].config === "object") return r.data[0].config;
+  } catch (e) {}
+  return {};
+}
+async function extWrite(ext) {
+  try { await supa.sbInsert("admin_settings", [{ id: 2, config: ext }], true); } catch (e) {}
+}
+async function nameFor(me) {
+  try { const ext = await extRead(); const x = ext[String(me.id)]; if (x && x.n) return x.n; } catch (e) {}
+  return nameOf(me);
+}
 function todayUTC() { return new Date().toISOString().slice(0, 10); }
 function dayStart() { return todayUTC() + "T00:00:00Z"; }
 function newId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
@@ -77,7 +98,7 @@ module.exports = async (req, res) => {
   const host = req.headers.host;
   try {
     if (req.method === "GET") {
-      let posts = [], chat = [], follows = [], profiles = [];
+      let posts = [], chat = [], follows = [], profiles = [], ext = {};
       if (supa.configured()) {
         try {
           let pr = await supa.sbSelect("community_posts", {
@@ -123,6 +144,7 @@ module.exports = async (req, res) => {
             const pr2 = await supa.sbSelect("community_profiles", { select: "uid,bio", limit: "2000" });
             if (pr2.ok && Array.isArray(pr2.data)) profiles = pr2.data;
           } catch (e4) {}
+          try { ext = await extRead(); } catch (e5) {}
         } catch (e) {}
       } else {
         try {
@@ -136,7 +158,7 @@ module.exports = async (req, res) => {
           .sort(function (a, b) { return new Date(b.created) - new Date(a.created); }).slice(0, 100);
       }
       res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ posts: posts, chat: chat, follows: follows, profiles: profiles });
+      return res.status(200).json({ posts: posts, chat: chat, follows: follows, profiles: profiles, ext: ext });
     }
 
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST" });
@@ -149,6 +171,7 @@ module.exports = async (req, res) => {
 
     if (action === "post") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in to post." });
       const kind = String(b.kind || "slip");
       const KINDCAT = { discussion: "discussions", football: "football", basketball: "basketball", analysis: "predictions", reaction: "discussions", news: "discussions", question: "discussions" };
@@ -167,7 +190,7 @@ module.exports = async (req, res) => {
           if (!mj.h || !mj.a) mj = null;
         }
         const ins = await supa.sbInsert("community_posts", [{
-          id: newId(), uid: me.id, name: nameOf(me), code: "", games: 0, odds: 0, note: "", bk: "",
+          id: newId(), uid: me.id, name: dn, code: "", games: 0, odds: 0, note: "", bk: "",
           likes: [], reports: 0, created: new Date().toISOString(),
           kind: kind, title: title, body: body, cat: KINDCAT[kind], mj: mj
         }]);
@@ -195,7 +218,7 @@ module.exports = async (req, res) => {
       const games2 = vr.games || 0;
       const odds2 = vr.odds || 0;
       const row = {
-        id: newId(), uid: me.id, name: nameOf(me), code: code,
+        id: newId(), uid: me.id, name: dn, code: code,
         games: games2, odds: odds2,
         note: note, bk: bk, likes: [], reports: 0, created: new Date().toISOString(),
         ver: !vr.skipped
@@ -209,6 +232,7 @@ module.exports = async (req, res) => {
 
     if (action === "comment") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in to comment." });
       const id = String(b.id || "").replace(/[^a-zA-Z0-9]/g, "");
       const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 280);
@@ -221,14 +245,14 @@ module.exports = async (req, res) => {
       const ex = await supa.sbSelect("community_posts", { select: "id", id: "eq." + id, limit: "1" });
       if (!ex.ok || !Array.isArray(ex.data) || !ex.data[0]) return res.status(404).json({ error: "Slip not found." });
       const parent = String(b.parent || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 40);
-      const row = { id: newId(), post_id: id, uid: me.id, name: nameOf(me), text: text, created: new Date().toISOString(), reports: 0 };
+      const row = { id: newId(), post_id: id, uid: me.id, name: dn, text: text, created: new Date().toISOString(), reports: 0 };
       if (parent) { row.parent = parent; row.edited = false; row.likes = []; }
       const ins = await supa.sbInsert("community_comments", [row]);
       if (!ins.ok) return res.status(502).json({ error: parent ? "Replying needs the database upgrade: run supabase-community-phase2.sql in Supabase." : "Could not save the comment. Try again shortly." });
       try {
         const own = await supa.sbSelect("community_posts", { select: "uid", id: "eq." + id, limit: "1" });
         if (own.ok && Array.isArray(own.data) && own.data[0] && String(own.data[0].uid) !== String(me.id)) {
-          await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(own.data[0].uid), type: "comment", actor: nameOf(me), ref: id, created: new Date().toISOString(), read: false }]);
+          await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(own.data[0].uid), type: "comment", actor: dn, ref: id, created: new Date().toISOString(), read: false }]);
         }
       } catch (e3) {}
       return res.status(200).json({ ok: true });
@@ -236,6 +260,7 @@ module.exports = async (req, res) => {
 
     if (action === "chat") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in to join the room." });
       const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 280);
       if (!text) return res.status(400).json({ error: "Write something first." });
@@ -243,13 +268,14 @@ module.exports = async (req, res) => {
       if (await supa.hitRate("cchat", ip, 20, 3600)) return res.status(429).json({ error: "Too many messages right now. Try again later." });
       const mine = await supa.sbSelect("community_chat", { select: "id", uid: "eq." + me.id, created: "gte." + dayStart(), limit: "31" });
       if (mine.ok && Array.isArray(mine.data) && mine.data.length >= 30) return res.status(429).json({ error: "That is 30 messages today. Come back tomorrow." });
-      const ins = await supa.sbInsert("community_chat", [{ id: newId(), uid: me.id, name: nameOf(me), text: text, created: new Date().toISOString(), reports: 0 }]);
+      const ins = await supa.sbInsert("community_chat", [{ id: newId(), uid: me.id, name: dn, text: text, created: new Date().toISOString(), reports: 0 }]);
       if (!ins.ok) return res.status(502).json({ error: "Could not save the message. Try again shortly." });
       return res.status(200).json({ ok: true });
     }
 
     if (action === "like") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in to like a slip." });
       const id = String(b.id || "").replace(/[^a-zA-Z0-9]/g, "");
       if (!id) return res.status(400).json({ error: "id required" });
@@ -266,7 +292,7 @@ module.exports = async (req, res) => {
       }
       const u = await supa.sbUpdate("community_posts", { id: "eq." + id }, { likes: likes });
       if (u.ok && i < 0 && row.uid && String(row.uid) !== String(me.id)) {
-        try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(row.uid), type: "like", actor: nameOf(me), ref: id, created: new Date().toISOString(), read: false }]); } catch (e5) {}
+        try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(row.uid), type: "like", actor: dn, ref: id, created: new Date().toISOString(), read: false }]); } catch (e5) {}
       }
       if (!u.ok) return res.status(502).json({ error: "Could not save that. Try again shortly." });
       return res.status(200).json({ ok: true });
@@ -360,6 +386,7 @@ module.exports = async (req, res) => {
 
     if (action === "clike") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in to like." });
       const cid = String(b.cid || "").replace(/[^a-zA-Z0-9]/g, "");
       if (!cid) return res.status(400).json({ error: "cid required" });
@@ -370,7 +397,7 @@ module.exports = async (req, res) => {
       if (i >= 0) likes.splice(i, 1); else likes.push(me.id);
       const u = await supa.sbUpdate("community_comments", { id: "eq." + cid }, { likes: likes });
       if (u.ok && i < 0 && g.data[0].uid && String(g.data[0].uid) !== String(me.id)) {
-        try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(g.data[0].uid), type: "clike", actor: nameOf(me), ref: cid, created: new Date().toISOString(), read: false }]); } catch (e5) {}
+        try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: String(g.data[0].uid), type: "clike", actor: dn, ref: cid, created: new Date().toISOString(), read: false }]); } catch (e5) {}
       }
       if (!u.ok) return res.status(502).json({ error: "Liking comments needs the database upgrade: run supabase-community-phase2.sql in Supabase." });
       return res.status(200).json({ ok: true, liked: i < 0 });
@@ -394,12 +421,13 @@ module.exports = async (req, res) => {
 
     if (action === "follow" || action === "unfollow") {
       const me = await supa.who(b.token, host);
+      const dn = await nameFor(me);
       if (!me) return res.status(401).json({ error: "Sign in first." });
       const f = String(b.followee || "").replace(/[^a-zA-Z0-9-]/g, "");
       if (!f || f === String(me.id)) return res.status(400).json({ error: "Pick someone else to follow." });
       if (action === "follow") {
         const ins = await supa.sbInsert("community_follows", [{ follower: String(me.id), followee: f }], true);
-        if (ins.ok) { try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: f, type: "follow", actor: nameOf(me), ref: String(me.id), created: new Date().toISOString(), read: false }]); } catch (e6) {} }
+        if (ins.ok) { try { await supa.sbInsert("community_notifs", [{ id: newId(), uid: f, type: "follow", actor: dn, ref: String(me.id), created: new Date().toISOString(), read: false }]); } catch (e6) {} }
         if (!ins.ok) return res.status(502).json({ error: "Following needs the database upgrade: run supabase-community-phase2.sql in Supabase." });
       } else {
         await supa.sbDelete("community_follows", { follower: "eq." + String(me.id), followee: "eq." + f });
@@ -410,10 +438,49 @@ module.exports = async (req, res) => {
     if (action === "profile") {
       const me = await supa.who(b.token, host);
       if (!me) return res.status(401).json({ error: "Sign in first." });
-      const bio = String(b.bio || "").replace(/\s+/g, " ").trim().slice(0, 200);
-      const up = await supa.sbInsert("community_profiles", [{ uid: String(me.id), bio: bio }], true);
-      if (!up.ok) return res.status(502).json({ error: "Profiles need the database upgrade: run supabase-community-phase2.sql in Supabase." });
+      if (b.bio !== undefined) {
+        const bio = String(b.bio || "").replace(/\s+/g, " ").trim().slice(0, 200);
+        const up = await supa.sbInsert("community_profiles", [{ uid: String(me.id), bio: bio }], true);
+        if (!up.ok) return res.status(502).json({ error: "Profiles need the database upgrade: run supabase-community-phase2.sql in Supabase." });
+      }
+      if (b.name !== undefined) {
+        const nm = cleanName(b.name);
+        if (!nm) return res.status(400).json({ error: "Names are 2-30 characters." });
+        const ext = await extRead();
+        ext[String(me.id)] = Object.assign({}, ext[String(me.id)] || {}, { n: nm, t: new Date().toISOString() });
+        await extWrite(ext);
+      }
       return res.status(200).json({ ok: true });
+    }
+
+    if (action === "avatar") {
+      const me = await supa.who(b.token, host);
+      if (!me) return res.status(401).json({ error: "Sign in first." });
+      const d = String(b.data || "");
+      const m = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+\/=]+)$/.exec(d);
+      if (!m) return res.status(400).json({ error: "Send the photo as a JPG or PNG image." });
+      let buf = null;
+      try { buf = Buffer.from(m[2], "base64"); } catch (e0) { buf = null; }
+      if (!buf || buf.length < 100 || buf.length > 250 * 1024) return res.status(400).json({ error: "That photo is too large. Try a smaller one." });
+      const isPng = m[1] === "png";
+      const magicOk = isPng ? (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) : (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff);
+      if (!magicOk) return res.status(400).json({ error: "That file is not a real photo. Try another image." });
+      const base = supa.url();
+      const key = String(me.id) + "/avatar." + (isPng ? "png" : "jpg");
+      const upHdrs = { apikey: supa.serviceKey(), Authorization: "Bearer " + supa.serviceKey(), "Content-Type": isPng ? "image/png" : "image/jpeg", "x-upsert": "true" };
+      let up = await fetch(base + "/storage/v1/object/avatars/" + key, { method: "POST", headers: upHdrs, body: buf });
+      if (!up.ok) {
+        // First ever photo: the avatars bucket may not exist yet. Create it
+        // (public read) and retry the upload once.
+        const cb = await fetch(base + "/storage/v1/bucket", { method: "POST", headers: { apikey: supa.serviceKey(), Authorization: "Bearer " + supa.serviceKey(), "Content-Type": "application/json" }, body: JSON.stringify({ name: "avatars", public: true }) });
+        if (cb.ok || cb.status === 409) up = await fetch(base + "/storage/v1/object/avatars/" + key, { method: "POST", headers: upHdrs, body: buf });
+      }
+      if (!up.ok) return res.status(502).json({ error: "Could not save the photo right now. Try again shortly." });
+      const pub = base + "/storage/v1/object/public/avatars/" + key;
+      const ext = await extRead();
+      ext[String(me.id)] = Object.assign({}, ext[String(me.id)] || {}, { a: pub, t: new Date().toISOString() });
+      await extWrite(ext);
+      return res.status(200).json({ ok: true, avatar: pub });
     }
 
     return res.status(400).json({ error: "Unknown action." });

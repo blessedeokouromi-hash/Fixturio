@@ -132,6 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="feed-slips" class="sgrid" style="display:none"></div>
 <p class="fine">Part of the Fixturio Community. Posts are by members, not by Fixturio. 18+ only.</p>
 <div class="bet-cta" data-banner="1"></div>
+<input type="file" id="avfile" accept="image/*" style="display:none">
 </main>
 </div>
 <script src="/auth.js"></script>
@@ -152,6 +153,43 @@ function editBio(){
   if(t===null)return;
   api({action:"profile",bio:t.trim()}).then(()=>load()).catch(()=>{});
 }
+function editName(){
+  const ex=((data.ext||{})[String(me.id)])||{};
+  const cur=ex.n||((data.posts||[]).find(p=>String(p.uid)===String(me.id))||{}).name||"";
+  const t=window.prompt("Your display name (2-30 characters):",cur);
+  if(t===null)return;
+  const v=t.replace(/\s+/g," ").trim();
+  if(v.length<2||v.length>30){window.alert("Names are 2-30 characters.");return;}
+  api({action:"profile",name:v}).then(()=>load()).catch(()=>{});
+}
+function changePhoto(){$("avfile").click();}
+$("avfile").addEventListener("change",function(){
+  const f=this.files&&this.files[0];this.value="";
+  if(!f)return;
+  const fr=new FileReader();
+  fr.onload=function(){
+    const img=new Image();
+    img.onload=function(){
+      try{
+        const c=document.createElement("canvas");c.width=256;c.height=256;
+        const x=c.getContext("2d");const s2=Math.min(img.width,img.height);
+        if(!s2)throw new Error("bad image");
+        x.drawImage(img,(img.width-s2)/2,(img.height-s2)/2,s2,s2,0,0,256,256);
+        const payload=c.toDataURL("image/jpeg",0.82);
+        token().then(tok=>{
+          if(!tok){window.alert("Sign in again to change your photo.");return;}
+          return fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,action:"avatar",data:payload})}).then(r=>r.json().then(d=>({ok:r.ok,d})));
+        }).then(out=>{
+          if(!out)return;
+          if(!out.ok){window.alert((out.d&&out.d.error)||"Could not save the photo. Try again.");return;}
+          load();
+        }).catch(()=>window.alert("Could not save the photo. Check your connection and try again."));
+      }catch(e3){}
+    };
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+});
 function openComposer(k){
   $("composer").style.display="";cSet(k);
   if(k==="slip"&&!bookies){
@@ -205,11 +243,13 @@ function render(){
   const posts=(data.posts||[]).filter(p=>String(p.uid)===U);
   const follows=data.follows||[];
   const prof=(data.profiles||[]).find(x=>String(x.uid)===U)||{};
+  const ex=(data.ext||{})[U]||{};
   const fans=follows.filter(f=>String(f.followee)===U);
   let cm=0,likesGot=0;
   posts.forEach(p=>{likesGot+=(p.likes||[]).length;(p.c||[]).forEach(c=>{if(String(c.uid)===U)cm++;});});
-  const name=(posts[0]&&posts[0].name)||"Member";
-  $("pav").textContent=String(name).charAt(0).toUpperCase();
+  const name=(ex.n)||((posts[0]&&posts[0].name)||"Member");
+  if(ex.a){$("pav").innerHTML='<img src="'+esc(ex.a)+'?v='+encodeURIComponent(String(ex.t||"1"))+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}
+  else{$("pav").textContent=String(name).charAt(0).toUpperCase();}
   $("pn").textContent=name;
   $("pbio").textContent=prof.bio||"";
   let join="";
@@ -236,6 +276,10 @@ function render(){
     s1.onclick=function(){openComposer("slip");};act.appendChild(s1);
     const s2=document.createElement("button");s2.className="off";s2.textContent="Write a post";
     s2.onclick=function(){openComposer("post");};act.appendChild(s2);
+    const p1=document.createElement("button");p1.className="off";p1.textContent="Change photo";
+    p1.onclick=changePhoto;act.appendChild(p1);
+    const p2=document.createElement("button");p2.className="off";p2.textContent="Edit name";
+    p2.onclick=editName;act.appendChild(p2);
     const e=document.createElement("button");e.className="off";e.textContent="Edit bio";
     e.onclick=editBio;act.appendChild(e);
   }
