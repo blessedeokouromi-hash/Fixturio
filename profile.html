@@ -22,36 +22,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a.on{color:#fff;border-color:var(--amb)}
-.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);box-shadow:0 8px 24px var(--shadow)}
-.card h3{margin:0 0 10px;font-size:16px;font-weight:800}
-.card h3::after{content:"";display:block;width:36px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
-.note{font-size:13px;color:var(--mu);margin:8px 0 0}
-.empty{color:var(--mu);margin:6px 0 0}
-.pav{width:64px;height:64px;border-radius:50%;background:var(--bar);color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--shadow)}
-:root:not([data-theme="light"]) .pav,html[data-theme="dark"] .pav{color:#0c1626}
-.pname{font-size:22px;font-weight:800;margin:10px 0 0;letter-spacing:-.02em;word-break:break-all}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.stat{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
-.stat b{display:block;font-size:18px;font-weight:800}
-.stat small{font-size:11px;color:var(--mu);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
-.pact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.pact button{border:0;background:var(--amb);color:var(--ink);border-radius:12px;padding:10px 18px;font-weight:800}
-.pact button.off{background:var(--s2);border:1px solid var(--line);color:var(--tx)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+/* TikTok-style profile header */
+.prof{padding:20px 16px 2px;text-align:center}
+.pav{width:92px;height:92px;margin:0 auto;border-radius:50%;background:var(--bar);color:#0c1626;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--pitch),0 0 0 5px var(--amb),0 6px 18px var(--shadow)}
+.pname{font-size:21px;font-weight:800;margin:14px 0 0;letter-spacing:-.02em;color:var(--tx);word-break:break-word}
+.tstats{display:flex;justify-content:center;align-items:flex-start;gap:36px;margin-top:14px}
+.tstat b{display:block;font-size:19px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
+.tstat small{font-size:12.5px;color:var(--mu);font-weight:600}
+.pbio{font-size:14px;margin:12px auto 0;max-width:430px;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
+.pjoin{font-size:12px;color:var(--mu);margin:7px 0 0}
+.pact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pact button{border:0;background:var(--amb);color:var(--ink);border-radius:10px;padding:10px 26px;font-weight:800;min-width:128px}
+.pact button.off{background:var(--s2);border:1px solid var(--line);color:var(--tx);min-width:0;padding:10px 18px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:0 16px}
 .chip2{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mu);background:var(--s1)}
 .chip2.gold{color:var(--amb);border-color:rgba(255,213,74,.55)}
-.pcard{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 3px 12px var(--shadow)}
+/* Tabs like TikTok's Videos / Liked strip */
+.ptabs{display:flex;margin:16px 16px 0;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1;background:none;border:0;padding:11px 0;font-size:14.5px;font-weight:800;color:var(--mu);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.ptabs button.on{color:var(--tx);border-color:var(--amb)}
+/* Posts feed */
+.pcard{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 16px 0;box-shadow:0 3px 12px var(--shadow)}
 .ph{display:flex;align-items:flex-start;gap:10px}
-.ava{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bar);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
-:root:not([data-theme="light"]) .ava,html[data-theme="dark"] .ava{color:#0c1626}
-.pwho{min-width:0;flex:1}
 .pwhen{font-size:12px;color:var(--mu)}
 .pcat{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--bar);color:#fff;padding:5px 10px;border-radius:999px}
-:root:not([data-theme="light"]) .pcat,html[data-theme="dark"] .pcat{color:#0c1626}
 .ptitle{font-size:16px;font-weight:800;margin:10px 0 0;word-break:break-word}
 .pbody{font-size:14.5px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
-.chips.in{margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip2.odds{color:var(--amb);border-color:rgba(255,213,74,.55)}
+/* Slips grid, TikTok-tile style */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 0}
+.stile{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:13px 12px;text-align:left;box-shadow:0 3px 12px var(--shadow)}
+.stile .sodds{font-size:21px;font-weight:800;color:var(--amb);letter-spacing:-.01em}
+.stile .sg{font-size:12.5px;color:var(--tx);font-weight:700;margin-top:2px}
+.stile .sd{font-size:11px;color:var(--mu);margin-top:6px}
+.stile .sn{font-size:11.5px;color:var(--mu);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--mu);margin:18px 16px 0;text-align:center}
+.note{font-size:13px;color:var(--mu);margin:8px 0 0}
 .err{color:var(--live);font-size:13px;margin-top:8px}
 .adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
@@ -61,6 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
   nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
   nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .sgrid{grid-template-columns:repeat(3,1fr)}
 }
 </style><link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -74,21 +82,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 <nav class="tabs"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html" class="on">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <main>
-<div class="card">
+<section class="prof">
 <div class="pav" id="pav">?</div>
 <h1 class="pname" id="pn">Loading…</h1>
-<p class="note" id="pbio"></p>
-<p class="note" id="pjoin"></p>
-<div class="stats">
-<div class="stat"><b id="s-posts">0</b><small>Posts</small></div>
-<div class="stat"><b id="s-comments">0</b><small>Comments</small></div>
-<div class="stat"><b id="s-fans">0</b><small>Followers</small></div>
-<div class="stat"><b id="s-fing">0</b><small>Following</small></div>
-</div>
+<p class="tstats">
+<span class="tstat"><b id="s-posts">0</b><small>Posts</small></span>
+<span class="tstat"><b id="s-fans">0</b><small>Followers</small></span>
+<span class="tstat"><b id="s-likes">0</b><small>Likes</small></span>
+</p>
+<p class="pbio" id="pbio"></p>
+<p class="pjoin" id="pjoin"></p>
 <div class="pact" id="pact"></div>
-<div class="chips" id="badges"></div>
-</div>
-<div class="card"><h3>Posts</h3><p class="empty" id="plist">Loading…</p></div>
+<div class="badges" id="badges"></div>
+</section>
+<nav class="ptabs" id="ptabs">
+<button type="button" id="t-posts" class="on">Posts</button>
+<button type="button" id="t-slips">Slips</button>
+</nav>
+<div id="feed-posts"></div>
+<div id="feed-slips" class="sgrid" style="display:none"></div>
 <div class="bet-cta" data-banner="1"></div>
 <p class="fine">Part of the Fixturio Community. Posts are by members, not by Fixturio. 18+ only.</p>
 </main>
@@ -98,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let U=new URLSearchParams(location.search).get("u")||"";
-let me=null,data=null;
+let me=null,data=null,TAB="posts";
 const CATS={football:"Football",basketball:"Basketball",predictions:"Prediction",discussions:"Discussion",slips:"Betting slip"};
 function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function token(){return me?fxAuth.token():Promise.resolve(null);}
@@ -111,25 +123,30 @@ function editBio(){
   if(t===null)return;
   api({action:"profile",bio:t.trim()}).then(()=>load()).catch(()=>{});
 }
+function setTab(t){
+  TAB=t;
+  $("t-posts").className=t==="posts"?"on":"";
+  $("t-slips").className=t==="slips"?"on":"";
+  $("feed-posts").style.display=t==="posts"?"":"none";
+  $("feed-slips").style.display=t==="slips"?"grid":"none";
+}
 function render(){
   const posts=(data.posts||[]).filter(p=>String(p.uid)===U);
   const follows=data.follows||[];
   const prof=(data.profiles||[]).find(x=>String(x.uid)===U)||{};
   const fans=follows.filter(f=>String(f.followee)===U);
-  const fing=follows.filter(f=>String(f.follower)===U);
   let cm=0,likesGot=0;
   posts.forEach(p=>{likesGot+=(p.likes||[]).length;(p.c||[]).forEach(c=>{if(String(c.uid)===U)cm++;});});
   const name=(posts[0]&&posts[0].name)||"Member";
   $("pav").textContent=String(name).charAt(0).toUpperCase();
   $("pn").textContent=name;
-  $("pbio").textContent=prof.bio||"No bio yet.";
+  $("pbio").textContent=prof.bio||"";
   let join="";
   if(posts.length){join="First post "+fmtDate(posts[posts.length-1].created);}
   $("pjoin").textContent=join;
   $("s-posts").textContent=posts.length;
-  $("s-comments").textContent=cm;
   $("s-fans").textContent=fans.length;
-  $("s-fing").textContent=fing.length;
+  $("s-likes").textContent=likesGot;
   const bd=[];
   if(posts.length)bd.push("Poster");
   if(posts.length>=10)bd.push("Prolific: 10+ posts");
@@ -148,28 +165,45 @@ function render(){
     e.onclick=editBio;act.appendChild(e);
   }
   if(!me){const s=document.createElement("p");s.className="note";s.textContent="Sign in to follow members.";act.appendChild(s);}
-  const box=$("plist");box.innerHTML="";
-  if(!posts.length){box.textContent="This member has not posted yet.";return;}
-  posts.slice(0,30).forEach(p=>{
+  const slips=posts.filter(p=>(p.kind||"slip")==="slip");
+  const talks=posts.filter(p=>(p.kind||"slip")!=="slip");
+  $("t-posts").textContent="Posts"+(talks.length?" · "+talks.length:"");
+  $("t-slips").textContent="Slips"+(slips.length?" · "+slips.length:"");
+  const box=$("feed-posts");box.innerHTML="";
+  const grid=$("feed-slips");grid.innerHTML="";
+  if(!posts.length){
+    box.innerHTML='<p class="empty">This member has not posted yet.</p>';
+  }
+  talks.slice(0,30).forEach(p=>{
     const d=document.createElement("div");d.className="pcard";
     const ph=document.createElement("div");ph.className="ph";
-    ph.innerHTML='<span class="pwho"><span class="pwhen">'+esc(fmtDate(p.created))+'</span></span><span class="pcat">'+esc(CATS[p.cat]||CATS.slips)+'</span>';
+    ph.innerHTML='<span class="pwhen">'+esc(fmtDate(p.created))+'</span><span class="pcat">'+esc(CATS[p.cat]||"Post")+"</span>";
     d.appendChild(ph);
     if(p.title){const t=document.createElement("p");t.className="ptitle";t.textContent=p.title;d.appendChild(t);}
     if(p.body){const b=document.createElement("p");b.className="pbody";b.textContent=p.body;d.appendChild(b);}
-    const ch=document.createElement("div");ch.className="chips in";
-    if((p.kind||"slip")==="slip"){ch.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.note?'<span class="chip2">'+esc(p.note)+"</span>":"");}
-    else{ch.innerHTML='<span class="chip2">Like '+((p.likes||[]).length)+" · Comments "+((p.c||[]).length)+"</span>";}
+    const ch=document.createElement("div");ch.className="chips";
+    ch.innerHTML='<span class="chip2">Like '+((p.likes||[]).length)+" · Comments "+((p.c||[]).length)+"</span>";
     d.appendChild(ch);
     box.appendChild(d);
   });
+  if(!slips.length&&posts.length){
+    grid.innerHTML='<p class="empty" style="grid-column:1/-1">No betting slips shared yet.</p>';
+  }
+  slips.slice(0,30).forEach(p=>{
+    const d=document.createElement("div");d.className="stile";
+    d.innerHTML='<div class="sodds">Odds '+esc(p.odds)+'</div><div class="sg">'+p.games+" game"+(p.games===1?"":"s")+"</div>"+(p.note?'<div class="sn">'+esc(p.note)+"</div>":"")+'<div class="sd">'+esc(fmtDate(p.created))+"</div>";
+    grid.appendChild(d);
+  });
+  setTab(TAB);
 }
 function load(){
-  fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;render();}).catch(()=>{$("plist").textContent="Could not load this profile. Check your connection and reload the page.";});
+  fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;render();}).catch(()=>{$("feed-posts").innerHTML='<p class="empty">Could not load this profile. Check your connection and reload the page.</p>';});
 }
-if(window.fxAuth){fxAuth.ready().then(u=>{me=u;if(u&&!U)U=String(u.id);if(U){load();}else{$("pn").textContent="Your profile";$("plist").textContent="Sign in first and this page becomes your profile: bio, posts and followers.";}}).catch(()=>{if(U){load();}else{$("pn").textContent="Your profile";$("plist").textContent="Sign in first and this page becomes your profile: bio, posts and followers.";}});}
+if(window.fxAuth){fxAuth.ready().then(u=>{me=u;if(u&&!U)U=String(u.id);if(U){load();}else{$("pn").textContent="Your profile";$("feed-posts").innerHTML='<p class="empty">Sign in first and this page becomes your profile: bio, posts and followers.</p>';}}).catch(()=>{if(U){load();}else{$("pn").textContent="Your profile";$("feed-posts").innerHTML='<p class="empty">Sign in first and this page becomes your profile: bio, posts and followers.</p>';}});}
 else if(U){load();}
-else{$("pn").textContent="Member not found";$("plist").textContent="Sign in to see your profile, or open one from the Community.";}
+else{$("pn").textContent="Member not found";$("feed-posts").innerHTML='<p class="empty">Sign in to see your profile, or open one from the Community.</p>';}
+$("t-posts").addEventListener("click",function(){setTab("posts");});
+$("t-slips").addEventListener("click",function(){setTab("slips");});
 </script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
