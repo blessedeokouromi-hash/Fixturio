@@ -37,6 +37,25 @@ module.exports = async (req, res) => {
         snap = await lfa.snapshot(date, base0 ? base0.response : null);
         shorts = lfa.LIVE_SHORTS; diag = lfa.diag;
       } catch (e) {}
+      // When the primary live layer failed (provider error, or its live call
+      // never ran), overlay the fallback provider instead of serving the
+      // build's stale rows as "not started". The fallback paces itself, so
+      // this stays cheap even under load.
+      if (diag) {
+        const d = diag();
+        const failed = d && (d.lastErr || d.lastFetch == null);
+        if (failed) {
+          try {
+            const bbs = require("../lib/bbs");
+            const base1 = await fromFile(0);
+            const alt = await bbs.snapshot(date, base1 ? base1.response : null);
+            const altLive = (alt.response || []).some(m => m && m.fixture && bbs.LIVE_SHORTS.has(m.fixture.status.short));
+            if (altLive || !snap || !snap.response || !snap.response.length) {
+              snap = alt; shorts = bbs.LIVE_SHORTS; diag = bbs.diag;
+            }
+          } catch (e) {}
+        }
+      }
       if (!snap || !snap.response || !snap.response.length) {
         try {
           const bbs = require("../lib/bbs");
