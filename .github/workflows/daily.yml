@@ -78,6 +78,18 @@ jobs:
         run: node scripts/basketball.js
         env:
           BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+      - name: Community push notifications
+        continue-on-error: true
+        run: |
+          if [ -n "$VAPID_PRIVATE_KEY" ]; then
+            cd scripts && npm install --silent && cd .. && node scripts/community-alerts.js
+          else
+            node scripts/community-alerts.js
+          fi
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - name: Save results
         if: always()
         run: |
