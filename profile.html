@@ -99,6 +99,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <p class="pbio" id="pbio"></p>
 <p class="pjoin" id="pjoin"></p>
 <div class="pact" id="pact"></div>
+<div id="nedit" style="display:none;max-width:480px;margin:12px auto 0;padding:0 16px">
+  <input id="nin" maxlength="30" autocomplete="off" placeholder="Your display name" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-size:15px">
+  <div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
+    <button id="nsave" style="border:0;background:var(--amb);color:var(--ink);border-radius:10px;padding:10px 26px;font-weight:800">Save name</button>
+    <button id="ncancel" class="off" style="border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:10px;padding:10px 18px;font-weight:700">Cancel</button>
+  </div>
+</div>
 <div class="badges" id="badges"></div>
 <div class="cform" id="composer" style="display:none">
 <div class="kswitch">
@@ -156,12 +163,22 @@ function editBio(){
 function editName(){
   const ex=((data.ext||{})[String(me.id)])||{};
   const cur=ex.n||((data.posts||[]).find(p=>String(p.uid)===String(me.id))||{}).name||"";
-  const t=window.prompt("Your display name (2-30 characters):",cur);
-  if(t===null)return;
-  const v=t.replace(/\s+/g," ").trim();
-  if(v.length<2||v.length>30){window.alert("Names are 2-30 characters.");return;}
-  api({action:"profile",name:v}).then(()=>load()).catch(()=>{});
+  $("nin").value=cur;
+  $("nedit").style.display="";
+  try{$("nin").focus();}catch(e){}
 }
+$("nsave").addEventListener("click",function(){
+  const v=$("nin").value.replace(/\s+/g," ").trim();
+  if(v.length<2||v.length>30){window.alert("Names are 2-30 characters.");return;}
+  $("nsave").disabled=true;
+  api({action:"profile",name:v}).then(r=>r.json()).then(d=>{
+    $("nsave").disabled=false;
+    if(!d.ok){window.alert(d.error||"Could not save the name. Try again.");return;}
+    $("nedit").style.display="none";
+    load();
+  }).catch(()=>{$("nsave").disabled=false;window.alert("Could not save the name. Check your connection.");});
+});
+$("ncancel").addEventListener("click",function(){$("nedit").style.display="none";});
 function changePhoto(){$("avfile").click();}
 $("avfile").addEventListener("change",function(){
   const f=this.files&&this.files[0];this.value="";
