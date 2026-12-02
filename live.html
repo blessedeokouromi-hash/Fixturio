@@ -42,10 +42,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fp{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--mu)}
 .fp.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
 .fp .n{opacity:.75;font-weight:800;margin-left:3px}
-.tools{display:flex;gap:8px;padding:10px 16px 0}
-.tools input{flex:1.2;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 12px;font:inherit;color:var(--tx)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
+.tools input{flex:1 1 100%;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 12px;font:inherit;color:var(--tx)}
 .tools input::placeholder{color:var(--mu)}
-.tools select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 8px;font:inherit;color:var(--tx);max-width:34vw}
+.tools select{flex:1 1 44%;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 8px;font:inherit;color:var(--tx)}
 
 /* league sections + cards */
 .lsec{margin:14px 16px 0}
@@ -67,9 +67,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tm b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:22px}
 .sc b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.sc.live b{color:#fff}
+.sc.live b{color:var(--tx)}
 .mrow2{grid-column:2;min-width:0}
-.winside{color:#fff}
+.winside{font-weight:800}
 .msg{margin:24px 16px;color:var(--mu)}
 .state{margin:20px 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);text-align:center}
 .state b{display:block;margin-bottom:4px}
@@ -168,6 +168,7 @@ function minuteOf(m){
   if(mins<0)return null;
   if(s==="1H")return Math.min(mins,45);
   if(s==="2H")return Math.min(45+Math.max(0,mins-60),90);
+  if(s==="LIVE"&&mins<=45)return mins;
   return null;
 }
 function stCell(m){
