@@ -323,7 +323,7 @@ function buildSlip(){
   $("warn").innerHTML=P>=T?"":'<div class="warn">Today\'s slate could not safely reach '+T+" odds with "+N+" games. This is the strongest slip it could build at "+P.toFixed(2)+" odds. Try a lower target, more games, or check back after the next build.</div>";
   const bl=$("bk").selectedIndex>=0?bname(bk):"your bookmaker";
   LAST_SLIP=legs;
-  $("bknote").textContent=" Prices are checked on "+bl+" for free when you book. Booking the code costs \u20a6100 from your wallet.";
+  $("bknote").textContent=" Prices are checked on "+bl+" for free when you book. Booking the code costs \u20a6100 from your wallet; your first booking each day is free.";
   $("bookgo").textContent="Book this code on "+bl+" (\u20a6100)";
   $("bookgo").style.display="block";
   $("codebox").style.display="none";
@@ -425,18 +425,19 @@ $("bookgo").addEventListener("click",async function(){
   PLAN=fin.plan;LAST_SLIP=slip;
   return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(window.__bookTok)).then(r=>r.json().catch(()=>({}))).then(g=>{
     if(g.error){reset();e2("Could not check your wallet. Try again shortly.");return;}
-    if((g.balance||0)<g.price){reset();e2("Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page.");return;}
+    const free=!g.free_used;
+    if(!free&&(g.balance||0)<g.price){reset();e2("Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page.");return;}
     b.textContent="Booking\u2026";
     post("book",{bookmaker:bk,plan_id:PLAN,strict:true,accept_odds_change:true},function(d2){
       if(d2.error){reset();e2(d2.error);return;}
       const dd=d2.data||{};
       if(dd.code){
         $("bkcode").textContent=dd.code;
-        $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 \u20a6100 charged from your wallet.";
+        $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 "+(free?"free, today\u2019s first booking":"\u20a6100 charged from your wallet")+".";
         $("codebox").style.display="block";
         const pb=$("bpublish");pb.style.display="block";pb.onclick=function(){try{localStorage.setItem("fx:postDraft",JSON.stringify({code:dd.code,bkKey:String(bk||""),bkName:bname(bk),games:(LAST_SLIP||[]).length,odds:dd.total_odds||0}));}catch(e){}location.href="/community.html?compose=1";};
         b.textContent="Booked \u2713";b.disabled=true;
-        if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:10000,kind:"book"})}).catch(()=>{});}
+        if(window.__bookTok){fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:window.__bookTok,amount:free?0:10000,kind:"book"})}).catch(()=>{});}
       } else {
         reset();e2("The booking did not return a code. Try again in a moment.");
       }
