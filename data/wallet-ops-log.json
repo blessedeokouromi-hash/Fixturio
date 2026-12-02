@@ -1,0 +1,36 @@
+{
+  "ran_at": "2026-12-02T05:45:56.236Z",
+  "results": [
+    {
+      "op": {
+        "action": "refund_daily_first",
+        "user": "e9e2addc-eeaa-4462-9916-37662cce9ac3"
+      },
+      "refunds": [
+        {
+          "day": "2026-12-01",
+          "kind": "book",
+          "txn_id": 3,
+          "amount": 10000,
+          "ref": "rf-2026-12-01-book-3",
+          "credited": true,
+          "already_done": false,
+          "daily_free_deleted": 1,
+          "balance_after": 15000
+        },
+        {
+          "day": "2026-12-02",
+          "kind": "book",
+          "txn_id": 5,
+          "amount": 10000,
+          "ref": "rf-2026-12-02-book-5",
+          "credited": true,
+          "already_done": false,
+          "daily_free_deleted": 1,
+          "balance_after": 25000
+        }
+      ],
+      "balance_after": 25000
+    }
+  ]
+}
