@@ -174,6 +174,9 @@ function render(){
   if(!posts.length){
     box.innerHTML='<p class="empty">This member has not posted yet.</p>';
   }
+  if(!talks.length&&posts.length){
+    box.innerHTML='<p class="empty">No written posts yet. Check the Slips tab.</p>';
+  }
   talks.slice(0,30).forEach(p=>{
     const d=document.createElement("div");d.className="pcard";
     const ph=document.createElement("div");ph.className="ph";
