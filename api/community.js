@@ -447,8 +447,32 @@ module.exports = async (req, res) => {
         const nm = cleanName(b.name);
         if (!nm) return res.status(400).json({ error: "Names are 2-30 characters." });
         const ext = await extRead();
-        ext[String(me.id)] = Object.assign({}, ext[String(me.id)] || {}, { n: nm, t: new Date().toISOString() });
-        await extWrite(ext);
+        const mine = ext[String(me.id)] || null;
+        const key = nm.toLowerCase();
+        const same = !!(mine && mine.n && String(mine.n).toLowerCase() === key);
+        if (!same) {
+          if (/fixturio/i.test(nm)) return res.status(409).json({ error: "That name is reserved. Pick a different one." });
+          for (const uid2 in ext) {
+            if (String(uid2) === String(me.id)) continue;
+            const o = ext[uid2];
+            if (o && o.n && String(o.n).toLowerCase() === key) {
+              return res.status(409).json({ error: "That name is already taken by another member. Pick a different one." });
+            }
+          }
+          // One name change per member, then a 30-day wait before the next.
+          if (mine && mine.t) {
+            const last = new Date(mine.t).getTime();
+            const WAIT = 30 * 24 * 60 * 60 * 1000;
+            if (isFinite(last) && Date.now() - last < WAIT) {
+              const next = new Date(last + WAIT).toISOString().slice(0, 10);
+              return res.status(429).json({ error: "You changed your name recently. You can change it again after " + next + "." });
+            }
+          }
+        }
+        if (!same) {
+          ext[String(me.id)] = Object.assign({}, mine || {}, { n: nm, t: new Date().toISOString() });
+          await extWrite(ext);
+        }
       }
       return res.status(200).json({ ok: true });
     }
