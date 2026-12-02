@@ -1,0 +1,308 @@
+// Live Match Centre endpoint: match detail, events, statistics and league
+// standings, all behind one Vercel function (the Hobby plan's 12-function
+// cap leaves exactly one slot, so this file is the whole surface).
+// The provider is BigBalls' free tier (2,000 requests/day). Every read is
+// cached in function memory with a TTL, concurrent requests for the same
+// match share one upstream call, and a daily counter pauses detail reads
+// well before the quota runs out, so a busy day can never suspend the key.
+// The key stays in the Vercel env; it never reaches the frontend.
+const fb = require("../lib/football");
+const bbs = require("../lib/bbs");
+
+const BASE = "https://api.bigballsdata.com/v1";
+const KEY = process.env.BIGBALLS_KEY;
+const FETCH_MS = 9000;
+const DETAIL_TTL_LIVE = 60000;      // while the match is in play
+const DETAIL_TTL_DONE = 900000;     // finished: events and stats settle
+const DETAIL_TTL_PRE = 600000;      // not started yet
+const STANDINGS_TTL = 600000;       // ten minutes, per league
+const LEAGUES_TTL = 86400000;       // the league list moves once a season
+const USAGE_TTL = 21600000;         // quota check every six hours
+const RESOLVE_TTL = 21600000;       // name -> provider id mapping
+const DAILY_CAP = parseInt(process.env.LIVE_BBS_CAP || "1500", 10);
+const SAFETY_FLOOR = 200;           // keep this many provider calls unused
+
+const mem = {
+  day: null, used: 0,               // UTC-day request counter
+  detail: new Map(),                // providerId -> {at, until, body}
+  inflight: new Map(),              // providerId -> Promise
+  standings: new Map(),             // leagueCode -> {at, body}
+  leagues: null,                    // {at, rows}
+  usage: null,                      // {at, body}
+  resolve: new Map(),               // nameKey|date -> {at, id}
+  rows: { date: null, ts: 0, list: [] } // paced day snapshot for id resolution
+};
+
+function utcDay() { return new Date().toISOString().slice(0, 10); }
+function budgetOK() {
+  if (mem.day !== utcDay()) { mem.day = utcDay(); mem.used = 0; }
+  return mem.used < DAILY_CAP;
+}
+function count() { if (mem.day !== utcDay()) { mem.day = utcDay(); mem.used = 0; } mem.used++; }
+
+async function get(path) {
+  if (!KEY) throw new Error("nokey");
+  const r = await fetch(BASE + path, {
+    headers: { Authorization: "Bearer " + KEY },
+    signal: AbortSignal.timeout(FETCH_MS)
+  });
+  count();
+  let j = null;
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const err = new Error("bbs " + r.status);
+    err.status = r.status;
+    err.body = j;
+    throw err;
+  }
+  return j || {};
+}
+
+async function usage() {
+  if (mem.usage && Date.now() - mem.usage.at < USAGE_TTL) return mem.usage.body;
+  try {
+    const j = await get("/usage");
+    mem.usage = { at: Date.now(), body: (j && j.data) || null };
+  } catch (e) { /* keep the old read; a failed check never blocks data */ }
+  return mem.usage ? mem.usage.body : null;
+}
+
+function quotaFloorOK(u) {
+  if (!u) return true; // unknown quota: the counter above is the guard
+  const rem = typeof u.remaining_today === "number" ? u.remaining_today : null;
+  return rem == null ? true : rem >= SAFETY_FLOOR;
+}
+
+// ---- day snapshot used to resolve a build id (numeric) into the provider's
+// own id. Paced like lib/bbs: full day at most every 10 minutes, live list
+// at most every 60 seconds while something could be playing, and nothing
+// when nobody asks.
+async function ensureRows(date) {
+  const now = Date.now();
+  const st = mem.rows;
+  if (st.date !== date) { st.date = date; st.ts = 0; st.list = []; }
+  const age = now - st.ts;
+  if (!st.list.length || age >= 600000) {
+    const full = await bbs.fullFetch(date);
+    st.list = full; st.ts = now;
+    return;
+  }
+  if (age >= 60000 && st.list.some(function (m) {
+    const s = m.fixture && m.fixture.status;
+    return s && (fb.LIVE_SHORTS.indexOf(s.short) >= 0 || (s.short === "NS" && Math.abs((s.ts || 0)) === 0));
+  })) {
+    // cheap live overlay: refresh the live slice only
+    try {
+      const live = await bbs.liveFetch(date);
+      const idx = new Map(st.list.map(function (m, i) { return [m.fixture.id, i]; }));
+      for (const l of live) { if (idx.has(l.fixture.id)) st.list[idx.get(l.fixture.id)] = l; }
+      st.ts = now;
+    } catch (e) { /* keep the snapshot as is */ }
+  }
+}
+
+function findByName(date, home, away) {
+  const key = home.toLowerCase().replace(/[^a-z]/g, "") + "|" + away.toLowerCase().replace(/[^a-z]/g, "");
+  const cached = mem.resolve.get(date + "|" + key);
+  if (cached && Date.now() - cached.at < RESOLVE_TTL) return cached.id;
+  const hit = mem.rows.list.find(function (m) {
+    return fb.nameKey(m) === key && /^[0-9a-f-]{8,}$/i.test(String(m.fixture.id));
+  });
+  if (hit) mem.resolve.set(date + "|" + key, { at: Date.now(), id: hit.fixture.id });
+  return hit ? hit.fixture.id : null;
+}
+
+function detailTTL(statusShort) {
+  if (fb.LIVE_SHORTS.indexOf(statusShort) >= 0) return DETAIL_TTL_LIVE;
+  if (fb.DONE_SHORTS.indexOf(statusShort) >= 0) return DETAIL_TTL_DONE;
+  return DETAIL_TTL_PRE;
+}
+
+async function loadDetail(pid) {
+  const hit = mem.detail.get(pid);
+  if (hit && Date.now() - hit.at < hit.until) return { body: hit.body, cached: true };
+  const running = mem.inflight.get(pid);
+  if (running) return { body: await running, cached: true };
+  const job = (async function () {
+    const sum = await get("/matches/" + pid);                       // summary: status/score/linescore/extras
+    let ev = null, stats = null, evNote = null, statsNote = null;
+    try {
+      const e = await get("/matches/" + pid + "/events?type=goals");
+      ev = fb.normalizeEvents(e);
+      if (e && e.meta && e.meta.coverage === false && (!ev || !ev.length)) {
+        evNote = (e.meta.message || "This league's minute-by-minute events are not covered yet.");
+      }
+    } catch (e) { evNote = e.status === 403 ? "Full minute-by-minute events need a higher provider plan." : "Events are temporarily unavailable."; }
+    try {
+      const s = await get("/matches/" + pid + "/statistics");
+      stats = fb.normalizeStatistics(s);
+      if (s && s.meta && s.meta.available === false && (!stats || !stats.length)) {
+        statsNote = (s.meta.note || "Team statistics for this match are not available yet.");
+      }
+    } catch (e) { statsNote = "Statistics are temporarily unavailable."; }
+    const d = sum && sum.data ? sum.data : null;
+    if (!d) throw new Error("no_detail");
+    const short = bbsShort(d.status);
+    const body = {
+      ok: true,
+      fixture: { id: d.id, timestamp: Math.floor(new Date(d.kickoff_utc).getTime() / 1000), date: d.kickoff_utc, status: { short, elapsed: null } },
+      league: { name: d.league || "", country: "" },
+      teams: {
+        home: { id: d.home && d.home.id, name: d.home && d.home.name, logo: d.home && d.home.logo_url },
+        away: { id: d.away && d.away.id, name: d.away && d.away.name, logo: d.away && d.away.logo_url }
+      },
+      goals: goalsOf(d),
+      linescore: d.linescore || null,
+      extras: { attendance: d.attendance || null, broadcast: d.broadcast || null, round: d.round || null },
+      events: ev || [],
+      eventsNote: evNote,
+      stats: stats || [],
+      statsNote: statsNote,
+      generated: new Date().toISOString()
+    };
+    mem.detail.set(pid, { at: Date.now(), until: detailTTL(short), body: body });
+    return body;
+  })();
+  mem.inflight.set(pid, job);
+  try { return { body: await job, cached: false }; }
+  finally { mem.inflight.delete(pid); }
+}
+
+function bbsShort(s) {
+  if (!s) return "NS";
+  const k = String(s).toLowerCase().replace(/[\s-]+/g, "_");
+  const map = {
+    scheduled: "NS", not_started: "NS", tbd: "NS", pre_match: "NS",
+    first_half: "1H", halftime: "HT", half_time: "HT", second_half: "2H",
+    extra_time: "ET", break_in_extra_time: "BT", penalties: "P", penalty_shootout: "P",
+    in_progress: "LIVE", in_play: "LIVE", live: "LIVE", playing: "LIVE",
+    finished: "FT", full_time: "FT", finished_aet: "AET", finished_pen: "PEN",
+    postponed: "PST", cancelled: "CANC", canceled: "CANC", abandoned: "ABD", suspended: "SUSP"
+  };
+  if (map[k]) return map[k];
+  if (k.indexOf("postpone") >= 0) return "PST";
+  if (k.indexOf("cancel") >= 0) return "CANC";
+  if (k.indexOf("finish") >= 0 || k.indexOf("full_time") >= 0) return "FT";
+  if (k.indexOf("half") >= 0 || k.indexOf("live") >= 0 || k.indexOf("progress") >= 0 || k.indexOf("play") >= 0) return "LIVE";
+  return String(s).toUpperCase();
+}
+
+function goalsOf(d) {
+  const s = d && d.score;
+  let h = null, a = null;
+  if (Array.isArray(s)) { h = s[0]; a = s[1]; }
+  else if (s && typeof s === "object") {
+    if (s.home != null || s.away != null) { h = s.home; a = s.away; }
+    else if (s.current) { h = s.current.home; a = s.current.away; }
+    else if (s.home_score != null) { h = s.home_score; a = s.away_score; }
+  }
+  return { home: h == null ? null : h, away: a == null ? null : a };
+}
+
+// ---- standings
+async function leagueCode(leagueName) {
+  if (!mem.leagues || Date.now() - mem.leagues.at > LEAGUES_TTL) {
+    try {
+      const j = await get("/leagues?sport=football");
+      mem.leagues = { at: Date.now(), rows: (j && j.data) || [] };
+    } catch (e) {
+      if (!mem.leagues) mem.leagues = { at: Date.now() - LEAGUES_TTL + 3600000, rows: [] }; // retry in an hour
+    }
+  }
+  const n = String(leagueName || "").toLowerCase();
+  const hit = (mem.leagues.rows || []).find(function (l) {
+    const ln = String(l.name || "").toLowerCase();
+    return ln === n || (n.length >= 6 && (ln.indexOf(n) >= 0 || n.indexOf(ln) >= 0));
+  });
+  return hit ? hit.id : null;
+}
+
+async function loadStandings(leagueName, season) {
+  const code = await leagueCode(leagueName) || (fb.matchLeagueCode(leagueName) || {}).code;
+  if (!code) return { ok: false, error: "unsupported_league", note: "Standings for this league are not covered by the live provider yet." };
+  const ck = code + "|" + (season || "");
+  const hit = mem.standings.get(ck);
+  if (hit && Date.now() - hit.at < STANDINGS_TTL) return hit.body;
+  let q = "/standings?league=" + encodeURIComponent(code) + (season ? "&season=" + encodeURIComponent(season) : "");
+  const j = await get(q);
+  const norm = fb.normalizeStandings(j);
+  if (!norm) {
+    const body = { ok: false, error: "no_data", note: "No standings table is available for this league right now." };
+    mem.standings.set(ck, { at: Date.now(), body: body });
+    return body;
+  }
+  const body = { ok: true, code, standings: norm };
+  mem.standings.set(ck, { at: Date.now(), body: body });
+  return body;
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  const q = req.query || {};
+  const action = String(q.action || "");
+  try {
+    if (!KEY) {
+      res.status(503).json({ ok: false, error: "nokey", note: "The live provider key is not configured." });
+      return;
+    }
+    if (action === "match") {
+      const u = await usage();
+      if (!budgetOK() || !quotaFloorOK(u)) {
+        res.status(503).json({ ok: false, error: "budget", note: "Live match details are paused for now to protect the free API quota. Scores on the list still update." });
+        return;
+      }
+      const id = String(q.id || "").replace(/[^0-9a-zA-Z-]/g, "").slice(0, 64);
+      if (!id) { res.status(400).json({ ok: false, error: "bad_id" }); return; }
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}/i.test(id) || /^[0-9a-f-]{20,}$/i.test(id);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(q.date || "")) ? q.date : utcDay();
+      let pid = id;
+      if (!isUuid) {
+        // A build id (numeric): find the provider's own row for the same
+        // fixture by team names, then read detail from the provider.
+        await ensureRows(date);
+        const home = String(q.home || ""), away = String(q.away || "");
+        if (!home || !away) { res.status(400).json({ ok: false, error: "need_names", note: "Team names are needed to find this match in the live provider." }); return; }
+        const found = findByName(date, home, away);
+        if (!found) {
+          res.status(200).json({ ok: false, error: "not_found", note: "This match is outside the live provider's coverage, so events and statistics are unavailable." });
+          return;
+        }
+        pid = found;
+      }
+      const d = await loadDetail(pid);
+      const short = d.body.fixture.status.short;
+      const sec = fb.LIVE_SHORTS.indexOf(short) >= 0 ? 60 : 300;
+      res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
+      res.status(200).json(d.body);
+      return;
+    }
+    if (action === "standings") {
+      const league = String(q.league || "").slice(0, 80);
+      if (!league) { res.status(400).json({ ok: false, error: "bad_league" }); return; }
+      const season = String(q.season || "").replace(/[^0-9]/g, "").slice(0, 4);
+      try {
+        const s = await loadStandings(league, season || undefined);
+        res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1200");
+        res.status(s.ok ? 200 : 200).json(s);
+      } catch (e) {
+        res.status(200).json({ ok: false, error: "upstream", note: "Standings are temporarily unavailable." });
+      }
+      return;
+    }
+    if (action === "diag") {
+      const u = await usage();
+      res.setHeader("Cache-Control", "no-store");
+      res.status(200).json({
+        ok: true,
+        day: mem.day, usedToday: mem.used, cap: DAILY_CAP,
+        provider: u ? { plan: u.plan, used_today: u.used_today, remaining_today: u.remaining_today, per_minute: u.limits && u.limits.per_minute } : null,
+        detailCache: mem.detail.size, standingsCache: mem.standings.size, resolveCache: mem.resolve.size,
+        snapshot: { date: mem.rows.date, rows: mem.rows.list.length, ts: mem.rows.ts }
+      });
+      return;
+    }
+    res.status(404).json({ ok: false, error: "unknown_action" });
+  } catch (e) {
+    res.status(e.status === 429 ? 429 : 200).json({ ok: false, error: e.status === 429 ? "rate_limited" : "upstream", note: "The live provider did not answer just now. Try again in a moment." });
+  }
+};
