@@ -22,49 +22,41 @@ module.exports = async (req, res) => {
       return j;
     }
 
-    // TODAY'S LIVE LAYER: the day comes from the live provider, paced inside
-    // lib/lfa.js: one credit-metered call returns the whole day WITH live
-    // status and scores, at most once every 10 minutes (the live rule), and
-    // zero calls when nothing is playing or nobody is visiting. BigBalls
-    // stays as the free fallback if the live provider is unavailable. The
-    // CDN cache mirrors the cadence: 60s while a match is live, 5 minutes
-    // otherwise.
+    // TODAY'S LIVE LAYER: the day comes from KickoffAPI (lib/ko.js), paced
+    // inside it: one full-day call at most every 10 minutes (the live rule)
+    // and live-only top-ups at most every 2 minutes between those, always
+    // only while something could be playing or a visitor asked. Its free
+    // plan allows 100 calls a day; the adapter reads the plan's daily
+    // remaining header and stops for the day when 10 calls are kept in
+    // reserve. BigBalls (lib/bbs.js) stays as the free fallback: when the
+    // primary has no key, errors, or never completed a call, the fallback
+    // overlays instead of serving the build's stale rows as "not started".
+    // The CDN cache mirrors the cadence: 60s while a match is live, 5
+    // minutes otherwise.
     if (diff === 0) {
       let snap = null, shorts = null, diag = null;
+      const base0 = await fromFile(0);
       try {
-        const lfa = require("../lib/lfa");
-        const base0 = await fromFile(0);
-        snap = await lfa.snapshot(date, base0 ? base0.response : null);
-        shorts = lfa.LIVE_SHORTS; diag = lfa.diag;
+        const ko = require("../lib/ko");
+        snap = await ko.snapshot(date, base0 ? base0.response : null);
+        shorts = ko.LIVE_SHORTS; diag = ko.diag;
       } catch (e) {}
-      // When the primary live layer failed (provider error, or its live call
-      // never ran), overlay the fallback provider instead of serving the
-      // build's stale rows as "not started". The fallback paces itself, so
-      // this stays cheap even under load.
-      if (diag) {
-        const d = diag();
-        const failed = d && (d.lastErr || d.lastFetch == null);
-        if (failed) {
-          try {
-            const bbs = require("../lib/bbs");
-            const base1 = await fromFile(0);
-            const alt = await bbs.snapshot(date, base1 ? base1.response : null);
-            const altLive = (alt.response || []).some(m => m && m.fixture && bbs.LIVE_SHORTS.has(m.fixture.status.short));
-            if (altLive || !snap || !snap.response || !snap.response.length) {
-              snap = alt; shorts = bbs.LIVE_SHORTS; diag = bbs.diag;
-            }
-          } catch (e) {}
-        }
-      }
-      if (!snap || !snap.response || !snap.response.length) {
+      const d = diag ? diag() : null;
+      // The fallback fires only when the primary never produced usable data
+      // (no key, first fetch failed or paused by its daily limit): an empty
+      // live list from a provider that answered is a valid fresh answer.
+      const koDead = !snap || !snap.response || !snap.response.length || (d && !d.last);
+      if (koDead) {
         try {
           const bbs = require("../lib/bbs");
-          const base1 = await fromFile(0);
-          snap = await bbs.snapshot(date, base1 ? base1.response : null);
-          shorts = bbs.LIVE_SHORTS; diag = bbs.diag;
+          const alt = await bbs.snapshot(date, base0 ? base0.response : null);
+          const altLive = (alt.response || []).some(m => m && m.fixture && bbs.LIVE_SHORTS.has(m.fixture.status.short));
+          if (altLive || !snap || !snap.response || !snap.response.length) {
+            snap = alt; shorts = bbs.LIVE_SHORTS; diag = bbs.diag;
+          }
         } catch (e) {}
       }
-      if (req.query.debug === "1" && snap && diag) snap._diag = diag();
+      if (req.query.debug === "1" && snap && diag) snap._diag = { ko: d, active: diag() };
       if (snap && snap.response && snap.response.length) {
         const anyLive = snap.response.some(x => x.fixture && shorts.has(x.fixture.status.short));
         const sec = anyLive ? 60 : 300;
