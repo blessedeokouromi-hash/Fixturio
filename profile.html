@@ -63,6 +63,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
 .fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
+.cform{margin:14px 16px 0;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px var(--shadow)}
+.cform label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--mu)}
+.cform input,.cform textarea,.cform select{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:10px 12px;font:inherit;margin:0}
+.cform .post{background:var(--amb);color:var(--ink);border:0;border-radius:10px;padding:11px 18px;font-weight:800;margin-top:12px;width:100%}
+.cform .kswitch{display:flex;gap:8px;margin-bottom:2px}
+.cform .kswitch button{flex:1;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:9px 0;font-weight:800;color:var(--mu)}
+.cform .kswitch button.on{color:var(--amb);border-color:rgba(255,213,74,.55)}
 @media(min-width:768px){
   .wrap{max-width:860px}
   nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
@@ -93,6 +100,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 <p class="pjoin" id="pjoin"></p>
 <div class="pact" id="pact"></div>
 <div class="badges" id="badges"></div>
+<div class="cform" id="composer" style="display:none">
+<div class="kswitch">
+<button type="button" id="ck-slip" class="on">Share a slip</button>
+<button type="button" id="ck-post">Write a post</button>
+</div>
+<div id="c-slip">
+<label for="c-code">Booking code</label>
+<input id="c-code" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP">
+<label for="c-bk">Bookmaker (the code is from here)</label>
+<select id="c-bk"><option value="">Select the bookmaker&hellip;</option></select>
+<label for="c-note">Note (optional)</label>
+<textarea id="c-note" maxlength="140" rows="2" placeholder="One line about your slip. No guaranteed-win claims."></textarea>
+</div>
+<div id="c-post" style="display:none">
+<label for="c-title">Title (optional)</label>
+<input id="c-title" autocomplete="off" maxlength="120" placeholder="Give the post a headline">
+<label for="c-body">Your post</label>
+<textarea id="c-body" maxlength="2000" rows="4" placeholder="Say your piece. No guaranteed-win claims."></textarea>
+</div>
+<button class="post" id="c-send" type="button">Publish</button>
+<p class="err" id="c-err" style="display:none"></p>
+<p class="note" id="c-legal">The code is verified on its bookmaker before it reaches the feed: fake codes are refused and the exact games and total odds are read off the slip. Max 3 slips a day. By posting you confirm you are 18+.</p>
+</div>
 </section>
 <nav class="ptabs" id="ptabs">
 <button type="button" id="t-posts" class="on">Posts</button>
@@ -109,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let U=new URLSearchParams(location.search).get("u")||"";
-let me=null,data=null,TAB="posts";
+let me=null,data=null,TAB="posts",cKind="slip",bookies=false;
 const CATS={football:"Football",basketball:"Basketball",predictions:"Prediction",discussions:"Discussion",slips:"Betting slip"};
 function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function token(){return me?fxAuth.token():Promise.resolve(null);}
@@ -122,6 +152,48 @@ function editBio(){
   if(t===null)return;
   api({action:"profile",bio:t.trim()}).then(()=>load()).catch(()=>{});
 }
+function openComposer(k){
+  $("composer").style.display="";cSet(k);
+  if(k==="slip"&&!bookies){
+    fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
+      const sel=$("c-bk");(d.bookies||[]).forEach(b=>{const o=document.createElement("option");o.value=b.key;o.textContent=b.name||b.key;sel.appendChild(o);});
+      bookies=true;
+    }).catch(()=>{});
+  }
+  setTimeout(function(){$("composer").scrollIntoView({behavior:"smooth",block:"center"});},60);
+}
+function cSet(k){cKind=k;
+  $("ck-slip").className=k==="slip"?"on":"";$("ck-post").className=k==="slip"?"":"on";
+  $("c-slip").style.display=k==="slip"?"":"none";$("c-post").style.display=k==="slip"?"none":"";
+  $("c-legal").textContent=k==="slip"?"The code is verified on its bookmaker before it reaches the feed: fake codes are refused and the exact games and total odds are read off the slip. Max 3 slips a day. By posting you confirm you are 18+.":"Keep it honest: nothing here is guaranteed. Max 6 posts a day. By posting you confirm you are 18+.";
+}
+$("ck-slip").addEventListener("click",function(){cSet("slip");});
+$("ck-post").addEventListener("click",function(){cSet("post");});
+$("c-send").addEventListener("click",function(){
+  const btn=$("c-send");btn.disabled=true;$("c-err").style.display="none";
+  token().then(tok=>{
+    if(!tok)throw new Error("Sign in again to post.");
+    const payload={action:"post",kind:cKind==="slip"?"slip":"discussion",token:tok};
+    if(cKind==="slip"){
+      payload.code=$("c-code").value.trim();payload.note=$("c-note").value.trim();
+      const sel=$("c-bk"),opt=sel.options[sel.selectedIndex];
+      if(!sel.value)throw new Error("Choose the bookmaker the code is from, so it can be verified.");
+      payload.bookmaker=opt?opt.textContent:"";payload.bookmaker_key=sel.value;
+      btn.textContent="Checking the code…";
+    }else{payload.title=$("c-title").value.trim();payload.body=$("c-body").value.trim();}
+    return fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(r=>r.json().then(d=>({ok:r.ok,d})));
+  }).then(out=>{
+    btn.disabled=false;btn.textContent="Publish";
+    if(!out.ok)throw new Error((out.d&&out.d.error)||"Could not post. Try again.");
+    ["c-code","c-note","c-title","c-body"].forEach(i=>{$(i).value="";});
+    $("composer").style.display="none";
+    if(cKind==="slip"){setTab("slips");}else{setTab("posts");}
+    load();
+  }).catch(e=>{
+    btn.disabled=false;btn.textContent="Publish";
+    $("c-err").textContent=(e&&e.message)||"Could not post. Try again.";$("c-err").style.display="";
+  });
+});
 function setTab(t){
   TAB=t;
   $("t-posts").className=t==="posts"?"on":"";
@@ -160,6 +232,10 @@ function render(){
     act.appendChild(b);
   }
   if(me&&String(me.id)===U){
+    const s1=document.createElement("button");s1.textContent="Share a slip";
+    s1.onclick=function(){openComposer("slip");};act.appendChild(s1);
+    const s2=document.createElement("button");s2.className="off";s2.textContent="Write a post";
+    s2.onclick=function(){openComposer("post");};act.appendChild(s2);
     const e=document.createElement("button");e.className="off";e.textContent="Edit bio";
     e.onclick=editBio;act.appendChild(e);
   }
