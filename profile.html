@@ -277,7 +277,17 @@ function render(){
 function load(){
   fetch("/api/community",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d;render();}).catch(()=>{$("feed-posts").innerHTML='<p class="empty">Could not load this profile. Check your connection and reload the page.</p>';});
 }
-if(window.fxAuth){fxAuth.ready().then(u=>{me=u;if(u&&!U)U=String(u.id);if(U){load();}else{$("pn").textContent="Your profile";$("feed-posts").innerHTML='<p class="empty">Sign in first and this page becomes your profile: bio, posts and followers.</p>';}}).catch(()=>{if(U){load();}else{$("pn").textContent="Your profile";$("feed-posts").innerHTML='<p class="empty">Sign in first and this page becomes your profile: bio, posts and followers.</p>';}});}
+let booted=null;
+function boot(u){
+  me=u;
+  const id=u?String(u.id):"";
+  if(booted!==null&&booted===id)return;
+  booted=id;
+  if(id&&!U)U=id;
+  if(U){load();}
+  else{$("pn").textContent="Your profile";$("feed-posts").innerHTML='<p class="empty">Sign in first and this page becomes your profile: bio, posts and followers.</p>';}
+}
+if(window.fxAuth){fxAuth.on(boot);}
 else if(U){load();}
 else{$("pn").textContent="Member not found";$("feed-posts").innerHTML='<p class="empty">Sign in to see your profile, or open one from the Community.</p>';}
 $("t-posts").addEventListener("click",function(){setTab("posts");});
