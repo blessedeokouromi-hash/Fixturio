@@ -1033,7 +1033,7 @@ header>b,header>small,header>a[href*="auth"],header .logo,header .authlnk{displa
   var h=document.querySelector('header'); if(!h||h.dataset.fx2)return; h.dataset.fx2=1;
   var d=''; var os=h.querySelector(':scope > small'); if(os)d=os.textContent;
   var bar=document.createElement('div'); bar.className='ftopbar';
-  bar.innerHTML='<a class="fbrand" href="/"><span class="fmark">F</span><span class="fname">Fixturio</span></a>'+(d?'<span class="fdate">'+d+'</span>':'')
+  bar.innerHTML='<a class="fbrand" href="/"><img src="/logo.png" alt="" style="width:30px;height:30px;border-radius:8px;flex:none"><span class="fname">Fixturio</span></a>'+(d?'<span class="fdate">'+d+'</span>':'')
    +'<input class="fsearch" id="fsearch" type="search" placeholder="Search team, league or country" aria-label="Search">'
    +'<div class="fright"><button class="fbell" id="fbell" aria-label="Match notifications">\u{1F514}</button><a class="fbtn" href="/profile.html">Profile</a><a class="fbtn fprimary" href="/auth.html">Sign in</a></div>';
   h.insertBefore(bar,h.firstChild);
