@@ -30,7 +30,8 @@ const mem = {
   leagues: null,                    // {at, rows}
   usage: null,                      // {at, body}
   resolve: new Map(),               // nameKey|date -> {at, id}
-  rows: { date: null, ts: 0, list: [] } // paced day snapshot for id resolution
+  rows: { date: null, ts: 0, list: [] }, // paced day snapshot for id resolution
+  asDay: null, asUsed: 0             // api-sports fallback request counter
 };
 
 function utcDay() { return new Date().toISOString().slice(0, 10); }
@@ -199,6 +200,71 @@ function goalsOf(d) {
   return { home: h == null ? null : h, away: a == null ? null : a };
 }
 
+// ---- api-sports fallback (API_FOOTBALL_KEY, server-side only). The build's
+// fixture ids ARE api-sports ids, so when the primary live feed has no row
+// for a match, its id is read straight from api-sports: one request per
+// read, cached with the same TTLs as every other detail read, and a tight
+// daily counter plus the provider's own remaining-quota header keep the
+// fallback far inside the free plan for the day.
+const AS_BASE = "https://v3.football.api-sports.io";
+const AS_KEY = process.env.API_FOOTBALL_KEY;
+const AS_DAILY_CAP = parseInt(process.env.LIVE_AS_CAP || "45", 10);
+const AS_FLOOR = 15;                // stop when the provider reports fewer left
+
+function asBudgetOK(rem) {
+  if (mem.asDay !== utcDay()) { mem.asDay = utcDay(); mem.asUsed = 0; }
+  if (mem.asUsed >= AS_DAILY_CAP) return false;
+  if (typeof rem === "number" && rem < AS_FLOOR) return false;
+  return true;
+}
+
+async function loadApiSports(id) {
+  if (!AS_KEY || !/^\d{1,12}$/.test(String(id))) return null;
+  const hit = mem.detail.get(String(id));
+  if (hit && Date.now() - hit.at < hit.until) return { body: hit.body, cached: true };
+  if (!asBudgetOK()) return null;
+  try {
+    const r = await fetch(AS_BASE + "/fixtures?id=" + encodeURIComponent(id), {
+      headers: { "x-apisports-key": AS_KEY },
+      signal: AbortSignal.timeout(FETCH_MS)
+    });
+    mem.asUsed++;
+    const rem = parseInt(r.headers.get("x-ratelimit-requests-remaining") || "", 10);
+    if (!isNaN(rem)) mem.asRem = rem;
+    if (!r.ok) return null;
+    const j = await r.json();
+    const row = j && j.response && j.response[0];
+    if (!row || !row.fixture) return null;
+    const short = String((row.fixture.status && row.fixture.status.short) || "NS");
+    const body = {
+      ok: true,
+      fixture: {
+        id: row.fixture.id,
+        timestamp: row.fixture.timestamp || null,
+        date: row.fixture.date || null,
+        status: { short, elapsed: (row.fixture.status && row.fixture.status.elapsed) || null }
+      },
+      league: { name: (row.league && row.league.name) || "", country: (row.league && row.league.country) || "" },
+      teams: {
+        home: { id: row.teams && row.teams.home && row.teams.home.id, name: row.teams && row.teams.home && row.teams.home.name, logo: row.teams && row.teams.home && row.teams.home.logo },
+        away: { id: row.teams && row.teams.away && row.teams.away.id, name: row.teams && row.teams.away && row.teams.away.name, logo: row.teams && row.teams.away && row.teams.away.logo }
+      },
+      goals: { home: row.goals && row.goals.home != null ? row.goals.home : null, away: row.goals && row.goals.away != null ? row.goals.away : null },
+      linescore: null,
+      extras: { attendance: null, broadcast: null, round: (row.league && row.league.round) || null },
+      events: [],
+      eventsNote: "This match's live score comes from the fallback feed; minute-by-minute events are not available for it.",
+      stats: [],
+      statsNote: "Team statistics come from the primary live feed and are unavailable for this match.",
+      generated: new Date().toISOString()
+    };
+    mem.detail.set(String(id), { at: Date.now(), until: detailTTL(short), body: body });
+    return { body: body, cached: false };
+  } catch (e) {
+    return null;
+  }
+}
+
 // ---- standings
 async function leagueCode(leagueName) {
   if (!mem.leagues || Date.now() - mem.leagues.at > LEAGUES_TTL) {
@@ -264,6 +330,14 @@ module.exports = async function handler(req, res) {
         if (!home || !away) { res.status(400).json({ ok: false, error: "need_names", note: "Team names are needed to find this match in the live provider." }); return; }
         const found = findByName(date, home, away);
         if (!found) {
+          const as = await loadApiSports(id);
+          if (as && as.body && as.body.ok) {
+            const sh = as.body.fixture.status.short;
+            const sec = fb.LIVE_SHORTS.indexOf(sh) >= 0 ? 60 : 300;
+            res.setHeader("Cache-Control", "s-maxage=" + sec + ", stale-while-revalidate=" + (sec * 2));
+            res.status(200).json(as.body);
+            return;
+          }
           res.status(200).json({ ok: false, error: "not_found", note: "This match is outside the live provider's coverage, so events and statistics are unavailable." });
           return;
         }
@@ -326,7 +400,8 @@ module.exports = async function handler(req, res) {
         provider: u ? { plan: u.plan, used_today: u.used_today, remaining_today: u.remaining_today, per_minute: u.limits && u.limits.per_minute } : null,
         detailCache: mem.detail.size, standingsCache: mem.standings.size, resolveCache: mem.resolve.size,
         snapshot: { date: mem.rows.date, rows: mem.rows.list.length, ts: mem.rows.ts },
-        bbs: bbs.diag()
+        bbs: bbs.diag(),
+        apisports: { used: mem.asUsed || 0, cap: AS_DAILY_CAP, remaining_reported: mem.asRem == null ? null : mem.asRem }
       });
       return;
     }
