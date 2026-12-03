@@ -106,8 +106,19 @@ function findByName(date, home, away) {
   const key = home.toLowerCase().replace(/[^a-z]/g, "") + "|" + away.toLowerCase().replace(/[^a-z]/g, "");
   const cached = mem.resolve.get(date + "|" + key);
   if (cached && Date.now() - cached.at < RESOLVE_TTL) return cached.id;
+  // 2026-12-03: the provider names teams longer than the site's slugs
+  // ("Tottenham Hotspur" vs "tottenham"), so an exact key match starves
+  // name resolution. Match on containment in both directions instead, and
+  // accept whatever id shape the provider row carries (detail reads go to
+  // the same provider).
   const hit = mem.rows.list.find(function (m) {
-    return fb.nameKey(m) === key && /^[0-9a-f-]{8,}$/i.test(String(m.fixture.id));
+    const k = fb.nameKey(m);
+    if (k === key) return true;
+    const p = k.split("|");
+    const h = key.split("|")[0], a = key.split("|")[1];
+    return p.length === 2 &&
+      (p[0].indexOf(h) >= 0 || h.indexOf(p[0]) >= 0) &&
+      (p[1].indexOf(a) >= 0 || a.indexOf(p[1]) >= 0);
   });
   if (hit) mem.resolve.set(date + "|" + key, { at: Date.now(), id: hit.fixture.id });
   return hit ? hit.fixture.id : null;
