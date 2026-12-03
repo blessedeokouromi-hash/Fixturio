@@ -1007,4 +1007,43 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
 }).catch(function(){});
 })();
 </script>
+
+<style>
+.ftopbar{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg,#e8edf5)}
+.fmark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#052e16);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:17px}
+.fname{font-weight:800;font-size:20px;letter-spacing:.2px}
+.fdate{opacity:.65;font-size:12px}
+.fsearch{flex:1;min-width:180px;max-width:520px;padding:10px 16px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.08);color:inherit;font-size:14px;outline:none}
+.fsearch:focus{border-color:#16a34a}
+.fright{display:flex;align-items:center;gap:8px;margin-left:auto}
+.fbell{width:38px;height:38px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.08);color:inherit;font-size:16px;cursor:pointer}
+.fbtn{padding:9px 16px;border-radius:999px;border:1px solid rgba(148,163,184,.25);color:inherit;text-decoration:none;font-size:13px;font-weight:600}
+.fprimary{background:#16a34a;border-color:#16a34a;color:#fff}
+.fsect{display:flex;align-items:baseline;justify-content:space-between;padding:20px 16px 8px}
+.fsect b{font-size:17px}
+.fsect span{opacity:.6;font-size:12px}
+header>b:first-of-type,header>small:first-of-type,header>a[href*="auth"]{display:none}
+@media(max-width:720px){.fsearch{order:5;flex-basis:100%}.fname{font-size:17px}}
+</style>
+<script>
+(function(){
+ function init(){
+  var h=document.querySelector('header'); if(!h||h.dataset.fx2)return; h.dataset.fx2=1;
+  var d=''; var os=h.querySelector(':scope > small'); if(os)d=os.textContent;
+  var bar=document.createElement('div'); bar.className='ftopbar';
+  bar.innerHTML='<a class="fbrand" href="/"><span class="fmark">F</span><span class="fname">Fixturio</span></a>'+(d?'<span class="fdate">'+d+'</span>':'')
+   +'<input class="fsearch" id="fsearch" type="search" placeholder="Search team, league or country" aria-label="Search">'
+   +'<div class="fright"><button class="fbell" id="fbell" aria-label="Match notifications">\u{1F514}</button><a class="fbtn" href="/profile.html">Profile</a><a class="fbtn fprimary" href="/auth.html">Sign in</a></div>';
+  h.insertBefore(bar,h.firstChild);
+  var ms=document.querySelector('.sr input'); var fs=document.getElementById('fsearch');
+  if(fs&&ms){fs.addEventListener('input',function(){ms.value=fs.value;ms.dispatchEvent(new Event('input'));});}
+  var bell=document.getElementById('fbell');
+  if(bell)bell.addEventListener('click',function(){try{Notification.requestPermission().then(function(p){if(p==='granted')bell.textContent='\u2705';});}catch(e){}});
+  var db=document.getElementById('datebar');
+  if(db&&!document.getElementById('fsect')){var t=document.createElement('div');t.id='fsect';t.className='fsect';t.innerHTML='<b>Global match centre</b><span>Live scores update automatically</span>';db.parentNode.insertBefore(t,db);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body></html>
