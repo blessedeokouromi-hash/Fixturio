@@ -1,0 +1,131 @@
+{
+ "competitions": {
+  "eng-championship": {
+   "matches": 39,
+   "avg_goals": 2.41,
+   "home_win_pct": 43.6,
+   "draw_pct": 28.2,
+   "btts_pct": 48.7,
+   "avg_home_goals": 1.31,
+   "avg_away_goals": 1.1,
+   "first": "2026-11-03",
+   "last": "2026-11-29"
+  },
+  "eng-league-one": {
+   "matches": 40,
+   "avg_goals": 2.58,
+   "home_win_pct": 22.5,
+   "draw_pct": 42.5,
+   "btts_pct": 60.0,
+   "avg_home_goals": 1.2,
+   "avg_away_goals": 1.38,
+   "first": "2026-11-03",
+   "last": "2026-12-01"
+  },
+  "eng-league-two": {
+   "matches": 39,
+   "avg_goals": 2.77,
+   "home_win_pct": 41.0,
+   "draw_pct": 28.2,
+   "btts_pct": 56.4,
+   "avg_home_goals": 1.49,
+   "avg_away_goals": 1.28,
+   "first": "2026-10-26",
+   "last": "2026-12-01"
+  },
+  "sco-championship": {
+   "matches": 5,
+   "avg_goals": 2.2,
+   "home_win_pct": 40.0,
+   "draw_pct": 20.0,
+   "btts_pct": 40.0,
+   "avg_home_goals": 0.8,
+   "avg_away_goals": 1.4,
+   "first": "2026-11-20",
+   "last": "2026-12-01"
+  },
+  "sco-league-one": {
+   "matches": 5,
+   "avg_goals": 3.0,
+   "home_win_pct": 40.0,
+   "draw_pct": 20.0,
+   "btts_pct": 60.0,
+   "avg_home_goals": 1.6,
+   "avg_away_goals": 1.4,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  },
+  "sco-league-two": {
+   "matches": 4,
+   "avg_goals": 3.25,
+   "home_win_pct": 50.0,
+   "draw_pct": 25.0,
+   "btts_pct": 50.0,
+   "avg_home_goals": 2.0,
+   "avg_away_goals": 1.25,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  },
+  "fra-ligue-2": {
+   "matches": 2,
+   "avg_goals": 3.5,
+   "home_win_pct": 100.0,
+   "draw_pct": 0.0,
+   "btts_pct": 50.0,
+   "avg_home_goals": 2.5,
+   "avg_away_goals": 1.0,
+   "first": "2026-11-20",
+   "last": "2026-11-21"
+  },
+  "fra-national": {
+   "matches": 0
+  },
+  "ger-bundesliga-2": {
+   "matches": 6,
+   "avg_goals": 3.17,
+   "home_win_pct": 33.3,
+   "draw_pct": 50.0,
+   "btts_pct": 50.0,
+   "avg_home_goals": 2.33,
+   "avg_away_goals": 0.83,
+   "first": "2026-11-06",
+   "last": "2026-11-29"
+  },
+  "ger-3-liga": {
+   "matches": 0
+  },
+  "it-serie-b": {
+   "matches": 34,
+   "avg_goals": 2.74,
+   "home_win_pct": 55.9,
+   "draw_pct": 17.6,
+   "btts_pct": 52.9,
+   "avg_home_goals": 1.82,
+   "avg_away_goals": 0.91,
+   "first": "2026-10-27",
+   "last": "2026-11-30"
+  },
+  "it-serie-c": {
+   "matches": 76,
+   "avg_goals": 2.7,
+   "home_win_pct": 43.4,
+   "draw_pct": 36.8,
+   "btts_pct": 61.8,
+   "avg_home_goals": 1.51,
+   "avg_away_goals": 1.18,
+   "first": "2026-10-26",
+   "last": "2026-11-30"
+  },
+  "nl-eerste-divisie": {
+   "matches": 21,
+   "avg_goals": 3.57,
+   "home_win_pct": 61.9,
+   "draw_pct": 9.5,
+   "btts_pct": 57.1,
+   "avg_home_goals": 2.1,
+   "avg_away_goals": 1.48,
+   "first": "2026-11-02",
+   "last": "2026-11-29"
+  }
+ }
+}

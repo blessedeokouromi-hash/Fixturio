@@ -72,6 +72,10 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
+      - name: LLIE collect history
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/llie-collect.js
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js

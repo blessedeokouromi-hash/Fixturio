@@ -60,7 +60,7 @@
    "kickoff_slugs": [
     "leagueone"
    ],
-   "collision": "also holds Scottish League One + Chinese League One",
+   "collision": "also holds Scottish League One + Chinese League One | stage-2 fix: removed Cove Rangers (Scottish), added Bromley",
    "seed_clubs": [
     "afcwimbledon",
     "barnsley",
@@ -68,7 +68,6 @@
     "bradford",
     "burtonalbion",
     "cambridgeunited",
-    "coverangers",
     "doncaster",
     "huddersfield",
     "leicester",
@@ -85,7 +84,8 @@
     "stevenage",
     "stockportcounty",
     "wigan",
-    "wycombe"
+    "wycombe",
+    "bromley"
    ],
    "store": {
     "matches_in_seed": 39,
@@ -192,10 +192,11 @@
    "kickoff_slugs": [
     "leagueone"
    ],
-   "collision": "shares the English League One bucket",
+   "collision": "shares the English League One bucket | stage-2 fix: added Cove Rangers (moved from eng-league-one)",
    "seed_clubs": [
     "airdrieunited",
     "alloaathletic",
+    "coverangers",
     "eastfife",
     "eastkilbride",
     "hamiltonacademical",
@@ -509,7 +510,7 @@
    "kickoff_slugs": [
     "eerstedivisie"
    ],
-   "collision": "also holds Suriname SVB clubs",
+   "collision": "also holds Suriname SVB clubs | stage-2 fix: added FC OSS",
    "seed_clubs": [
     "almerecityfc",
     "degraafschap",
@@ -517,6 +518,7 @@
     "dordrecht",
     "emmen",
     "fceindhoven",
+    "fcoss",
     "fcvolendam",
     "helmondsport",
     "heracles",
