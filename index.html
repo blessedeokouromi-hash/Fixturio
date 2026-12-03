@@ -982,11 +982,11 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(el){var top=picks.slice(0,10);
     el.innerHTML=top.map(card).join("");
     document.getElementById("ubest").hidden=!top.length;
-    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(d.counts.rejected.league_too_small+d.counts.rejected.thin_team_history)+" rejected for thin data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
+    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(d.counts.rejected.league_too_small+d.counts.rejected.thin_team_history)+" rejected for thin data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
   }
   fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
     if(!reg)return;
-    var comps=Array.isArray(reg)?reg:(reg.comps||[]);
+    var comps=Array.isArray(reg)?reg:(reg.competitions||reg.comps||[]);
     var lower={};comps.forEach(function(c){(c.slugs||[]).forEach(function(sl){lower[sl]=1;});});
     var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()];}).slice(0,6);
     var el2=document.getElementById("uspotList");
@@ -996,6 +996,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     }
   }).catch(function(){});
   var v=d.validation_summary;if(v&&v.markets){
+    document.getElementById("uperf").hidden=false;
     var rows=Object.keys(v.markets).map(function(k){var m=v.markets[k];
       return "<tr><td>"+esc(k)+"</td><td>"+m.n+"</td><td>"+(m.acc==null?"–":Math.round(m.acc*100)+"%")+"</td><td>"+(m.brier==null?"–":m.brier)+"</td><td>"+(m.ll==null?"–":m.ll)+"</td></tr>";}).join("");
     document.getElementById("uperfCard").innerHTML='<h3>Walk-forward backtest</h3>'
