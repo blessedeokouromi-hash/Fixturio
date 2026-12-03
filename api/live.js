@@ -234,7 +234,11 @@ async function loadApiSports(id) {
     if (!r.ok) return null;
     const j = await r.json();
     const row = j && j.response && j.response[0];
-    if (!row || !row.fixture) return null;
+    if (!row || !row.fixture) {
+      const errs = j && j.errors ? JSON.stringify(j.errors) : (j ? Object.keys(j).join(",") : "empty body");
+      mem.asErr = errs.slice(0, 300);
+      return null;
+    }
     const short = String((row.fixture.status && row.fixture.status.short) || "NS");
     const body = {
       ok: true,
@@ -401,7 +405,7 @@ module.exports = async function handler(req, res) {
         detailCache: mem.detail.size, standingsCache: mem.standings.size, resolveCache: mem.resolve.size,
         snapshot: { date: mem.rows.date, rows: mem.rows.list.length, ts: mem.rows.ts },
         bbs: bbs.diag(),
-        apisports: { used: mem.asUsed || 0, cap: AS_DAILY_CAP, remaining_reported: mem.asRem == null ? null : mem.asRem }
+        apisports: { used: mem.asUsed || 0, cap: AS_DAILY_CAP, remaining_reported: mem.asRem == null ? null : mem.asRem, last_error: mem.asErr || null }
       });
       return;
     }
