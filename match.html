@@ -192,7 +192,7 @@ function tm(t){return new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"
 function stTxt(){const s=m.fixture.status.short;if(s==="HT")return "Half time";if(LIVE.includes(s))return (m.fixture.status.elapsed||"")+"′ live";if(s==="NS")return "Kick-off "+tm(m.fixture.date);if(s==="FT")return "Full time";return s;}
 
 function render(){
-  if(!m){$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';return;}
+  if(!m){$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';uRender();return;}
   const h=m.teams.home,a=m.teams.away,pred=p?p[mid]:null;
   document.title=h.name+" vs "+a.name+" | Fixturio";
   let html='<div class="hero"><div class="lg2">'+esc(m.league.name)+" · "+esc(m.league.country)+" · "+tm(m.fixture.date)+'</div>';
