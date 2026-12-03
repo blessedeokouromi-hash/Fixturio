@@ -82,6 +82,10 @@ jobs:
         run: |
           node scripts/llie-backtest.js
           node scripts/llie-predict.js
+      - name: Universal engine predictions
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/universal.js
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js
