@@ -122,6 +122,8 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
   const leagueCount = {};
   for (const slug in L) { leagueCount[slug] = L[slug].n; const v = valByLeague[slug]; if (v) for (const k in v) { v[k].acc = v[k].n ? +(v[k].hits / v[k].n).toFixed(3) : null; v[k].brier = v[k].n ? +(v[k].brier / v[k].n).toFixed(4) : null; v[k].ll = v[k].n ? +(v[k].ll / v[k].n).toFixed(4) : null; } }
 
+  let m0={}, slugMap={};
+  for(const f of ["data/d-1.json","data/d0.json","data/d1.json"]){try{const f0=JSON.parse(fs.readFileSync(f,"utf8"));for(const it of (f0.response||[])){const fid=it.fixture&&it.fixture.id;const lgN=norm(((it.league||{}).name)||"");const meta={ln:((it.league||{}).name)||"",cn:((it.league||{}).country)||"",ko:(it.fixture&&it.fixture.date)||""};if(fid)m0[fid]=meta;if(lgN)slugMap[lgN]=meta;}}catch(e){}}
   // today's predictions
   const picks = {}, rejected = { league_too_small: 0, thin_team_history: 0 };
   let withPick = 0, matched = 0;
@@ -131,6 +133,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const lg = norm(r.lg || "");
     const st = L[lg];
     const kd = r.kd || "";
+    const meta = m0[fid] || slugMap[lg] || {};
     if (kd && kd < all.date) continue;
     if (!st || st.n < 5) { rejected.league_too_small++; continue; }
     const lp = lambdas(st, norm(nm[0]), norm(nm[1]));
@@ -166,7 +169,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
         withPick++;
       }
     }
-    picks[fid] = { id: fid, nm, lg: r.lg, kd, model: { lh: +lp.lh.toFixed(3), la: +lp.la.toFixed(3) },
+    picks[fid] = { id: fid, nm, lg: r.lg, kd, ln: meta.ln || "", cn: meta.cn || "", ko: meta.ko || kd, model: { lh: +lp.lh.toFixed(3), la: +lp.la.toFixed(3) },
       probs: probs4, best, rejected: rejectedM,
       reserve: { h: isReserve(norm(nm[0])), a: isReserve(norm(nm[1])) },
       sample: { lg_matches: st.n, home_n: lp.thN, away_n: lp.taN } };

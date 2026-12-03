@@ -662,6 +662,7 @@ function vplay(id){
 <script>
 function uRender(){
 "use strict";
+function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
 fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
   if(!d)return;
   var p=(d.picks||{})[String(mid)];if(!p)return;
@@ -675,7 +676,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(p.best){head='<p class="note"><b>Best qualified market: '+esc(p.best.sel)+'</b> at '+Math.round(p.best.p*100)+'%, <b>'+esc(p.best.confidence.label)+' confidence</b>'+(p.best.confidence.tier!=null?" (validated hit rate "+Math.round(p.best.confidence.tier*100)+"% over "+p.best.confidence.validated_n+" backtested matches)":"")+'.</p>';}
   else if(p.rejected){head='<p class="note"><b>No market is picked for this match.</b> '+esc(p.rejected.detail)+'.</p>';}
   var inner=head
-    +'<p class="note">Model expects '+p.model.lh+'\u2013'+p.model.la+' goals. Data: '+p.sample.lg_matches+' matches on file for '+esc(p.lg)+', these teams: '+p.sample.home_n+' and '+p.sample.away_n+'.'+(p.reserve.h||p.reserve.a?" Reserve/second team flagged, extra caution applied.":"")+'</p>'
+    +'<p class="note">Model expects '+p.model.lh+'\u2013'+p.model.la+' goals. Data: '+p.sample.lg_matches+' matches on file for '+esc(p.ln||p.lg)+(p.ln&&p.cn?" ("+esc(p.cn)+")":"")+', kickoff '+koTxt(p)+', these teams: '+p.sample.home_n+' and '+p.sample.away_n+'.'+(p.reserve.h||p.reserve.a?" Reserve/second team flagged, extra caution applied.":"")+'</p>'
     +'<div class="umg">'+g+'</div>'
     +'<p class="note">Probabilities from a Dixon-Coles model fitted on this league\u2019s stored results only, backtested chronologically (store last updated '+esc(d.freshness.store_last)+'). Estimates, not guarantees.</p>';
   var pr=document.getElementById("pn-pr");

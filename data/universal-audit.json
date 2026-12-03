@@ -10,5 +10,29 @@
   },
   "store_days": 43,
   "store_last": "2026-12-02"
+ },
+ {
+  "at": "2026-12-03T20:43:15.978Z",
+  "run": "universal",
+  "matched": 366,
+  "with_pick": 280,
+  "rejected": {
+   "league_too_small": 3,
+   "thin_team_history": 119
+  },
+  "store_days": 43,
+  "store_last": "2026-12-02"
+ },
+ {
+  "at": "2026-12-03T20:43:43.158Z",
+  "run": "universal",
+  "matched": 366,
+  "with_pick": 280,
+  "rejected": {
+   "league_too_small": 3,
+   "thin_team_history": 119
+  },
+  "store_days": 43,
+  "store_last": "2026-12-02"
  }
 ]
