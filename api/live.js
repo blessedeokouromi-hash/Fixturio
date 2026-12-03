@@ -297,7 +297,8 @@ module.exports = async function handler(req, res) {
         day: mem.day, usedToday: mem.used, cap: DAILY_CAP,
         provider: u ? { plan: u.plan, used_today: u.used_today, remaining_today: u.remaining_today, per_minute: u.limits && u.limits.per_minute } : null,
         detailCache: mem.detail.size, standingsCache: mem.standings.size, resolveCache: mem.resolve.size,
-        snapshot: { date: mem.rows.date, rows: mem.rows.list.length, ts: mem.rows.ts }
+        snapshot: { date: mem.rows.date, rows: mem.rows.list.length, ts: mem.rows.ts },
+        bbs: bbs.diag()
       });
       return;
     }
