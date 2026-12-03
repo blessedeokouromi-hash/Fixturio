@@ -67,6 +67,25 @@
       }).catch(function(){return null;});
     });
   }
+  function pushMeta(key,list){
+    return ready().then(function(){
+      if(!sb)return undefined;
+      return sessUser().then(function(u){
+        if(!u)return undefined;
+        var d={};d[key]=list;
+        return sb.auth.updateUser({data:d}).then(function(r){return r&&r.error?Promise.reject(r.error):undefined;});
+      });
+    }).catch(function(e){try{console.warn('fxAuth.pushMeta failed',e);}catch(_){}});
+  }
+  function pullMeta(key){
+    return ready().then(function(){
+      if(!sb)return null;
+      return sb.auth.getUser().then(function(r){
+        var u=r&&r.data&&r.data.user;
+        return u&&u.user_metadata&&u.user_metadata[key]?u.user_metadata[key]:null;
+      }).catch(function(){return null;});
+    });
+  }
   window.fxAuth={
     ready:ready,
     enabled:function(){return enabled;},
@@ -77,6 +96,6 @@
     reset:function(email){return sb?sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/auth.html'}):Promise.reject(new Error('not ready'));},
     signOut:function(){return sb?sb.auth.signOut():Promise.resolve();},
     setPassword:function(pw){return sb?sb.auth.updateUser({password:pw}):Promise.reject(new Error('not ready'));},
-    token:function(){return sb?sb.auth.getSession().then(function(g){return g&&g.data&&g.data.session?g.data.session.access_token:null;}):Promise.resolve(null);},push:push,pull:pull
+    token:function(){return sb?sb.auth.getSession().then(function(g){return g&&g.data&&g.data.session?g.data.session.access_token:null;}):Promise.resolve(null);},push:push,pull:pull,pushMeta:pushMeta,pullMeta:pullMeta
   };
 })();

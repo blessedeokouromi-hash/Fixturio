@@ -230,6 +230,7 @@ function render(){
     +'<button class="mt" data-t="lu" onclick="mtSet(\'lu\')">Lineups</button>'
     +'<button class="mt" data-t="h2h" onclick="mtSet(\'h2h\')">H2H</button>'
     +'<button class="mt" data-t="pr" onclick="mtSet(\'pr\')">Predictions</button>'
+    +'<button class="mt" data-t="vid" onclick="mtSet(\'vid\')">Videos</button>'
     +'</div><div class="pane" id="pn-ov">';
   html+='<div class="card hidden" id="pstand"></div>';
   html+='<div class="card hidden" id="odds"></div>';
@@ -241,6 +242,7 @@ function render(){
   html+='<div class="pane hidden" id="pn-lu"><div class="card" id="lucard"><h3>Line-ups</h3><p class="note">Loading…</p></div></div>';
   html+='<div class="pane hidden" id="pn-h2h">'+(h2hHtml||'<div class="card"><h3>Head to head</h3><p class="note">No previous meetings between these teams in our stored results.</p></div>')+formHtml+'</div>';
   html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today\u2019s daily build.</p></div>')+'</div>';
+  html+='<div class="pane hidden" id="pn-vid"><div class="card" id="vidcard"><h3>Highlights &amp; videos</h3><p class="note">Loading&hellip;</p></div></div>';
   $("app").innerHTML=html;hlEmbed();
   loadVote();loadStand();loadOdds();
   mtRestore();updateDetailPanes();
@@ -542,6 +544,7 @@ function mtSet(t){
   document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("hidden",p.id!=="pn-"+t);});
   try{localStorage.setItem("fx:mtab",t);}catch(e){}
   if(t==="tl"||t==="st"||t==="lu")loadDetail();
+  if(t==="vid")loadVid();
 }
 function mtRestore(){
   let t=null;try{t=localStorage.getItem("fx:mtab");}catch(e){}
@@ -574,5 +577,77 @@ findIt();
 fetch("/all.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.m){p=d.m;render();}}).catch(function(){});
 </script>
 <script src="/markets.js" defer></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script>
-<script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js" defer></script>
+<script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js" defer>
+/* ================= Videos / Highlights tab (ScoreBat feed) =================
+   Matching rule: a video is offered on this match page ONLY when both team
+   names from the video feed match this fixture (normalized, token-based, in
+   either direction to handle "Man City" vs "Manchester City") AND the video's
+   date is within 36 hours of the fixture's kick-off. Single-team or
+   competition-only matches are never shown, so a video cannot land on the
+   wrong match page. */
+function vnorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function vtoks(s){return vnorm(s).split(" ").filter(w=>w.length>2&&w!=="fc"&&w!=="cf"&&w!=="sc"&&w!=="afc"&&w!=="calcio"&&w!=="club"&&w!=="de"&&w!=="football");}
+function teamMatch(a,b){
+  if(!a||!b)return false;
+  const A=vtoks(a),B=vtoks(b);
+  if(!A.length||!B.length)return false;
+  const shorter=A.length<=B.length?A:B,longer=A.length<=B.length?B:A;
+  return shorter.every(w=>longer.includes(w));
+}
+function vidMatches(v){
+  const h=vnorm(m.teams.home.name),aw=vnorm(m.teams.away.name);
+  const teams=(v.teams||[]).map(vnorm);
+  if(teams.length!==2)return false;
+  const ok=(teamMatch(teams[0],h)&&teamMatch(teams[1],aw))||(teamMatch(teams[0],aw)&&teamMatch(teams[1],h));
+  if(!ok)return false;
+  if(v.ts&&m.fixture&&m.fixture.date){
+    const ko=Date.parse(m.fixture.date);
+    if(!isNaN(ko)&&Math.abs(v.ts*1000-ko)>36*3600*1000)return false;
+  }
+  return true;
+}
+let vidLoaded=false;
+function loadVid(){
+  if(vidLoaded)return;vidLoaded=true;
+  fetch("/highlights.json").then(r=>r.ok?r.json():null).then(HL=>{
+    const card=document.getElementById("vidcard");
+    if(!card)return;
+    card.innerHTML='<h3>Highlights &amp; videos</h3><div id="vidbody"><p class="note">Loading&hellip;</p></div>';
+    const done=(html)=>{card.querySelector("#vidbody").innerHTML=html;};
+    if(!HL||!HL.items||!HL.items.length){
+      done('<p class="note">'+(HL&&HL.error?"The highlights feed could not be refreshed at the last build. Check the Video page instead.":"No highlights are available right now. Videos usually appear a few hours after full-time.")+'</p>');
+      return;
+    }
+    const ms=HL.items.filter(vidMatches);
+    if(!ms.length){
+      const st=m.fixture.status.short;
+      const msg=st==="NS"
+        ?"This match has not started yet. Highlights usually appear here a few hours after full-time."
+        :"No highlights found for this match yet. They are added when the rights holders publish them.";
+      done('<p class="note">'+msg+' <a href="/video.html" style="color:var(--amb);font-weight:700">Browse all highlights</a></p>');
+      return;
+    }
+    let h='<div class="vwrap">';
+    ms.slice(0,4).forEach(v=>{
+      h+='<button class="vbtn" onclick="vplay(\''+v.id+'\')"><img src="'+(v.thumb||"")+'" alt="" loading="lazy"><span><b>'+esc(v.title)+'</b><small>'+esc(v.competition||"")+'</small></span></button>';
+    });
+    h+='</div><div id="vplayer"></div>';
+    done(h);
+    window.__vidCache=HL.items;
+  }).catch(()=>{const c=document.getElementById("vidcard");if(c)c.innerHTML='<h3>Highlights &amp; videos</h3><p class="note">Could not load the highlights feed. <a href="/video.html" style="color:var(--amb);font-weight:700">Open the Video page</a></p>';});
+}
+function vplay(id){
+  const v=(window.__vidCache||[]).find(x=>x.id===id);
+  const box=document.getElementById("vplayer");
+  if(!v||!box)return;
+  box.innerHTML='<div class="vbox"><div class="vp16"><div class="vspin"></div><iframe src="'+esc(v.embed)+'" title="Match highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no" onload="var s=this.parentElement.querySelector(\'.vspin\');if(s)s.remove()"></iframe></div>'+
+    '<p class="note">Video not playing? Some clips are region-restricted. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open it at the provider</a>.</p></div>';
+  try{
+    const u=(window.fxAuth&&fxAuth.enabled()&&fxAuth.user())?fxAuth.user().id:"";
+    fetch("/api/track?op=video&vid="+encodeURIComponent(v.id)+"&act=play"+(u?"&u="+encodeURIComponent(u):""),{mode:"no-cors"}).catch(()=>{});
+  }catch(e){}
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+</script>
 </body></html>

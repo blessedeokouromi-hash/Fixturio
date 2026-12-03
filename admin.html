@@ -57,6 +57,12 @@ textarea{width:100%;min-height:260px;background:var(--ink);border:1px solid var(
 <button class="go" id="save" style="display:none;margin-top:6px" onclick="save0()">Save settings</button>
 </div>
 <div class="card">
+<h3>Videos (highlights)</h3>
+<p>Manage which videos appear on the highlights page and match pages. Feature pins a video to the top of the Video page, Hide removes it from the site, Broken removes a bad embed. Saves apply on the next daily build.</p>
+<button class="go" onclick="vidLoad()">Load videos</button><span class="st" id="vst"></span>
+<div id="vlist" style="margin-top:10px"></div>
+</div>
+<div class="card">
 <h3>One-time setup (Vercel)</h3>
 <p>1. In Vercel, open your Fixturio project → Settings → Environment Variables.</p>
 <p>2. Add <code>ADMIN_TOKEN</code> with any secret phrase you choose. That is the password for this page.</p>
@@ -85,6 +91,49 @@ function save0(){
     if(d.ok){$("st").textContent=d.note||"Saved.";$("st").className="st ok";}
     else{$("st").textContent=d.error||"Save failed.";$("st").className="st bad";}
   }).catch(()=>{$("st").textContent="Save failed.";});
+}
+
+let vcfg={hidden:[],featured:[],broken:[]},vitems=[];
+function vst2(msg,cls){const e=document.getElementById("vst");e.textContent=msg;e.className="st "+(cls||"");}
+function vidLoad(){
+  const t=document.getElementById("tok").value.trim();if(t)localStorage.setItem("fixturio:admin",t);
+  vst2("Loading\u2026");
+  Promise.all([
+    fetch("/api/admin?op=videos",{headers:{"x-admin-token":tok()}}).then(r=>r.json()),
+    fetch("/highlights.json").then(r=>r.json()).catch(()=>null)
+  ]).then(res=>{
+    const cfg=res[0],hl=res[1];
+    if(cfg&&cfg.connected===false){vst2("Server not connected: add SUPABASE_SERVICE_ROLE_KEY in Vercel, redeploy.","bad");return;}
+    vcfg=(cfg&&cfg.video)||{hidden:[],featured:[],broken:[]};
+    vitems=(hl&&hl.items)||[];
+    if(!vitems.length){vst2("No videos in the current feed"+((hl&&hl.error)?" (feed error)":"")+". Load again after the next build.");return;}
+    vst2("Loaded "+vitems.length+" videos. Build: "+String((hl&&hl.generated)||"?").slice(0,16).replace("T"," "),"ok");
+    vPaint();
+  }).catch(()=>vst2("Could not load videos.","bad"));
+}
+function vesc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function vPaint(){
+  const box=document.getElementById("vlist");
+  let h="";
+  vitems.slice(0,60).forEach(v=>{
+    const on=vcfg.featured.includes(v.id)?"f":vcfg.hidden.includes(v.id)?"h":vcfg.broken.includes(v.id)?"b":"";
+    h+='<div style="display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">'+
+      '<div style="flex:1;min-width:0"><b style="font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+vesc(v.title)+'</b>'+
+      '<small style="color:var(--mu)">'+vesc(v.competition||"")+" · "+vesc(v.id)+(on?'<span style="color:var(--amb)">'+on+"</span>":"")+'</small></div>'+
+      '<button class="go" style="padding:7px 9px;font-size:12px;'+(on==="f"?"opacity:.4":"")+'" onclick="vFlag(\''+v.id+'\',\'featured\')">Feature</button>'+
+      '<button class="go" style="padding:7px 9px;font-size:12px;background:var(--s2);color:var(--tx);'+(on==="h"?"opacity:.4":"")+'" onclick="vFlag(\''+v.id+'\',\'hidden\')">Hide</button>'+
+      '<button class="go" style="padding:7px 9px;font-size:12px;background:var(--s2);color:var(--tx);'+(on==="b"?"opacity:.4":"")+'" onclick="vFlag(\''+v.id+'\',\'broken\')">Broken</button>'+
+      '</div>';
+  });
+  box.innerHTML=h||'<p class="note">No videos yet.</p>';
+}
+function vFlag(id,key){
+  const i=vcfg[key].indexOf(id);
+  if(i>=0)vcfg[key].splice(i,1);else vcfg[key].push(id);
+  vPaint();vst2("Saving\u2026");
+  fetch("/api/admin?op=videos",{method:"POST",headers:{"Content-Type":"application/json","x-admin-token":tok()},body:JSON.stringify(vcfg)})
+    .then(r=>r.json()).then(d=>{if(d.ok)vst2("Saved. Videos update on the next daily build.","ok");else vst2(d.error||"Save failed.","bad");})
+    .catch(()=>vst2("Save failed.","bad"));
 }
 </script>
 </div>
