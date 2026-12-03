@@ -289,6 +289,31 @@ module.exports = async function handler(req, res) {
       }
       return;
     }
+    if (action === "probe") {
+      // TEMP diagnostic 2026-12-03: raw reads against the provider's two
+      // match endpoints to see what the day and live filters return now.
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(q.date || "")) ? q.date : utcDay();
+      const variants = [
+        ["matches_day", "/matches", { sport: "football", date, limit: 2 }],
+        ["stored_day", "/stored/matches", { sport: "football", date, limit: 2 }],
+        ["matches_live", "/matches", { sport: "football", status: "live", limit: 2 }],
+        ["stored_live", "/stored/matches", { sport: "football", status: "live", limit: 2 }],
+        ["noleague_nosport", "/matches", { date, limit: 2 }]
+      ];
+      const out = {};
+      for (const v of variants) {
+        try {
+          const d = await bbs.raw(v[2], v[1]);
+          const arr = (d && d.data) || [];
+          out[v[0]] = { n: arr.length, meta: d.meta || null, sample: arr.slice(0, 2) };
+        } catch (e) {
+          out[v[0]] = { error: String(e && e.message || e) };
+        }
+      }
+      res.setHeader("Cache-Control", "no-store");
+      res.status(200).json({ ok: true, date, out });
+      return;
+    }
     if (action === "diag") {
       const u = await usage();
       res.setHeader("Cache-Control", "no-store");
