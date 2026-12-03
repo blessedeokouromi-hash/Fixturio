@@ -294,18 +294,21 @@ module.exports = async function handler(req, res) {
       // match endpoints to see what the day and live filters return now.
       const date = /^\d{4}-\d{2}-\d{2}$/.test(String(q.date || "")) ? q.date : utcDay();
       const variants = [
-        ["matches_day", "/matches", { sport: "football", date, limit: 2 }],
-        ["stored_day", "/stored/matches", { sport: "football", date, limit: 2 }],
-        ["matches_live", "/matches", { sport: "football", status: "live", limit: 2 }],
-        ["stored_live", "/stored/matches", { sport: "football", status: "live", limit: 2 }],
-        ["noleague_nosport", "/matches", { date, limit: 2 }]
+        ["matches_day_pag", "/matches", { sport: "football", date, limit: 2 }],
+        ["matches_day500", "/matches", { sport: "football", date, limit: 500 }],
+        ["stored_day_pag", "/stored/matches", { sport: "football", date, limit: 2 }],
+        ["matches_day_inprog", "/matches", { sport: "football", date, status: "in_progress", limit: 5 }],
+        ["stored_day_inprog", "/stored/matches", { sport: "football", date, status: "in_progress", limit: 5 }],
+        ["matches_epl_live", "/matches", { sport: "football", league: "epl", status: "live", limit: 2 }]
       ];
       const out = {};
       for (const v of variants) {
         try {
           const d = await bbs.raw(v[2], v[1]);
           const arr = (d && d.data) || [];
-          out[v[0]] = { n: arr.length, meta: d.meta || null, sample: arr.slice(0, 2) };
+          out[v[0]] = { n: arr.length, pagination: d.pagination || null,
+            statuses: arr.map(function (x) { return x && x.status; }).slice(0, 6),
+            sample: (arr[0] ? { league: arr[0].league, home: arr[0].home && arr[0].home.name, away: arr[0].away && arr[0].away.name, kickoff: arr[0].kickoff_utc, status: arr[0].status, keys: Object.keys(arr[0] || {}) } : null) };
         } catch (e) {
           out[v[0]] = { error: String(e && e.message || e) };
         }
