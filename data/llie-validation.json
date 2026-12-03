@@ -1,0 +1,286 @@
+{
+ "generated": "2026-12-03T19:31:43.756Z",
+ "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
+ "per_comp": {
+  "eng-championship": {
+   "n": 23,
+   "markets": {
+    "1X2": {
+     "n": 23,
+     "hits": 10,
+     "acc": 0.435
+    },
+    "O2.5": {
+     "n": 23,
+     "hits": 13,
+     "acc": 0.565
+    },
+    "BTTS": {
+     "n": 23,
+     "hits": 14,
+     "acc": 0.609
+    }
+   }
+  },
+  "eng-league-one": {
+   "n": 25,
+   "markets": {
+    "1X2": {
+     "n": 25,
+     "hits": 11,
+     "acc": 0.44
+    },
+    "O2.5": {
+     "n": 25,
+     "hits": 19,
+     "acc": 0.76
+    },
+    "BTTS": {
+     "n": 25,
+     "hits": 15,
+     "acc": 0.6
+    }
+   }
+  },
+  "eng-league-two": {
+   "n": 25,
+   "markets": {
+    "1X2": {
+     "n": 25,
+     "hits": 7,
+     "acc": 0.28
+    },
+    "O2.5": {
+     "n": 25,
+     "hits": 13,
+     "acc": 0.52
+    },
+    "BTTS": {
+     "n": 25,
+     "hits": 16,
+     "acc": 0.64
+    }
+   }
+  },
+  "sco-championship": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "sco-league-one": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "sco-league-two": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "fra-ligue-2": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "fra-national": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "ger-bundesliga-2": {
+   "n": 1,
+   "markets": {
+    "1X2": {
+     "n": 1,
+     "hits": 0,
+     "acc": 0
+    },
+    "O2.5": {
+     "n": 1,
+     "hits": 0,
+     "acc": 0
+    },
+    "BTTS": {
+     "n": 1,
+     "hits": 0,
+     "acc": 0
+    }
+   }
+  },
+  "ger-3-liga": {
+   "n": 0,
+   "markets": {
+    "1X2": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "O2.5": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    },
+    "BTTS": {
+     "n": 0,
+     "hits": 0,
+     "acc": null
+    }
+   }
+  },
+  "it-serie-b": {
+   "n": 22,
+   "markets": {
+    "1X2": {
+     "n": 22,
+     "hits": 12,
+     "acc": 0.545
+    },
+    "O2.5": {
+     "n": 22,
+     "hits": 9,
+     "acc": 0.409
+    },
+    "BTTS": {
+     "n": 22,
+     "hits": 9,
+     "acc": 0.409
+    }
+   }
+  },
+  "it-serie-c": {
+   "n": 36,
+   "markets": {
+    "1X2": {
+     "n": 36,
+     "hits": 14,
+     "acc": 0.389
+    },
+    "O2.5": {
+     "n": 36,
+     "hits": 20,
+     "acc": 0.556
+    },
+    "BTTS": {
+     "n": 36,
+     "hits": 16,
+     "acc": 0.444
+    }
+   }
+  },
+  "nl-eerste-divisie": {
+   "n": 7,
+   "markets": {
+    "1X2": {
+     "n": 7,
+     "hits": 4,
+     "acc": 0.571
+    },
+    "O2.5": {
+     "n": 7,
+     "hits": 4,
+     "acc": 0.571
+    },
+    "BTTS": {
+     "n": 7,
+     "hits": 3,
+     "acc": 0.429
+    }
+   }
+  }
+ },
+ "overall": {
+  "n": 139,
+  "markets": {
+   "1X2": {
+    "n": 139,
+    "hits": 58,
+    "acc": 0.417
+   },
+   "O2.5": {
+    "n": 139,
+    "hits": 78,
+    "acc": 0.561
+   },
+   "BTTS": {
+    "n": 139,
+    "hits": 73,
+    "acc": 0.525
+   }
+  }
+ }
+}

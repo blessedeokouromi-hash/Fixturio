@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d30">
+<title>Lower league predictions | Fixturio</title>
+<meta name="description" content="Free lower-league football predictions: Serie C, League One and more, modelled per competition with walk-forward validated hit rates. No odds, no API cost, honest confidence labels.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js" defer></script>
+<script src="/auth.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
+<style>
+:root{--ink:#0B1220;--s1:#121B2E;--s2:#18233A;--line:#24334F;--tx:#F4F7FA;--mu:#A7B3C5;--em:#16A66A;--amb:#F5B544;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.45 var(--f);-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:40px}
+.top{position:sticky;top:0;z-index:4;background:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:32px;height:32px;border-radius:8px}
+.logo b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#fff}.logo small{display:block;font-size:12px;color:var(--mu)}
+body .top>a.authlnk{padding:8px 14px;border-radius:999px;background:#f5b544;color:#101d30;font-weight:800;font-size:13px;text-decoration:none}
+h1{font-size:22px;font-weight:800;margin:18px 16px 4px;letter-spacing:-.02em}
+.lead{margin:0 16px 14px;color:var(--mu);font-size:13.5px}
+.sect{margin:14px 16px 6px;font-size:13px;font-weight:800;color:var(--amb);display:flex;align-items:center;gap:8px}
+.sect small{color:var(--mu);font-weight:600}
+.card{margin:10px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tm{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tm small{color:var(--mu);font-weight:600;font-size:12px}
+.pick{margin:10px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick b{font-size:14px}
+.chip{padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+.chip.High{background:#123d2a;color:#4ADE9C}.chip.Medium{background:#3d3212;color:#F5B544}.chip.Low{background:#262d3a;color:#A7B3C5}
+.bar{margin:6px 0}.bar span{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:3px}
+.bar i{display:block;height:7px;border-radius:4px;background:var(--s2);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--em);border-radius:4px}
+.meta{margin-top:8px;font-size:11.5px;color:var(--mu)}
+.note{margin:14px 16px;padding:12px 14px;background:var(--s2);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--mu)}
+.empty{margin:20px 16px;color:var(--mu);text-align:center;padding:30px 10px;border:1px dashed var(--line);border-radius:14px}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:8px 16px 0;font-size:13px}.fnav a{color:var(--mu);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="/"><img src="/logo.png" alt="Fixturio"><span><b>Fixturio</b><small>Lower league intelligence</small></span></a>
+<a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
+</header>
+<h1>Lower league predictions</h1>
+<p class="lead" id="lead">Serie C, League One, Eerste Divisie and more: every competition gets its own model fitted on its own results, graded by walk-forward validation. Estimates, not guarantees.</p>
+<div id="app"><div class="empty" id="loading">Loading predictions…</div></div>
+<div class="note" id="how"><b style="color:var(--tx)">How this works.</b> Each league's scoring rates, home advantage and team strength come only from that league's own recorded results. Every match in our history was predicted using only earlier matches (walk-forward), and those hit rates set the confidence labels: High needs a 65%+ pick probability and a 62%+ validated hit rate, Medium 58% and 50%, everything else is Low. With small samples most picks start Low, and that is deliberate. No odds are shown for these leagues because bookmaker coverage is thin here; these are model probabilities only, zero API cost to you.</div>
+<nav class="fnav"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/tools.html">Tools</a><a href="/info.html">About</a></nav>
+</div>
+<script>
+var COMP={};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(p){return (100*p).toFixed(0)+"%"}
+function bar(label,v){return '<div class="bar"><span><b>'+label+'</b><span>'+pct(v)+'</span></span><i><b style="width:'+Math.round(100*v)+'%"></b></i></div>'}
+function card(x){
+  var pk=x.pick||null, p=x.probs, s=x.sample;
+  var h='<div class="card"><div class="tm">'+esc(x.nm[0])+' <small>vs</small> '+esc(x.nm[1])+' <small>'+esc(x.lg||"")+'</small></div>';
+  if(pk){h+='<div class="pick"><b>'+esc(pk.sel)+'</b><span class="chip '+esc(pk.confidence.label)+'">'+esc(pk.confidence.label)+' confidence</span><small style="color:var(--mu)">'+pct(pk.p)+' model probability</small></div>';}
+  else{h+='<div class="pick" style="color:var(--mu)">No market clears our confidence bar for this one</div>';}
+  h+=bar("Home win",p.pH)+bar("Draw",p.pD)+bar("Away win",p.pA);
+  h+=bar("Over 2.5",p.pO25)+bar("BTTS yes",p.pBttsY);
+  h+='<div class="meta">'+esc(x.comp.replace(/-/g," "))+ ' &middot; '+esc(x.kd||"")+' &middot; '+s.comp_matches+' league matches on file, these teams: '+s.home_matches+' and '+s.away_matches+'</div></div>';
+  return h;
+}
+Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),fetch("/data/llie-validation.json").then(function(r){return r.json()}).catch(function(){return null})]).then(function(rs){
+  var d=rs[0],v=rs[1];
+  if(!d||!d.picks||!d.picks.length){document.getElementById("app").innerHTML='<div class="empty">No predictions yet. The first batch lands after tonight\'s build.</div>';return;}
+  var lead=d.counts.with_pick+" confident picks from "+d.counts.fixtures_matched+" matched fixtures"+(v&&v.overall&&v.overall.n?" &middot; validated on "+v.overall.n+" walk-forward predictions: 1X2 "+pct(v.overall.markets["1X2"].acc)+", Over 2.5 "+pct(v.overall.markets["O2.5"].acc)+", BTTS "+pct(v.overall.markets["BTTS"].acc):"");
+  document.getElementById("lead").innerHTML=lead+" &middot; estimates, not guarantees.";
+  var byComp={},order=[];
+  d.picks.forEach(function(x){if(!byComp[x.comp]){byComp[x.comp]=[];order.push(x.comp);}byComp[x.comp].push(x);});
+  var html="";
+  order.forEach(function(cid){
+    var arr=byComp[cid];
+    var vc=v&&v.per_comp&&v.per_comp[cid];
+    var vtxt=vc&&vc.n?" &middot; validated "+pct(vc.markets["1X2"].acc)+" 1X2 / "+pct(vc.markets["O2.5"].acc)+" O2.5 over "+vc.n:"";
+    html+='<div class="sect">'+esc(cid.replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()}))+'<small>'+arr.length+' fixture'+(arr.length>1?"s":"")+vtxt+'</small></div>';
+    arr.forEach(function(x){html+=card(x);});
+  });
+  if(d.cup_excluded&&d.cup_excluded.length){html+='<div class="note">Cup ties between league members are shown here but excluded from league-based picks: '+d.cup_excluded.map(function(c){return esc(c.nm[0])+" vs "+esc(c.nm[1])}).join(", ")+'.</div>';}
+  document.getElementById("app").innerHTML=html;
+}).catch(function(){document.getElementById("app").innerHTML='<div class="empty">Could not load predictions. Try again shortly.</div>';});
+</script>
+</body>
+</html>
