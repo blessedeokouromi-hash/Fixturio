@@ -95,11 +95,11 @@ $("form").onsubmit=async e=>{
     if(mode==="in"){
       const r=await fxAuth.signIn(email,pw);
       if(r.error){$("msg").textContent=r.error.message;$("go").disabled=false;return;}
-      location.href="/saved.html";
+      location.href="/profile.html";
     }else{
       const r=await fxAuth.signUp(email,pw);
       if(r.error){$("msg").textContent=r.error.message;$("go").disabled=false;return;}
-      if(r.data&&r.data.session){location.href="/saved.html";}
+      if(r.data&&r.data.session){location.href="/profile.html";}
       else{$("msg").textContent="Account created. Check your email to confirm it, then sign in.";$("go").disabled=false;setMode("in");}
     }
   }catch(err){$("msg").textContent="Something went wrong. Please try again.";$("go").disabled=false;}
