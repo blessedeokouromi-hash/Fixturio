@@ -1039,6 +1039,9 @@ header>b,header>small,header>a[href*="auth"]{display:none!important}
   var ms=document.querySelector('.sr input'); var fs=document.getElementById('fsearch');
   if(fs&&ms){fs.addEventListener('input',function(){ms.value=fs.value;ms.dispatchEvent(new Event('input'));});}
   if(Object.keys(localStorage).some(function(k){return /token|jwt|auth/i.test(k)})){var si=bar.querySelector('.fprimary');if(si)si.style.display='none';}
+  var hide=function(){h.querySelectorAll('b,small').forEach(function(el){if(!bar.contains(el)&&!el.closest('nav'))el.style.display='none';});};
+  hide();
+  new MutationObserver(hide).observe(h,{childList:true,subtree:true});
   var bell=document.getElementById('fbell');
   if(bell)bell.addEventListener('click',function(){try{Notification.requestPermission().then(function(p){if(p==='granted')bell.textContent='\u2705';});}catch(e){}});
   var db=document.getElementById('datebar');
