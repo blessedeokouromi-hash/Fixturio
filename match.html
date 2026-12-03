@@ -105,6 +105,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .tabs{scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
 }
+
+/* Universal engine card (U3) */
+.umg{display:grid;grid-template-columns:1fr auto 44px;gap:4px 8px;font-size:13px;align-items:center}
+.umg .h{color:var(--mu);font-size:12px;font-weight:600;margin:8px 0 2px}
+.umg .k{color:var(--tx)}
+.umg .v{text-align:right;color:var(--mu)}
+.umg .ub{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.umg .ub i{display:block;height:100%;background:var(--bar)}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/match.html">
 <meta property="og:title" content="Match | Fixturio">
@@ -243,7 +251,7 @@ function render(){
   html+='<div class="pane hidden" id="pn-h2h">'+(h2hHtml||'<div class="card"><h3>Head to head</h3><p class="note">No previous meetings between these teams in our stored results.</p></div>')+formHtml+'</div>';
   html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today\u2019s daily build.</p></div>')+'</div>';
   html+='<div class="pane hidden" id="pn-vid"><div class="card" id="vidcard"><h3>Highlights &amp; videos</h3><p class="note">Loading&hellip;</p></div></div>';
-  $("app").innerHTML=html;hlEmbed();
+  $("app").innerHTML=html;hlEmbed();uRender();
   loadVote();loadStand();loadOdds();
   mtRestore();updateDetailPanes();
   if(isLiveNow)loadDetail();
@@ -649,5 +657,29 @@ function vplay(id){
   box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
+</script>
+
+<script>
+function uRender(){
+"use strict";
+fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d)return;
+  var p=(d.picks||{})[String(mid)];if(!p)return;
+  var esc=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  function row(k,v,pv){return '<div class="k">'+esc(k)+'</div><div class="ub"><i style="width:'+Math.round(pv*100)+'%"></i></div><div class="v">'+Math.round(pv*100)+'%</div>';}
+  var g='<div class="h">Match result</div>'+row("Home win",p.probs.pH,p.probs.pH)+row("Draw",p.probs.pD,p.probs.pD)+row("Away win",p.probs.pA,p.probs.pA)
+    +'<div class="h">Double chance</div>'+row("Home or draw",p.probs.pDC1X,p.probs.pDC1X)+row("Home or away",p.probs.pDC12,p.probs.pDC12)+row("Draw or away",p.probs.pDCX2,p.probs.pDCX2)
+    +'<div class="h">Goals</div>'+row("Over 1.5",p.probs.pO15,p.probs.pO15)+row("Over 2.5",p.probs.pO25,p.probs.pO25)+row("Under 2.5",p.probs.pU25,p.probs.pU25)+row("Under 3.5",p.probs.pU35,p.probs.pU35)
+    +'<div class="h">Both teams to score</div>'+row("BTTS Yes",p.probs.pBttsY,p.probs.pBttsY)+row("BTTS No",p.probs.pBttsN,p.probs.pBttsN);
+  var head="";
+  if(p.best){head='<p class="note"><b>Best qualified market: '+esc(p.best.sel)+'</b> at '+Math.round(p.best.p*100)+'%, <b>'+esc(p.best.confidence.label)+' confidence</b>'+(p.best.confidence.tier!=null?" (validated hit rate "+Math.round(p.best.confidence.tier*100)+"% over "+p.best.confidence.validated_n+" backtested matches)":"")+'.</p>';}
+  else if(p.rejected){head='<p class="note"><b>No market is picked for this match.</b> '+esc(p.rejected.detail)+'.</p>';}
+  var cardEl='<div class="card"><h3>Universal engine analysis</h3>'+head
+    +'<p class="note">Model expects '+p.model.lh+'–'+p.model.la+' goals. Data: '+p.sample.lg_matches+' matches on file for '+esc(p.lg)+', these teams: '+p.sample.home_n+' and '+p.sample.away_n+'.'+(p.reserve.h||p.reserve.a?" Reserve/second team flagged, extra caution applied.":"")+'</p>'
+    +'<div class="umg">'+g+'</div>'
+    +'<p class="note">Probabilities from a Dixon-Coles model fitted on this league’s stored results only, backtested chronologically (store last updated '+esc(d.freshness.store_last)+'). Estimates, not guarantees.</p></div>';
+  document.getElementById("app").insertAdjacentHTML("beforeend",cardEl);
+}).catch(function(){});
+}
 </script>
 </body></html>

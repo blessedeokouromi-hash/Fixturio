@@ -284,6 +284,25 @@ body.tm .dock{display:block}
 .fxfoot .fnote{margin-top:12px;font-size:11.5px;color:var(--mu);line-height:1.55}
 .fxfoot .fnote a{color:var(--mu);text-decoration:underline}
 @media (min-width:768px){.lcard{width:250px}.vcard{width:240px}.vcard img{height:126px}}
+
+/* Universal engine sections (U2) */
+.ublist{display:grid;gap:8px;padding:0 16px 4px}
+.upk{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.upk .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.upk .t b{font-size:15px}
+.upk .lg{color:var(--mu);font-size:12px}
+.upk .mrow2{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.chip.hi{border-color:var(--bar);color:var(--bar)}
+.chip.md{color:var(--tx)}
+.ubar{flex:1;min-width:90px;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.ubar i{display:block;height:100%;background:var(--bar)}
+.upk .ex{color:var(--mu);font-size:12px;margin-top:6px}
+.upk a.moreln{font-size:12px}
+.utable{width:100%;border-collapse:collapse;font-size:13px}
+.utable th,.utable td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.utable th:first-child,.utable td:first-child{text-align:left}
+.utable th{color:var(--mu);font-weight:600;font-size:12px}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261124-01">
   <link rel="stylesheet" href="/fix.css">
 </head><body>
@@ -330,6 +349,11 @@ body.tm .dock{display:block}
   <div class="xhead"><b>Popular leagues</b><a class="xmore" href="/standings.html">Tables &rarr;</a></div>
   <div id="lgStrip" class="lgstrip"></div>
 </section>
+<section id="ubest" class="xwrap" hidden>
+  <div class="xhead"><b>Today&rsquo;s best predictions</b><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></div>
+  <div id="ubestList" class="ublist"></div>
+  <p class="note" id="ubestNote" style="padding:0 16px 6px"></p>
+</section>
 <main id="app"><p class="msg pad">Loading matches…</p></main>
 <section id="featWrap" class="xwrap" hidden>
   <div class="xhead"><b>Featured analysis</b><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
@@ -348,6 +372,15 @@ body.tm .dock{display:block}
   <div id="comSlot" class="nstrip"></div>
 </section>
 <div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
+<section id="uspot" class="xwrap" hidden>
+  <div class="xhead"><b>Lower league spotlight</b><a class="xmore" href="/lowerleagues.html">All lower-league picks &rarr;</a></div>
+  <div id="uspotList" class="ublist"></div>
+  <p class="note" id="uspotNote" style="padding:0 16px 6px"></p>
+</section>
+<section id="uperf" class="xwrap" hidden>
+  <div class="xhead"><b>Prediction performance</b></div>
+  <div class="card" id="uperfCard" style="margin:0 16px 8px"><p class="note">Loading&hellip;</p></div>
+</section>
 <footer class="fxfoot">
   <div class="fnav"><a href="/">Matches</a><a href="/today-predictions.html">Today predictions</a><a href="/weekend-predictions.html">Weekend predictions</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/betcode.html">Codes</a><a href="/builder.html">Builder</a><a href="/tools.html">Tools</a><a href="/lowerleagues.html">Lower leagues</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a></div>
   <p class="fnote">18+ only. Predictions are estimates, not guarantees. We publish our full record, wins and losses. Some links on Fixturio are affiliate links: if you sign up through one we may earn a commission at no extra cost to you. Please gamble responsibly.</p>
@@ -925,4 +958,52 @@ function loadTrust(){
   }).catch(()=>{});
 }
 document.addEventListener("DOMContentLoaded", loadTrust);
-</script></body></html>
+</script>
+<script>
+(function(){
+"use strict";
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function bar(p){return '<span class="ubar"><i style="width:'+Math.round(p*100)+'%"></i></span><b>'+Math.round(p*100)+'%</b>';}
+function chipC(c){return c==="High"?"hi":c==="Medium"?"md":"";}
+function card(p){
+  var b=p.best, ex="";
+  if(b) ex="Model expects "+p.model.lh+"–"+p.model.la+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
+  else if(p.rejected) ex="Not picked: "+p.rejected.detail+".";
+  return '<div class="upk"><div class="t"><b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.lg)+'</span></div>'
+    +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span></div>'
+      :'<div class="mrow2"><span class="chip">No qualified market</span></div>')
+    +'<p class="ex">'+esc(ex)+'</p><a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
+}
+fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d)return;
+  var picks=Object.values(d.picks||{}).filter(function(p){return p.best;});
+  picks.sort(function(a,b){return b.best.p-a.best.p;});
+  var el=document.getElementById("ubestList");
+  if(el){var top=picks.slice(0,10);
+    el.innerHTML=top.map(card).join("");
+    document.getElementById("ubest").hidden=!top.length;
+    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(d.counts.rejected.league_too_small+d.counts.rejected.thin_team_history)+" rejected for thin data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
+  }
+  fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
+    if(!reg)return;
+    var comps=Array.isArray(reg)?reg:(reg.comps||[]);
+    var lower={};comps.forEach(function(c){(c.slugs||[]).forEach(function(sl){lower[sl]=1;});});
+    var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()];}).slice(0,6);
+    var el2=document.getElementById("uspotList");
+    if(el2){el2.innerHTML=lp.map(card).join("");
+      document.getElementById("uspot").hidden=!lp.length;
+      document.getElementById("uspotNote").textContent=lp.length?"Discoveries from the lower divisions, same engine with stricter small-sample protection.":"No qualified lower-division picks today.";
+    }
+  }).catch(function(){});
+  var v=d.validation_summary;if(v&&v.markets){
+    var rows=Object.keys(v.markets).map(function(k){var m=v.markets[k];
+      return "<tr><td>"+esc(k)+"</td><td>"+m.n+"</td><td>"+(m.acc==null?"–":Math.round(m.acc*100)+"%")+"</td><td>"+(m.brier==null?"–":m.brier)+"</td><td>"+(m.ll==null?"–":m.ll)+"</td></tr>";}).join("");
+    document.getElementById("uperfCard").innerHTML='<h3>Walk-forward backtest</h3>'
+      +'<p class="note">Every match was predicted using only earlier matches of its league (store: '+esc(d.freshness.store_days)+' days of results, last update '+esc(d.freshness.store_last)+'). Accuracy is shown with its sample size; Brier and log loss measure how well calibrated the probabilities are, lower is better.</p>'
+      +'<table class="utable"><thead><tr><th>Market</th><th>Graded</th><th>Accuracy</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      +'<p class="note">Pending today: '+d.counts.with_pick+' qualified predictions awaiting their kickoff, from '+d.counts.matched+' evaluated matches. Pending results are graded after the final whistle, nothing is dropped.</p>';
+  }
+}).catch(function(){});
+})();
+</script>
+</body></html>
