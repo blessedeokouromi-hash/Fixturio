@@ -196,7 +196,7 @@ function paint(){
   if(!HL)return;
   const items=HL.items||[];
   if(!items.length){
-    $("app").innerHTML='<p class="msg">'+(HL.error?"The highlights feed could not be refreshed at the last build. The official channels below still work.":"No highlights available right now. New videos land after matches finish, check back later.")+'</p>'+channelsHtml();
+    $("app").innerHTML='<p class="msg">'+(HL.error?"Highlights are temporarily unavailable. The official channels below still work.":"No highlights available right now. New videos land after matches finish, check back later.")+'</p>'+channelsHtml();
     return;
   }
   const favs=lsGet(LS_F,[]),watched=lsGet(LS_W,[]);
