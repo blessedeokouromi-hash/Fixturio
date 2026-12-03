@@ -53,7 +53,7 @@ h1{font-size:22px;font-weight:800;margin:18px 16px 4px;letter-spacing:-.02em}
 <nav class="fnav"><a href="/">Matches</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/tools.html">Tools</a><a href="/info.html">About</a></nav>
 </div>
 <script>
-var COMP={};
+var COMP={"eng-championship":"English Championship","eng-league-one":"English League One","eng-league-two":"English League Two","sco-championship":"Scottish Championship","sco-league-one":"Scottish League One","sco-league-two":"Scottish League Two","fra-ligue-2":"French Ligue 2","fra-national":"French National","ger-bundesliga-2":"German 2. Bundesliga","ger-3-liga":"German 3. Liga","it-serie-b":"Italian Serie B","it-serie-c":"Italian Serie C","nl-eerste-divisie":"Dutch Eerste Divisie"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pct(p){return (100*p).toFixed(0)+"%"}
 function bar(label,v){return '<div class="bar"><span><b>'+label+'</b><span>'+pct(v)+'</span></span><i><b style="width:'+Math.round(100*v)+'%"></b></i></div>'}
@@ -64,7 +64,7 @@ function card(x){
   else{h+='<div class="pick" style="color:var(--mu)">No market clears our confidence bar for this one</div>';}
   h+=bar("Home win",p.pH)+bar("Draw",p.pD)+bar("Away win",p.pA);
   h+=bar("Over 2.5",p.pO25)+bar("BTTS yes",p.pBttsY);
-  h+='<div class="meta">'+esc(x.comp.replace(/-/g," "))+ ' &middot; '+esc(x.kd||"")+' &middot; '+s.comp_matches+' league matches on file, these teams: '+s.home_matches+' and '+s.away_matches+'</div></div>';
+  h+='<div class="meta">'+esc(COMP[x.comp]||x.comp)+ ' &middot; '+esc(x.kd||"")+' &middot; '+s.comp_matches+' league matches on file, these teams: '+s.home_matches+' and '+s.away_matches+'</div></div>';
   return h;
 }
 Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),fetch("/data/llie-validation.json").then(function(r){return r.json()}).catch(function(){return null})]).then(function(rs){
@@ -79,7 +79,7 @@ Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),f
     var arr=byComp[cid];
     var vc=v&&v.per_comp&&v.per_comp[cid];
     var vtxt=vc&&vc.n?" &middot; validated "+pct(vc.markets["1X2"].acc)+" 1X2 / "+pct(vc.markets["O2.5"].acc)+" O2.5 over "+vc.n:"";
-    html+='<div class="sect">'+esc(cid.replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()}))+'<small>'+arr.length+' fixture'+(arr.length>1?"s":"")+vtxt+'</small></div>';
+    html+='<div class="sect">'+esc(COMP[cid]||cid)+'<small>'+arr.length+' fixture'+(arr.length>1?"s":"")+vtxt+'</small></div>';
     arr.forEach(function(x){html+=card(x);});
   });
   if(d.cup_excluded&&d.cup_excluded.length){html+='<div class="note">Cup ties between league members are shown here but excluded from league-based picks: '+d.cup_excluded.map(function(c){return esc(c.nm[0])+" vs "+esc(c.nm[1])}).join(", ")+'.</div>';}
