@@ -1,0 +1,36 @@
+name: Pause banner ads (one-off)
+on:
+  workflow_dispatch:
+jobs:
+  pause:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Patch admin_settings banner zones
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          base = os.environ["SUPABASE_URL"].rstrip("/")
+          if not base.startswith("http"):
+              base = "https://" + base
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"}
+          def rest(url, data=None, method=None):
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              return json.load(urllib.request.urlopen(req))
+          row = rest(base + "/rest/v1/admin_settings?id=eq.1&select=config")[0]
+          cfg = row["config"]
+          for zone in ("banner", "mobileBanner"):
+              z = cfg.get(zone) or {}
+              inv = z.get("invoke")
+              if inv:
+                  z["_paused"] = inv
+                  z["_paused_reason"] = "paused 2026-12-03: banner invoke served a deceptive 'You Have (1) New Message!' creative on video.html; restore by moving _paused back into invoke"
+                  z["invoke"] = ""
+          rest(base + "/rest/v1/admin_settings?id=eq.1", data=json.dumps({"config": cfg}).encode(), method="PATCH")
+          cfg2 = rest(base + "/rest/v1/admin_settings?id=eq.1&select=config")[0]["config"]
+          print("RESULT banner:", json.dumps(cfg2.get("banner")))
+          print("RESULT mobileBanner:", json.dumps(cfg2.get("mobileBanner")))
+          PY

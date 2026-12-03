@@ -6,7 +6,9 @@
     "key": "bbdbf76fe719df33e4d11ce72d6108ae",
     "w": 728,
     "h": 90,
-    "invoke": "https://bauval.org/22/bbdbf76fe719df33e4d11ce72d6108ae"
+    "invoke": "",
+    "_paused": "https://bauval.org/22/bbdbf76fe719df33e4d11ce72d6108ae",
+    "_paused_reason": "paused 2026-12-03: banner invoke served a deceptive 'You Have (1) New Message!' creative on video.html; restore by moving _paused back into invoke"
   },
   "native": {
     "src": "",
@@ -30,6 +32,8 @@
     "key": "eb9d1e730090dbb09a47c1bd8b6115e4",
     "w": 320,
     "h": 50,
-    "invoke": "https://bauval.org/22/eb9d1e730090dbb09a47c1bd8b6115e4"
+    "invoke": "",
+    "_paused": "https://bauval.org/22/eb9d1e730090dbb09a47c1bd8b6115e4",
+    "_paused_reason": "paused 2026-12-03: banner invoke served a deceptive 'You Have (1) New Message!' creative on video.html; restore by moving _paused back into invoke"
   }
 }
