@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T19:31:43.878Z",
+ "generated": "2026-12-03T23:19:33.641Z",
  "date": "2026-12-03",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
@@ -28,9 +28,9 @@
   }
  },
  "counts": {
-  "fixtures_matched": 14,
+  "fixtures_matched": 12,
   "cup_excluded": 1,
-  "with_pick": 10
+  "with_pick": 8
  },
  "picks": [
   {
@@ -109,45 +109,6 @@
     "comp_matches": 21,
     "home_matches": 1,
     "away_matches": 3
-   }
-  },
-  {
-   "id": "1551907",
-   "nm": [
-    "Den Bosch",
-    "Jong Ajax"
-   ],
-   "lg": "eerstedivisie",
-   "comp": "nl-eerste-divisie",
-   "kd": "2026-12-04",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.782,
-    "la": 2.307
-   },
-   "probs": {
-    "pH": 0.2979,
-    "pD": 0.2055,
-    "pA": 0.4966,
-    "pO25": 0.7746,
-    "pU25": 0.2254,
-    "pBttsY": 0.7523,
-    "pBttsN": 0.2477
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7746,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 21,
-    "home_matches": 2,
-    "away_matches": 4
    }
   },
   {
@@ -265,45 +226,6 @@
     "comp_matches": 76,
     "home_matches": 3,
     "away_matches": 3
-   }
-  },
-  {
-   "id": "1551909",
-   "nm": [
-    "Heracles",
-    "Emmen"
-   ],
-   "lg": "eerstedivisie",
-   "comp": "nl-eerste-divisie",
-   "kd": "2026-12-04",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.325,
-    "la": 1.07
-   },
-   "probs": {
-    "pH": 0.6497,
-    "pD": 0.1941,
-    "pA": 0.1563,
-    "pO25": 0.6593,
-    "pU25": 0.3407,
-    "pBttsY": 0.597,
-    "pBttsN": 0.403
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.6593,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 21,
-    "home_matches": 3,
-    "away_matches": 1
    }
   },
   {
@@ -462,7 +384,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2026-12-04",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.519,
     "la": 0.773

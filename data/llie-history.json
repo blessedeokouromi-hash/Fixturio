@@ -1795,8 +1795,8 @@
    ]
   }
  },
- "generated": "2026-12-03T19:27:53.540278+00:00",
+ "generated": "2026-12-03T23:19:33.566Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
- "mapping": "provisional: hand-classified seed lists (corrected in stage 2: +bromley eng-league-one, +fcoss nl-eerste-divisie, coverangers moved eng-league-one -> sco-league-one) pending provider-roster reconciliation"
+ "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
 }
