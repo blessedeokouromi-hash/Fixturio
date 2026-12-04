@@ -46,13 +46,14 @@ module.exports = async (req, res) => {
         const k = (f.timestamp || 0) * 1000;
         return k > 0 && k < now2 - 2.5 * 3600000;
       });
-      if (!stuck || now2 - st.ts < st.next) return null;
+      if (!stuck) return { skipped: "nothing-stuck", stuckCount: 0 };
+      if (now2 - st.ts < st.next) return { skipped: "paced", inMs: st.next - (now2 - st.ts) };
       const r2 = await fetch("https://v3.football.api-sports.io/fixtures?date=" + date,
         { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY }, signal: AbortSignal.timeout(9000) });
       const remain = parseInt(r2.headers.get("x-ratelimit-requests-remaining"), 10);
       const d2 = await r2.json();
       st.ts = now2;
-      if (!(d2 && d2.response && !(d2.errors && Object.keys(d2.errors).length))) return { applied: 0, err: "refresh failed" };
+      if (!(d2 && d2.response && !(d2.errors && Object.keys(d2.errors).length))) return { applied: 0, err: "refresh failed", detail: JSON.stringify((d2 && d2.errors) || null).slice(0, 200) };
       const byId = new Map(list.map((m, i) => [m && m.fixture && m.fixture.id, i]));
       let applied = 0;
       for (const m of d2.response) {
