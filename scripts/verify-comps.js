@@ -1,7 +1,11 @@
-// One-off: bind every LLIE registry slug to verified KickoffAPI league ids
-// (the provider that feeds teamdata/all.json). Prints RESULT_JSON line.
+// One-off: bind every LLIE registry competition to verified KickoffAPI league ids.
+// Method: the registry's kickoff_slugs are the rolling store's own slugs, so for
+// the probe dates we take each stored fixture for a slug (same home/away pair)
+// and read the league id the live kickoff feed carries for that exact pair; the
+// league with the most votes wins. Prints RESULT_JSON line.
 const fs = require("fs"), https = require("https");
 const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const DATES = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"];
 function get(path) {
   return new Promise((res, rej) => {
     https.get({ host: "api.kickoffapi.com", path: "/api/v2" + path, headers: { "x-api-key": process.env.KICKOFF_KEY } }, r => {
@@ -12,23 +16,47 @@ function get(path) {
 (async () => {
   const reg = JSON.parse(fs.readFileSync("data/llie-competitions.json", "utf8"));
   const comps = reg.competitions || reg.comps || [];
-  const byName = {};
-  for (const date of ["2026-12-03", "2026-12-04"]) {
-    let j; try { j = await get("/fixtures?date=" + date + "&limit=500"); } catch (e) { console.log("FETCH_FAIL " + date + " " + e.message); continue; }
-    for (const it of (j.response || j.fixtures || j.matches || [])) {
-      const L = it.league || it.competition || {};
-      const ids = { id: L.id, name: L.name || "", country: L.country || "" };
-      for (const k of [L.name, L.slug]) if (k) byName[norm(k)] = byName[norm(k)] || [];
-      const key = norm(L.slug || L.name || "");
-      if (key) { const a = byName[key]; if (!a.some(x => x.id === ids.id)) a.push(ids); }
-    }
+  const td = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
+  const feed = {};
+  for (const date of DATES) {
+    try {
+      const j = await get("/fixtures?date=" + date + "&limit=500");
+      const items = j.response || j.fixtures || j.matches || [];
+      const idx = {};
+      for (const it of items) {
+        const L = it.league || it.competition || {};
+        const th = (it.teams && it.teams.home) || it.home_team || it.homeTeam || {};
+        const ta = (it.teams && it.teams.away) || it.away_team || it.awayTeam || {};
+        const h = th.name || th.fullname || th.title || "", a = ta.name || ta.fullname || ta.title || "";
+        if (!h || !a) continue;
+        const key = norm(h) + "|" + norm(a);
+        (idx[key] = idx[key] || []).push({ id: L.id, name: L.name || "", country: L.country || "" });
+      }
+      feed[date] = idx;
+    } catch (e) { feed[date] = null; console.log("FETCH_FAIL " + date + " " + e.message); }
   }
   const out = {};
   for (const c of comps) {
     out[c.id] = {};
     for (const s of (c.kickoff_slugs || [])) {
-      const hits = byName[norm(s)] || [];
-      out[c.id][s] = hits.length ? hits.slice(0, 4) : "UNMATCHED_IN_DAILY_FIXTURES";
+      const votes = {};
+      let rows = 0;
+      for (const date of DATES) {
+        const idx = feed[date];
+        if (!idx) continue;
+        for (const m of ((td.days || {})[date] || [])) {
+          if (m[0] !== s) continue;
+          rows++;
+          const hit = idx[norm(m[1]) + "|" + norm(m[2])];
+          if (hit) for (const h of hit) {
+            const k = h.id + " " + h.name;
+            const v = votes[k] || (votes[k] = { id: h.id, name: h.name, country: h.country, votes: 0 });
+            v.votes++;
+          }
+        }
+      }
+      const arr = Object.values(votes).sort((x, y) => y.votes - x.votes);
+      out[c.id][s] = rows === 0 ? "NO_STORE_ROWS_ON_PROBE_DATES" : (arr.length ? arr.slice(0, 4) : "UNMATCHED_IN_DAILY_FIXTURES");
     }
   }
   console.log("RESULT_JSON " + JSON.stringify(out));
