@@ -102,7 +102,7 @@ Promise.all([fetch("/data/universal-preds.json").then(function(r){return r.ok?r.
   if(!rows.length){h+='<div class="note">No qualified engine picks for these competitions today.</div>';}
   rows.forEach(function(r){
     var fid=r[0],p=r[1],b=p.best;
-    h+='<div class="card"><div class="tm">'+esc(p.nm?p.nm[0]:"")+' <small>vs</small> '+esc(p.nm?p.nm[1]:"")+' <small>'+esc(p.lg||"")+'</small></div>'
+    h+='<div class="card"><div class="tm">'+esc(p.nm?p.nm[0]:"")+' <small>vs</small> '+esc(p.nm?p.nm[1]:"")+' <small>'+esc((p.lg||"")+(p.cn?" \u00b7 "+p.cn:""))+'</small></div>'
       +'<div class="pick"><b>'+esc(b.sel)+'</b><span class="chip '+esc(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><small style="color:var(--mu)">'+Math.round((b.p_adj||b.p)*100)+'% calibrated'+(b.confidence.validated_n?' \u00b7 validated on '+b.confidence.validated_n+' matches':'')+'</small></div>'
       +'<div class="meta"><a href="/match.html?id='+esc(fid)+'">Match analysis \u2192</a></div></div>';
   });
