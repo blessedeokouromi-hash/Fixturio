@@ -105,7 +105,14 @@
         ],
         "bigballs_league": null,
         "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+        "kickoff_league_id": {
+          "id": "lg_1efa53538c56ecca",
+          "name": "League One",
+          "votes": 12,
+          "verified_at": "2026-12-04",
+          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
+        }
       },
       "status": "in_store"
     },
@@ -158,7 +165,14 @@
         ],
         "bigballs_league": null,
         "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+        "kickoff_league_id": {
+          "id": "lg_f9745fb3f12da295",
+          "name": "League Two",
+          "votes": 11,
+          "verified_at": "2026-12-04",
+          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
+        }
       },
       "status": "in_store"
     },
@@ -197,7 +211,15 @@
         ],
         "bigballs_league": null,
         "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+        "kickoff_league_id": {
+          "id": "lg_d404f6b48e132516",
+          "name": "Championship",
+          "votes": 1,
+          "verified_at": "2026-12-04",
+          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
+          "note": "single vote; both clubs are Scottish Championship seeds, so the id is Scotland’s Championship"
+        }
       },
       "status": "in_store"
     },
@@ -446,7 +468,15 @@
         ],
         "bigballs_league": null,
         "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+        "kickoff_league_id": {
+          "id": "lg_668c479f203c01d2",
+          "name": "Serie B",
+          "votes": 1,
+          "verified_at": "2026-12-04",
+          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
+          "note": "single vote; name matches exactly"
+        }
       },
       "status": "in_store"
     },
@@ -538,7 +568,16 @@
         ],
         "bigballs_league": null,
         "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+        "kickoff_league_ids": {
+          "seriecgironeb": {
+            "id": "lg_e902324284ebe96e",
+            "name": "Serie C - Girone B",
+            "votes": 2,
+            "verified_at": "2026-12-04",
+            "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
+          }
+        }
       },
       "status": "in_store"
     },
