@@ -46,5 +46,17 @@
   },
   "store_days": 43,
   "store_last": "2026-12-02"
+ },
+ {
+  "at": "2026-12-04T00:24:45.863Z",
+  "run": "universal",
+  "matched": 993,
+  "with_pick": 726,
+  "rejected": {
+   "league_too_small": 12,
+   "thin_team_history": 391
+  },
+  "store_days": 44,
+  "store_last": "2026-12-03"
  }
 ]
