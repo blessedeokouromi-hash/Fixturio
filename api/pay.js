@@ -60,7 +60,18 @@ async function charge(req, res) {
     const refused = !r.ok || (Array.isArray(r.data) ? (r.data[0] == null) : r.data == null);
     if (refused) return res.status(402).json({ error: "Your wallet does not have enough for this. Top up on the Wallet page.", need_topup: true });
   }
-  try { await supa.sbRpc("bump_daily_free", { p_user: me.id, p_kind: kind }); } catch (e) {}
+  if (amount === 0) {
+    // Free use: claimed atomically server-side, at most 1 per kind per user per
+    // day, so parallel requests cannot both take the free slot. Falls back to
+    // the plain counter until the claim_daily_free function exists in the DB.
+    const cl = await supa.sbRpc("claim_daily_free", { p_user: me.id, p_kind: kind, p_max: 1 });
+    if (cl && cl.ok && cl.data && cl.data.allowed === false) {
+      return res.status(429).json({ error: "You've used your free " + KINDS[kind].toLowerCase() + " for today. This one costs " + PRICES[kind] / 100 + " NGN from your wallet.", need_payment: true });
+    }
+    if (!cl || !cl.ok) { try { await supa.sbRpc("bump_daily_free", { p_user: me.id, p_kind: kind }); } catch (e) {} }
+  } else {
+    try { await supa.sbRpc("bump_daily_free", { p_user: me.id, p_kind: kind }); } catch (e) {}
+  }
   const w = await supa.sbSelect("wallets", { select: "balance", user_id: "eq." + me.id, limit: "1" });
   const bal = w.ok && Array.isArray(w.data) && w.data[0] ? (w.data[0].balance || 0) : 0;
   return res.status(200).json({ charged: amount > 0, balance: bal });
@@ -169,9 +180,25 @@ async function webhook(req, res) {
     const tx = ev.data;
     const uid = tx.metadata && tx.metadata.user_id ? String(tx.metadata.user_id) : "";
     if (tx.status === "success" && tx.amount > 0 && (tx.currency || "NGN") === "NGN" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid)) {
+      let outcome = "error";
       try {
-        await supa.sbRpc("credit_wallet", { p_user: uid, p_amount: tx.amount, p_ref: "ps-" + tx.reference, p_note: "Paystack deposit" });
+        const r = await supa.sbRpc("credit_wallet", { p_user: uid, p_amount: tx.amount, p_ref: "ps-" + tx.reference, p_note: "Paystack deposit" });
+        if (r && r.ok) {
+          const v = Array.isArray(r.data) ? r.data[0] : r.data;
+          // null means the reference was already credited (duplicate event): that
+          // is success, not failure, and must still be acknowledged.
+          outcome = (v === null || v === undefined) ? "already" : "credited";
+        }
       } catch (e) {}
+      if (outcome === "error") {
+        // Wallet credit failed. Do NOT acknowledge with 200: a 502 makes
+        // Paystack retry this event, and /api/pay?op=verify re-credits by
+        // reference on the user's return (credit_wallet is idempotent by ref,
+        // so a retry can never double-credit).
+        console.error("paystack-webhook credit FAILED ref=" + tx.reference + " user=" + uid + " amount=" + tx.amount);
+        res.statusCode = 502;
+        return res.end("credit failed, will retry");
+      }
     }
   }
   // Signature already verified; never make Paystack retry a handled event.
