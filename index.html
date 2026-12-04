@@ -339,7 +339,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   </div>
   <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
 </header>
-<nav class="tabs tabsx"><a class="on" href="/">Home</a><a href="/live.html">Live</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<nav class="tabs tabsx"><a class="on" href="/">Home</a><a href="/live.html">Live</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <section class="dash" aria-label="Fixturio overview">
   <section class="hero">
@@ -365,7 +365,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 </section>
 
 <section id="bigWrap" class="xwrap" hidden>
-  <div class="xhead"><div><span class="xk">Coming up</span><b>Big matches</b></div><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
+  <div class="xhead"><div><span class="xk">Coming up</span><b>Big matches</b></div><a class="xmore" href="/picks.html">Top 10 &rarr;</a></div>
   <div id="bigStrip" class="lstrip"></div>
 </section>
 
@@ -380,7 +380,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 </div>
 
 <section id="featWrap" class="xwrap" hidden>
-  <div class="xhead"><div><span class="xk">Match analysis</span><b>Featured analysis</b></div><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
+  <div class="xhead"><div><span class="xk">Match analysis</span><b>Featured analysis</b></div><a class="xmore" href="/picks.html">Top 10 &rarr;</a></div>
   <div id="featSlot"></div>
 </section>
 
@@ -535,7 +535,7 @@ function bestMkt(id){
     inf.markets.filter(x=>!x.skip&&x.prob>0.01&&x.prob<0.999).forEach(x=>{have[x.market]=1;l.push({market:x.market,p:x.prob,odd:x.odd||null});});
   }
   mkList(id).forEach(x=>{if(!have[x.market])l.push({market:x.market,p:x.p,odd:null});});
-  // Headline pick rule (same as the Top 15): near-certain one-goal filler and
+  // Headline pick rule (same as the Top 10): near-certain one-goal filler and
   // first-half markets are not ticket-worthy, so they never win "best market".
   l=l.filter(x=>!/over 0\.5|under 0\.5|first half/i.test(x.market));
   if(!l.length)return null;
@@ -1051,7 +1051,7 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <h3>What each tab does</h3>
 <ul>
 <li><b>Matches</b> &mdash; today&rsquo;s games with live scores, filters and search.</li>
-<li><b>Top 15</b> &mdash; our 15 strongest picks of the day plus the daily accumulator.</li>
+<li><b>Top 10</b> &mdash; our 15 strongest picks of the day plus the daily accumulator.</li>
 <li><b>Basketball</b> &mdash; basketball predictions.</li>
 <li><b>Standings</b> &mdash; league tables and top scorers.</li>
 <li><b>News</b> &mdash; football news and transfers.</li>

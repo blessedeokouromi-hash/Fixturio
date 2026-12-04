@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div class="wrap">
 <header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a></header>
-<nav class="tabs tabsx"><a href="/">Home</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<nav class="tabs tabsx"><a href="/">Home</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <section class="intro"><h1><span class="tico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>Weekend football predictions</h1><p>Saturday and Sunday fixtures with predicted scores and form notes, from the same engine that rates 1,500+ matches every day. Saturday&#39;s list is ready on Friday, Sunday&#39;s by Saturday morning.</p></section>
 <main id="app"><p class="msg">Loading weekend fixtures&hellip;</p></main>
 <div class="adslot" id="ad-banner"></div>
@@ -83,11 +83,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <h3>Weekend predictions, the same engine</h3>
 <p>Once a weekend match enters the build it carries the same treatment as every weekday game: a predicted score, the most likely scorelines, form notes and, where bookmaker prices exist, a blended view. Open any match for the full panel, or take your weekend picks to the <a href="/betcode.html">booking code generator</a>.</p>
 <h3>Planning your weekend slip</h3>
-<p>Saturday is the busiest day of the week for fixtures, so the <a href="/picks.html">Top 15 picks</a> and the accumulator rebuild with a bigger pool. Check this page on Friday evening for Saturday&#39;s card and again on Saturday for Sunday&#39;s.</p>
+<p>Saturday is the busiest day of the week for fixtures, so the <a href="/picks.html">Top 10 picks</a> and the accumulator rebuild with a bigger pool. Check this page on Friday evening for Saturday&#39;s card and again on Saturday for Sunday&#39;s.</p>
 <p>Also see <a href="/today-predictions.html">today&#39;s predictions</a>, <a href="/basketball.html">basketball predictions</a> and <a href="/live.html">live scores</a>.</p>
 </div>
 <p class="fine">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses).</p>
-<footer class="fxfoot"><div class="fnav"><a href="/">Home</a><a href="/today-predictions.html">Today predictions</a><a href="/weekend-predictions.html">Weekend predictions</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/betcode.html">Booking codes</a><a href="/builder.html">Builder</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a></div><p class="fnote">18+ only. Predictions are estimates, not guarantees. We publish our full record, wins and losses. Some links on Fixturio are affiliate links: if you sign up through one we may earn a commission at no extra cost to you. Please gamble responsibly.</p></footer>
+<footer class="fxfoot"><div class="fnav"><a href="/">Home</a><a href="/today-predictions.html">Today predictions</a><a href="/weekend-predictions.html">Weekend predictions</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/betcode.html">Booking codes</a><a href="/builder.html">Builder</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a></div><p class="fnote">18+ only. Predictions are estimates, not guarantees. We publish our full record, wins and losses. Some links on Fixturio are affiliate links: if you sign up through one we may earn a commission at no extra cost to you. Please gamble responsibly.</p></footer>
 </div>
 <script>
 
@@ -110,7 +110,7 @@ function render(files){
   var keys=Object.keys(byDay).sort();
   var h="";
   if(!keys.length){
-    h='<p class="msg">No weekend fixtures in the build yet. Saturday&#39;s fixtures appear here from Friday morning, and Sunday&#39;s join on Saturday morning. Meanwhile <a href="/today-predictions.html">today&#39;s predictions</a> and the <a href="/picks.html">Top 15 picks</a> are always live.</p>';
+    h='<p class="msg">No weekend fixtures in the build yet. Saturday&#39;s fixtures appear here from Friday morning, and Sunday&#39;s join on Saturday morning. Meanwhile <a href="/today-predictions.html">today&#39;s predictions</a> and the <a href="/picks.html">Top 10 picks</a> are always live.</p>';
   }else{
     keys.forEach(function(k){
       var ms=byDay[k].sort(function(a,b){return (a.fixture.date>b.fixture.date)?1:-1;});

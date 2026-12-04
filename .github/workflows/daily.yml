@@ -79,15 +79,15 @@ jobs:
         run: |
           node scripts/llie-backtest.js
           node scripts/llie-predict.js
+      - name: Universal engine predictions
+        if: github.event.schedule != '23 6-22 * * *'
+        run: node scripts/universal.js
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
-      - name: Universal engine predictions
-        if: github.event.schedule != '23 6-22 * * *'
-        run: node scripts/universal.js
       - name: Build basketball picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/basketball.js

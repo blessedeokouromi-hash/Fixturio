@@ -16,6 +16,15 @@ function grade(market, h, a) {
   if (market === "Under 2.5 goals") return h + a < 2.5;
   if (market === "Both teams to score") return h > 0 && a > 0;
   if (market === "Both teams not to score") return h === 0 || a === 0;
+  if (market === "Home or draw") return h >= a;
+  if (market === "Draw or away") return a >= h;
+  if (market === "Home or away") return h !== a;
+  if (market === "Draw") return h === a;
+  if (market === "BTTS Yes") return h > 0 && a > 0;
+  if (market === "BTTS No") return h === 0 || a === 0;
+  const ovM = market.match(/^Over ([0-9.]+)( goals)?$/i), unM = market.match(/^Under ([0-9.]+)( goals)?$/i);
+  if (ovM) return h + a > +ovM[1];
+  if (unM) return h + a < +unM[1];
   if (market === "Home team over 0.5 goals") return h >= 1;
   if (market === "Home team over 1.5 goals") return h >= 2;
   if (market === "Home team under 1.5 goals") return h < 2;

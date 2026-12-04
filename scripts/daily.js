@@ -540,6 +540,44 @@ function reason(m) {
   // thin-data caps then apply on top, exactly as before.
   const calib = p => (p < 0.70 ? p * 0.78 : p);
 
+  // ---- Top 10, picked by the Universal engine ----
+  // The picks list now comes from the engine's own output (universal-preds.json,
+  // written earlier in this build): only markets the engine's chronological
+  // backtest validates. High-confidence picks first, ranked by validated hit
+  // rate then calibrated probability; any remainder after the High tier is
+  // filled with the best Medium picks, each labelled with its tier and record.
+  // If the engine file is missing or stale, the previous builder below runs
+  // instead, so the list is never empty.
+  let enginePicks = [];
+  try {
+    const up = JSON.parse(fs.readFileSync("data/universal-preds.json", "utf8"));
+    if (up && up.date === date && up.picks) {
+      const recs = Object.values(up.picks).filter(r => r.best);
+      const rank = r => { const b = r.best, c = b.confidence || {}; return [(c.label === "High" ? 0 : 1), -(c.tier || 0), -b.p_adj]; };
+      recs.sort((a, b) => { const ka = rank(a), kb = rank(b); for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]; return 0; });
+      enginePicks = recs.slice(0, 10).map(r => {
+        const b = r.best, c = b.confidence || {}, sm = r.sample || {};
+        return {
+          fixture: r.id, match: r.nm[0] + " vs " + r.nm[1], market: b.sel,
+          probability: Math.round(b.p_adj * 100),
+          confidence: c.label || null,
+          validated: c.tier != null ? Math.round(c.tier * 100) : null,
+          validated_n: c.validated_n || null,
+          reason: "", cs: null, odd: null, value: false,
+          kickoff: r.ko, league: r.ln || r.lg, country: r.cn || "",
+          dataQ: (sm.home_n || 0) >= 3 && (sm.away_n || 0) >= 3 ? "ok" : "thin",
+          cupish: false, modelOnly: false, engine: true, sample: sm
+        };
+      });
+      const banker = enginePicks.find(p => p.confidence === "High" && p.probability >= 75);
+      if (banker) banker.banker = true;
+    }
+  } catch (e) {}
+  let diverse, summary;
+  if (enginePicks.length) {
+    diverse = enginePicks;
+    summary = "Picked by the Universal engine: only markets its chronological backtest validates, ranked by confidence tier. Percentages are calibrated on real results. Estimates, not guarantees.";
+  } else {
   const picks = [];
   poolMatches.forEach(m => {
     // Best market first: rank every market by blended probability, ignore the
@@ -586,7 +624,7 @@ function reason(m) {
   // users as the engine stuck in a rut. The cap keeps the top three by value
   // score for each market and lets the rest of the list spread.
   const famCount = {};
-  const diverse = [];
+  diverse = [];
   for (const p of picks) {
     if ((famCount[p.market] || 0) >= 3) continue;
     famCount[p.market] = (famCount[p.market] || 0) + 1;
@@ -598,6 +636,9 @@ function reason(m) {
   // Otherwise no banker is shown that day.
   const bankerPick = diverse.filter(p => p.probability >= 75 && p.dataQ === "ok" && !p.cupish).sort((a, b) => b.probability - a.probability)[0];
   if (bankerPick) bankerPick.banker = true;
+    summary = "Ranked by the best chance per unit of odds, from every league we follow. Safer picks with bigger prices lead the list, so always check the market before you decide.";
+  }
+
 
 
   // Acca of the day: predicted on its own, never lifted from the Top 15 or
@@ -686,9 +727,9 @@ function reason(m) {
     generated: new Date().toISOString(),
     matches,
     px,
-    picks: diverse.slice(0, 15),
+    picks: diverse.slice(0, 10),
     acca,
-    summary: "Ranked by the best chance per unit of odds, from every league we follow. Safer picks with bigger prices lead the list, so always check the market before you decide."
+    summary,
   }));
   console.log("Wrote " + matches.length + " matches");
 

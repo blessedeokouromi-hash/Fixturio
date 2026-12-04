@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101d30">
-<title>Top 15 Football Predictions Today & Weekend Picks | Fixturio</title>
-  <meta name="description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 15 matches with the strongest predicted scores and win chances, free on Fixturio.">
+<title>Top 10 Football Predictions Today & Weekend Picks | Fixturio</title>
+  <meta name="description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 10 matches with the strongest predicted scores and win chances, free on Fixturio.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
 <style>
@@ -141,8 +141,8 @@ body.hasdock .wrap{padding-bottom:96px}
 }
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/picks.html">
-<meta property="og:title" content="Top 15 Football Predictions Today & Weekend Picks | Fixturio">
-<meta property="og:description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 15 matches with the strongest predicted scores and win chances, free on Fixturio.">
+<meta property="og:title" content="Top 10 Football Predictions Today & Weekend Picks | Fixturio">
+<meta property="og:description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 10 matches with the strongest predicted scores and win chances, free on Fixturio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fixturio.vercel.app/picks.html">
 <meta property="og:image" content="https://fixturio.vercel.app/logo.png">
@@ -153,8 +153,8 @@ body.hasdock .wrap{padding-bottom:96px}
   <img src="/logo.png" alt="Fixturio logo" style="width:32px;height:32px;flex:none;border-radius:8px">
   <div><b>Fixturio</b><small id="date"></small></div>
 </div></header>
-<nav class="tabs tabsx"><a href="/">Home</a><a class="on" href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
-<section class="intro"><h2>Today’s top 15</h2><p id="sub">Loading today’s picks…</p>
+<nav class="tabs tabsx"><a href="/">Home</a><a class="on" href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<section class="intro"><h2>Today’s top 10</h2><p id="sub">Loading today’s picks…</p>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="add" onclick="shareImage()">Share as image</button></div></section>
 <div class="adslot" id="ad-banner"></div><div id="acca"></div><div id="track"></div>
 <div id="rec"></div>
@@ -197,6 +197,7 @@ function chips(p){
   const m=mm[p.fixture]||{};
   const c=[/bookmaker/.test(m.src||p.reason||"")?"Backed by bookmaker odds":"Form and stats only"];
   if(p.banker)c.unshift("Banker");
+  if(p.confidence)c.push(p.confidence+" confidence"+(p.validated!=null?" \u00b7 validated "+p.validated+"% over "+p.validated_n+" backtested matches":""));
   if(m.form&&m.form.home&&m.form.away)c.push("Form "+m.form.home+" vs "+m.form.away);
   if(p.value)c.push("Value pick");
   return c.map(x=>'<span class="cp">'+esc(x)+"</span>").join("");
@@ -263,7 +264,7 @@ $("date").textContent=new Date().toLocaleDateString([],{weekday:"long",day:"nume
 fetch("/track.json").then(r=>r.ok?r.json():null).then(renderTrack).catch(()=>renderTrack(null));
 fetch("/history.json").then(r=>r.ok?r.json():null).then(record).catch(()=>record(null));
 function pickPaint(d){
-  picks=d.picks||[];
+  picks=(d.picks||[]).slice(0,10);
   acca=d.acca||null;
   (d.matches||[]).forEach(m=>{mm[m.id]=m;});
   $("sub").textContent="The day's strongest picks, ranked by confidence. Every published tip is graded after full time — wins and losses shown publicly.";
