@@ -57,6 +57,22 @@ module.exports = async (req, res) => {
         } catch (e) {}
       }
       if (req.query.debug === "1" && snap && diag) snap._diag = { ko: d, active: diag() };
+      // TEMP probe: read the fallback provider directly through this function
+      // (its key stays server-side) to find a full-day status read. Remove.
+      if (req.query.bbsprobe && snap) {
+        try {
+          const bbs = require("../lib/bbs");
+          const ep = req.query.bbsprobe === "stored" ? "/stored/matches" : "/matches";
+          const params = { sport: "football", date, limit: 500, offset: 0 };
+          if (req.query.status) params.status = req.query.status;
+          const dd = await bbs.raw(params, ep);
+          const rows = (dd.data || []);
+          const counts = {};
+          for (const m of rows) { const k = m.status || "?"; counts[k] = (counts[k] || 0) + 1; }
+          snap._bbsprobe = { ep, n: rows.length, counts, meta: dd.meta || null,
+            sample: rows.slice(0, 8).map(m => (m.status || "?") + " | " + (m.home && m.home.name) + " v " + (m.away && m.away.name)) };
+        } catch (e) { snap._bbsprobe = { err: String(e && e.message || e) }; }
+      }
       if (snap && snap.response && snap.response.length) {
         const anyLive = snap.response.some(x => x.fixture && shorts.has(x.fixture.status.short));
         const sec = anyLive ? 60 : 300;
