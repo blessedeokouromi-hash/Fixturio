@@ -54,7 +54,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lgh b{font-size:13.5px;font-weight:800}
 .lgh span{font-size:11.5px;color:var(--mu)}
 .lgh i{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);background:var(--s2);border-radius:999px;padding:2px 8px}
-.mcard{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:0 10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.mcard{display:grid;grid-template-columns:46px 1fr auto auto;align-items:center;gap:0 8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.pc{justify-self:end;text-align:right;min-width:0}
+.pc .pl{display:inline-block;font-size:10.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap;background:rgba(74,222,156,.13);border:1px solid rgba(74,222,156,.35);color:var(--tx)}
+.pc .rm{font-style:normal;font-size:10px;font-weight:800;margin-left:3px}
+.pc .rm.ok{color:#4ADE9C}
+.pc .rm.bad{color:#E5484D}
 .mcard.live{border-color:rgba(255,91,91,.45);background:linear-gradient(90deg,rgba(255,91,91,.08),var(--s1) 34%)}
 .mcard.live::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#E5484D}
 .st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
@@ -183,6 +188,85 @@ function stCell(m){
   if(["PST","CANC","ABD","SUSP"].includes(s))return '<b style="font-size:11px">'+esc(s)+'</b><small>'+esc(LABEL[s])+'</small>';
   return '<b style="font-size:12.5px;color:var(--mu)">'+esc(m.fixture.timestamp?tm(m.fixture.timestamp*1000):"")+'</b><small>kick-off</small>';
 }
+const MKLAB={"Home win":"1","Draw":"X","Away win":"2","Double chance 1X (home or draw)":"1X","Double chance X2 (away or draw)":"X2","Double chance 12 (no draw)":"12","Over 2.5 goals":"O2.5","Under 2.5 goals":"U2.5","Both teams to score":"BTTS","Both teams not to score":"No BTTS","Home team over 0.5 goals":"H O0.5","Home team over 1.5 goals":"H O1.5","Home team under 1.5 goals":"H U1.5","Away team over 0.5 goals":"A O0.5","Away team over 1.5 goals":"A O1.5","Away team under 1.5 goals":"A U1.5","Handicap home -1.5":"Hcp H-1.5","Handicap away -1.5":"Hcp A-1.5"};
+function mkWon(mk,g){
+  const t=g.home+g.away;
+  switch(mk){
+    case "Home win":return g.home>g.away;
+    case "Draw":return g.home===g.away;
+    case "Away win":return g.away>g.home;
+    case "Double chance 1X (home or draw)":return g.home>=g.away;
+    case "Double chance X2 (away or draw)":return g.away>=g.home;
+    case "Double chance 12 (no draw)":return g.home!==g.away;
+    case "Over 2.5 goals":return t>2;
+    case "Under 2.5 goals":return t<3;
+    case "Both teams to score":return g.home>0&&g.away>0;
+    case "Both teams not to score":return !(g.home>0&&g.away>0);
+    case "Home team over 0.5 goals":return g.home>0;
+    case "Home team over 1.5 goals":return g.home>1;
+    case "Home team under 1.5 goals":return g.home<2;
+    case "Away team over 0.5 goals":return g.away>0;
+    case "Away team over 1.5 goals":return g.away>1;
+    case "Away team under 1.5 goals":return g.away<2;
+    case "Handicap home -1.5":return g.home-g.away>=2;
+    case "Handicap away -1.5":return g.away-g.home>=2;
+  }
+  return null;
+}
+let predAll={};
+fetch("/all.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.m){predAll=d.m;if(loaded)render();}}).catch(()=>{});
+function mkListL(p){
+  const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
+  const l=[
+    {market:"Home win",p:H},{market:"Draw",p:D},{market:"Away win",p:A},
+    {market:"Double chance 1X (home or draw)",p:H+D},{market:"Double chance X2 (away or draw)",p:D+A},{market:"Double chance 12 (no draw)",p:H+A}
+  ];
+  if(O!=null&&!isNaN(O)){l.push({market:"Over 2.5 goals",p:O});l.push({market:"Under 2.5 goals",p:1-O});}
+  if(B!=null&&!isNaN(B)){l.push({market:"Both teams to score",p:B});l.push({market:"Both teams not to score",p:1-B});}
+  if(p.x>0&&p.y>0){
+    const N=9,pois=(lam,k)=>{let s=Math.exp(-lam);for(let i=1;i<=k;i++)s*=lam/i;return s;};
+    const mk=(lh,la)=>{const g=[];let t=0;for(let i=0;i<=N;i++){g[i]=[];for(let j=0;j<=N;j++){g[i][j]=pois(lh,i)*pois(la,j);t+=g[i][j];}}for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)g[i][j]/=t;return g;};
+    const sm=(g,f)=>{let s=0;for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)if(f(i,j))s+=g[i][j];return s;};
+    const g=mk(+p.x,+p.y);
+    l.push({market:"Home team over 0.5 goals",p:sm(g,(i)=>i>0)},{market:"Home team over 1.5 goals",p:sm(g,(i)=>i>1)},{market:"Home team under 1.5 goals",p:sm(g,(i)=>i<2)},{market:"Away team over 0.5 goals",p:sm(g,(i,j)=>j>0)},{market:"Away team over 1.5 goals",p:sm(g,(i,j)=>j>1)},{market:"Away team under 1.5 goals",p:sm(g,(i,j)=>j<2)},{market:"Handicap home -1.5",p:sm(g,(i,j)=>i-j>=2)},{market:"Handicap away -1.5",p:sm(g,(i,j)=>j-i>=2)});
+  }
+  return l.filter(x=>x.p!=null&&!isNaN(x.p)&&x.p>0.01&&x.p<0.999);
+}
+function bestMktL(p){
+  let l=mkListL(p);
+  l=l.filter(x=>!/over 0\.5|under 0\.5|first half/i.test(x.market));
+  if(!l.length)return null;
+  const H=+p.h||0,A=+p.a||0,x=+p.x||0,y=+p.y||0,goals=x+y;
+  const has=n=>l.find(m=>m.market===n);
+  const top=names=>{const ss=names.map(has).filter(Boolean);return ss.length?ss.sort((a,b)=>b.p-a.p)[0]:null;};
+  let bm=null;
+  if(Math.max(H,A)>=55&&Math.abs(H-A)>=20){
+    bm=top(H>=A?["Double chance 1X (home or draw)","Home win","Home team over 1.5 goals","Handicap home -1.5"]:["Double chance X2 (away or draw)","Away win","Away team over 1.5 goals","Handicap away -1.5"]);
+  }
+  if(!bm&&goals>=3){
+    const c=top(["Over 2.5 goals","Both teams to score"]);if(c&&c.p>=0.58)bm=c;
+  }
+  if(!bm&&goals>0&&goals<=2.25){
+    const c=top(["Under 2.5 goals"]);if(c&&c.p>=0.60)bm=c;
+  }
+  if(bm)return bm;
+  l.sort((a,b)=>b.p-a.p);return l[0];
+}
+function pcCell(m){
+  const s=m.fixture.status.short;
+  if(["PST","CANC","ABD","SUSP"].includes(s))return '<div class="pc"></div>';
+  const p=predAll[m.fixture.id];
+  if(!p)return '<div class="pc"></div>';
+  const bm=bestMktL(p);
+  if(!bm)return '<div class="pc"></div>';
+  const pc=Math.round(bm.p*100);
+  let mark="";
+  if(DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null){
+    const w=mkWon(bm.market,m.goals);
+    if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\u2717</i>';
+  }
+  return '<div class="pc" title="Best market: '+esc(bm.market)+', '+pc+'% chance. Estimates, not guarantees."><span class="pl">'+esc(MKLAB[bm.market]||bm.market)+' '+pc+'%</span>'+mark+'</div>';
+}
 function scoreCell(m){
   const s=m.fixture.status.short;
   const live=LIVE.includes(s);
@@ -201,7 +285,7 @@ function card(m){
       +'<div class="tm"><img src="'+esc(h.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((hw||hd&&m.goals.home>m.goals.away)?' class="winside"':'')+'>'+esc(h.name)+'</b></div>'
       +'<div class="tm"><img src="'+esc(a.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((aw||hd&&m.goals.away>m.goals.home)?' class="winside"':'')+'>'+esc(a.name)+'</b></div>'
     +'</div>'
-    +scoreCell(m)
+    +pcCell(m)+scoreCell(m)
     +'</a>';
 }
 function cat(s){if(LIVE.includes(s))return"live";if(DONE.includes(s))return"finished";if(["PST","CANC","ABD","SUSP"].includes(s))return"other";return"upcoming";}
