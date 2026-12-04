@@ -530,6 +530,11 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
   /* ---- AI ticket builder (uses the same prediction data, zero extra API cost) ---- */
   var AIMK="any";
+  /* Universal engine output: one qualified, backtest-calibrated market per
+     match. The AI picker draws its legs from here, never the base model. */
+  var BEP=null;
+  var BMKE={"Home win":{market:"1X2",outcome:"Home",mk:"Home win"},"Draw":{market:"1X2",outcome:"Draw",mk:"Draw"},"Away win":{market:"1X2",outcome:"Away",mk:"Away win"},"Home or draw":{market:"Double chance",outcome:"1X",mk:"Double chance 1X (home or draw)"},"Home or away":{market:"Double chance",outcome:"12",mk:"Double chance 12 (home or away)"},"Draw or away":{market:"Double chance",outcome:"X2",mk:"Double chance X2 (away or draw)"},"Over 1.5":{market:"Over/Under",outcome:"Over",line:"1.5",mk:"Over 1.5 goals"},"Over 2.5":{market:"Over/Under",outcome:"Over",line:"2.5",mk:"Over 2.5 goals"},"Under 2.5":{market:"Over/Under",outcome:"Under",line:"2.5",mk:"Under 2.5 goals"},"Under 3.5":{market:"Over/Under",outcome:"Under",line:"3.5",mk:"Under 3.5 goals"},"BTTS Yes":{market:"BTTS",outcome:"Yes",mk:"Both teams to score"},"BTTS No":{market:"BTTS",outcome:"No",mk:"Both teams not to score"}};
+  fetch("/data/universal-preds.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(u){ BEP=(u&&u.picks)||{}; }).catch(function(){});
   $("aimk").addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest(".mchip"):null; if(!b) return;
     var f=b.getAttribute("data-f");
@@ -565,56 +570,32 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     /* gate on data, not league names: only matches where the engine has real
        team history (quality ok) qualify, so no league-average guesses. */
     var dm=r.dm||{};
+    var rec=BEP&&BEP[String(r.id)];
+    if(rec&&rec.best&&!rec.rejected) return true;
     if(dm.dataQ==="ok") return true;
     return r.q==="ok";
   }
   function aiCands(r){
-    var c=[], p=r.p||{};
-    function add(market, outcome, line, odd, prob){
-      if(prob==null) return;
-      prob=Number(prob);
-      if(prob<50) return;
-      if(odd!=null){ if(prob<100/Number(odd)-8) return; }
-      else if(prob<65) return;
-      var ln=r.home+" vs "+r.away+" | "+market+" | "+outcome+(line?" | "+line:"")+(odd!=null?" | "+odd:"");
-      c.push({ln:ln, market:market, prob:prob, odd:odd});
-    }
+    /* One qualified leg per game, straight from the Universal engine: the
+       market its 5,522-match backtest validates, at the calibrated chance.
+       The old base model no longer feeds this picker. Bookmaker price leads;
+       without one the line carries no price and the total odds use an honest
+       estimate off the calibrated chance. */
+    var c=[];
+    var rec=BEP&&BEP[String(r.id)];
+    if(!rec||!rec.best||rec.rejected) return c;
+    var M=BMKE[rec.best.sel];
+    if(!M) return c;
+    var p=(rec.best.p_adj!=null?rec.best.p_adj:rec.best.p)*100;
+    if(!(p>=50)) return c;
+    var od=null;
     if(r.dm&&Array.isArray(r.dm.markets)){
-      r.dm.markets.forEach(function(mk){
-        if(mk.skip) return;
-        var mo=mk.market, od=(mk.odd!=null?mk.odd:null), pc=(mk.prob!=null?mk.prob*100:null);
-        if(mo==="Home win") add("1X2","Home",null,od,pc);
-        else if(mo==="Draw") add("1X2","Draw",null,od,pc);
-        else if(mo==="Away win") add("1X2","Away",null,od,pc);
-        else if(mo.indexOf("Double chance 1X")===0) add("Double chance","1X",null,od,pc);
-        else if(mo.indexOf("Double chance 12")===0) add("Double chance","12",null,od,pc);
-        else if(mo.indexOf("Double chance X2")===0) add("Double chance","X2",null,od,pc);
-        else if(mo==="Over 2.5 goals") add("Over/Under","Over","2.5",od,pc);
-        else if(mo==="Under 2.5 goals") add("Over/Under","Under","2.5",od,pc);
-        else if(mo==="Both teams to score") add("BTTS","Yes",null,od,pc);
-        else if(mo==="Both teams not to score") add("BTTS","No",null,od,pc);
-        else if(mo==="Home team over 0.5 goals") add("Home Total","Over","0.5",od,pc);
-        else if(mo==="Home team over 1.5 goals") add("Home Total","Over","1.5",od,pc);
-        else if(mo==="Home team under 1.5 goals") add("Home Total","Under","1.5",od,pc);
-        else if(mo==="Away team over 0.5 goals") add("Away Total","Over","0.5",od,pc);
-        else if(mo==="Away team over 1.5 goals") add("Away Total","Over","1.5",od,pc);
-        else if(mo==="Away team under 1.5 goals") add("Away Total","Under","1.5",od,pc);
-        else if(mo==="First half home") add("First Half 1X2","Home",null,od,pc);
-        else if(mo==="First half draw") add("First Half 1X2","Draw",null,od,pc);
-        else if(mo==="First half away") add("First Half 1X2","Away",null,od,pc);
-        else if(mo==="First half over 1.5") add("First Half Total","Over","1.5",od,pc);
-        else if(mo==="First half under 1.5") add("First Half Total","Under","1.5",od,pc);
-      });
-    } else {
-      if(p.h!=null) add("1X2","Home",null,null,p.h);
-      if(p.d!=null) add("1X2","Draw",null,null,p.d);
-      if(p.a!=null) add("1X2","Away",null,null,p.a);
-      if(p.o!=null){ add("Over/Under","Over","2.5",null,p.o); add("Over/Under","Under","2.5",null,100-p.o); }
-      if(p.b!=null){ add("BTTS","Yes",null,null,p.b); add("BTTS","No",null,null,100-p.b); }
+      r.dm.markets.forEach(function(mk){ if(mk.skip) return; if(mk.market===M.mk&&mk.odd!=null&&mk.odd>1.12) od=mk.odd; });
     }
-    if(p.h!=null&&p.d!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","1X",null,null,p.h+p.d);
-    if(p.h!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","12",null,null,p.h+p.a);
-    if(p.d!=null&&p.a!=null&&!(r.dm&&Array.isArray(r.dm.markets))) add("Double chance","X2",null,null,p.d+p.a);
+    if(od!=null){ if(p<100/Number(od)-8) return c; }
+    else { if(!(p>=65)) return c; }
+    var ln=r.home+" vs "+r.away+" | "+M.market+" | "+M.outcome+(M.line?" | "+M.line:"")+(od!=null?" | "+od:"");
+    c.push({ln:ln, market:M.market, prob:p, odd:od});
     return c;
   }
   function aiScore(c,r){

@@ -147,6 +147,8 @@ let A=null;
 fetch("/all.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{A=d;}).catch(()=>{});
 let W=null;
 fetch("/api/matches?date="+new Date().toISOString().slice(0,10)).then(r=>r.ok?r.json():null).then(d=>{W=d;}).catch(()=>{});
+let U=null;
+fetch("/data/universal-preds.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{U=d;}).catch(()=>{});
 fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
   const sel=$("bk"); sel.innerHTML="";
   const seen={},list=[];
@@ -169,67 +171,44 @@ function mkOk(marketSel,mk){
   if(marketSel==="Under 2.5 goals")return lo.indexOf("under 2.5")>-1;
   return lo===marketSel.toLowerCase();
 }
+/* Universal engine market names -> this builder's market names */
+const ENG2MK={"Home win":"Home win","Draw":"Draw","Away win":"Away win","Over 1.5":"Over 1.5 goals","Over 2.5":"Over 2.5 goals","Under 2.5":"Under 2.5 goals","Under 3.5":"Under 3.5 goals","BTTS Yes":"Both teams to score","BTTS No":"Both teams not to score","Home or draw":"Double chance 1X (home or draw)","Home or away":"Double chance 12 (home or away)","Draw or away":"Double chance X2 (away or draw)"};
 function pool(marketSel){
-  const out=[],now=Date.now(),taken={};
+  const out=[],now=Date.now();
+  /* Legs come from the Universal engine only: one qualified market per
+     match, the calibrated probability its 5,522-match backtest validates.
+     The old base model no longer feeds this builder. Bookmaker prices lead;
+     when the build has no price for the engine's market, the leg carries an
+     honest estimate flagged est, same rule as before. */
+  const EK=(U&&U.picks)?Object.values(U.picks):[];
+  const priced={};
   ((D&&D.matches)||[]).forEach(m=>{
     if(!m||!m.markets)return;
-    const ko=m.kickoff?new Date(m.kickoff).getTime():0;
-    if(ko&&ko<now)return;
-    taken[String(m.home||"")+"|"+String(m.away||"")]=1;
     m.markets.forEach(r=>{
-      if(r.skip===true)return;
-      if(!mkOk(marketSel,r.market))return;
-      const p=r.prob>1?r.prob/100:r.prob;
-      if(!(p>=0.2))return;
-      /* bookmaker prices first; when the build has none, fall back to an
-         honest model estimate (implied odds minus a house margin), flagged est */
-      let odd=r.odd,est=false;
-      if(!(odd>1.12)){
-        if(!(p>=0.55))return;
-        odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
-        est=true;
-      }
-      out.push({id:m.id,match:(m.home||"")+" vs "+(m.away||""),league:m.league||"",country:m.country||"",kickoff:m.kickoff||"",market:r.market,odd:odd,prob:p*100,est:est});
+      if(r.skip===true||!(r.odd>1.12))return;
+      priced[String(m.id)+"|"+r.market]=r.odd;
     });
   });
-  /* wide slate: every future match the engine has at least thin data for,
-     carrying honest model estimates flagged est, so a rebuild can rotate
-     through far more games than the featured slate alone */
-  if(A&&A.m&&W&&W.response){
-    (W.response||[]).forEach(f=>{
-      const id=f&&f.fixture&&String(f.fixture.id||"");
-      if(!id)return;
-      const mod=A.m[id];
-      if(!mod||!mod.nm||mod.nm.length!==2||mod.q==="very-thin")return;
-      const st=(f.fixture.status&&f.fixture.status.short)||"";
-      if(["NS","PST"].indexOf(st)<0)return;
-      const ko=f.fixture.date?new Date(f.fixture.date).getTime():0;
-      if(ko&&ko<now)return;
-      if(taken[String(mod.nm[0]||"")+"|"+String(mod.nm[1]||"")])return;
-      taken[String(mod.nm[0]||"")+"|"+String(mod.nm[1]||"")]=1;
-      const lg=(f.league&&f.league.name)||mod.lg||"";
-      const rows=[
-        ["Home win",mod.h],["Draw",mod.d],["Away win",mod.a],
-        ["Over 2.5 goals",mod.o],["Under 2.5 goals",100-(mod.o||0)],
-        ["Both teams to score",mod.b],["Both teams not to score",100-(mod.b||0)],
-        ["Double chance 1X (home or draw)",(mod.h||0)+(mod.d||0)],
-        ["Double chance 12 (home or away)",(mod.h||0)+(mod.a||0)],
-        ["Double chance X2 (away or draw)",(mod.d||0)+(mod.a||0)]
-      ];
-      rows.forEach(function(rw){
-        if(!mkOk(marketSel,rw[0]))return;
-        const p=(rw[1]||0)/100;
-        if(!(p>=0.55))return;
-        const odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
-        out.push({id:"w_"+id,match:mod.nm[0]+" vs "+mod.nm[1],league:lg,country:"",kickoff:f.fixture.date||"",market:rw[0],odd:odd,prob:p*100,est:true});
-      });
-    });
-  }
+  EK.forEach(r=>{
+    if(!r||!r.best)return;
+    const ko=r.ko?new Date(r.ko).getTime():0;
+    if(ko&&ko<now)return;
+    const mk=ENG2MK[r.best.sel];
+    if(!mk||!mkOk(marketSel,mk))return;
+    const p=(r.best.p_adj!=null?r.best.p_adj:r.best.p);
+    if(!(p>=0.55))return;
+    let odd=priced[String(r.id)+"|"+mk],est=false;
+    if(!(odd>1.12)){
+      odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
+      est=true;
+    }
+    out.push({id:r.id,match:(r.nm[0]||"")+" vs "+(r.nm[1]||""),league:r.ln||r.lg||"",country:r.cn||"",kickoff:r.ko||"",market:mk,odd:odd,prob:p*100,est:est});
+  });
   return out;
 }
 function buildSlip(){
   const e=$("err");e.style.display="none";
-  if(!D){e.textContent="Still loading today's matches, try again in a moment.";e.style.display="block";return;}
+  if(!D&&!U){e.textContent="Still loading today's matches, try again in a moment.";e.style.display="block";return;}
   const N=parseInt($("n").value,10)||5,T=parseFloat($("t").value)||10;
   const bk=$("bk").value;
   const cand=pool($("mk").value);
