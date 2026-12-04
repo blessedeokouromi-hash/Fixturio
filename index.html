@@ -210,8 +210,8 @@ body.tm .dock{display:block}
 .hero h1{margin:9px 0 0;font-size:clamp(23px,6.2vw,34px);line-height:1.14;letter-spacing:-.025em;font-weight:900}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hsub{margin:10px 0 0;font-size:13.5px;color:var(--mu);line-height:1.6;max-width:54ch}
-.hcta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--lime);color:#0B1206;font-weight:800;font-size:14px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.hcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:999px;background:var(--lime);color:#0B1206;font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s;text-align:center}
 .hbtn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(183,248,74,.18)}
 .hbtn.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
 .hbtn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
@@ -316,6 +316,8 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   .lg{padding:12px 18px}
   .m{padding-left:20px}
   .hero{padding:32px 30px 26px}
+  .hcta{display:flex}
+  .hbtn{padding:12px 20px;font-size:14px}
   .expgrid{grid-template-columns:repeat(3,1fr)}
   .lcard{width:262px}
   .lgcard{width:172px}
