@@ -1,178 +1,333 @@
 {
- "generated": "2026-12-04T00:24:45.856Z",
+ "generated": "2026-12-04T04:27:38.520Z",
  "store_days": 44,
  "store_last": "2026-12-03",
  "method": "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",
  "overall": {
   "1X2": {
-   "n": 5578,
-   "hits": 2631,
-   "brier": 0.639,
-   "ll": 1.0624,
-   "acc": 0.472
+   "n": 5397,
+   "hits": 2518,
+   "brier": 0.6382,
+   "ll": 1.0609,
+   "acc": 0.467
   },
   "O1.5": {
-   "n": 5578,
-   "hits": 4270,
-   "brier": 0.1765,
-   "ll": 0.54,
-   "acc": 0.766
+   "n": 5397,
+   "hits": 4167,
+   "brier": 0.1736,
+   "ll": 0.533,
+   "acc": 0.772
   },
   "O2.5": {
-   "n": 5578,
-   "hits": 3145,
-   "brier": 0.2491,
-   "ll": 0.6954,
-   "acc": 0.564
+   "n": 5397,
+   "hits": 3050,
+   "brier": 0.2475,
+   "ll": 0.6913,
+   "acc": 0.565
   },
   "U2.5": {
-   "n": 5578,
-   "hits": 3145,
-   "brier": 0.2491,
-   "ll": 0.6954,
-   "acc": 0.564
+   "n": 5397,
+   "hits": 3050,
+   "brier": 0.2475,
+   "ll": 0.6913,
+   "acc": 0.565
   },
   "U3.5": {
-   "n": 5578,
-   "hits": 3582,
-   "brier": 0.2292,
-   "ll": 0.6564,
-   "acc": 0.642
+   "n": 5397,
+   "hits": 3446,
+   "brier": 0.2303,
+   "ll": 0.6585,
+   "acc": 0.639
   },
   "BTTS": {
-   "n": 5578,
-   "hits": 3015,
-   "brier": 0.2554,
-   "ll": 0.707,
-   "acc": 0.541
+   "n": 5397,
+   "hits": 2939,
+   "brier": 0.254,
+   "ll": 0.7039,
+   "acc": 0.545
   },
   "DC1X": {
-   "n": 5578,
-   "hits": 3768,
-   "brier": 0.2135,
-   "ll": 0.6199,
-   "acc": 0.676
+   "n": 5397,
+   "hits": 3630,
+   "brier": 0.2147,
+   "ll": 0.6222,
+   "acc": 0.673
   },
   "DC12": {
-   "n": 5578,
-   "hits": 4254,
-   "brier": 0.1804,
-   "ll": 0.5462,
-   "acc": 0.763
+   "n": 5397,
+   "hits": 4127,
+   "brier": 0.1791,
+   "ll": 0.5433,
+   "acc": 0.765
   },
   "DCX2": {
-   "n": 5578,
-   "hits": 3225,
-   "brier": 0.2451,
-   "ll": 0.6878,
-   "acc": 0.578
+   "n": 5397,
+   "hits": 3130,
+   "brier": 0.2444,
+   "ll": 0.6858,
+   "acc": 0.58
   }
  },
  "calibration": {
-  "O2.5": {
-   "0": {
-    "n": 21,
-    "sump": 1.358290549434386,
-    "sumy": 8
-   },
+  "1X2": {},
+  "O1.5": {
    "1": {
-    "n": 91,
-    "sump": 14.019496808138252,
-    "sumy": 34
+    "n": 5,
+    "sump": 0.7529648082393791,
+    "sumy": 4
    },
    "2": {
-    "n": 284,
-    "sump": 73.62358433887891,
-    "sumy": 120
+    "n": 8,
+    "sump": 2.117686244364971,
+    "sumy": 4
    },
    "3": {
-    "n": 569,
-    "sump": 202.19665008806976,
-    "sumy": 281
+    "n": 37,
+    "sump": 13.269184349526961,
+    "sumy": 19
+   },
+   "4": {
+    "n": 70,
+    "sump": 31.886788596331233,
+    "sumy": 47
+   },
+   "5": {
+    "n": 223,
+    "sump": 124.68544712697756,
+    "sumy": 150
+   },
+   "6": {
+    "n": 736,
+    "sump": 484.45684002941385,
+    "sumy": 531
+   },
+   "7": {
+    "n": 1770,
+    "sump": 1336.3622097355678,
+    "sumy": 1344
+   },
+   "8": {
+    "n": 1914,
+    "sump": 1621.0198664514571,
+    "sumy": 1553
+   },
+   "9": {
+    "n": 634,
+    "sump": 592.2869648642632,
+    "sumy": 543
+   }
+  },
+  "O2.5": {
+   "0": {
+    "n": 15,
+    "sump": 0.9905548141180046,
+    "sumy": 6
+   },
+   "1": {
+    "n": 73,
+    "sump": 11.446321249356755,
+    "sumy": 25
+   },
+   "2": {
+    "n": 178,
+    "sump": 46.32159187224157,
+    "sumy": 81
+   },
+   "3": {
+    "n": 517,
+    "sump": 184.48390949909623,
+    "sumy": 254
    },
    "4": {
     "n": 1090,
-    "sump": 493.9276311635604,
-    "sumy": 571
+    "sump": 494.53505221132326,
+    "sumy": 568
    },
    "5": {
-    "n": 1398,
-    "sump": 768.1723651979246,
-    "sumy": 766
+    "n": 1413,
+    "sump": 776.6962038706826,
+    "sumy": 772
    },
    "6": {
-    "n": 1148,
-    "sump": 743.3054982052212,
-    "sumy": 685
+    "n": 1183,
+    "sump": 765.5617381493357,
+    "sumy": 710
    },
    "7": {
-    "n": 650,
-    "sump": 483.4471043483991,
-    "sumy": 411
+    "n": 628,
+    "sump": 466.9790655832782,
+    "sumy": 403
    },
    "8": {
-    "n": 237,
-    "sump": 199.40739756322427,
-    "sumy": 168
+    "n": 214,
+    "sump": 180.09463883983602,
+    "sumy": 154
    },
    "9": {
-    "n": 90,
-    "sump": 84.42354288140369,
-    "sumy": 74
+    "n": 86,
+    "sump": 80.76940132314684,
+    "sumy": 72
+   }
+  },
+  "U2.5": {
+   "0": {
+    "n": 86,
+    "sump": 5.230598676853166,
+    "sumy": 14
+   },
+   "1": {
+    "n": 214,
+    "sump": 33.90536116016413,
+    "sumy": 60
+   },
+   "2": {
+    "n": 628,
+    "sump": 161.02093441672187,
+    "sumy": 225
+   },
+   "3": {
+    "n": 1183,
+    "sump": 417.438261850665,
+    "sumy": 473
+   },
+   "4": {
+    "n": 1413,
+    "sump": 636.3037961293167,
+    "sumy": 641
+   },
+   "5": {
+    "n": 1090,
+    "sump": 595.4649477886769,
+    "sumy": 522
+   },
+   "6": {
+    "n": 517,
+    "sump": 332.51609050090394,
+    "sumy": 263
+   },
+   "7": {
+    "n": 178,
+    "sump": 131.67840812775853,
+    "sumy": 97
+   },
+   "8": {
+    "n": 73,
+    "sump": 61.55367875064324,
+    "sumy": 48
+   },
+   "9": {
+    "n": 15,
+    "sump": 14.009445185881997,
+    "sumy": 9
+   }
+  },
+  "U3.5": {
+   "0": {
+    "n": 22,
+    "sump": 1.137468681240696,
+    "sumy": 3
+   },
+   "1": {
+    "n": 38,
+    "sump": 5.785412951455367,
+    "sumy": 12
+   },
+   "2": {
+    "n": 106,
+    "sump": 26.8849115727374,
+    "sumy": 49
+   },
+   "3": {
+    "n": 186,
+    "sump": 66.8952919227231,
+    "sumy": 95
+   },
+   "4": {
+    "n": 502,
+    "sump": 229.15245499945829,
+    "sumy": 302
+   },
+   "5": {
+    "n": 943,
+    "sump": 522.3471760784972,
+    "sumy": 586
+   },
+   "6": {
+    "n": 1425,
+    "sump": 929.1830258356063,
+    "sumy": 947
+   },
+   "7": {
+    "n": 1364,
+    "sump": 1019.3104675309911,
+    "sumy": 933
+   },
+   "8": {
+    "n": 656,
+    "sump": 551.8061994715149,
+    "sumy": 467
+   },
+   "9": {
+    "n": 155,
+    "sump": 145.28499753581588,
+    "sumy": 120
    }
   },
   "BTTS": {
    "0": {
     "n": 7,
-    "sump": 0.536075414564695,
+    "sump": 0.5862983393663272,
     "sumy": 4
    },
    "1": {
-    "n": 38,
-    "sump": 6.306308197125772,
-    "sumy": 16
+    "n": 23,
+    "sump": 3.8821075473149835,
+    "sumy": 8
    },
    "2": {
-    "n": 146,
-    "sump": 37.726115772053824,
-    "sumy": 68
+    "n": 100,
+    "sump": 25.58398755565781,
+    "sumy": 44
    },
    "3": {
-    "n": 468,
-    "sump": 167.55575580665683,
-    "sumy": 227
+    "n": 326,
+    "sump": 116.87424996974849,
+    "sumy": 170
    },
    "4": {
-    "n": 1093,
-    "sump": 499.49511759799054,
-    "sumy": 573
+    "n": 1039,
+    "sump": 475.1449426056085,
+    "sumy": 530
    },
    "5": {
-    "n": 1822,
-    "sump": 1004.9480698101081,
-    "sumy": 995
+    "n": 1862,
+    "sump": 1027.6566823560615,
+    "sumy": 1016
    },
    "6": {
-    "n": 1376,
-    "sump": 888.0038784323539,
-    "sumy": 767
+    "n": 1418,
+    "sump": 914.7008344634219,
+    "sumy": 800
    },
    "7": {
-    "n": 493,
-    "sump": 363.9915353653592,
-    "sumy": 299
+    "n": 487,
+    "sump": 358.98360889299806,
+    "sumy": 292
    },
    "8": {
     "n": 108,
-    "sump": 90.85306535382816,
-    "sumy": 68
+    "sump": 91.09351319101961,
+    "sumy": 70
    },
    "9": {
     "n": 27,
-    "sump": 25.57774105683751,
+    "sump": 25.57556620532427,
     "sumy": 22
    }
-  }
+  },
+  "DC1X": {},
+  "DC12": {},
+  "DCX2": {}
  },
  "per_league_n": {
   "ligamx": 48,
@@ -202,7 +357,7 @@
   "professionaldevelopmentleague": 25,
   "stleaguers": 18,
   "thirdleaguenortheast": 21,
-  "ligue": 299,
+  "ligue": 47,
   "thirdleaguesoutheast": 23,
   "nationalsoccerleague": 34,
   "divisionwomen": 2,
@@ -268,7 +423,7 @@
   "uslsuperleague": 8,
   "ligadeexpansionmx": 22,
   "nationalleaguenational": 26,
-  "leaguetwo": 74,
+  "leaguetwo": 39,
   "aleague": 24,
   "vysshayaliga": 17,
   "pershaliga": 38,
@@ -301,7 +456,7 @@
   "frauenliga": 9,
   "nwslwomen": 6,
   "primerapremier": 29,
-  "serieb": 49,
+  "serieb": 37,
   "ligaprofesionalargentina": 26,
   "divisiondihonor": 23,
   "torneofederala": 5,
@@ -309,7 +464,7 @@
   "aleaguewomen": 22,
   "kleague": 99,
   "supremedivisionwomen": 13,
-  "leagueone": 65,
+  "leagueone": 40,
   "diskichallenge": 46,
   "ligau": 28,
   "seniorshield": 3,
@@ -451,7 +606,7 @@
   "nbii": 16,
   "premierleaguecup": 37,
   "seriedgironec": 19,
-  "eerstedivisie": 31,
+  "eerstedivisie": 20,
   "seriecgironea": 24,
   "leaguecupindonesia": 35,
   "oberligabadenwurttemberg": 18,
@@ -460,7 +615,7 @@
   "nonleaguepremiernorthern": 36,
   "challengecup": 24,
   "nationalleaguesouth": 41,
-  "championship": 72,
+  "championship": 43,
   "nonleaguepremiersouthernsouth": 41,
   "nonleaguepremieristhmian": 40,
   "divisionprofesionalclausura": 19,
@@ -474,7 +629,7 @@
   "secondleaguefinalfour": 3,
   "regionalligawest": 21,
   "challengeleague": 27,
-  "bundesliga": 49,
+  "bundesliga": 19,
   "afcuasiancup": 53,
   "nbiiisouthwest": 11,
   "secondamateurdivisionvfvb": 15,
@@ -564,6 +719,22 @@
   "schweizercup": 8,
   "fatrophy": 7,
   "coppaitalia": 3
+ },
+ "identity": {
+  "slugs_split": [
+   "bundesliga",
+   "championnatnational",
+   "championship",
+   "eerstedivisie",
+   "leagueone",
+   "leaguetwo",
+   "ligue",
+   "serieb",
+   "seriecgironea",
+   "seriecgironeb",
+   "seriecgironec"
+  ],
+  "matches_excluded": 394
  },
  "leagues_with_validation": 283
 }
