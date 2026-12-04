@@ -201,3 +201,103 @@ html[data-theme="dark"] body{
 .badge.live{background:rgba(255,91,91,.14);color:#FF8A8A;border:1px solid rgba(255,91,91,.4)}
 .badge.gold{background:rgba(245,181,68,.14);color:var(--slip);border:1px solid rgba(245,181,68,.4)}
 .badge.ok{background:rgba(22,166,106,.14);color:#3DDCA4;border:1px solid rgba(22,166,106,.4)}
+
+/* ============================================================
+   FX DESIGN SYSTEM v1 — shared tokens & components (Dec 4 2026)
+   Additive layer: existing pages keep working; pages adopt in Stage 3.
+   ============================================================ */
+:root{
+  --fx-bg:#F6F8FA; --fx-card:#FFFFFF; --fx-card-2:#F2F5F7;
+  --fx-line:#E3E8EF; --fx-line-soft:#EDF1F5;
+  --fx-text:#0E1726; --fx-muted:#5C6B7E;
+  --fx-accent:#15803D; --fx-accent-ink:#FFFFFF; --fx-lime:#B7F84A; --fx-blue:#3B6FE0;
+  --fx-ok:#15803D; --fx-warn:#B45309; --fx-err:#DC2626; --fx-live:#E5484D;
+  --fx-r:12px; --fx-r-lg:16px; --fx-r-pill:999px;
+  --fx-shadow:0 6px 24px rgba(10,20,40,.08);
+  --fx-fs-12:.75rem; --fx-fs-13:.8125rem; --fx-fs-15:.9375rem; --fx-fs-18:1.125rem;
+  --fx-fs-24:clamp(1.25rem,4vw,1.5rem); --fx-fs-32:clamp(1.75rem,6vw,2rem);
+  --fx-nav-h:56px;
+}
+html[data-theme="dark"]{
+  --fx-bg:#07090D; --fx-card:#14181F; --fx-card-2:#0E1218;
+  --fx-line:#232A33; --fx-line-soft:#1A2028;
+  --fx-text:#F2F5F7; --fx-muted:#98A2B0;
+  --fx-accent:#B7F84A; --fx-accent-ink:#0A1400; --fx-blue:#5B8DEF;
+  --fx-ok:#4ADE80; --fx-warn:#F5B544; --fx-err:#E5484D; --fx-live:#E5484D;
+  --fx-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]){
+    --fx-bg:#07090D; --fx-card:#14181F; --fx-card-2:#0E1218;
+    --fx-line:#232A33; --fx-line-soft:#1A2028;
+    --fx-text:#F2F5F7; --fx-muted:#98A2B0;
+    --fx-accent:#B7F84A; --fx-accent-ink:#0A1400; --fx-blue:#5B8DEF;
+    --fx-ok:#4ADE80; --fx-warn:#F5B544; --fx-err:#E5484D; --fx-live:#E5484D;
+    --fx-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+
+/* Typography */
+.fx-h1{font-size:var(--fx-fs-32);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.fx-h2{font-size:var(--fx-fs-24);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.fx-h3{font-size:var(--fx-fs-18);font-weight:700;line-height:1.3}
+.fx-sub{color:var(--fx-muted);font-size:var(--fx-fs-15);line-height:1.55}
+.fx-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fx-muted)}
+.fx-num{font-variant-numeric:tabular-nums}
+
+/* Layout */
+.fx-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.fx-section{margin:28px 0}
+.fx-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.fx-section-head .fx-h3{margin:0}
+
+/* Buttons */
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;padding:10px 18px;min-height:40px;border-radius:var(--fx-r-pill);border:1px solid transparent;cursor:pointer;text-decoration:none;line-height:1;transition:transform .08s ease,opacity .15s ease}
+.fx-btn:active{transform:scale(.98)}
+.fx-btn.primary{background:var(--fx-accent);color:var(--fx-accent-ink)}
+.fx-btn.ghost{background:transparent;color:var(--fx-text);border-color:var(--fx-line)}
+.fx-btn.soft{background:var(--fx-card-2);color:var(--fx-text)}
+.fx-btn.danger{background:transparent;color:var(--fx-err);border-color:var(--fx-err)}
+.fx-btn[disabled],.fx-btn.disabled{opacity:.5;pointer-events:none}
+
+/* Cards */
+.fx-card{background:var(--fx-card);border:1px solid var(--fx-line);border-radius:var(--fx-r-lg);box-shadow:var(--fx-shadow)}
+.fx-card--flat{box-shadow:none}
+
+/* Inputs */
+.fx-input,.fx-select{width:100%;background:var(--fx-card-2);color:var(--fx-text);border:1px solid var(--fx-line);border-radius:var(--fx-r);padding:10px 14px;font-size:15px;min-height:44px;outline:none;transition:border-color .15s ease;-webkit-appearance:none;appearance:none}
+.fx-input:focus,.fx-select:focus{border-color:var(--fx-accent)}
+.fx-input::placeholder{color:var(--fx-muted)}
+
+/* Badges */
+.fx-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:var(--fx-r-pill);line-height:1.6}
+.fx-badge.accent{background:var(--fx-accent);color:var(--fx-accent-ink)}
+.fx-badge.ok{background:var(--fx-ok);color:var(--fx-bg)}
+.fx-badge.warn{background:var(--fx-warn);color:var(--fx-bg)}
+.fx-badge.err{background:var(--fx-err);color:#fff}
+.fx-badge.info{color:var(--fx-blue);border:1px solid var(--fx-blue)}
+.fx-badge.line{color:var(--fx-muted);border:1px solid var(--fx-line)}
+
+/* Tables */
+.fx-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fx-table{width:100%;border-collapse:collapse;font-size:var(--fx-fs-13);font-variant-numeric:tabular-nums}
+.fx-table th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--fx-muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--fx-line);white-space:nowrap}
+.fx-table td{padding:9px 10px;border-bottom:1px solid var(--fx-line-soft)}
+.fx-table tbody tr:hover{background:var(--fx-card-2)}
+.fx-table .pos{font-weight:800}
+
+/* Loading / empty / error states */
+.fx-skeleton{background:linear-gradient(90deg,var(--fx-card-2) 25%,var(--fx-line) 37%,var(--fx-card-2) 63%);background-size:400% 100%;animation:fx-sk 1.2s ease-in-out infinite;border-radius:8px;min-height:14px}
+@keyframes fx-sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.fx-empty,.fx-error{padding:40px 20px;text-align:center;color:var(--fx-muted);font-size:14px}
+.fx-empty b,.fx-error b{display:block;color:var(--fx-text);font-size:16px;margin-bottom:6px}
+.fx-error .fx-btn{margin-top:14px}
+
+/* Toast */
+.fx-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--fx-card);color:var(--fx-text);border:1px solid var(--fx-line);box-shadow:var(--fx-shadow);border-radius:var(--fx-r-pill);padding:10px 18px;font-size:14px;font-weight:600;z-index:9999;max-width:90vw;text-align:center}
+
+/* Live pulse */
+.fx-live-dot{width:8px;height:8px;border-radius:50%;background:var(--fx-live);display:inline-block;animation:fx-pulse 1.6s ease-in-out infinite;flex:0 0 auto}
+@keyframes fx-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+@media (prefers-reduced-motion:reduce){.fx-skeleton,.fx-live-dot{animation:none}}
