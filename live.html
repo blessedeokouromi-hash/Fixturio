@@ -8,6 +8,111 @@
 <meta name="description" content="Live football match centre on Fixturio: live scores, match minutes, upcoming fixtures, finished results and league tables, updating automatically.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
 <style>
+body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14px;border-radius:999px;background:#f5b544;color:#101d30;font-weight:800;font-size:13px;text-decoration:none;border:0}.authlnk{padding:6px 11px;font-size:12px}
+</style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261124-01">
+  <link rel="stylesheet" href="/fix.css">
+</head><body>
+<div class="wrap" id="wrap">
+<header class="top">
+  <div class="logo">
+    <img src="/logo.png" alt="Fixturio logo" style="width:32px;height:32px;flex:none;border-radius:8px">
+    <div><b>Fixturio</b><small id="date"></small></div>
+  </div>
+  <a class="authlnk" id="authlnk" href="/auth.html">Sign in</a>
+</header>
+<nav class="tabs tabsx"><a class="on" href="/">Matches</a><a href="/live.html">Live</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
+<div class="adslot" id="ad-banner"></div>
+<section class="dash" aria-label="Today at a glance">
+  <section class="fxintro"><h1>FOOTBALL. UNDERSTOOD.</h1><p>Live scores, standings and predictions across world football. Free, every day.</p><div class="fxa"><a class="fx-btn primary" href="#chips">Explore matches</a><a class="fx-btn ghost" href="/picks.html">Discover predictions</a></div></section>
+  <div class="dstats">
+    <div class="dt"><small>Matches</small><b id="st-m">–</b></div>
+    <div class="dt"><small>Live now</small><b id="st-l" class="livel">–</b></div>
+    <div class="dt"><small>Top picks</small><b id="st-p">–</b></div>
+    <div class="dt"><small>Leagues</small><b id="st-lg">–</b></div>
+  </div>
+  <div class="dquick">
+    <a class="dq" href="/picks.html"><em>⭐ Top 15</em><small>Best picks + acca</small></a>
+    <a class="dq" href="/basketball.html"><em>🏀 Basketball</em><small>Today's games</small></a>
+    <a class="dq" href="/betcode.html"><em>🎟️ Codes</em><small>Convert &amp; book</small></a>
+    <a class="dq" href="/builder.html"><em>🧩 Builder</em><small>Build a ticket</small></a>
+    <a class="dq" href="/community.html"><em>💬 Community</em><small>Share slips</small></a>
+    <a class="dq" href="/tools.html"><em>🧮 Tools</em><small>Calculators</small></a>
+  </div>
+</section>
+<section id="liveWrap" class="xwrap" hidden>
+  <div class="xhead"><b><i class="dot2"></i>Live now <i id="liveCount" class="lcount"></i></b><a class="xmore" href="/live.html">All live matches &rarr;</a></div>
+  <div id="liveStrip" class="lstrip"></div>
+</section>
+
+<section id="bigWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Big matches coming up</b><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
+  <div id="bigStrip" class="lstrip"></div>
+</section>
+
+<div id="days" class="days"></div>
+
+<div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
+<div id="chips" class="chips"></div>
+<p id="cov" class="cov"></p>
+<div id="trustbar" class="trustbar" style="display:none">
+  <div><b id="tb-rate">—</b><span id="tb-detail"> Loading record…</span></div>
+  <a href="/picks.html">See full record →</a>
+</div>
+
+<section id="lgWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Popular leagues</b><a class="xmore" href="/standings.html">Tables &rarr;</a></div>
+  <div id="lgStrip" class="lgstrip"></div>
+</section>
+<section id="ubest" class="xwrap" hidden>
+  <div class="xhead"><b>Today&rsquo;s best predictions</b><span><a class="xmore" href="/global-picks.html">All picks &rarr;</a> <a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
+  <div id="ubestList" class="ublist"></div>
+  <p class="note" id="ubestNote" style="padding:0 16px 6px"></p>
+</section>
+<main id="app"><p class="msg pad">Loading matches…</p></main>
+<section id="featWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Featured analysis</b><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
+  <div id="featSlot"></div>
+</section>
+<section id="newsWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Football news</b><a class="xmore" href="/news.html">More news &rarr;</a></div>
+  <div id="newsSlot" class="nstrip"></div>
+</section>
+<section id="vidWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Highlights</b><a class="xmore" href="/video.html">More videos &rarr;</a></div>
+  <div id="vidSlot" class="vstrip"></div>
+</section>
+<section id="comWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Community</b><a class="xmore" href="/community.html">Open &rarr;</a></div>
+  <div id="comSlot" class="nstrip"></div>
+</section>
+<section id="walWrap" class="xwrap">
+  <div class="xhead"><b>Wallet</b><a class="xmore" href="/wallet.html">Open wallet &rarr;</a></div>
+  <div class="card" style="margin:0 16px 8px;padding:14px 16px">
+    <b>Go further with your Fixturio wallet</b>
+    <p class="note" style="margin:6px 0 0">Top up to convert betting codes (&#8358;100 per conversion) and generate booking-code images (&#8358;300&ndash;&#8358;500). No subscription; your balance carries over.</p>
+    <a class="fx-btn primary" href="/wallet.html" style="margin-top:12px">Open wallet</a>
+  </div>
+</section>
+<div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
+<section id="uspot" class="xwrap" hidden>
+  <div class="xhead"><b>Lower league spotlight</b><a class="xmore" href="/lowerleagues.html">All lower-league picks &rarr;</a></div>
+  <div id="uspotList" class="ublist"></div>
+  <p class="note" id="uspotNote" style="padding:0 16px 6px"></p>
+</section>
+<section id="uperf" class="xwrap" hidden>
+  <div class="xhead"><b>Prediction performance</b></div>
+  <div class="card" id="uperfCard" style="margin:0 16px 8px"><p class="note">Loading&hellip;</p></div>
+</section>
+<footer class="fxfoot">
+  <div class="fnav"><a href="/">Matches</a><a href="/today-predictions.html">Today predictions</a><a href="/weekend-predictions.html">Weekend predictions</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/betcode.html">Codes</a><a href="/builder.html">Builder</a><a href="/tools.html">Tools</a><a href="/lowerleagues.html">Lower leagues</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a></div>
+  <p class="fnote">18+ only. Predictions are estimates, not guarantees. We publish our full record, wins and losses. Some links on Fixturio are affiliate links: if you sign up through one we may earn a commission at no extra cost to you. Please gamble responsibly.</p>
+</footer>
+</div>
+<script>
+const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
+const TOPL=[1,2,3,4,5,6,10,12,29,32,848,39,140,135,78,61,88,94,144,203,40,253,71,128,179];
+const open=new Set(),lgClosed=new Set(),panels={}
+header>b,header>small,header>a[href*="auth"],header .logo,header .authlnk{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -119,7 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a></header>
+<header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a><a class="authlnk" href="/auth.html">Sign in</a></header>
 <nav class="tabs tabsx"><a href="/">Matches</a><a class="on" href="/live.html">Live</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <main>
