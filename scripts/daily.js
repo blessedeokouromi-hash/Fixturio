@@ -548,6 +548,7 @@ function reason(m) {
   // filled with the best Medium picks, each labelled with its tier and record.
   // If the engine file is missing or stale, the previous builder below runs
   // instead, so the list is never empty.
+  let engineRecs = [];
   let enginePicks = [];
   try {
     const up = JSON.parse(fs.readFileSync("data/universal-preds.json", "utf8"));
@@ -555,6 +556,7 @@ function reason(m) {
       const recs = Object.values(up.picks).filter(r => r.best);
       const rank = r => { const b = r.best, c = b.confidence || {}; return [(c.label === "High" ? 0 : 1), -(c.tier || 0), -b.p_adj]; };
       recs.sort((a, b) => { const ka = rank(a), kb = rank(b); for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]; return 0; });
+      engineRecs = recs;
       enginePicks = recs.slice(0, 10).map(r => {
         const b = r.best, c = b.confidence || {}, sm = r.sample || {};
         return {
@@ -651,18 +653,52 @@ function reason(m) {
   // odds between 20 and 50. A shorter slip falls back to the same independent
   // pool, never the picks list. Every leg needs odds, so the market checks
   // every leg; the thin-data confidence cap keeps weak-data legs modest.
-  const candAcca = [];
-  poolMatches.forEach(m => {
-    (m.markets || []).forEach(x => {
-      if (x.skip || !(x.odd >= 1.12) || /over 0\.5|under 0\.5|first half/i.test(x.market)) return;
-      // Legs carry the same thin-data cap as the picks: a leg built on very
-      // little history shows its capped confidence, and the slip's joint
-      // chance is computed from those capped numbers.
-      const prob = Math.min(capFor(m), Math.round(calib(x.prob) * 100));
-      if (prob < 55) return;
-      candAcca.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: prob, kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ });
-    });
+  // Acca of the day: legs come from the Universal engine's own picks where a
+  // price exists for that exact market, so the slip rides the same validated,
+  // calibrated probabilities the Top 10 shows. Engine candidates lead (High
+  // tier, then validated hit rate, then calibrated chance); if the engine file
+  // is missing or no engine pick carries a usable price, the previous
+  // pool-based builder below runs instead.
+  const engKey = sel => { const s2 = String(sel || "").toLowerCase();
+    if (s2 === "btts yes") return "bothteamstoscore";
+    if (s2 === "btts no") return "bothteamsnotoscore";
+    if (s2 === "home or draw") return "homeordraw";
+    if (s2 === "draw or away" || s2 === "away or draw") return "draworaway";
+    if (s2 === "home or away") return "doublechance12";
+    let mv = s2.match(/^over ([0-9.]+)/); if (mv) return "over" + mv[1] + "goals";
+    mv = s2.match(/^under ([0-9.]+)/); if (mv) return "under" + mv[1] + "goals";
+    return s2.replace(/[^a-z0-9.]/g, "");
+  };
+  const pricedKey = mk => { const s2 = String(mk || "").toLowerCase().replace(/[^a-z0-9.]/g, "");
+    if (s2.includes("bothteamsnotoscore")) return "bothteamsnotoscore";
+    if (s2.includes("bothteamstoscore")) return "bothteamstoscore";
+    if (s2.includes("homeordraw")) return "homeordraw";
+    if (s2.includes("draworaway") || s2.includes("awayordraw")) return "draworaway";
+    if (s2.includes("nodraw") || s2.includes("homeoraway") || s2.includes("doublechance12")) return "doublechance12";
+    return s2; };
+  let candAcca = [];
+  const byId = {};
+  poolMatches.forEach(m => { if (m.markets) byId[m.id] = m; });
+  engineRecs.slice(0, 40).forEach(r => {
+    const m = byId[r.id]; if (!m) return;
+    const want = engKey(r.best.sel);
+    const x = (m.markets || []).find(x => !x.skip && x.odd >= 1.12 && !/over 0\.5|under 0\.5|first half/i.test(x.market) && pricedKey(x.market) === want);
+    if (!x) return;
+    candAcca.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: Math.round(r.best.p_adj * 100), kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ, confidence: r.best.confidence ? r.best.confidence.label : null, validated: r.best.confidence && r.best.confidence.tier != null ? Math.round(r.best.confidence.tier * 100) : null });
   });
+  if (!candAcca.length) {
+    poolMatches.forEach(m => {
+      (m.markets || []).forEach(x => {
+        if (x.skip || !(x.odd >= 1.12) || /over 0\.5|under 0\.5|first half/i.test(x.market)) return;
+        // Fallback legs carry the same thin-data cap as the old picks: a leg
+        // built on little history shows its capped confidence, and the slip's
+        // joint chance is computed from those capped numbers.
+        const prob = Math.min(capFor(m), Math.round(calib(x.prob) * 100));
+        if (prob < 55) return;
+        candAcca.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: prob, kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ });
+      });
+    });
+  }
   const valS = p => Math.log(p.probability / 100) / Math.log(p.odd);
   const buildSlip = order => {
     const seenF = {}, seenLg = {}, seenCt = {}, seenMk = {};
