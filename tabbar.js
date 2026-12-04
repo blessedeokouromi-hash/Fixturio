@@ -52,11 +52,6 @@
   bar.innerHTML=TABS.map(function(t){var o=isOn(t[1],t[3])?' on':'';return '<a class="tbi'+o+'" href="'+t[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>'+t[0]+'</a>';}).join('')+
     '<button class="tbi" type="button" id="fxnMoreBtn"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC.more+'</svg>More</button>';
   document.body.appendChild(bar);
-  // Remove any legacy duplicate bottom bars (old homepage bar, old nav rows)
-  try{
-    document.querySelectorAll('.tabbar').forEach(function(b){if(b!==bar){b.style.display='none';}});
-    document.querySelectorAll('nav.tabs,nav.tabsx,.morelist').forEach(function(n){n.style.display='none';});
-  }catch(e){}
 
   // Mobile drawer
   var sheet=document.createElement('div');sheet.className='fxn-sheet';sheet.id='fxnSheet';
