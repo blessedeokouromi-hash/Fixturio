@@ -214,8 +214,8 @@ function mkWon(mk,g){
   }
   return null;
 }
-let predAll={};
-fetch("/all.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.m){predAll=d.m;if(loaded)render();}}).catch(()=>{});
+let uniP={};
+fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch(()=>{});
 function mkListL(p){
   const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
   const l=[
@@ -252,21 +252,36 @@ function bestMktL(p){
   }
   return bm||null;
 }
+const MKU={"Home win":"1","Draw":"X","Away win":"2","Home or draw":"1X","Home or away":"12","Draw or away":"X2","Over 1.5":"O1.5","Over 2.5":"O2.5","Under 2.5":"U2.5","Under 3.5":"U3.5","BTTS Yes":"BTTS Y","BTTS No":"BTTS N"};
+function mkWonU(sel,g){
+  const s=String(sel||""),h=g.home,a=g.away,t=(h||0)+(a||0);
+  if(/home or draw/i.test(s))return h>=a;
+  if(/draw or away|away or draw/i.test(s))return a>=h;
+  if(/home or away/i.test(s))return h!==a;
+  if(/home win/i.test(s))return h>a;
+  if(/away win/i.test(s))return a>h;
+  if(/^draw/i.test(s))return h===a;
+  const ov=s.match(/over\\s*([0-9.]+)/i),un=s.match(/under\\s*([0-9.]+)/i);
+  if(ov)return t>+ov[1];
+  if(un)return t<+un[1];
+  if(/btts/i.test(s))return /no/i.test(s)?(h===0||a===0):(h>0&&a>0);
+  return null;
+}
 function pcCell(m){
   const s=m.fixture.status.short;
   if(["PST","CANC","ABD","SUSP"].includes(s))return '';
-  const p=predAll[m.fixture.id];
-  if(!p||p.q!=='ok')return '';
-  const bm=bestMktL(p);
-  if(!bm)return '';
-  const pc=Math.round(bm.p*100);
+  const p=uniP[m.fixture.id];
+  if(!p||!p.best)return '';
+  const b=p.best;
+  const pc=Math.round((b.p_adj!=null?b.p_adj:b.p)*100);
   let mark="";
   if(DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null){
-    const w=mkWon(bm.market,m.goals);
-    if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\u2717</i>';
+    const w=mkWonU(b.sel,m.goals);
+    if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\\u2717</i>';
   }
-  const nsamp=(p.n&&(p.n.h||p.n.a))?', based on '+(p.n.h||0)+' recent home and '+(p.n.a||0)+' away matches':'';
-  return '<div class="pc" title="Best market: '+esc(bm.market)+', '+pc+'% chance'+nsamp+'. Estimates, not guarantees."><span class="pl">'+esc(MKLAB[bm.market]||bm.market)+' '+pc+'%</span>'+mark+'</div>';
+  const cf=b.confidence||{},sm=p.sample||{};
+  const tip='Universal engine pick: '+b.sel+', '+pc+'%'+(b.p_adj!=null&&b.p_adj!==b.p?' calibrated (raw '+Math.round(b.p*100)+'%)':'')+(cf.label?', '+cf.label+' confidence'+(cf.tier!=null?', validated '+Math.round(cf.tier*100)+'% over '+(cf.validated_n||0)+' backtested matches'):'')+(sm.lg_matches?', data: '+sm.lg_matches+' league matches on file':'')+'. Estimates, not guarantees.';
+  return '<div class="pc" title="'+esc(tip)+'"><span class="pl">'+esc(MKU[b.sel]||b.sel)+' '+pc+'%</span>'+mark+'</div>';
 }
 function scxCell(m){
   const chip=pcCell(m);
