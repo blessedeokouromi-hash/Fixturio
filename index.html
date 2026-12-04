@@ -342,6 +342,11 @@ body.tm .dock{display:block}
   <div id="liveStrip" class="lstrip"></div>
 </section>
 
+<section id="bigWrap" class="xwrap" hidden>
+  <div class="xhead"><b>Big matches coming up</b><a class="xmore" href="/picks.html">Top 15 &rarr;</a></div>
+  <div id="bigStrip" class="lstrip"></div>
+</section>
+
 <div id="days" class="days"></div>
 
 <div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
@@ -377,6 +382,14 @@ body.tm .dock{display:block}
 <section id="comWrap" class="xwrap" hidden>
   <div class="xhead"><b>Community</b><a class="xmore" href="/community.html">Open &rarr;</a></div>
   <div id="comSlot" class="nstrip"></div>
+</section>
+<section id="walWrap" class="xwrap">
+  <div class="xhead"><b>Wallet</b><a class="xmore" href="/wallet.html">Open wallet &rarr;</a></div>
+  <div class="card" style="margin:0 16px 8px;padding:14px 16px">
+    <b>Go further with your Fixturio wallet</b>
+    <p class="note" style="margin:6px 0 0">Top up to convert betting codes (&#8358;100 per conversion) and generate booking-code images (&#8358;300&ndash;&#8358;500). No subscription; your balance carries over.</p>
+    <a class="fx-btn primary" href="/wallet.html" style="margin-top:12px">Open wallet</a>
+  </div>
 </section>
 <div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
 <section id="uspot" class="xwrap" hidden>
@@ -895,6 +908,17 @@ function fxStrip(){
   gw.hidden=false;
   gs.innerHTML=top.map(function(l){
     return '<a class="lgcard" href="/standings.html">'+(l.logo?'<img src="'+esc(l.logo)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'')+'<b>'+esc(l.name)+'</b><small>'+esc(l.country||"")+'</small></a>';
+  }).join("");
+  var bw=$("bigWrap"),bs2=$("bigStrip");
+  if(!bw||!bs2)return;
+  var bigs=data.filter(function(m){var st=(m.fixture.status&&m.fixture.status.short)||"";return (st==="NS"||st==="TBD")&&tr(m.league.id)>=0;});
+  bigs.sort(function(a,b){return new Date(a.fixture.date)-new Date(b.fixture.date);});
+  bigs=bigs.slice(0,8);
+  if(!bigs.length){bw.hidden=true;return;}
+  bw.hidden=false;
+  bs2.innerHTML=bigs.map(function(m){
+    var ko=m.fixture.date?new Date(m.fixture.date).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
+    return '<a class="lcard" href="/match.html?id='+m.fixture.id+'"><span class="lmin"><i></i>'+esc(ko)+'</span><span class="llg">'+esc(m.league.name)+'</span><span class="lrow"><span class="lt">'+img(m.teams.home.logo)+'<span>'+esc(m.teams.home.name)+'</span></span><b class="ls">&nbsp;</b></span><span class="lrow"><span class="lt">'+img(m.teams.away.logo)+'<span>'+esc(m.teams.away.name)+'</span></span><b class="ls">&nbsp;</b></span></a>';
   }).join("");
 }
 function featCard(id,row,chip){
