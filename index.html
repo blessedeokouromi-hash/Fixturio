@@ -204,10 +204,10 @@ body.tm .dock{display:block}
 
 /* Stage 3: homepage dashboard */
 .dash{padding:12px 16px 0}
-.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dt{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
-.dt small{display:block;font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.02em;text-transform:uppercase}
-.dt b{display:block;margin-top:3px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.dstats{display:flex;flex-wrap:wrap;gap:7px}
+.dt{background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px 11px;display:inline-flex;align-items:baseline;gap:5px;text-align:left}
+.dt small{display:inline;font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.02em;text-transform:uppercase}
+.dt b{display:inline;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .dt b.livel{color:var(--live)}
 .dquick{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .dquick::-webkit-scrollbar{display:none}
