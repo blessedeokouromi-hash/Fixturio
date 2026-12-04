@@ -211,6 +211,7 @@ body.tm .dock{display:block}
 .dt b.livel{color:var(--live)}
 .dquick{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .dquick::-webkit-scrollbar{display:none}
+@media(max-width:767px){.dquick{flex-wrap:wrap;overflow:visible}.dq{flex:1 1 30%;min-width:0}}
 .dq{flex:none;min-width:112px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--tx);display:block}
 .dq em{font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
 .dq small{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
@@ -1071,7 +1072,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
 
 <style>
 .ftopbar{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
-.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg,#e8edf5)}
+.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .fmark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#052e16);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:17px}
 .fname{font-weight:800;font-size:20px;letter-spacing:.2px}
 .fdate{opacity:.65;font-size:12px}
