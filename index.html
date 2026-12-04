@@ -373,7 +373,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   <div class="xhead"><div><span class="xk">Predictions</span><b id="ubestTitle">Today&rsquo;s best predictions</b></div><span class="xlinks"><a class="xmore" href="/global-picks.html">All picks &rarr;</a><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
   <div id="ubestList" class="ublist"></div>
   <p class="note" id="ubestNote" style="padding:0 2px 6px"></p>
-  <button id="ubTicket" class="moreln" style="display:none;margin:2px 2px 0;padding:10px 14px;border:1px solid var(--amb);border-radius:12px;background:transparent;color:var(--amb);font-weight:700;font-size:14px;cursor:pointer" onclick="ubTicketGo()">Make these picks a ticket &rarr;</button>
+  <button id="ubTicket" class="moreln" style="display:none;margin:2px 2px 0;padding:10px 14px;border:1px solid var(--amb);border-radius:12px;background:transparent;color:var(--amb);font-weight:700;font-size:14px;cursor:pointer">Make these picks a ticket &rarr;</button>
 </section>
 <div id="trustbar" class="trustbar" style="display:none">
   <div><b id="tb-rate">&mdash;</b> <span id="tb-detail"> Loading record&hellip;</span></div>
@@ -1108,12 +1108,6 @@ function card(p){
       :'<div class="mrow2"><span class="chip">No qualified market</span></div>')
     +'<p class="ex">'+esc(ex)+'</p><a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
 }
-function ubTicketGo(){
-  try{
-    localStorage.setItem("fx:teaserpicks",JSON.stringify(window.__ubestTop||[]));
-    location.href="/builder.html?from=teaser";
-  }catch(e){location.href="/builder.html";}
-}
 fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
   if(!d)return;
   window.UP=d.picks||{};window.UPmeta={counts:d.counts,model:d.model,generated:d.generated};
@@ -1132,7 +1126,11 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     el.innerHTML=top.map(card).join("");
     var tbtn=document.getElementById("ubTicket");
     if(tbtn){tbtn.style.display=top.length?"inline-block":"none";
-      window.__ubestTop=top.map(function(p){return {id:String(p.id),nm:p.nm,lg:p.lg,ln:p.ln,cn:p.cn,ko:p.ko,kd:p.kd,best:{sel:p.best.sel,p:p.best.p,p_adj:p.best.p_adj,confidence:p.best.confidence}};});}
+      window.__ubestTop=top.map(function(p){return {id:String(p.id),nm:p.nm,lg:p.lg,ln:p.ln,cn:p.cn,ko:p.ko,kd:p.kd,best:{sel:p.best.sel,p:p.best.p,p_adj:p.best.p_adj,confidence:p.best.confidence}};});
+      tbtn.onclick=function(){
+        try{localStorage.setItem("fx:teaserpicks",JSON.stringify(window.__ubestTop||[]));}catch(e){}
+        location.href="/builder.html?from=teaser";
+      };}
     document.getElementById("ubest").hidden=!picks.length;
     var ttl=document.getElementById("ubestTitle");
     if(ttl&&top.length){
