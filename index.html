@@ -370,7 +370,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 </section>
 
 <section id="ubest" class="xwrap" hidden>
-  <div class="xhead"><div><span class="xk">Predictions</span><b>Today&rsquo;s best predictions</b></div><span class="xlinks"><a class="xmore" href="/global-picks.html">All picks &rarr;</a><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
+  <div class="xhead"><div><span class="xk">Predictions</span><b id="ubestTitle">Today&rsquo;s best predictions</b></div><span class="xlinks"><a class="xmore" href="/global-picks.html">All picks &rarr;</a><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
   <div id="ubestList" class="ublist"></div>
   <p class="note" id="ubestNote" style="padding:0 2px 6px"></p>
 </section>
@@ -1115,10 +1115,22 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   var picks=Object.values(d.picks||{}).filter(function(p){return p.best;});
   picks.sort(function(a,b){var ca=(a.best.confidence&&a.best.confidence.tier)||0,cb=(b.best.confidence&&b.best.confidence.tier)||0;return cb-ca||b.best.p-a.best.p||((b.sample&&b.sample.lg_matches)||0)-((a.sample&&a.sample.lg_matches)||0);});
   var el=document.getElementById("ubestList");
-  if(el){var top=picks.slice(0,10);
+  if(el){var top=[],seenleagues={};
+    for(var i=0;i<picks.length&&top.length<10;i++){
+      var pk=picks[i],cf=(pk.best.confidence||{}).label;
+      if(cf!=="High")continue;
+      var lkey=String(pk.lg||pk.ln||"");
+      if(seenleagues[lkey])continue;seenleagues[lkey]=1;top.push(pk);
+    }
     el.innerHTML=top.map(card).join("");
-    document.getElementById("ubest").hidden=!top.length;
-    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(((d.counts.rejected.league_too_small||0)+(d.counts.rejected.thin_team_history||0)+(d.counts.rejected.league_baseline_outlier||0)+(d.counts.rejected.identity_excluded||0)))+" rejected for thin or cross-competition data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
+    document.getElementById("ubest").hidden=!picks.length;
+    var ttl=document.getElementById("ubestTitle");
+    if(ttl&&top.length){
+      var td="";try{td=new Date().toLocaleDateString("en-CA");}catch(e){}
+      var mind="";top.forEach(function(p){var pd=String(p.kd||"").slice(0,10);if(pd&&(!mind||pd<mind))mind=pd;});
+      if(mind&&td&&mind>td)ttl.textContent="Next up";else ttl.textContent="Today\u2019s best predictions";
+    }
+    document.getElementById("ubestNote").textContent=top.length?("High-confidence picks only, one per league, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(((d.counts.rejected.league_too_small||0)+(d.counts.rejected.thin_team_history||0)+(d.counts.rejected.league_baseline_outlier||0)+(d.counts.rejected.identity_excluded||0)))+" rejected for thin or cross-competition data. Backtested, not guarantees."):"No high-confidence pick clears the bar today. The full qualified list is on All picks.";
   }
   fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
     if(!reg)return;
