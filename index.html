@@ -1042,7 +1042,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(el){var top=picks.slice(0,10);
     el.innerHTML=top.map(card).join("");
     document.getElementById("ubest").hidden=!top.length;
-    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(d.counts.rejected.league_too_small+d.counts.rejected.thin_team_history)+" rejected for thin data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
+    document.getElementById("ubestNote").textContent=top.length?("Qualified picks only, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(((d.counts.rejected.league_too_small||0)+(d.counts.rejected.thin_team_history||0)+(d.counts.rejected.league_baseline_outlier||0)+(d.counts.rejected.identity_excluded||0)))+" rejected for thin data. Backtested, not guarantees."):"No match clears the confidence bar today. This section fills as the model finds qualified picks.";
   }
   fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
     if(!reg)return;

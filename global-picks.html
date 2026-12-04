@@ -76,7 +76,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   CNFVALS=["all"].concat(uniq(picks.map(function(p){return p.best.confidence.label;})));
   chipRow("mktF",MKTVALS,mkt,"All markets");chipRow("cnfF",CNFVALS,cnf,"Any confidence");
   var c=d.counts,rj=c.rejected||{};
-  document.getElementById("note").textContent=picks.length+" qualified picks from "+c.fixtures_matched+" evaluated matches ("+c.with_pick+" with a pick, "+((rj.league_too_small||0)+(rj.thin_team_history||0))+" rejected for thin data). Store: "+d.freshness.store_days+" days of results, last update "+d.freshness.store_last+".";
+  document.getElementById("note").textContent=picks.length+" qualified picks from "+c.fixtures_matched+" evaluated matches ("+c.with_pick+" with a pick, "+((rj.league_too_small||0)+(rj.thin_team_history||0)+(rj.league_baseline_outlier||0)+(rj.identity_excluded||0))+" rejected for thin data). Store: "+d.freshness.store_days+" days of results, last update "+d.freshness.store_last+".";
   draw();
 }).catch(function(){document.getElementById("note").textContent="Could not load the picks file. Try again shortly.";});
 </script>
