@@ -1,3 +1,8 @@
+// Per-instance state for the status rescue (see the comment where it
+// runs): timestamps and next-allowed gaps per date. A cold start simply
+// costs one extra refresh.
+const RESCUE = module.exports._rescue || (module.exports._rescue = { map: {} });
+
 module.exports = async (req, res) => {
   try {
     const now = new Date();
@@ -20,6 +25,54 @@ module.exports = async (req, res) => {
         }
       });
       return j;
+    }
+
+    // STATUS RESCUE: the free live providers cannot refresh the whole day
+    // all day (the primary has 100 calls and paces itself; the fallback only
+    // sees matches in play). Without this, matches that finished hours ago
+    // would sit as "not started" until the next build. The build's own
+    // provider can confirm every match on a date in ONE call, so use it
+    // sparingly: only when matches are provably stuck (kickoff 2.5h past and
+    // still "not started"), at most once per 10 minutes per instance, with
+    // the gap stretched against that provider's own daily quota, and never
+    // when its quota is nearly gone. It only ever applies statuses and
+    // scores that the provider itself reports.
+    async function rescueStatuses(list) {
+      const st = RESCUE.map[date] || (RESCUE.map[date] = { ts: 0, next: 600000 });
+      const now2 = Date.now();
+      const stuck = list.some(m => {
+        const f = m && m.fixture; if (!f) return false;
+        if ((f.status && f.status.short) !== "NS") return false;
+        const k = (f.timestamp || 0) * 1000;
+        return k > 0 && k < now2 - 2.5 * 3600000;
+      });
+      if (!stuck || now2 - st.ts < st.next) return null;
+      const r2 = await fetch("https://v3.football.api-sports.io/fixtures?date=" + date,
+        { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY }, signal: AbortSignal.timeout(9000) });
+      const remain = parseInt(r2.headers.get("x-ratelimit-requests-remaining"), 10);
+      const d2 = await r2.json();
+      st.ts = now2;
+      if (!(d2 && d2.response && !(d2.errors && Object.keys(d2.errors).length))) return { applied: 0, err: "refresh failed" };
+      const byId = new Map(list.map((m, i) => [m && m.fixture && m.fixture.id, i]));
+      let applied = 0;
+      for (const m of d2.response) {
+        const i = byId.get(m.fixture && m.fixture.id);
+        if (i == null) continue;
+        const t = list[i];
+        const ns = { short: m.fixture.status.short, elapsed: m.fixture.status.elapsed };
+        const gh = m.goals ? m.goals.home : null, ga = m.goals ? m.goals.away : null;
+        if (t.fixture.status.short !== ns.short || t.goals.home !== gh || t.goals.away !== ga) {
+          t.fixture.status = ns; t.goals = { home: gh, away: ga }; applied++;
+        }
+      }
+      if (!isNaN(remain)) {
+        if (remain <= 5) st.next = 6 * 3600000;
+        else {
+          const reset = new Date(); reset.setUTCHours(24, 0, 0, 0);
+          st.next = Math.max(120000, Math.min(30 * 60000, (reset.getTime() - st.ts) / remain));
+        }
+      }
+      return { applied, remaining: isNaN(remain) ? null : remain };
     }
 
     // TODAY'S LIVE LAYER: the day comes from KickoffAPI (lib/ko.js), paced
@@ -56,23 +109,11 @@ module.exports = async (req, res) => {
           }
         } catch (e) {}
       }
-      if (req.query.debug === "1" && snap && diag) snap._diag = { ko: d, active: diag() };
-      // TEMP probe: read the fallback provider directly through this function
-      // (its key stays server-side) to find a full-day status read. Remove.
-      if (req.query.bbsprobe && snap) {
-        try {
-          const bbs = require("../lib/bbs");
-          const ep = req.query.bbsprobe === "stored" ? "/stored/matches" : "/matches";
-          const params = { sport: "football", date, limit: parseInt(req.query.limit, 10) || 200, offset: 0 };
-          if (req.query.status) params.status = req.query.status;
-          const dd = await bbs.raw(params, ep);
-          const rows = (dd.data || []);
-          const counts = {};
-          for (const m of rows) { const k = m.status || "?"; counts[k] = (counts[k] || 0) + 1; }
-          snap._bbsprobe = { ep, n: rows.length, counts, meta: dd.meta || null,
-            sample: rows.slice(0, 8).map(m => (m.status || "?") + " | " + (m.home && m.home.name) + " v " + (m.away && m.away.name)) };
-        } catch (e) { snap._bbsprobe = { err: String(e && e.message || e) }; }
+      let rescueNote = null;
+      if (snap && snap.response && snap.response.length) {
+        try { rescueNote = await rescueStatuses(snap.response); } catch (e) { rescueNote = { err: String(e && e.message || e) }; }
       }
+      if (req.query.debug === "1" && snap && diag) snap._diag = { ko: d, active: diag(), rescue: rescueNote };
       if (snap && snap.response && snap.response.length) {
         const anyLive = snap.response.some(x => x.fixture && shorts.has(x.fixture.status.short));
         const sec = anyLive ? 60 : 300;
@@ -108,6 +149,9 @@ module.exports = async (req, res) => {
       (diff === 0 ? await fromFile(1, 0) : null) ||
       (diff === -1 ? await fromFile(0, 0) : null);
     if (saved) {
+      if (diff === 0 || diff === -1) {
+        try { await rescueStatuses(saved.response || []); } catch (e) {}
+      }
       res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
       return res.status(200).json(addLeagueLogos(saved));
     }
