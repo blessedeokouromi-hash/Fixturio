@@ -261,7 +261,7 @@ function mkWonU(sel,g){
   if(/home win/i.test(s))return h>a;
   if(/away win/i.test(s))return a>h;
   if(/^draw/i.test(s))return h===a;
-  const ov=s.match(/over\\s*([0-9.]+)/i),un=s.match(/under\\s*([0-9.]+)/i);
+  const ov=s.match(/over\s*([0-9.]+)/i),un=s.match(/under\s*([0-9.]+)/i);
   if(ov)return t>+ov[1];
   if(un)return t<+un[1];
   if(/btts/i.test(s))return /no/i.test(s)?(h===0||a===0):(h>0&&a>0);
@@ -277,10 +277,10 @@ function pcCell(m){
   let mark="";
   if(DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null){
     const w=mkWonU(b.sel,m.goals);
-    if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\\u2717</i>';
+    if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\u2717</i>';
   }
   const cf=b.confidence||{},sm=p.sample||{};
-  const tip='Universal engine pick: '+b.sel+', '+pc+'%'+(b.p_adj!=null&&b.p_adj!==b.p?' calibrated (raw '+Math.round(b.p*100)+'%)':'')+(cf.label?', '+cf.label+' confidence'+(cf.tier!=null?', validated '+Math.round(cf.tier*100)+'% over '+(cf.validated_n||0)+' backtested matches'):'')+(sm.lg_matches?', data: '+sm.lg_matches+' league matches on file':'')+'. Estimates, not guarantees.';
+  const tip='Universal engine pick: '+b.sel+', '+pc+'%'+(b.p_adj!=null&&b.p_adj!==b.p?' calibrated (raw '+Math.round(b.p*100)+'%)':'')+(cf.label?', '+cf.label+' confidence'+(cf.tier!=null?', validated '+Math.round(cf.tier*100)+'% over '+(cf.validated_n||0)+' backtested matches':''):'')+(sm.lg_matches?', data: '+sm.lg_matches+' league matches on file':'')+'. Estimates, not guarantees.';
   return '<div class="pc" title="'+esc(tip)+'"><span class="pl">'+esc(MKU[b.sel]||b.sel)+' '+pc+'%</span>'+mark+'</div>';
 }
 function scxCell(m){
