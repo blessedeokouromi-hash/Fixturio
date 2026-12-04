@@ -87,7 +87,54 @@
     _ofit[id] = r;
     return r;
   }
-  function tipOf(p, mode) {
+  function tipOf(p, mode, id) {
+    var u = (id != null && window.UP) ? window.UP[id] : null;
+    if (u) {
+      var pr = u.probs || {};
+      if (mode === "1x2") {
+        var ph = pr.pH || 0, pd = pr.pD || 0, pa = pr.pA || 0;
+        var mxu = Math.max(ph, pd, pa);
+        var l1 = ph >= pd && ph >= pa ? "1" : (pa >= pd ? "2" : "X");
+        return { l: l1, c: Math.round(mxu * 100), eng: 1 };
+      }
+      if (mode === "ou") {
+        var g = function (k) { var v = pr[k]; return v == null ? null : v; };
+        var o15 = g("pO15"), o25 = g("pO25"), o35 = g("pO35");
+        var u15 = g("pU15"), u25 = g("pU25"), u35 = g("pU35");
+        var over = (o25 == null ? -1 : o25) >= (u25 == null ? -1 : u25);
+        var pick = null;
+        if (over) {
+          if (o35 != null && o35 >= 0.6) pick = ["Over", 3.5, o35];
+          else if (o25 != null && o25 >= 0.6) pick = ["Over", 2.5, o25];
+          else if (o15 != null && o15 >= 0.6) pick = ["Over", 1.5, o15];
+          if (!pick && o25 != null) pick = ["Over", 2.5, o25]; else if (!pick && o15 != null) pick = ["Over", 1.5, o15];
+        } else {
+          if (u15 != null && u15 >= 0.6) pick = ["Under", 1.5, u15];
+          else if (u25 != null && u25 >= 0.6) pick = ["Under", 2.5, u25];
+          else if (u35 != null && u35 >= 0.6) pick = ["Under", 3.5, u35];
+          if (!pick && u25 != null) pick = ["Under", 2.5, u25]; else if (!pick && u35 != null) pick = ["Under", 3.5, u35];
+        }
+        if (pick) return { l: pick[0], line: pick[1], lab: pick[0] + " " + pick[1], c: Math.round(pick[2] * 100), eng: 1 };
+        return null;
+      }
+      if (mode === "btts") {
+        var by = pr.pBttsY;
+        if (by != null) return { l: by >= 0.5 ? "Yes" : "No", c: Math.round((by >= 0.5 ? by : 1 - by) * 100), eng: 1 };
+        return null;
+      }
+      if (mode === "cs") {
+        if (u.model && u.model.lh > 0 && u.model.la > 0) {
+          var best = [0, 0, -1];
+          for (var i = 0; i <= 6; i++) for (var j = 0; j <= 6; j++) {
+            var q = pois(u.model.lh, i) * pois(u.model.la, j);
+            if (q > best[2]) best = [i, j, q];
+          }
+          return { l: best[0] + "-" + best[1], c: Math.round(best[2] * 100), cs: 1, eng: 1 };
+        }
+        return null;
+      }
+    }
+    if (!p) return null;
     var mx = Math.max(p.h, p.d, p.a);
     if (mode === "1x2") {
       var l = p.h >= p.d && p.h >= p.a ? "1" : (p.a >= p.d ? "2" : "X");
@@ -147,9 +194,12 @@
     // confidence bars, win/loss mark) is the one design; this tab code only
     // supplies the other market tabs, so defer to it when it exists.
     if (mkMode === "main" && typeof _fxPred === "function") return _fxPred(m);
-    var p = pred[m.fixture.id];
-    if (!p) return '<div class="pr"></div>';
-    var t = tipOf(p, mkMode), thin = p.n != null && p.n < 3;
+    var pid = m.fixture.id;
+    var p = pred[pid] || null;
+    if (!p && !(window.UP && window.UP[pid])) return '<div class="pr"></div>';
+    var t = tipOf(p, mkMode, pid);
+    if (!t) return '<div class="pr"></div>';
+    var thin = p ? (p.n != null && p.n < 3) : false;
     var of = oddsFit(m.fixture.id);
     if (mkMode === "main") {
       t = of ? { l: of.s, c: t.c, odds: 1 } : { l: "", c: t.c };

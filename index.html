@@ -609,13 +609,14 @@ function render(){
   });
   const mkOn=window.mkMode&&window.mkMode!=="main";
   if(mkOn){
-    let cand=list.filter(m=>pred[m.fixture.id]);
+    const upHas=id=>window.UP&&window.UP[id];
+    let cand=list.filter(m=>pred[m.fixture.id]||upHas(m.fixture.id));
     if(window.tipOf&&window.mkSel&&window.mkSel!=="all"){
-      cand=cand.filter(m=>window.tipOf(pred[m.fixture.id],window.mkMode).l===window.mkSel);
+      cand=cand.filter(m=>{const t=window.tipOf(pred[m.fixture.id]||null,window.mkMode,m.fixture.id);return t&&t.l===window.mkSel;});
     }
     if(window.tipOf)cand=cand.slice().sort((a,b)=>{
-      const A=window.tipOf(pred[a.fixture.id],window.mkMode).c||0;
-      const B=window.tipOf(pred[b.fixture.id],window.mkMode).c||0;
+      const ta=window.tipOf(pred[a.fixture.id]||null,window.mkMode,a.fixture.id),tb=window.tipOf(pred[b.fixture.id]||null,window.mkMode,b.fixture.id);
+      const A=(ta&&ta.c)||0,B=(tb&&tb.c)||0;
       return B-A;
     });
     if(!cand.length){
@@ -1011,11 +1012,21 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
 function bar(p){return '<span class="ubar"><i style="width:'+Math.round(p*100)+'%"></i></span><b>'+Math.round(p*100)+'%</b>';}
 function chipC(c){return c==="High"?"hi":c==="Medium"?"md":"";}
 function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
+var LOGOMAP=null;
+function teamBadges(p){
+  try{
+    if(LOGOMAP===null){LOGOMAP={};(data||[]).forEach(x=>{if(x&&x.teams&&x.teams.home&&x.fixture)LOGOMAP[x.fixture.id]={h:x.teams.home.logo,a:x.teams.away.logo};});}
+    var L=LOGOMAP[p.id];
+    if(!L)return"";
+    function b(name,logo){return logo?'<img src="'+esc(logo)+'" alt="" loading="lazy" style="width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:4px;background:var(--s2)">':'<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--s2);color:var(--mu);font-size:10px;font-weight:700;line-height:18px;text-align:center;vertical-align:-4px;margin-right:4px">'+esc((name||"?").charAt(0))+'</span>';}
+    return b(p.nm[0],L.h)+b(p.nm[1],L.a);
+  }catch(e){return"";}
+}
 function card(p){
   var b=p.best, ex="";
   if(b) ex="Model expects "+p.model.lh+"–"+p.model.la+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
   else if(p.rejected) ex="Not picked: "+p.rejected.detail+".";
-  return '<div class="upk"><div class="t"><b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
+  return '<div class="upk"><div class="t">'+teamBadges(p)+'<b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
     +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span></div>'
       :'<div class="mrow2"><span class="chip">No qualified market</span></div>')
     +'<p class="ex">'+esc(ex)+'</p><a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
