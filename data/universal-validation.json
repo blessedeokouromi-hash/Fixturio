@@ -1,70 +1,70 @@
 {
- "generated": "2026-12-04T04:27:38.520Z",
+ "generated": "2026-12-04T04:41:16.071Z",
  "store_days": 44,
  "store_last": "2026-12-03",
  "method": "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",
  "overall": {
   "1X2": {
-   "n": 5397,
-   "hits": 2518,
-   "brier": 0.6382,
-   "ll": 1.0609,
+   "n": 5522,
+   "hits": 2581,
+   "brier": 0.6383,
+   "ll": 1.0611,
    "acc": 0.467
   },
   "O1.5": {
-   "n": 5397,
-   "hits": 4167,
-   "brier": 0.1736,
-   "ll": 0.533,
-   "acc": 0.772
+   "n": 5522,
+   "hits": 4248,
+   "brier": 0.1747,
+   "ll": 0.5356,
+   "acc": 0.769
   },
   "O2.5": {
-   "n": 5397,
-   "hits": 3050,
-   "brier": 0.2475,
-   "ll": 0.6913,
-   "acc": 0.565
+   "n": 5522,
+   "hits": 3116,
+   "brier": 0.2478,
+   "ll": 0.6923,
+   "acc": 0.564
   },
   "U2.5": {
-   "n": 5397,
-   "hits": 3050,
-   "brier": 0.2475,
-   "ll": 0.6913,
-   "acc": 0.565
+   "n": 5522,
+   "hits": 3116,
+   "brier": 0.2478,
+   "ll": 0.6923,
+   "acc": 0.564
   },
   "U3.5": {
-   "n": 5397,
-   "hits": 3446,
-   "brier": 0.2303,
-   "ll": 0.6585,
-   "acc": 0.639
+   "n": 5522,
+   "hits": 3542,
+   "brier": 0.2291,
+   "ll": 0.6556,
+   "acc": 0.641
   },
   "BTTS": {
-   "n": 5397,
-   "hits": 2939,
-   "brier": 0.254,
-   "ll": 0.7039,
-   "acc": 0.545
+   "n": 5522,
+   "hits": 3004,
+   "brier": 0.2547,
+   "ll": 0.7056,
+   "acc": 0.544
   },
   "DC1X": {
-   "n": 5397,
-   "hits": 3630,
-   "brier": 0.2147,
-   "ll": 0.6222,
-   "acc": 0.673
+   "n": 5522,
+   "hits": 3721,
+   "brier": 0.214,
+   "ll": 0.6208,
+   "acc": 0.674
   },
   "DC12": {
-   "n": 5397,
-   "hits": 4127,
-   "brier": 0.1791,
-   "ll": 0.5433,
-   "acc": 0.765
+   "n": 5522,
+   "hits": 4217,
+   "brier": 0.1797,
+   "ll": 0.5445,
+   "acc": 0.764
   },
   "DCX2": {
-   "n": 5397,
-   "hits": 3130,
-   "brier": 0.2444,
-   "ll": 0.6858,
+   "n": 5522,
+   "hits": 3200,
+   "brier": 0.2446,
+   "ll": 0.6863,
    "acc": 0.58
   }
  },
@@ -72,91 +72,91 @@
   "1X2": {},
   "O1.5": {
    "1": {
-    "n": 5,
-    "sump": 0.7529648082393791,
-    "sumy": 4
+    "n": 8,
+    "sump": 1.1867789305761256,
+    "sumy": 5
    },
    "2": {
-    "n": 8,
-    "sump": 2.117686244364971,
-    "sumy": 4
+    "n": 13,
+    "sump": 3.3975091965152813,
+    "sumy": 6
    },
    "3": {
-    "n": 37,
-    "sump": 13.269184349526961,
-    "sumy": 19
+    "n": 53,
+    "sump": 19.051095038055376,
+    "sumy": 28
    },
    "4": {
-    "n": 70,
-    "sump": 31.886788596331233,
-    "sumy": 47
+    "n": 85,
+    "sump": 38.78294903510185,
+    "sumy": 57
    },
    "5": {
-    "n": 223,
-    "sump": 124.68544712697756,
-    "sumy": 150
+    "n": 234,
+    "sump": 130.64299940046698,
+    "sumy": 157
    },
    "6": {
-    "n": 736,
-    "sump": 484.45684002941385,
-    "sumy": 531
+    "n": 759,
+    "sump": 499.3858073501435,
+    "sumy": 549
    },
    "7": {
-    "n": 1770,
-    "sump": 1336.3622097355678,
-    "sumy": 1344
+    "n": 1804,
+    "sump": 1361.6915158042445,
+    "sumy": 1370
    },
    "8": {
-    "n": 1914,
-    "sump": 1621.0198664514571,
-    "sumy": 1553
+    "n": 1930,
+    "sump": 1634.2341501837536,
+    "sumy": 1565
    },
    "9": {
-    "n": 634,
-    "sump": 592.2869648642632,
-    "sumy": 543
+    "n": 636,
+    "sump": 594.1131971877738,
+    "sumy": 544
    }
   },
   "O2.5": {
    "0": {
-    "n": 15,
-    "sump": 0.9905548141180046,
-    "sumy": 6
+    "n": 24,
+    "sump": 1.5500876665835097,
+    "sumy": 8
    },
    "1": {
-    "n": 73,
-    "sump": 11.446321249356755,
-    "sumy": 25
+    "n": 94,
+    "sump": 14.510883554451869,
+    "sumy": 32
    },
    "2": {
-    "n": 178,
-    "sump": 46.32159187224157,
-    "sumy": 81
+    "n": 197,
+    "sump": 50.93731908935892,
+    "sumy": 87
    },
    "3": {
-    "n": 517,
-    "sump": 184.48390949909623,
-    "sumy": 254
+    "n": 536,
+    "sump": 191.35025158081066,
+    "sumy": 264
    },
    "4": {
-    "n": 1090,
-    "sump": 494.53505221132326,
-    "sumy": 568
+    "n": 1117,
+    "sump": 506.83322736923856,
+    "sumy": 586
    },
    "5": {
-    "n": 1413,
-    "sump": 776.6962038706826,
-    "sumy": 772
+    "n": 1432,
+    "sump": 787.2660953266765,
+    "sumy": 783
    },
    "6": {
-    "n": 1183,
-    "sump": 765.5617381493357,
-    "sumy": 710
+    "n": 1192,
+    "sump": 771.2071270758602,
+    "sumy": 712
    },
    "7": {
-    "n": 628,
-    "sump": 466.9790655832782,
-    "sumy": 403
+    "n": 630,
+    "sump": 468.50736953484085,
+    "sumy": 404
    },
    "8": {
     "n": 214,
@@ -181,44 +181,44 @@
     "sumy": 60
    },
    "2": {
-    "n": 628,
-    "sump": 161.02093441672187,
-    "sumy": 225
+    "n": 630,
+    "sump": 161.4926304651593,
+    "sumy": 226
    },
    "3": {
-    "n": 1183,
-    "sump": 417.438261850665,
-    "sumy": 473
+    "n": 1192,
+    "sump": 420.79287292414057,
+    "sumy": 480
    },
    "4": {
-    "n": 1413,
-    "sump": 636.3037961293167,
-    "sumy": 641
+    "n": 1432,
+    "sump": 644.7339046733225,
+    "sumy": 649
    },
    "5": {
-    "n": 1090,
-    "sump": 595.4649477886769,
-    "sumy": 522
+    "n": 1117,
+    "sump": 610.1667726307614,
+    "sumy": 531
    },
    "6": {
-    "n": 517,
-    "sump": 332.51609050090394,
-    "sumy": 263
+    "n": 536,
+    "sump": 344.64974841918945,
+    "sumy": 272
    },
    "7": {
-    "n": 178,
-    "sump": 131.67840812775853,
-    "sumy": 97
+    "n": 197,
+    "sump": 146.0626809106412,
+    "sumy": 110
    },
    "8": {
-    "n": 73,
-    "sump": 61.55367875064324,
-    "sumy": 48
+    "n": 94,
+    "sump": 79.48911644554815,
+    "sumy": 62
    },
    "9": {
-    "n": 15,
-    "sump": 14.009445185881997,
-    "sumy": 9
+    "n": 24,
+    "sump": 22.449912333416492,
+    "sumy": 16
    }
   },
   "U3.5": {
@@ -243,75 +243,75 @@
     "sumy": 95
    },
    "4": {
-    "n": 502,
-    "sump": 229.15245499945829,
-    "sumy": 302
+    "n": 504,
+    "sump": 230.01331248517332,
+    "sumy": 304
    },
    "5": {
-    "n": 943,
-    "sump": 522.3471760784972,
-    "sumy": 586
+    "n": 949,
+    "sump": 525.8494851213158,
+    "sumy": 592
    },
    "6": {
-    "n": 1425,
-    "sump": 929.1830258356063,
-    "sumy": 947
+    "n": 1444,
+    "sump": 941.5935516473371,
+    "sumy": 959
    },
    "7": {
-    "n": 1364,
-    "sump": 1019.3104675309911,
-    "sumy": 933
+    "n": 1393,
+    "sump": 1041.0781344975135,
+    "sumy": 951
    },
    "8": {
-    "n": 656,
-    "sump": 551.8061994715149,
-    "sumy": 467
+    "n": 684,
+    "sump": 575.5128718399781,
+    "sumy": 491
    },
    "9": {
-    "n": 155,
-    "sump": 145.28499753581588,
-    "sumy": 120
+    "n": 196,
+    "sump": 184.3114246492998,
+    "sumy": 156
    }
   },
   "BTTS": {
    "0": {
-    "n": 7,
-    "sump": 0.5862983393663272,
-    "sumy": 4
+    "n": 10,
+    "sump": 0.8264393435986156,
+    "sumy": 5
    },
    "1": {
-    "n": 23,
-    "sump": 3.8821075473149835,
-    "sumy": 8
+    "n": 33,
+    "sump": 5.507954269698971,
+    "sumy": 13
    },
    "2": {
-    "n": 100,
-    "sump": 25.58398755565781,
-    "sumy": 44
+    "n": 127,
+    "sump": 31.97014419318611,
+    "sumy": 57
    },
    "3": {
-    "n": 326,
-    "sump": 116.87424996974849,
-    "sumy": 170
+    "n": 340,
+    "sump": 121.57388684934803,
+    "sumy": 176
    },
    "4": {
-    "n": 1039,
-    "sump": 475.1449426056085,
-    "sumy": 530
+    "n": 1072,
+    "sump": 490.27700837422327,
+    "sumy": 547
    },
    "5": {
-    "n": 1862,
-    "sump": 1027.6566823560615,
-    "sumy": 1016
+    "n": 1893,
+    "sump": 1044.8605304222747,
+    "sumy": 1034
    },
    "6": {
-    "n": 1418,
-    "sump": 914.7008344634219,
-    "sumy": 800
+    "n": 1423,
+    "sump": 917.8544836148238,
+    "sumy": 802
    },
    "7": {
-    "n": 487,
-    "sump": 358.98360889299806,
+    "n": 489,
+    "sump": 360.4729771459005,
     "sumy": 292
    },
    "8": {
@@ -357,7 +357,6 @@
   "professionaldevelopmentleague": 25,
   "stleaguers": 18,
   "thirdleaguenortheast": 21,
-  "ligue": 47,
   "thirdleaguesoutheast": 23,
   "nationalsoccerleague": 34,
   "divisionwomen": 2,
@@ -423,7 +422,6 @@
   "uslsuperleague": 8,
   "ligadeexpansionmx": 22,
   "nationalleaguenational": 26,
-  "leaguetwo": 39,
   "aleague": 24,
   "vysshayaliga": 17,
   "pershaliga": 38,
@@ -456,7 +454,6 @@
   "frauenliga": 9,
   "nwslwomen": 6,
   "primerapremier": 29,
-  "serieb": 37,
   "ligaprofesionalargentina": 26,
   "divisiondihonor": 23,
   "torneofederala": 5,
@@ -464,7 +461,6 @@
   "aleaguewomen": 22,
   "kleague": 99,
   "supremedivisionwomen": 13,
-  "leagueone": 40,
   "diskichallenge": 46,
   "ligau": 28,
   "seniorshield": 3,
@@ -535,7 +531,6 @@
   "superettan": 8,
   "primeiraliga": 10,
   "divisionintermedia": 2,
-  "seriecgironec": 30,
   "kingscup": 26,
   "laliga": 22,
   "ligapro": 14,
@@ -606,8 +601,6 @@
   "nbii": 16,
   "premierleaguecup": 37,
   "seriedgironec": 19,
-  "eerstedivisie": 20,
-  "seriecgironea": 24,
   "leaguecupindonesia": 35,
   "oberligabadenwurttemberg": 18,
   "nationalleaguecup": 14,
@@ -615,7 +608,6 @@
   "nonleaguepremiernorthern": 36,
   "challengecup": 24,
   "nationalleaguesouth": 41,
-  "championship": 43,
   "nonleaguepremiersouthernsouth": 41,
   "nonleaguepremieristhmian": 40,
   "divisionprofesionalclausura": 19,
@@ -629,13 +621,12 @@
   "secondleaguefinalfour": 3,
   "regionalligawest": 21,
   "challengeleague": 27,
-  "bundesliga": 19,
+  "bundesliga": 49,
   "afcuasiancup": 53,
   "nbiiisouthwest": 11,
   "secondamateurdivisionvfvb": 15,
   "carioca": 5,
   "eliteserien": 17,
-  "seriecgironeb": 22,
   "nationalgroupc": 14,
   "nationalleaguenorth": 45,
   "coppa": 1,
@@ -718,12 +709,27 @@
   "supercup": 1,
   "schweizercup": 8,
   "fatrophy": 7,
-  "coppaitalia": 3
+  "coppaitalia": 3,
+  "championship#0": 43,
+  "championship#1": 24,
+  "leagueone#0": 20,
+  "leagueone#1": 40,
+  "leaguetwo#0": 39,
+  "ligue#0": 38,
+  "ligue#1": 47,
+  "ligue#2": 21,
+  "ligue#3": 22,
+  "ligue#4": 21,
+  "ligue#5": 22,
+  "ligue#6": 21,
+  "serieb#0": 37,
+  "seriecgironea#0": 24,
+  "seriecgironeb#0": 22,
+  "seriecgironec#0": 30,
+  "eerstedivisie#0": 20
  },
  "identity": {
   "slugs_split": [
-   "bundesliga",
-   "championnatnational",
    "championship",
    "eerstedivisie",
    "leagueone",
@@ -734,7 +740,18 @@
    "seriecgironeb",
    "seriecgironec"
   ],
-  "matches_excluded": 394
+  "branches": {
+   "championship": 2,
+   "leagueone": 2,
+   "leaguetwo": 1,
+   "ligue": 7,
+   "serieb": 1,
+   "seriecgironea": 1,
+   "seriecgironeb": 1,
+   "seriecgironec": 1,
+   "eerstedivisie": 1
+  },
+  "matches_excluded": 243
  },
- "leagues_with_validation": 283
+ "leagues_with_validation": 291
 }

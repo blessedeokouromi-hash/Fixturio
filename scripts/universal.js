@@ -81,15 +81,18 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
   const L = {};
   for (const d of dates) for (const m of td.days[d]) { const slug = m[0]; (L[slug] = L[slug] || newState()); }
   // LLIE identity integration: slugs the LLIE registry flags as shared names
-  // across countries/tiers are split into connected components of teams; only
-  // the largest component keeps that slug's state (the canonical competition),
-  // stray cup or different-country matches are excluded from it entirely.
+  // across countries/tiers are split into connected components of teams; every
+  // component with enough stored matches (MINC) keeps its own state, so two
+  // countries sharing one league name are modelled separately. Matches whose
+  // two teams do not sit in the same qualifying branch are excluded entirely.
   const reg = (() => { try { return JSON.parse(fs.readFileSync("data/llie-competitions.json", "utf8")); } catch (e) { return null; } })();
   const comps0 = reg ? (reg.competitions || reg.comps || []) : [];
   const colliding = new Set();
   for (const c of comps0) if (c.collision) ((c.kickoff_slugs) || []).forEach(s => colliding.add(norm(s)));
-  const keptTeam = {};
+  const keptTeam = {}; // slug -> { team -> stateKey } for qualifying branches
+  const branchCount = {};
   let identityExcluded = 0;
+  const MINC = 20; // a branch needs this many stored matches to earn its own model
   for (const slug of colliding) {
     const ms = [];
     for (const d of dates) for (const m of td.days[d]) if (m[0] === slug) ms.push(m);
@@ -97,15 +100,25 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const par = {}; const find = x => par[x] === x ? x : (par[x] = find(par[x]));
     const uni = (x, y) => { x = find(x); y = find(y); if (x !== y) par[y] = x; };
     for (const m of ms) { const h = norm(m[1]), a = norm(m[2]); if (!(h in par)) par[h] = h; if (!(a in par)) par[a] = a; uni(h, a); }
-    const size = {};
-    for (const t in par) { const r = find(t); size[r] = (size[r] || 0) + 1; }
-    let root = null, big = 0;
-    for (const r in size) if (size[r] > big) { big = size[r]; root = r; }
-    const keep = new Set();
-    for (const t in par) if (find(t) === root) keep.add(t);
-    keptTeam[slug] = keep;
-    for (const m of ms) if (!keep.has(norm(m[1])) || !keep.has(norm(m[2]))) identityExcluded++;
+    const members = {};
+    for (const t in par) { const r = find(t); (members[r] = members[r] || []).push(t); }
+    const compOf = {};
+    let idx = 0;
+    for (const r in members) {
+      const keep = new Set(members[r]);
+      let cnt = 0; for (const m of ms) if (keep.has(norm(m[1])) && keep.has(norm(m[2]))) cnt++;
+      if (cnt >= MINC) { const key = slug + "#" + idx; for (const t of keep) compOf[t] = key; if (!(key in L)) L[key] = newState(); idx++; }
+    }
+    if (idx) { keptTeam[slug] = compOf; branchCount[slug] = idx; }
+    for (const m of ms) { const kH = compOf[norm(m[1])], kA = compOf[norm(m[2])]; if (!kH || kH !== kA) identityExcluded++; }
   }
+  // a fixture or stored match belongs to the branch containing BOTH teams
+  const stateKey = (slug, h, a) => {
+    const co = keptTeam[slug];
+    if (!co) return L[slug] ? slug : null;
+    const kH = co[norm(h)], kA = co[norm(a)];
+    return kH && kH === kA ? kH : null;
+  };
   const valByLeague = {}, valOverall = {}; // per market: {n, hits, brier, ll, cal:[bins]}
   const mk = key => valOverall[key] || (valOverall[key] = { n: 0, hits: 0, brier: 0, ll: 0 });
   const lmk = (slug, key) => { const v = valByLeague[slug] || (valByLeague[slug] = {}); return v[key] || (v[key] = { n: 0, hits: 0, brier: 0, ll: 0 }); };
@@ -140,16 +153,17 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const todays = {};
     for (const m of td.days[d]) {
       const slug = m[0];
-      const st = L[slug];
-      if (keptTeam[slug] && (!keptTeam[slug].has(norm(m[1])) || !keptTeam[slug].has(norm(m[2])))) continue;
+      const key = stateKey(slug, m[1], m[2]);
+      if (!key) continue;
+      const st = L[key];
       if (st.n >= 5 && !todays[slug]) todays[slug] = true;
-      if (st.n >= 5) { const lp = lambdas(st, norm(m[1]), norm(m[2])); if (lp) grade(slug, probs(matrix(lp.lh, lp.la)), m[3], m[4]); }
+      if (st.n >= 5) { const lp = lambdas(st, norm(m[1]), norm(m[2])); if (lp) grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4]); }
     }
-    for (const m of td.days[d]) { if (keptTeam[m[0]] && (!keptTeam[m[0]].has(norm(m[1])) || !keptTeam[m[0]].has(norm(m[2])))) continue; addMatch(L[m[0]], m[1], m[2], m[3], m[4]); }
+    for (const m of td.days[d]) { const key = stateKey(m[0], m[1], m[2]); if (key) addMatch(L[key], m[1], m[2], m[3], m[4]); }
   }
   for (const key in valOverall) { const s = valOverall[key]; s.acc = s.n ? +(s.hits / s.n).toFixed(3) : null; s.brier = s.n ? +(s.brier / s.n).toFixed(4) : null; s.ll = s.n ? +(s.ll / s.n).toFixed(4) : null; }
   const leagueCount = {};
-  for (const slug in L) { leagueCount[slug] = L[slug].n; const v = valByLeague[slug]; if (v) for (const k in v) { v[k].acc = v[k].n ? +(v[k].hits / v[k].n).toFixed(3) : null; v[k].brier = v[k].n ? +(v[k].brier / v[k].n).toFixed(4) : null; v[k].ll = v[k].n ? +(v[k].ll / v[k].n).toFixed(4) : null; } }
+  for (const slug in L) { if (!L[slug].n) continue; leagueCount[slug] = L[slug].n; const v = valByLeague[slug]; if (v) for (const k in v) { v[k].acc = v[k].n ? +(v[k].hits / v[k].n).toFixed(3) : null; v[k].brier = v[k].n ? +(v[k].brier / v[k].n).toFixed(4) : null; v[k].ll = v[k].n ? +(v[k].ll / v[k].n).toFixed(4) : null; } }
 
   let m0={}, slugMap={};
   for(const f of ["data/d-1.json","data/d0.json","data/d1.json"]){try{const f0=JSON.parse(fs.readFileSync(f,"utf8"));for(const it of (f0.response||[])){const fid=it.fixture&&it.fixture.id;const lgN=norm(((it.league||{}).name)||"");const meta={ln:((it.league||{}).name)||"",cn:((it.league||{}).country)||"",ko:(it.fixture&&it.fixture.date)||""};if(fid)m0[fid]=meta;if(lgN)slugMap[lgN]=meta;}}catch(e){}}
@@ -168,11 +182,12 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const r = all.m[fid], nm = r.nm || [];
     if (nm.length !== 2) continue;
     const lg = norm(r.lg || "");
-    const st = L[lg];
+    const stKey = stateKey(lg, nm[0], nm[1]);
+    const st = stKey ? L[stKey] : null;
     const kd = r.kd || "";
     const meta = m0[fid] || slugMap[lg] || {};
     if (kd && kd < all.date) continue;
-    if (keptTeam[lg] && (!keptTeam[lg].has(norm(nm[0])) || !keptTeam[lg].has(norm(nm[1])))) { rejected.identity_excluded++; continue; }
+    if (keptTeam[lg] && !stKey) { rejected.identity_excluded++; continue; }
     if (!st || st.n < 5) { rejected.league_too_small++; continue; }
     const lp = lambdas(st, norm(nm[0]), norm(nm[1]));
     if (!lp) { rejected.thin_team_history++; continue; }
@@ -194,8 +209,8 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     else if (minTeamN < 2) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file in this league" };
     let best = null;
     if (!rejectedM) {
-      const tierFor = c => { const lv = (valByLeague[lg] || {})[c.t]; return lv && lv.n >= 10 && lv.acc != null ? lv.acc : ((valOverall[c.t] && valOverall[c.t].acc) || null); };
-      const vNFor = c => { const lv = (valByLeague[lg] || {})[c.t]; return lv && lv.n >= 10 ? lv.n : ((valOverall[c.t] || {}).n || 0); };
+      const tierFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 && lv.acc != null ? lv.acc : ((valOverall[c.t] && valOverall[c.t].acc) || null); };
+      const vNFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 ? lv.n : ((valOverall[c.t] || {}).n || 0); };
       const res = isReserve(norm(nm[0])) || isReserve(norm(nm[1]));
       const newLeague = lp.thN < 5 || lp.taN < 5;
       // calibration weighting: pull a probability toward the market's own
@@ -224,10 +239,10 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
   }
   const valOut = { generated: new Date().toISOString(), store_days: storeDays, store_last: storeLast,
     method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",
-    overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), matches_excluded: identityExcluded },
+    overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), branches: branchCount, matches_excluded: identityExcluded },
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
-    model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit)",
+    model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch)",
     markets: ["1X2", "DC 1X/12/X2", "Over/Under 1.5/2.5/3.5", "BTTS Yes/No"],
     freshness: { store_days: storeDays, store_last: storeLast, stale_days: staleDays, generated: new Date().toISOString() },
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
