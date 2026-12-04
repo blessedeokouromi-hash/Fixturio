@@ -64,7 +64,16 @@ window.fxnMore=function(open){var s=document.getElementById('fxnSheet');if(!s)re
   sheet.querySelector('.fxn-back').addEventListener('click',function(){window.fxnMore(false);});
   sheet.querySelector('.fxn-x').addEventListener('click',function(){window.fxnMore(false);});
 
-  // Desktop top nav row
+  // Sign-in / account pill in the page header (shared, self-styled)
+  var hd=document.querySelector('header');
+  if(hd&&!hd.querySelector('.authlnk')){
+    var pill=document.createElement('a');
+    pill.className='fxn-auth';pill.href='/auth.html';pill.textContent='Sign in';
+    pill.setAttribute('style','flex:none;margin-left:auto;background:#FFD54A;color:#3A2A00;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;text-decoration:none;line-height:1.3;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)');
+    hd.appendChild(pill);
+  }
+
+// Desktop top nav row
   if(window.matchMedia('(min-width:768px)').matches){
     var top=document.createElement('nav');top.className='fxn-top';top.setAttribute('aria-label','Main');
     top.innerHTML=MAIN.map(function(m){return '<a href="'+m[1]+'" class="'+(isOn(m[1],m[2])?'on':'')+'">'+m[0]+'</a>';}).join('')+
