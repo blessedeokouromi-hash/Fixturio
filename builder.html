@@ -122,6 +122,7 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
 </div>
 <div class="card res" id="out">
   <h3><span class="tico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10"/></svg></span>Your slip</h3>
+  <p class="note" id="tnote" style="display:none;margin:6px 0 0"></p>
   <div id="legs"></div>
   <div class="tot"><span>Total odds</span><b id="tot"></b></div>
   <div class="bet-cta" data-cta="slip"></div>
@@ -145,13 +146,13 @@ const BN={msport:"MSport","1xbet":"1xBet",bet9ja:"Bet9ja",sportybet:"SportyBet",
 const CN={ng:"Nigeria",gh:"Ghana",ke:"Kenya",tz:"Tanzania",ug:"Uganda",zm:"Zambia",cm:"Cameroon",ci:"Cote D Ivoire",sn:"Senegal",bf:"Burkina Faso",et:"Ethiopia",mw:"Malawi",gm:"Gambia",bj:"Benin",global:"Global",za:"South Africa",mz:"Mozambique"};
 function bname(k){const s=String(k).split("|")[0];return BN[s]||s.charAt(0).toUpperCase()+s.slice(1);}
 function cdisp(k){const c=String(k).split("|")[1]||"";return CN[c]||c.toUpperCase();}
-fetch("/daily.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{D=d;}).catch(()=>{});
+fetch("/daily.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{D=d;}).catch(()=>{}).finally(()=>{dReady=true;teaserArm();});
 let A=null;
 fetch("/all.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{A=d;}).catch(()=>{});
 let W=null;
 fetch("/api/matches?date="+new Date().toISOString().slice(0,10)).then(r=>r.ok?r.json():null).then(d=>{W=d;}).catch(()=>{});
 let U=null;
-fetch("/data/universal-preds.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{U=d;}).catch(()=>{});
+fetch("/data/universal-preds.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{U=d;}).catch(()=>{}).finally(()=>{uReady=true;teaserArm();});
 fetch("/api/mbc?action=bookies").then(r=>r.json()).then(d=>{
   const sel=$("bk"); sel.innerHTML="";
   const seen={},list=[];
@@ -176,6 +177,28 @@ function mkOk(marketSel,mk){
 }
 /* Universal engine market names -> this builder's market names */
 const ENG2MK={"Home win":"Home win","Draw":"Draw","Away win":"Away win","Over 1.5":"Over 1.5 goals","Over 2.5":"Over 2.5 goals","Under 2.5":"Under 2.5 goals","Under 3.5":"Under 3.5 goals","BTTS Yes":"Both teams to score","BTTS No":"Both teams not to score","Home or draw":"Double chance 1X (home or draw)","Home or away":"Double chance 12 (home or away)","Draw or away":"Double chance X2 (away or draw)"};
+/* Teaser hand-off: the homepage "Make these picks a ticket" button lands
+   here with today's high-confidence teaser picks. The builder then works
+   only from those legs (their calibrated chances, prices from the build,
+   est where the build has none) instead of the full pool. */
+let TEASER=null,tbDone=false,dReady=false,uReady=false;
+function teaserLoad(){
+  try{
+    const q=new URLSearchParams(location.search);
+    if(q.get("from")!=="teaser")return;
+    const t=JSON.parse(localStorage.getItem("fx:teaserpicks")||"null");
+    if(Array.isArray(t)&&t.length){TEASER=t.filter(x=>x&&x.best);localStorage.removeItem("fx:teaserpicks");}
+  }catch(e){}
+}
+function teaserArm(){
+  if(tbDone||!TEASER)return;
+  if(!dReady||!uReady)return;
+  tbDone=true;
+  const n=document.getElementById("tnote");
+  if(n){n.textContent="Built from today\u2019s high-confidence teaser picks. Building again rotates within these picks; open the Builder fresh from the menu for today\u2019s full pool.";n.style.display="block";}
+  buildSlip();
+}
+teaserLoad();
 function pool(marketSel){
   const out=[],now=Date.now();
   /* Legs come from the Universal engine only: one qualified market per
@@ -183,7 +206,7 @@ function pool(marketSel){
      The old base model no longer feeds this builder. Bookmaker prices lead;
      when the build has no price for the engine's market, the leg carries an
      honest estimate flagged est, same rule as before. */
-  const EK=(U&&U.picks)?Object.values(U.picks):[];
+  const EK=TEASER?TEASER:((U&&U.picks)?Object.values(U.picks):[]);
   const priced={};
   ((D&&D.matches)||[]).forEach(m=>{
     if(!m||!m.markets)return;
@@ -199,7 +222,7 @@ function pool(marketSel){
     const mk=ENG2MK[r.best.sel];
     if(!mk||!mkOk(marketSel,mk))return;
     const p=(r.best.p_adj!=null?r.best.p_adj:r.best.p);
-    if(!(p>=0.55))return;
+    if(!(p>=0.55)&&!TEASER)return;
     if($("hc")&&$("hc").checked&&(!r.best.confidence||r.best.confidence.label!=="High"))return;
     let odd=priced[String(r.id)+"|"+mk],est=false;
     if(!(odd>1.12)){
