@@ -334,34 +334,6 @@ body.tm .dock{display:block}
 </section>
 <div id="days" class="days"></div>
 
-<style>
-#fx-hero{margin:10px 16px 0;padding:22px 18px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#0A0F16 0%,#0B1220 55%,#101B2B 100%);position:relative;overflow:hidden}
-#fx-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 85% -10%,rgba(183,248,74,.10),transparent 60%);pointer-events:none}
-#fx-hero h1{margin:0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.5px;color:var(--tx)}
-#fx-hero .sub{margin:8px 0 14px;font-size:14px;line-height:1.45;color:var(--mu);max-width:520px}
-#fx-hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-#fx-hero .cta a{padding:10px 16px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
-#fx-hero .cta .p{background:var(--lime);color:#0A0D10}
-#fx-hero .cta .s{border:1px solid var(--line);color:var(--tx);background:var(--s1)}
-#fx-hero .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}
-#fx-hero .st{padding:2px 4px}
-#fx-hero .st b{display:block;font-size:20px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
-#fx-hero .st span{display:block;font-size:11px;color:var(--mu);margin-top:2px;line-height:1.3}
-#fx-hero .st.hide{display:none}
-@media(min-width:768px){#fx-hero{padding:34px 28px 26px}#fx-hero h1{font-size:44px}#fx-hero .sub{font-size:16px}}
-@media(max-width:767px){#fx-hero{margin:8px 12px 0;padding:14px 14px 12px}#fx-hero h1{font-size:21px}#fx-hero h1 br{display:none}#fx-hero .sub{display:none}#fx-hero .cta{display:none;margin:0}#fx-hero .stats{padding-top:9px}#fx-hero .st b{font-size:16px}#fx-hero .st span{font-size:10px}}
-@media(prefers-reduced-motion:reduce){#fx-hero *{transition:none!important}}
-</style>
-<section id="fx-hero" aria-label="Fixturio introduction">
-<h1>FOOTBALL.<br>UNDERSTOOD.</h1>
-<p class="sub">Global football intelligence, live match insights and data-driven predictions. All in one place.</p>
-<div class="cta"><a class="p" href="#app">Explore Matches</a><a class="s" href="/global-picks.html">Discover Predictions</a></div>
-<div class="stats">
-<div class="st" id="fxh-fx"><b>&ndash;</b><span>Matches today worldwide</span></div>
-<div class="st" id="fxh-lg"><b>&ndash;</b><span>Competitions covered</span></div>
-<div class="st hide" id="fxh-gr"><b>&ndash;</b><span>Matches analysed by the engine today</span></div>
-</div>
-</section>
 <div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
 <div id="chips" class="chips"></div>
 <p id="cov" class="cov"></p>
@@ -1144,10 +1116,4 @@ header>b,header>small,header>a[href*="auth"],header .logo,header .authlnk{displa
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-
-(function(){function set(id,v){var e=document.getElementById(id);if(!e)return;e.querySelector("b").textContent=v;e.classList.remove("hide");}
-try{var r=new XMLHttpRequest();r.open("GET","/api/matches?date=0",true);r.onload=function(){if(r.status!=200)return;try{var d=JSON.parse(r.responseText);var a=(d.response&&d.response.length)?d.response:(d.fixtures||[]);if(!a.length)return;var lg={};for(var i=0;i<a.length;i++){var f=a[i];var k=(f.league&&(f.league.name+"|"+(f.league.country||"")))||"";if(k)lg[k]=1;}
-set("fxh-fx",a.length.toLocaleString());set("fxh-lg",Object.keys(lg).length.toLocaleString());}catch(e){}};r.send();}catch(e){}
-try{var r2=new XMLHttpRequest();r2.open("GET","/data/universal-preds.json",true);r2.onload=function(){if(r2.status!=200)return;try{var d=JSON.parse(r2.responseText);var n=Object.keys(d.picks||{}).length;if(n)set("fxh-gr",n.toLocaleString());}catch(e){}};r2.send();}catch(e){}
-})();
-</script></body></html>
+</body></html>
