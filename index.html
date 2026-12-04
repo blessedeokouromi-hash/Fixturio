@@ -559,7 +559,9 @@ function bestMkt(id){
     }
     if(bm)return bm;
   }
-  l.sort((a,b)=>b.p-a.p);return l[0];
+  l.sort((a,b)=>b.p-a.p);
+  const pick=l.find(x=>x.odd!=null);
+  return pick||null;
 }
 function upEntry(id){return window.UP?(window.UP[String(id)]||null):null;}
 function upWon(sel,g){var h=g.home,a=g.away;

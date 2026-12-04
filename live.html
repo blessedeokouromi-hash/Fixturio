@@ -250,14 +250,13 @@ function bestMktL(p){
   if(!bm&&goals>0&&goals<=2.25){
     const c=top(["Under 2.5 goals"]);if(c&&c.p>=0.60)bm=c;
   }
-  if(bm)return bm;
-  l.sort((a,b)=>b.p-a.p);return l[0];
+  return bm||null;
 }
 function pcCell(m){
   const s=m.fixture.status.short;
   if(["PST","CANC","ABD","SUSP"].includes(s))return '';
   const p=predAll[m.fixture.id];
-  if(!p)return '';
+  if(!p||p.q!=='ok')return '';
   const bm=bestMktL(p);
   if(!bm)return '';
   const pc=Math.round(bm.p*100);
@@ -266,7 +265,8 @@ function pcCell(m){
     const w=mkWon(bm.market,m.goals);
     if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\u2717</i>';
   }
-  return '<div class="pc" title="Best market: '+esc(bm.market)+', '+pc+'% chance. Estimates, not guarantees."><span class="pl">'+esc(MKLAB[bm.market]||bm.market)+' '+pc+'%</span>'+mark+'</div>';
+  const nsamp=(p.n&&(p.n.h||p.n.a))?', based on '+(p.n.h||0)+' recent home and '+(p.n.a||0)+' away matches':'';
+  return '<div class="pc" title="Best market: '+esc(bm.market)+', '+pc+'% chance'+nsamp+'. Estimates, not guarantees."><span class="pl">'+esc(MKLAB[bm.market]||bm.market)+' '+pc+'%</span>'+mark+'</div>';
 }
 function scxCell(m){
   const chip=pcCell(m);
