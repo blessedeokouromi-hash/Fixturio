@@ -391,7 +391,7 @@ body.tm .dock{display:block}
     <a class="fx-btn primary" href="/wallet.html" style="margin-top:12px">Open wallet</a>
   </div>
 </section>
-<div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
+
 <section id="uspot" class="xwrap" hidden>
   <div class="xhead"><b>Lower league spotlight</b><a class="xmore" href="/lowerleagues.html">All lower-league picks &rarr;</a></div>
   <div id="uspotList" class="ublist"></div>
@@ -401,6 +401,7 @@ body.tm .dock{display:block}
   <div class="xhead"><b>Prediction performance</b></div>
   <div class="card" id="uperfCard" style="margin:0 16px 8px"><p class="note">Loading&hellip;</p></div>
 </section>
+<div class="bet-cta" data-banner="1"></div><p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. ✅ or ❌ shows whether our best pick won.</p><button class="more" type="button" onclick="weShow()">How it works</button>
 <footer class="fxfoot">
   <div class="fnav"><a href="/">Matches</a><a href="/today-predictions.html">Today predictions</a><a href="/weekend-predictions.html">Weekend predictions</a><a href="/picks.html">Top 15</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/betcode.html">Codes</a><a href="/builder.html">Builder</a><a href="/tools.html">Tools</a><a href="/lowerleagues.html">Lower leagues</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/info.html">About</a><a href="/auth.html">Sign in</a></div>
   <p class="fnote">18+ only. Predictions are estimates, not guarantees. We publish our full record, wins and losses. Some links on Fixturio are affiliate links: if you sign up through one we may earn a commission at no extra cost to you. Please gamble responsibly.</p>
@@ -1076,7 +1077,8 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     if(!reg)return;
     var comps=Array.isArray(reg)?reg:(reg.competitions||reg.comps||[]);
     var lower={};comps.forEach(function(c){((c.kickoff_slugs||c.slugs)||[]).forEach(function(sl){lower[sl]=1;});});
-    var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()];}).slice(0,6);
+    var topIds={};top.forEach(function(p){topIds[String(p.id)]=1;});
+    var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()]&&!topIds[String(p.id)];}).slice(0,6);
     var el2=document.getElementById("uspotList");
     if(el2){el2.innerHTML=lp.map(card).join("");
       document.getElementById("uspot").hidden=!lp.length;
