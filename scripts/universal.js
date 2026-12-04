@@ -119,11 +119,13 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const kH = co[norm(h)], kA = co[norm(a)];
     return kH && kH === kA ? kH : null;
   };
-  const valByLeague = {}, valOverall = {}; // per market: {n, hits, brier, ll, cal:[bins]}
+  const valByLeague = {}, valOverall = {};
+  const valRows = []; // per-pick validation rows (threshold evidence, spec Phase 2) // per market: {n, hits, brier, ll, cal:[bins]}
   const mk = key => valOverall[key] || (valOverall[key] = { n: 0, hits: 0, brier: 0, ll: 0 });
   const lmk = (slug, key) => { const v = valByLeague[slug] || (valByLeague[slug] = {}); return v[key] || (v[key] = { n: 0, hits: 0, brier: 0, ll: 0 }); };
   const bin = (key, p, y) => { const s = mk(key); if (!s.cal) s.cal = {}; const b = Math.min(9, Math.max(0, Math.floor(p * 10))); const c = s.cal[b] || (s.cal[b] = { n: 0, sump: 0, sumy: 0 }); c.n++; c.sump += p; c.sumy += y; };
-  function grade(slug, P, hs, as) {
+  function grade(slug, P, hs, as, d) {
+    if (P) for (const r of [["1X2","Home win",P.pH,hs>as],["1X2","Draw",P.pD,hs===as],["1X2","Away win",P.pA,hs<as],["DC1X","1X",P.pDC1X,hs>=as],["DC12","12",P.pDC12,hs!==as],["DCX2","X2",P.pDCX2,hs<=as]]) if (valRows.length < 40000) valRows.push({d:d,m:r[0],s:r[1],p:+r[2].toFixed(3),y:r[3]?1:0});
     const out = { "1X2": hs > as ? "H" : hs === as ? "D" : "A" };
     const bin1 = [["O1.5", P.pO15, hs + as > 1.5], ["O2.5", P.pO25, hs + as > 2.5], ["U2.5", P.pU25, hs + as < 2.5], ["U3.5", P.pU35, hs + as < 3.5], ["BTTS", P.pBttsY, hs > 0 && as > 0]];
     // 1X2 multiclass brier + logloss
@@ -157,7 +159,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
       if (!key) continue;
       const st = L[key];
       if (st.n >= 5 && !todays[slug]) todays[slug] = true;
-      if (st.n >= 5) { const lp = lambdas(st, norm(m[1]), norm(m[2])); if (lp) grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4]); }
+      if (st.n >= 5) { const lp = lambdas(st, norm(m[1]), norm(m[2])); if (lp) grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4], d); }
     }
     for (const m of td.days[d]) { const key = stateKey(m[0], m[1], m[2]); if (key) addMatch(L[key], m[1], m[2], m[3], m[4]); }
   }
@@ -248,6 +250,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
     counts: { fixtures_matched: matched, with_pick: withPick, rejected: rejected }, picks }, null, 1));
   for (const key in valOverall) delete valOverall[key].cal;
+  valOut.picks = valRows;
   fs.writeFileSync("data/universal-validation.json", JSON.stringify(valOut, null, 1));
   let audit = []; try { audit = JSON.parse(fs.readFileSync("data/universal-audit.json", "utf8")); } catch (e) {}
   audit.push({ at: new Date().toISOString(), run: "universal", matched, with_pick: withPick, rejected, store_days: storeDays, store_last: storeLast });
