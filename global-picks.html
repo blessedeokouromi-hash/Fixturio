@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d30">
+<title>Best Football Picks Worldwide, Every Qualified Match | Fixturio</title>
+<meta name="description" content="Every qualified football prediction from the Fixturio universal engine: best markets with calibrated probabilities, confidence tiers and sample sizes, across leagues worldwide.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<style>
+:root{--ink:#0B1220;--s1:#121B2E;--s2:#18233A;--line:#24334F;--tx:#F4F7FA;--mu:#A7B3C5;--em:#16A66A;--amb:#F5B544;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:4;background:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+.top img{width:28px;height:28px;border-radius:8px}
+.top b{font-size:17px}
+.top a{margin-left:auto;color:var(--mu);text-decoration:none;font-weight:700;font-size:13px}
+h1{font-size:20px;margin:18px 16px 4px}
+.note{color:var(--mu);font-size:12.5px;margin:0 16px 12px}
+.filters{display:flex;gap:8px;padding:0 16px 10px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--mu);padding:6px 14px;border-radius:999px;font:600 13px var(--f);cursor:pointer}
+.filters button.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.list{padding:2px 12px 8px;display:flex;flex-direction:column;gap:10px}
+.upk{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.upk .t b{display:block}
+.upk .lg{color:var(--mu);font-size:12px;display:block}
+.mrow2{display:flex;align-items:center;gap:10px;margin-top:8px}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--em);border-radius:4px}
+.chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--s2);color:var(--mu);white-space:nowrap}
+.chip.H{background:rgba(22,166,106,.15);color:var(--em)}
+.chip.M{background:rgba(245,181,68,.15);color:var(--amb)}
+.chip.L{background:rgba(199,40,40,.12);color:#e57373}
+.ex{color:var(--mu);font-size:12px;margin:8px 0 0}
+.moreln{color:var(--em);text-decoration:none;font-weight:700;font-size:12.5px;display:inline-block;margin-top:8px}
+</style></head>
+<body>
+<header class="top"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b><a href="/">Matches</a></header>
+<div class="wrap">
+<h1>Best picks worldwide</h1>
+<p class="note" id="note">Loading today's picks…</p>
+<div class="filters" id="mktF"></div>
+<div class="filters" id="cnfF"></div>
+<div class="list" id="list"></div>
+<p class="note" style="padding:0 16px 24px">Probabilities come from a Dixon-Coles model fitted on each league's own stored results and backtested chronologically. Estimates, not guarantees. 18+, bet responsibly.</p>
+</div>
+<script src="/tabbar.js" defer></script>
+<script>
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return"";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
+var picks=[],mkt="all",cnf="all";
+function card(p){
+  var b=p.best;
+  var cl=b.confidence.label==="High"?"H":b.confidence.label==="Medium"?"M":"L";
+  return '<div class="upk"><div class="t"><b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
+    +'<div class="mrow2"><b>'+esc(b.sel)+'</b><span class="bar"><i style="width:'+Math.round(b.p*100)+'%"></i></span><span class="chip '+cl+'">'+esc(b.confidence.label)+'</span></div>'
+    +'<p class="ex">Model expects '+p.model.lh+' to '+p.model.la+' goals. League sample: '+p.sample.lg_matches+' matches, these teams: '+p.sample.home_n+' and '+p.sample.away_n+'.</p>'
+    +'<a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
+}
+function draw(){
+  var list=picks.filter(function(p){if(mkt!=="all"&&p.best.market!==mkt)return false;if(cnf!=="all"&&p.best.confidence.label!==cnf)return false;return true;});
+  document.getElementById("list").innerHTML=list.length?list.map(card).join(""):'<p class="note" style="padding:0 4px">No picks match these filters yet.</p>';
+}
+function chipRow(el,vals,cur,fn){
+  document.getElementById(el).innerHTML=vals.map(function(v){return '<button class="'+(v===cur?"on":"")+'" data-v="'+esc(v)+'">'+(v==="all"?fn:v)+'</button>';}).join("");
+}
+document.getElementById("mktF").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;mkt=e.target.getAttribute("data-v");chipRow("mktF",MKTVALS,mkt,"All markets");draw();});
+document.getElementById("cnfF").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;cnf=e.target.getAttribute("data-v");chipRow("cnfF",CNFVALS,cnf,"Any confidence");draw();});
+var MKTVALS=["all"],CNFVALS=["all"];
+fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d){document.getElementById("note").textContent="No predictions file found. It builds fresh at midnight WAT.";return;}
+  picks=Object.values(d.picks||{}).filter(function(p){return p.best;});
+  picks.sort(function(a,b){var ca=(a.best.confidence&&a.best.confidence.tier)||0,cb=(b.best.confidence&&b.best.confidence.tier)||0;return cb-ca||b.best.p-a.best.p||((b.sample&&b.sample.lg_matches)||0)-((a.sample&&a.sample.lg_matches)||0);});
+  var uniq=function(a){var o=[],s={};a.forEach(function(v){if(!s[v]){s[v]=1;o.push(v);}});return o;};
+  MKTVALS=["all"].concat(uniq(picks.map(function(p){return p.best.market;})));
+  CNFVALS=["all"].concat(uniq(picks.map(function(p){return p.best.confidence.label;})));
+  chipRow("mktF",MKTVALS,mkt,"All markets");chipRow("cnfF",CNFVALS,cnf,"Any confidence");
+  var c=d.counts,rj=c.rejected||{};
+  document.getElementById("note").textContent=picks.length+" qualified picks from "+c.fixtures_matched+" evaluated matches ("+c.with_pick+" with a pick, "+((rj.league_too_small||0)+(rj.thin_team_history||0))+" rejected for thin data). Store: "+d.freshness.store_days+" days of results, last update "+d.freshness.store_last+".";
+  draw();
+}).catch(function(){document.getElementById("note").textContent="Could not load the picks file. Try again shortly.";});
+</script>
+</body></html>

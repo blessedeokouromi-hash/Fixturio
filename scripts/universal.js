@@ -176,13 +176,13 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
   }
   const valOut = { generated: new Date().toISOString(), store_days: storeDays, store_last: storeLast,
     method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",
-    overall: valOverall, calibration: { "O2.5": (valOverall["O2.5"].cal || {}), BTTS: (valOverall.BTTS.cal || {}) }, per_league_n: leagueCount,
+    overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount,
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
     model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit)",
     markets: ["1X2", "DC 1X/12/X2", "Over/Under 1.5/2.5/3.5", "BTTS Yes/No"],
     freshness: { store_days: storeDays, store_last: storeLast, generated: new Date().toISOString() },
-    validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])) },
+    validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
     counts: { fixtures_matched: matched, with_pick: withPick, rejected: rejected }, picks }, null, 1));
   for (const key in valOverall) delete valOverall[key].cal;
   fs.writeFileSync("data/universal-validation.json", JSON.stringify(valOut, null, 1));
