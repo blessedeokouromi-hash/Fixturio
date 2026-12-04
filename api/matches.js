@@ -63,7 +63,7 @@ module.exports = async (req, res) => {
         try {
           const bbs = require("../lib/bbs");
           const ep = req.query.bbsprobe === "stored" ? "/stored/matches" : "/matches";
-          const params = { sport: "football", date, limit: 500, offset: 0 };
+          const params = { sport: "football", date, limit: parseInt(req.query.limit, 10) || 200, offset: 0 };
           if (req.query.status) params.status = req.query.status;
           const dd = await bbs.raw(params, ep);
           const rows = (dd.data || []);
