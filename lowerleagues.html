@@ -86,5 +86,29 @@ Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),f
   document.getElementById("app").innerHTML=html;
 }).catch(function(){document.getElementById("app").innerHTML='<div class="empty">Could not load predictions. Try again shortly.</div>';});
 </script>
+<div id="upanel"></div>
+<script>
+(function(){
+var app=document.getElementById("upanel");
+Promise.all([fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null}),fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(rs){
+  var u=rs[0],c=rs[1];if(!u||!u.picks)return;
+  var slugs={},comps=(c&&(c.competitions||c))||{};
+  if(comps.length===undefined){comps=Object.keys(comps).map(function(k){return comps[k];});}
+  comps.forEach(function(x){(x.kickoff_slugs||[]).forEach(function(sl){slugs[sl]=1;});});
+  var rows=[];Object.keys(u.picks).forEach(function(fid){var p=u.picks[fid];if(!p.best)return;if(slugs[p.lg])rows.push([fid,p]);});
+  rows.sort(function(a,b){return (b[1].best.p_adj||b[1].best.p)-(a[1].best.p_adj||a[1].best.p);});
+  rows=rows.slice(0,6);
+  var h='<div class="sect">Universal engine view of these competitions</div><div class="note">The same engine that powers the homepage, fitted per league, shown here for the lower leagues we cover. '+esc(u.model||"")+' \u00b7 data: '+u.freshness.store_days+' days of results through '+esc(u.freshness.store_last)+'.'+(u.freshness.stale_days>10?" Store is "+u.freshness.stale_days+" days behind today, confidence capped.":"")+' Estimates, not guarantees.</div>';
+  if(!rows.length){h+='<div class="note">No qualified engine picks for these competitions today.</div>';}
+  rows.forEach(function(r){
+    var fid=r[0],p=r[1],b=p.best;
+    h+='<div class="card"><div class="tm">'+esc(p.nm?p.nm[0]:"")+' <small>vs</small> '+esc(p.nm?p.nm[1]:"")+' <small>'+esc(p.lg||"")+'</small></div>'
+      +'<div class="pick"><b>'+esc(b.sel)+'</b><span class="chip '+esc(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><small style="color:var(--mu)">'+Math.round((b.p_adj||b.p)*100)+'% calibrated'+(b.confidence.validated_n?' \u00b7 validated on '+b.confidence.validated_n+' matches':'')+'</small></div>'
+      +'<div class="meta"><a href="/match.html?id='+esc(fid)+'">Match analysis \u2192</a></div></div>';
+  });
+  app.innerHTML=h;
+}).catch(function(){app.innerHTML="";});
+})();
+</script>
 </body>
 </html>
