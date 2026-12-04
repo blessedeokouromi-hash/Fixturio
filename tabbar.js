@@ -36,7 +36,7 @@
   '.fxn-ls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}'+
   '.fxn-ls a,.fxn-ls .fxn-lbtn{display:block;padding:10px 6px;border:1px solid var(--line,var(--fx-line,#232A33));border-radius:10px;font-size:13px;font-weight:700;color:var(--tx,var(--fx-text,#F2F5F7));text-decoration:none;text-align:center;font-family:inherit;background:transparent;cursor:pointer}'+
   '@media(min-width:768px){.fxn-top{display:flex}nav.tabs,nav.tabsx{display:none!important}.fxn-sheet{display:none!important}.tabbar{display:none!important}}'+
-  '@media(max-width:767px){.tabbar{display:flex}nav.tabs,nav.tabsx{display:none}body{padding-bottom:72px}#themeBtn{display:none!important}}';
+  '@media(max-width:767px){.tabbar{display:flex}nav.tabs,nav.tabsx{display:none}body{padding-bottom:92px}#themeBtn{display:none!important}}';
   document.head.appendChild(style);
 
   // Mobile bottom bar
@@ -70,7 +70,7 @@ window.fxnMore=function(open){var s=document.getElementById('fxnSheet');if(!s)re
     var pill=document.createElement('a');
     pill.className='fxn-auth';pill.href='/auth.html';pill.textContent='Sign in';
     pill.setAttribute('style','flex:none;margin-left:auto;background:#FFD54A;color:#3A2A00;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;text-decoration:none;line-height:1.3;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)');
-    hd.style.gap='12px';hd.appendChild(pill);
+    hd.style.display='flex';hd.style.alignItems='center';hd.style.flexWrap='nowrap';hd.style.gap='12px';hd.appendChild(pill);
   }
 
 // Desktop top nav row
