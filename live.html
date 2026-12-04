@@ -54,10 +54,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lgh b{font-size:13.5px;font-weight:800}
 .lgh span{font-size:11.5px;color:var(--mu)}
 .lgh i{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);background:var(--s2);border-radius:999px;padding:2px 8px}
-.mcard{display:grid;grid-template-columns:46px 1fr auto auto;align-items:center;gap:0 8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
-.pc{justify-self:end;text-align:right;min-width:0}
-.pc .pl{display:inline-block;font-size:10.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap;background:rgba(74,222,156,.13);border:1px solid rgba(74,222,156,.35);color:var(--tx)}
-.pc .rm{font-style:normal;font-size:10px;font-weight:800;margin-left:3px}
+.mcard{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:0 10px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.scx{grid-column:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
+.pc{display:flex;align-items:center;gap:3px;max-width:100%}
+.pc .pl{display:inline-block;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;white-space:nowrap;background:rgba(74,222,156,.13);border:1px solid rgba(74,222,156,.35);color:var(--tx)}
+.pc .rm{font-style:normal;font-size:10px;font-weight:800}
 .pc .rm.ok{color:#4ADE9C}
 .pc .rm.bad{color:#E5484D}
 .mcard.live{border-color:rgba(255,91,91,.45);background:linear-gradient(90deg,rgba(255,91,91,.08),var(--s1) 34%)}
@@ -254,11 +255,11 @@ function bestMktL(p){
 }
 function pcCell(m){
   const s=m.fixture.status.short;
-  if(["PST","CANC","ABD","SUSP"].includes(s))return '<div class="pc"></div>';
+  if(["PST","CANC","ABD","SUSP"].includes(s))return '';
   const p=predAll[m.fixture.id];
-  if(!p)return '<div class="pc"></div>';
+  if(!p)return '';
   const bm=bestMktL(p);
-  if(!bm)return '<div class="pc"></div>';
+  if(!bm)return '';
   const pc=Math.round(bm.p*100);
   let mark="";
   if(DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null){
@@ -266,6 +267,12 @@ function pcCell(m){
     if(w===true)mark='<i class="rm ok" role="img" aria-label="Our pick won">\u2713</i>';else if(w===false)mark='<i class="rm bad" role="img" aria-label="Our pick missed">\u2717</i>';
   }
   return '<div class="pc" title="Best market: '+esc(bm.market)+', '+pc+'% chance. Estimates, not guarantees."><span class="pl">'+esc(MKLAB[bm.market]||bm.market)+' '+pc+'%</span>'+mark+'</div>';
+}
+function scxCell(m){
+  const chip=pcCell(m);
+  const hasGoals=m.goals.home!=null&&m.goals.away!=null;
+  if(!hasGoals)return chip||scoreCell(m);
+  return '<div class="scx">'+scoreCell(m)+chip+'</div>';
 }
 function scoreCell(m){
   const s=m.fixture.status.short;
@@ -285,7 +292,7 @@ function card(m){
       +'<div class="tm"><img src="'+esc(h.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((hw||hd&&m.goals.home>m.goals.away)?' class="winside"':'')+'>'+esc(h.name)+'</b></div>'
       +'<div class="tm"><img src="'+esc(a.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((aw||hd&&m.goals.away>m.goals.home)?' class="winside"':'')+'>'+esc(a.name)+'</b></div>'
     +'</div>'
-    +pcCell(m)+scoreCell(m)
+    +scxCell(m)
     +'</a>';
 }
 function cat(s){if(LIVE.includes(s))return"live";if(DONE.includes(s))return"finished";if(["PST","CANC","ABD","SUSP"].includes(s))return"other";return"upcoming";}
