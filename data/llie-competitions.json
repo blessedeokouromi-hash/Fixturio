@@ -45,9 +45,14 @@
         "seed_club_count": 23
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          180,
+          407,
+          40
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -94,9 +99,13 @@
         "seed_club_count": 24
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          183,
+          41
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -143,9 +152,13 @@
         "seed_club_count": 24
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          184,
+          42
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -177,9 +190,14 @@
         "seed_club_count": 9
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          180,
+          407,
+          40
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -212,9 +230,13 @@
         "seed_club_count": 9
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          183,
+          41
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -245,9 +267,13 @@
         "seed_club_count": 8
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          184,
+          42
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -305,9 +331,12 @@
         "seed_club_count": 0
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          415
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "not_in_store"
     },
@@ -342,9 +371,13 @@
         "seed_club_count": 12
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          218,
+          78
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -408,9 +441,12 @@
         "seed_club_count": 19
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          136
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -495,9 +531,14 @@
         "seed_club_count": 60
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          138,
+          942,
+          943
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     },
@@ -540,9 +581,13 @@
         "seed_club_count": 19
       },
       "providers": {
-        "apisports_league_id": null,
+        "apisports_league_id": [
+          568,
+          89
+        ],
         "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
+        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
       },
       "status": "in_store"
     }
