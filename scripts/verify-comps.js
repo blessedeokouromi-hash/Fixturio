@@ -21,16 +21,17 @@ function get(path) {
   for (const date of DATES) {
     try {
       const j = await get("/fixtures?date=" + date + "&limit=500");
-      const items = j.response || j.fixtures || j.matches || [];
+      // kickoff v2 envelopes the day in `data`; items carry home/away directly
+      const items = j.data || j.response || j.fixtures || j.matches || [];
       const idx = {};
       for (const it of items) {
         const L = it.league || it.competition || {};
-        const th = (it.teams && it.teams.home) || it.home_team || it.homeTeam || {};
-        const ta = (it.teams && it.teams.away) || it.away_team || it.awayTeam || {};
+        const th = it.home || (it.teams && it.teams.home) || it.home_team || it.homeTeam || {};
+        const ta = it.away || (it.teams && it.teams.away) || it.away_team || it.awayTeam || {};
         const h = th.name || th.fullname || th.title || "", a = ta.name || ta.fullname || ta.title || "";
-        if (!h || !a) continue;
+        if (!h || !a || !L.id) continue;
         const key = norm(h) + "|" + norm(a);
-        (idx[key] = idx[key] || []).push({ id: L.id, name: L.name || "", country: L.country || "" });
+        (idx[key] = idx[key] || []).push({ id: L.id, name: L.name || "", country: L.country || (it.country && it.country.name) || "" });
       }
       feed[date] = idx;
     } catch (e) { feed[date] = null; console.log("FETCH_FAIL " + date + " " + e.message); }
