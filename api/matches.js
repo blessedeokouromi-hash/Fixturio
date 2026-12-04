@@ -46,6 +46,7 @@ module.exports = async (req, res) => {
         const k = (f.timestamp || 0) * 1000;
         return k > 0 && k < now2 - 2.5 * 3600000;
       });
+      if (!process.env.API_FOOTBALL_KEY) return { skipped: "no-key" };
       if (!stuck) return { skipped: "nothing-stuck", stuckCount: 0 };
       if (now2 - st.ts < st.next) return { skipped: "paced", inMs: st.next - (now2 - st.ts) };
       const r2 = await fetch("https://v3.football.api-sports.io/fixtures?date=" + date,

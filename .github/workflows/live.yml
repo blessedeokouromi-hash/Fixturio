@@ -1,6 +1,8 @@
 name: Live scores refresh
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"
 permissions:
   contents: write
 concurrency:

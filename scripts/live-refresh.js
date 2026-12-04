@@ -3,21 +3,30 @@
 // refreshes can never push the account into suspension.
 const fs = require("fs");
 const KEY = process.env.API_FOOTBALL_KEY;
-const FLOOR = 2;
+const FLOOR = 15;
 
 (async () => {
   fs.mkdirSync("data", { recursive: true });
   let q = {};
   try { q = JSON.parse(fs.readFileSync("data/quota.json", "utf8")); } catch (e) {}
   const date = new Date().toISOString().slice(0, 10);
-  // Live refreshes run in the evening (17:00-22:59 UTC), when the big games
-  // play and the budget is tight. Dispatches can force a run with
-  // LIVE_REFRESH_FORCE=1.
-  const hr = new Date().getUTCHours();
-  if (hr < 17 && process.env.LIVE_REFRESH_FORCE !== "1") {
-    console.log("Skipped: outside the evening refresh window");
-    return;
-  }
+  // The all-day live rule is carried by the live layer on the site itself
+  // (the primary paces its own daily quota adaptively). This job is the
+  // backstop: it spends one API call only when the primary layer is out of
+  // quota or failing, which it reads from the site's own diagnostics for
+  // free. LIVE_REFRESH_FORCE=1 still forces a refresh.
+  try {
+    const probe = await fetch("https://fixturio.vercel.app/api/matches?date=0&debug=1", { signal: AbortSignal.timeout(15000) });
+    const pj = await probe.json();
+    const ko = pj && pj._diag && pj._diag.ko;
+    const blocked = !!(ko && ko.blockedUntil && ko.blockedUntil > Date.now());
+    const left = ko && typeof ko.dailyLeft === "number" ? ko.dailyLeft : null;
+    if (!blocked && left != null && left > 15 && process.env.LIVE_REFRESH_FORCE !== "1") {
+      console.log("Skipped: primary live layer healthy (" + left + " calls left today)");
+      return;
+    }
+    console.log("Primary live layer not healthy (left=" + left + ", blocked=" + blocked + ") - refreshing");
+  } catch (e) { console.log("Health probe failed (" + (e && e.message || e) + ") - refreshing"); }
   if (q.date === date && typeof q.remaining === "number" && q.remaining < FLOOR) {
     console.log("Skipped: only " + q.remaining + " API calls left today (floor " + FLOOR + ")");
     return;
