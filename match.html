@@ -249,7 +249,7 @@ function render(){
   html+='<div class="pane hidden" id="pn-st"><div class="card" id="stcard"><h3>Statistics</h3><p class="note">Loading…</p></div></div>';
   html+='<div class="pane hidden" id="pn-lu"><div class="card" id="lucard"><h3>Line-ups</h3><p class="note">Loading…</p></div></div>';
   html+='<div class="pane hidden" id="pn-h2h">'+(h2hHtml||'<div class="card"><h3>Head to head</h3><p class="note">No previous meetings between these teams in our stored results.</p></div>')+formHtml+'</div>';
-  html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today\u2019s daily build.</p></div>')+'</div>';
+  html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today’s daily build.</p></div>')+'</div>';
   html+='<div class="pane hidden" id="pn-vid"><div class="card" id="vidcard"><h3>Highlights &amp; videos</h3><p class="note">Loading&hellip;</p></div></div>';
   $("app").innerHTML=html;hlEmbed();uRender();
   loadVote();loadStand();loadOdds();
@@ -684,7 +684,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   var inner=head
     +'<p class="note">Model expects '+p.model.lh+'\u2013'+p.model.la+' goals. Data: '+p.sample.lg_matches+' matches on file for '+esc(p.ln||p.lg)+(p.ln&&p.cn?" ("+esc(p.cn)+")":"")+', kickoff '+koTxt(p)+', these teams: '+p.sample.home_n+' and '+p.sample.away_n+'.'+(p.reserve.h||p.reserve.a?" Reserve/second team flagged, extra caution applied.":"")+'</p>'
     +'<div class="umg">'+g+'</div>'
-    +'<p class="note">Probabilities from a Dixon-Coles model fitted on this league\u2019s stored results only, backtested chronologically. Data: '+d.freshness.store_days+' days of results through '+esc(d.freshness.store_last)+'.'+(d.freshness.stale_days>10?' Store is '+d.freshness.stale_days+' days behind today, confidence capped.':'')+' Model: '+esc(d.model||'')+'. Estimates, not guarantees.</p>';
+    +'<p class="note">Probabilities from a Dixon-Coles model fitted on this league’s stored results only, backtested chronologically. Data: '+d.freshness.store_days+' days of results through '+esc(d.freshness.store_last)+'.'+(d.freshness.stale_days>10?' Store is '+d.freshness.stale_days+' days behind today, confidence capped.':'')+' Model: '+esc(d.model||'')+'. Estimates, not guarantees.</p>';
   var pr=document.getElementById("pn-pr");
   if(pr){pr.innerHTML='<div class="card"><h3>Universal engine analysis</h3>'+inner+'</div>';}
   else{document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="card"><h3>Universal engine analysis</h3>'+inner+'</div>');}

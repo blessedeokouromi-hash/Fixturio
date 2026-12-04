@@ -433,7 +433,7 @@ $("bookgo").addEventListener("click",async function(){
       const dd=d2.data||{};
       if(dd.code){
         $("bkcode").textContent=dd.code;
-        $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 "+(free?"free, today\u2019s first booking":"\u20a6100 charged from your wallet")+".";
+        $("bkcodenote").textContent=" New code on "+bname(bk)+(dd.total_odds?" \u00b7 total odds "+dd.total_odds:"")+(dd.verified?" \u00b7 verified by reading it back":"")+" \u00b7 "+(free?"free, today’s first booking":"\u20a6100 charged from your wallet")+".";
         $("codebox").style.display="block";
         const pb=$("bpublish");pb.style.display="block";pb.onclick=function(){try{localStorage.setItem("fx:postDraft",JSON.stringify({code:dd.code,bkKey:String(bk||""),bkName:bname(bk),games:(LAST_SLIP||[]).length,odds:dd.total_odds||0}));}catch(e){}location.href="/community.html?compose=1";};
         b.textContent="Booked \u2713";b.disabled=true;
