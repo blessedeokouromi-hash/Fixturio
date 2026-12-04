@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T00:24:45.455Z",
+ "generated": "2026-12-04T12:32:15.926Z",
  "date": "2026-12-04",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
@@ -276,7 +276,7 @@
    "lg": "championship",
    "comp": "sco-championship",
    "kd": "2026-12-05",
-   "st": "1-1, 2-1, 1-2",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 0.723,
     "la": 1.026
@@ -1548,7 +1548,7 @@
    "lg": "leaguetwo",
    "comp": "eng-league-two",
    "kd": "2026-12-05",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.44,
     "la": 0.853

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:41:16.071Z",
+ "generated": "2026-12-04T12:34:11.762Z",
  "store_days": 44,
  "store_last": "2026-12-03",
  "method": "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",

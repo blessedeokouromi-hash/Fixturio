@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:41:16.071Z",
+ "generated": "2026-12-04T12:34:11.762Z",
  "date": "2026-12-04",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 44,
   "store_last": "2026-12-03",
   "stale_days": 1,
-  "generated": "2026-12-04T04:41:16.071Z"
+  "generated": "2026-12-04T12:34:11.762Z"
  },
  "validation_summary": {
   "n": 5522,
@@ -335,13 +335,13 @@
   }
  },
  "counts": {
-  "fixtures_matched": 950,
-  "with_pick": 719,
+  "fixtures_matched": 940,
+  "with_pick": 709,
   "rejected": {
    "league_too_small": 12,
-   "thin_team_history": 376,
+   "thin_team_history": 380,
    "league_baseline_outlier": 0,
-   "identity_excluded": 58
+   "identity_excluded": 56
   }
  },
  "picks": {
@@ -4403,132 +4403,6 @@
     "lg_matches": 18,
     "home_n": 4,
     "away_n": 2
-   }
-  },
-  "1555568": {
-   "id": "1555568",
-   "nm": [
-    "Maccabi Netanya",
-    "Maccabi Petah Tikva"
-   ],
-   "lg": "ligathaal",
-   "kd": "2026-12-05",
-   "ln": "Ligat Ha'al",
-   "cn": "Israel",
-   "ko": "2026-12-05T18:00:00+00:00",
-   "model": {
-    "lh": 1.754,
-    "la": 1.621
-   },
-   "baseline": {
-    "avg_goals": 3.17,
-    "avg_home": 1.78,
-    "avg_away": 1.39,
-    "n": 18
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.4093,
-    "pD": 0.2366,
-    "pA": 0.3541,
-    "pO15": 0.8552,
-    "pU15": 0.1448,
-    "pO25": 0.6555,
-    "pU25": 0.3445,
-    "pO35": 0.4362,
-    "pU35": 0.5638,
-    "pBttsY": 0.6683,
-    "pBttsN": 0.3317,
-    "pDC1X": 0.6459,
-    "pDC12": 0.7634,
-    "pDCX2": 0.5907
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8552,
-    "p_adj": 0.7691,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.769,
-     "validated_n": 5522
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 18,
-    "home_n": 2,
-    "away_n": 3
-   }
-  },
-  "1555569": {
-   "id": "1555569",
-   "nm": [
-    "Bnei Sakhnin",
-    "Hapoel Tel Aviv"
-   ],
-   "lg": "ligathaal",
-   "kd": "2026-12-05",
-   "ln": "Ligat Ha'al",
-   "cn": "Israel",
-   "ko": "2026-12-05T18:00:00+00:00",
-   "model": {
-    "lh": 1.386,
-    "la": 1.227
-   },
-   "baseline": {
-    "avg_goals": 3.17,
-    "avg_home": 1.78,
-    "avg_away": 1.39,
-    "n": 18
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.4,
-    "pD": 0.2746,
-    "pA": 0.3254,
-    "pO15": 0.7414,
-    "pU15": 0.2586,
-    "pO25": 0.4849,
-    "pU25": 0.5151,
-    "pO35": 0.2669,
-    "pU35": 0.7331,
-    "pBttsY": 0.5363,
-    "pBttsN": 0.4637,
-    "pDC1X": 0.6746,
-    "pDC12": 0.7254,
-    "pDCX2": 0.6
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7414,
-    "p_adj": 0.7414,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.769,
-     "validated_n": 5522
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 18,
-    "home_n": 2,
-    "away_n": 3
    }
   },
   "1555843": {
@@ -9865,69 +9739,6 @@
     "away_n": 3
    }
   },
-  "1566443": {
-   "id": "1566443",
-   "nm": [
-    "Victoria Hamburg",
-    "Nikola Tesla"
-   ],
-   "lg": "oberligahamburg",
-   "kd": "2026-12-04",
-   "ln": "Oberliga - Hamburg",
-   "cn": "Germany",
-   "ko": "2026-12-04T18:30:00+00:00",
-   "model": {
-    "lh": 2.917,
-    "la": 1.971
-   },
-   "baseline": {
-    "avg_goals": 4.73,
-    "avg_home": 2.5,
-    "avg_away": 2.23,
-    "n": 26
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.5743,
-    "pD": 0.1755,
-    "pA": 0.2502,
-    "pO15": 0.9578,
-    "pU15": 0.0422,
-    "pO25": 0.8656,
-    "pU25": 0.1344,
-    "pO35": 0.7189,
-    "pU35": 0.2811,
-    "pBttsY": 0.8163,
-    "pBttsN": 0.1837,
-    "pDC1X": 0.7498,
-    "pDC12": 0.8245,
-    "pDCX2": 0.4257
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.9578,
-    "p_adj": 0.9363,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.923,
-     "validated_n": 13
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 26,
-    "home_n": 3,
-    "away_n": 2
-   }
-  },
   "1566445": {
    "id": "1566445",
    "nm": [
@@ -13615,62 +13426,6 @@
     "lg_matches": 10,
     "home_n": 1,
     "away_n": 1
-   }
-  },
-  "1577310": {
-   "id": "1577310",
-   "nm": [
-    "Plauen",
-    "SC Freital"
-   ],
-   "lg": "oberliganordostsud",
-   "kd": "2026-12-05",
-   "ln": "Oberliga - Nordost-Süd",
-   "cn": "Germany",
-   "ko": "2026-12-05T12:00:00+00:00",
-   "model": {
-    "lh": 2.345,
-    "la": 0.972
-   },
-   "baseline": {
-    "avg_goals": 3.2,
-    "avg_home": 2.3,
-    "avg_away": 0.9,
-    "n": 10
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.6757,
-    "pD": 0.1881,
-    "pA": 0.1363,
-    "pO15": 0.8475,
-    "pU15": 0.1525,
-    "pO25": 0.6439,
-    "pU25": 0.3561,
-    "pO35": 0.4233,
-    "pU35": 0.5767,
-    "pBttsY": 0.5661,
-    "pBttsN": 0.4339,
-    "pDC1X": 0.8637,
-    "pDC12": 0.8119,
-    "pDCX2": 0.3243
-   },
-   "best": null,
-   "rejected": {
-    "reason": "thin_team_history",
-    "detail": "a team has only 1 match(es) on file in this league"
-   },
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 10,
-    "home_n": 1,
-    "away_n": 2
    }
   },
   "1577311": {
@@ -22227,69 +21982,6 @@
     "away_n": 5
    }
   },
-  "1593376": {
-   "id": "1593376",
-   "nm": [
-    "Olympiakos Piraeus",
-    "AEK Athens FC"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-05",
-   "ln": "Super League 1",
-   "cn": "Greece",
-   "ko": "2026-12-05T18:00:00+00:00",
-   "model": {
-    "lh": 2.107,
-    "la": 1.21
-   },
-   "baseline": {
-    "avg_goals": 2.61,
-    "avg_home": 1.48,
-    "avg_away": 1.13,
-    "n": 187
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.575,
-    "pD": 0.2165,
-    "pA": 0.2085,
-    "pO15": 0.8481,
-    "pU15": 0.1519,
-    "pO25": 0.644,
-    "pU25": 0.356,
-    "pO35": 0.4234,
-    "pU35": 0.5766,
-    "pBttsY": 0.621,
-    "pBttsN": 0.379,
-    "pDC1X": 0.7915,
-    "pDC12": 0.7835,
-    "pDCX2": 0.425
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8481,
-    "p_adj": 0.7361,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.727,
-     "validated_n": 99
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 187,
-    "home_n": 2,
-    "away_n": 2
-   }
-  },
   "1593712": {
    "id": "1593712",
    "nm": [
@@ -22651,6 +22343,69 @@
     "sel": "Under 3.5",
     "p": 0.8773,
     "p_adj": 0.8022,
+    "confidence": {
+     "label": "High",
+     "tier": 0.795,
+     "validated_n": 83
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 115,
+    "home_n": 5,
+    "away_n": 5
+   }
+  },
+  "1595152": {
+   "id": "1595152",
+   "nm": [
+    "Masar",
+    "Mega Sport"
+   ],
+   "lg": "secondleague",
+   "kd": "2026-12-04",
+   "ln": "Second League",
+   "cn": "Egypt",
+   "ko": "2026-12-04T12:30:00+00:00",
+   "model": {
+    "lh": 1.614,
+    "la": 0.817
+   },
+   "baseline": {
+    "avg_goals": 2.55,
+    "avg_home": 1.44,
+    "avg_away": 1.1,
+    "n": 115
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.557,
+    "pD": 0.2599,
+    "pA": 0.1831,
+    "pO15": 0.7039,
+    "pU15": 0.2961,
+    "pO25": 0.4382,
+    "pU25": 0.5618,
+    "pO35": 0.2277,
+    "pU35": 0.7723,
+    "pBttsY": 0.4528,
+    "pBttsN": 0.5472,
+    "pDC1X": 0.8169,
+    "pDC12": 0.7401,
+    "pDCX2": 0.443
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Under 3.5",
+    "p": 0.7723,
+    "p_adj": 0.7723,
     "confidence": {
      "label": "High",
      "tier": 0.795,
@@ -27109,7 +26864,7 @@
    "kd": "2026-12-04",
    "ln": "Ligi kuu Bara",
    "cn": "Tanzania",
-   "ko": "2026-12-04T13:15:00+00:00",
+   "ko": "2026-12-04T13:00:00+00:00",
    "model": {
     "lh": 1.204,
     "la": 0.813
@@ -40108,8 +39863,8 @@
   "1628068": {
    "id": "1628068",
    "nm": [
-    "Karbala",
-    "Ghaz Al Shamal"
+    "Ghaz Al Shamal",
+    "Karbala"
    ],
    "lg": "iraqileague",
    "kd": "2026-12-05",
@@ -40117,8 +39872,8 @@
    "cn": "Iraq",
    "ko": "2026-12-05T15:30:00+00:00",
    "model": {
-    "lh": 1.14,
-    "la": 1.402
+    "lh": 1.718,
+    "la": 0.93
    },
    "baseline": {
     "avg_goals": 2.34,
@@ -40131,26 +39886,26 @@
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.2994,
-    "pD": 0.2772,
-    "pA": 0.4234,
-    "pO15": 0.7275,
-    "pU15": 0.2725,
-    "pO25": 0.4669,
-    "pU25": 0.5331,
-    "pO35": 0.2515,
-    "pU35": 0.7485,
-    "pBttsY": 0.5191,
-    "pBttsN": 0.4809,
-    "pDC1X": 0.5766,
-    "pDC12": 0.7228,
-    "pDCX2": 0.7006
+    "pH": 0.5537,
+    "pD": 0.2493,
+    "pA": 0.197,
+    "pO15": 0.7475,
+    "pU15": 0.2525,
+    "pO25": 0.4936,
+    "pU25": 0.5064,
+    "pO35": 0.2745,
+    "pU35": 0.7255,
+    "pBttsY": 0.5026,
+    "pBttsN": 0.4974,
+    "pDC1X": 0.803,
+    "pDC12": 0.7507,
+    "pDCX2": 0.4463
    },
    "best": {
     "market": "O/U",
     "sel": "Under 3.5",
-    "p": 0.7485,
-    "p_adj": 0.7485,
+    "p": 0.7255,
+    "p_adj": 0.7255,
     "confidence": {
      "label": "Medium",
      "tier": 0.75,
@@ -40164,8 +39919,8 @@
    },
    "sample": {
     "lg_matches": 38,
-    "home_n": 4,
-    "away_n": 3
+    "home_n": 3,
+    "away_n": 4
    }
   },
   "1628621": {
@@ -40420,69 +40175,6 @@
     "away_n": 4
    }
   },
-  "1629154": {
-   "id": "1629154",
-   "nm": [
-    "Homeboyz",
-    "Migori Youth"
-   ],
-   "lg": "fkfpremierleague",
-   "kd": "2026-12-05",
-   "ln": "FKF Premier League",
-   "cn": "Kenya",
-   "ko": "2026-12-05T12:00:00+00:00",
-   "model": {
-    "lh": 1.185,
-    "la": 0.814
-   },
-   "baseline": {
-    "avg_goals": 2.05,
-    "avg_home": 1.14,
-    "avg_away": 0.91,
-    "n": 44
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.4394,
-    "pD": 0.3143,
-    "pA": 0.2463,
-    "pO15": 0.6004,
-    "pU15": 0.3996,
-    "pO25": 0.3232,
-    "pU25": 0.6768,
-    "pO35": 0.1428,
-    "pU35": 0.8572,
-    "pBttsY": 0.3933,
-    "pBttsN": 0.6067,
-    "pDC1X": 0.7537,
-    "pDC12": 0.6857,
-    "pDCX2": 0.5606
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8572,
-    "p_adj": 0.8498,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.848,
-     "validated_n": 33
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 44,
-    "home_n": 4,
-    "away_n": 5
-   }
-  },
   "1629155": {
    "id": "1629155",
    "nm": [
@@ -40493,7 +40185,7 @@
    "kd": "2026-12-05",
    "ln": "FKF Premier League",
    "cn": "Kenya",
-   "ko": "2026-12-05T10:00:00+00:00",
+   "ko": "2026-12-05T12:00:00+00:00",
    "model": {
     "lh": 1.591,
     "la": 0.432
@@ -40556,7 +40248,7 @@
    "kd": "2026-12-05",
    "ln": "FKF Premier League",
    "cn": "Kenya",
-   "ko": "2026-12-05T12:00:00+00:00",
+   "ko": "2026-12-05T12:30:00+00:00",
    "model": {
     "lh": 1.536,
     "la": 1.277
@@ -40619,7 +40311,7 @@
    "kd": "2026-12-05",
    "ln": "FKF Premier League",
    "cn": "Kenya",
-   "ko": "2026-12-05T12:00:00+00:00",
+   "ko": "2026-12-05T10:30:00+00:00",
    "model": {
     "lh": 1.352,
     "la": 0.702
@@ -40670,69 +40362,6 @@
     "lg_matches": 44,
     "home_n": 4,
     "away_n": 6
-   }
-  },
-  "1629158": {
-   "id": "1629158",
-   "nm": [
-    "Tusker",
-    "Mombasa Elite"
-   ],
-   "lg": "fkfpremierleague",
-   "kd": "2026-12-05",
-   "ln": "FKF Premier League",
-   "cn": "Kenya",
-   "ko": "2026-12-05T13:00:00+00:00",
-   "model": {
-    "lh": 1.84,
-    "la": 0.865
-   },
-   "baseline": {
-    "avg_goals": 2.05,
-    "avg_home": 1.14,
-    "avg_away": 0.91,
-    "n": 44
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.5987,
-    "pD": 0.2345,
-    "pA": 0.1667,
-    "pO15": 0.7575,
-    "pU15": 0.2425,
-    "pO25": 0.5076,
-    "pU25": 0.4924,
-    "pO35": 0.287,
-    "pU35": 0.713,
-    "pBttsY": 0.4922,
-    "pBttsN": 0.5078,
-    "pDC1X": 0.8333,
-    "pDC12": 0.7655,
-    "pDCX2": 0.4013
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.713,
-    "p_adj": 0.713,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.848,
-     "validated_n": 33
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 44,
-    "home_n": 5,
-    "away_n": 4
    }
   },
   "1629753": {
@@ -43892,10 +43521,10 @@
     "Baish"
    ],
    "lg": "division",
-   "kd": "2026-12-04",
+   "kd": "2026-12-05",
    "ln": "Division 2",
    "cn": "Saudi-Arabia",
-   "ko": "2026-12-04T11:50:00+00:00",
+   "ko": "2026-12-05T11:50:00+00:00",
    "model": {
     "lh": 1.693,
     "la": 1.69
@@ -44588,7 +44217,7 @@
    "kd": "2026-12-05",
    "ln": "Division 2",
    "cn": "Saudi-Arabia",
-   "ko": "2026-12-05T12:20:00+00:00",
+   "ko": "2026-12-05T11:10:00+00:00",
    "model": {
     "lh": 1.145,
     "la": 1.485
@@ -45211,7 +44840,7 @@
    "kd": "2026-12-05",
    "ln": "Premijer Liga",
    "cn": "Bosnia",
-   "ko": "2026-12-05T16:00:00+00:00",
+   "ko": "2026-12-05T12:30:00+00:00",
    "model": {
     "lh": 1.363,
     "la": 0.87
@@ -45250,69 +44879,6 @@
     "confidence": {
      "label": "Medium",
      "tier": 0.7,
-     "validated_n": 10
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 15,
-    "home_n": 3,
-    "away_n": 3
-   }
-  },
-  "1635121": {
-   "id": "1635121",
-   "nm": [
-    "Sloga Doboj",
-    "FK Sarajevo"
-   ],
-   "lg": "premijerliga",
-   "kd": "2026-12-05",
-   "ln": "Premijer Liga",
-   "cn": "Bosnia",
-   "ko": "2026-12-05T16:00:00+00:00",
-   "model": {
-    "lh": 1.478,
-    "la": 1.627
-   },
-   "baseline": {
-    "avg_goals": 2.73,
-    "avg_home": 1.4,
-    "avg_away": 1.33,
-    "n": 15
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.3436,
-    "pD": 0.2484,
-    "pA": 0.408,
-    "pO15": 0.8214,
-    "pU15": 0.1786,
-    "pO25": 0.5999,
-    "pU25": 0.4001,
-    "pO35": 0.3763,
-    "pU35": 0.6237,
-    "pBttsY": 0.6256,
-    "pBttsN": 0.3744,
-    "pDC1X": 0.592,
-    "pDC12": 0.7516,
-    "pDCX2": 0.6564
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8214,
-    "p_adj": 0.6984,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.6,
      "validated_n": 10
     }
    },
@@ -48491,6 +48057,69 @@
     "away_n": 3
    }
   },
+  "1644898": {
+   "id": "1644898",
+   "nm": [
+    "Simba",
+    "TP Mazembe"
+   ],
+   "lg": "ligue",
+   "kd": "2026-12-04",
+   "ln": "Ligue 1",
+   "cn": "Congo-DR",
+   "ko": "2026-12-04T13:00:00+00:00",
+   "model": {
+    "lh": 0.541,
+    "la": 0.99
+   },
+   "baseline": {
+    "avg_goals": 1.89,
+    "avg_home": 1.05,
+    "avg_away": 0.84,
+    "n": 38
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.1907,
+    "pD": 0.3603,
+    "pA": 0.449,
+    "pO15": 0.4582,
+    "pU15": 0.5418,
+    "pO25": 0.1989,
+    "pU25": 0.8011,
+    "pO35": 0.0695,
+    "pU35": 0.9305,
+    "pBttsY": 0.2683,
+    "pBttsN": 0.7317,
+    "pDC1X": 0.551,
+    "pDC12": 0.6397,
+    "pDCX2": 0.8093
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Under 3.5",
+    "p": 0.9305,
+    "p_adj": 0.8804,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.867,
+     "validated_n": 30
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 38,
+    "home_n": 6,
+    "away_n": 2
+   }
+  },
   "1644941": {
    "id": "1644941",
    "nm": [
@@ -48501,7 +48130,7 @@
    "kd": "2026-12-04",
    "ln": "Ligue 1",
    "cn": "Congo-DR",
-   "ko": "2026-12-04T11:00:00+00:00",
+   "ko": "2026-12-04T13:00:00+00:00",
    "model": {
     "lh": 0.978,
     "la": 0.295
@@ -48869,10 +48498,10 @@
     "Al Wahda"
    ],
    "lg": "premierleague",
-   "kd": "2026-12-04",
+   "kd": "2026-12-05",
    "ln": "Premier League",
    "cn": "Syria",
-   "ko": "2026-12-04T13:00:00+00:00",
+   "ko": "2026-12-05T12:00:00+00:00",
    "model": {
     "lh": 1.254,
     "la": 0.755
@@ -48922,132 +48551,6 @@
    "sample": {
     "lg_matches": 556,
     "home_n": 4,
-    "away_n": 5
-   }
-  },
-  "1645715": {
-   "id": "1645715",
-   "nm": [
-    "Foutoua",
-    "Al Ittihad"
-   ],
-   "lg": "premierleague",
-   "kd": "2026-12-04",
-   "ln": "Premier League",
-   "cn": "Syria",
-   "ko": "2026-12-04T13:00:00+00:00",
-   "model": {
-    "lh": 0.867,
-    "la": 1.396
-   },
-   "baseline": {
-    "avg_goals": 2.73,
-    "avg_home": 1.46,
-    "avg_away": 1.27,
-    "n": 556
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.2271,
-    "pD": 0.2862,
-    "pA": 0.4867,
-    "pO15": 0.6669,
-    "pU15": 0.3331,
-    "pO25": 0.3942,
-    "pU25": 0.6058,
-    "pO35": 0.1932,
-    "pU35": 0.8068,
-    "pBttsY": 0.4426,
-    "pBttsN": 0.5574,
-    "pDC1X": 0.5133,
-    "pDC12": 0.7138,
-    "pDCX2": 0.7729
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8068,
-    "p_adj": 0.7018,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.699,
-     "validated_n": 299
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 556,
-    "home_n": 2,
-    "away_n": 10
-   }
-  },
-  "1645716": {
-   "id": "1645716",
-   "nm": [
-    "Wathba",
-    "Al Nawaeir"
-   ],
-   "lg": "premierleague",
-   "kd": "2026-12-04",
-   "ln": "Premier League",
-   "cn": "Syria",
-   "ko": "2026-12-04T13:00:00+00:00",
-   "model": {
-    "lh": 1.454,
-    "la": 0.527
-   },
-   "baseline": {
-    "avg_goals": 2.73,
-    "avg_home": 1.46,
-    "avg_away": 1.27,
-    "n": 556
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.5956,
-    "pD": 0.2762,
-    "pA": 0.1282,
-    "pO15": 0.5942,
-    "pU15": 0.4058,
-    "pO25": 0.3183,
-    "pU25": 0.6817,
-    "pO35": 0.1395,
-    "pU35": 0.8605,
-    "pBttsY": 0.3193,
-    "pBttsN": 0.6807,
-    "pDC1X": 0.8718,
-    "pDC12": 0.7238,
-    "pDCX2": 0.4044
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8605,
-    "p_adj": 0.7032,
-    "confidence": {
-     "label": "High",
-     "tier": 0.699,
-     "validated_n": 299
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 556,
-    "home_n": 5,
     "away_n": 5
    }
   },
@@ -49124,7 +48627,7 @@
    "kd": "2026-12-05",
    "ln": "Premier League",
    "cn": "Syria",
-   "ko": "2026-12-05T13:00:00+00:00",
+   "ko": "2026-12-05T16:00:00+00:00",
    "model": {
     "lh": 1.043,
     "la": 2.197
@@ -49175,6 +48678,69 @@
     "lg_matches": 556,
     "home_n": 4,
     "away_n": 4
+   }
+  },
+  "1645896": {
+   "id": "1645896",
+   "nm": [
+    "PWD Bamenda",
+    "Stade Renard"
+   ],
+   "lg": "eliteone",
+   "kd": "2026-12-04",
+   "ln": "Elite One",
+   "cn": "Cameroon",
+   "ko": "2026-12-04T14:30:00+00:00",
+   "model": {
+    "lh": 1.922,
+    "la": 0.995
+   },
+   "baseline": {
+    "avg_goals": 3.14,
+    "avg_home": 1.82,
+    "avg_away": 1.32,
+    "n": 22
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.5851,
+    "pD": 0.2292,
+    "pA": 0.1857,
+    "pO15": 0.7933,
+    "pU15": 0.2067,
+    "pO25": 0.5579,
+    "pU25": 0.4421,
+    "pO35": 0.3341,
+    "pU35": 0.6659,
+    "pBttsY": 0.5431,
+    "pBttsN": 0.4569,
+    "pDC1X": 0.8143,
+    "pDC12": 0.7708,
+    "pDCX2": 0.4149
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.7933,
+    "p_adj": 0.7933,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.8,
+     "validated_n": 10
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 22,
+    "home_n": 2,
+    "away_n": 2
    }
   },
   "1646045": {
@@ -50265,7 +49831,7 @@
    "kd": "2026-12-04",
    "ln": "Friendlies Women",
    "cn": "World",
-   "ko": "2026-12-04T03:00:00+00:00",
+   "ko": "2026-12-04T04:00:00+00:00",
    "model": {
     "lh": 2.326,
     "la": 1.245
@@ -53835,7 +53401,7 @@
    "kd": "2026-12-04",
    "ln": "Friendlies Women",
    "cn": "World",
-   "ko": "2026-12-04T13:00:00+00:00",
+   "ko": "2026-12-04T11:00:00+00:00",
    "model": {
     "lh": 1.432,
     "la": 1.483
@@ -53891,7 +53457,7 @@
    "kd": "2026-12-04",
    "ln": "Friendlies Women",
    "cn": "World",
-   "ko": "2026-12-04T16:00:00+00:00",
+   "ko": "2026-12-04T15:30:00+00:00",
    "model": {
     "lh": 2.329,
     "la": 1.136
@@ -54479,7 +54045,7 @@
    "kd": "2026-12-04",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-04T13:00:00+00:00",
+   "ko": "2026-12-04T13:15:00+00:00",
    "model": {
     "lh": 1.116,
     "la": 1.673
@@ -55953,69 +55519,6 @@
     "away_n": 3
    }
   },
-  "1653348": {
-   "id": "1653348",
-   "nm": [
-    "Kabati Youth FC",
-    "Naivas"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-05",
-   "ln": "Super League",
-   "cn": "Kenya",
-   "ko": "2026-12-05T12:00:00+00:00",
-   "model": {
-    "lh": 1.654,
-    "la": 0.638
-   },
-   "baseline": {
-    "avg_goals": 2.61,
-    "avg_home": 1.48,
-    "avg_away": 1.13,
-    "n": 187
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.6148,
-    "pD": 0.2501,
-    "pA": 0.1351,
-    "pO15": 0.6725,
-    "pU15": 0.3275,
-    "pO25": 0.4017,
-    "pU25": 0.5983,
-    "pO35": 0.1989,
-    "pU35": 0.8011,
-    "pBttsY": 0.3866,
-    "pBttsN": 0.6134,
-    "pDC1X": 0.8649,
-    "pDC12": 0.7499,
-    "pDCX2": 0.3852
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8011,
-    "p_adj": 0.751,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.747,
-     "validated_n": 99
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 187,
-    "home_n": 2,
-    "away_n": 2
-   }
-  },
   "1653349": {
    "id": "1653349",
    "nm": [
@@ -56128,11 +55631,11 @@
     "away_n": 2
    }
   },
-  "1653351": {
-   "id": "1653351",
+  "1653353": {
+   "id": "1653353",
    "nm": [
-    "Soy United",
-    "Mfalme"
+    "Equity Bank",
+    "Kiminini Combined"
    ],
    "lg": "superleague",
    "kd": "2026-12-05",
@@ -56140,8 +55643,8 @@
    "cn": "Kenya",
    "ko": "2026-12-05T12:00:00+00:00",
    "model": {
-    "lh": 1.442,
-    "la": 0.719
+    "lh": 1.617,
+    "la": 1.008
    },
    "baseline": {
     "avg_goals": 2.61,
@@ -56154,26 +55657,82 @@
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.5381,
-    "pD": 0.2814,
-    "pA": 0.1805,
-    "pO15": 0.6418,
-    "pU15": 0.3582,
-    "pO25": 0.3668,
-    "pU25": 0.6332,
-    "pO35": 0.173,
-    "pU35": 0.827,
-    "pBttsY": 0.3975,
-    "pBttsN": 0.6025,
-    "pDC1X": 0.8195,
-    "pDC12": 0.7186,
-    "pDCX2": 0.4619
+    "pH": 0.5097,
+    "pD": 0.2601,
+    "pA": 0.2301,
+    "pO15": 0.7433,
+    "pU15": 0.2567,
+    "pO25": 0.4878,
+    "pU25": 0.5122,
+    "pO35": 0.2694,
+    "pU35": 0.7306,
+    "pBttsY": 0.5149,
+    "pBttsN": 0.4851,
+    "pDC1X": 0.7699,
+    "pDC12": 0.7399,
+    "pDCX2": 0.4903
+   },
+   "best": null,
+   "rejected": {
+    "reason": "thin_team_history",
+    "detail": "a team has only 1 match(es) on file in this league"
+   },
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 187,
+    "home_n": 2,
+    "away_n": 1
+   }
+  },
+  "1653354": {
+   "id": "1653354",
+   "nm": [
+    "Kibera Black Stars",
+    "Kariobangi Sharks"
+   ],
+   "lg": "superleague",
+   "kd": "2026-12-05",
+   "ln": "Super League",
+   "cn": "Kenya",
+   "ko": "2026-12-05T12:00:00+00:00",
+   "model": {
+    "lh": 1.042,
+    "la": 1.087
+   },
+   "baseline": {
+    "avg_goals": 2.61,
+    "avg_home": 1.48,
+    "avg_away": 1.13,
+    "n": 187
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.3335,
+    "pD": 0.3105,
+    "pA": 0.3561,
+    "pO15": 0.6345,
+    "pU15": 0.3655,
+    "pO25": 0.3582,
+    "pU25": 0.6418,
+    "pO35": 0.1669,
+    "pU35": 0.8331,
+    "pBttsY": 0.4357,
+    "pBttsN": 0.5643,
+    "pDC1X": 0.6439,
+    "pDC12": 0.6895,
+    "pDCX2": 0.6665
    },
    "best": {
     "market": "O/U",
     "sel": "Under 3.5",
-    "p": 0.827,
-    "p_adj": 0.753,
+    "p": 0.8331,
+    "p_adj": 0.7534,
     "confidence": {
      "label": "Medium",
      "tier": 0.747,
@@ -56191,11 +55750,11 @@
     "away_n": 2
    }
   },
-  "1653352": {
-   "id": "1653352",
+  "1653357": {
+   "id": "1653357",
    "nm": [
-    "Talanta",
-    "Fortune Sacco"
+    "BB FC",
+    "Sofapaka"
    ],
    "lg": "superleague",
    "kd": "2026-12-05",
@@ -56203,8 +55762,8 @@
    "cn": "Kenya",
    "ko": "2026-12-05T12:00:00+00:00",
    "model": {
-    "lh": 1.309,
-    "la": 1.107
+    "lh": 1.295,
+    "la": 0.801
    },
    "baseline": {
     "avg_goals": 2.61,
@@ -56217,26 +55776,26 @@
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.4052,
-    "pD": 0.2867,
-    "pA": 0.3081,
-    "pO15": 0.7015,
-    "pU15": 0.2985,
-    "pO25": 0.4345,
-    "pU25": 0.5655,
-    "pO35": 0.2246,
-    "pU35": 0.7754,
-    "pBttsY": 0.4951,
-    "pBttsN": 0.5049,
-    "pDC1X": 0.6919,
-    "pDC12": 0.7133,
-    "pDCX2": 0.5948
+    "pH": 0.4753,
+    "pD": 0.3004,
+    "pA": 0.2243,
+    "pO15": 0.6256,
+    "pU15": 0.3744,
+    "pO25": 0.3492,
+    "pU25": 0.6508,
+    "pO35": 0.1605,
+    "pU35": 0.8395,
+    "pBttsY": 0.4064,
+    "pBttsN": 0.5936,
+    "pDC1X": 0.7757,
+    "pDC12": 0.6996,
+    "pDCX2": 0.5247
    },
    "best": {
     "market": "O/U",
     "sel": "Under 3.5",
-    "p": 0.7754,
-    "p_adj": 0.7491,
+    "p": 0.8395,
+    "p_adj": 0.7539,
     "confidence": {
      "label": "Medium",
      "tier": 0.747,
@@ -56681,69 +56240,6 @@
     "away_n": 7
    }
   },
-  "1653456": {
-   "id": "1653456",
-   "nm": [
-    "Guadalajara Chivas",
-    "Monterrey"
-   ],
-   "lg": "ligamx",
-   "kd": "2026-12-05",
-   "ln": "Liga MX",
-   "cn": "Mexico",
-   "ko": "2026-12-05T21:00:00+00:00",
-   "model": {
-    "lh": 1.548,
-    "la": 1.125
-   },
-   "baseline": {
-    "avg_goals": 2.92,
-    "avg_home": 1.42,
-    "avg_away": 1.5,
-    "n": 48
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.4647,
-    "pD": 0.265,
-    "pA": 0.2704,
-    "pO15": 0.7524,
-    "pU15": 0.2476,
-    "pO25": 0.4998,
-    "pU25": 0.5002,
-    "pO35": 0.28,
-    "pU35": 0.72,
-    "pBttsY": 0.5378,
-    "pBttsN": 0.4622,
-    "pDC1X": 0.7296,
-    "pDC12": 0.735,
-    "pDCX2": 0.5353
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7524,
-    "p_adj": 0.7524,
-    "confidence": {
-     "label": "High",
-     "tier": 0.769,
-     "validated_n": 39
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 48,
-    "home_n": 7,
-    "away_n": 7
-   }
-  },
   "1653469": {
    "id": "1653469",
    "nm": [
@@ -56754,7 +56250,7 @@
    "kd": "2026-12-04",
    "ln": "Friendlies Women",
    "cn": "World",
-   "ko": "2026-12-04T13:00:00+00:00",
+   "ko": "2026-12-04T16:00:00+00:00",
    "model": {
     "lh": 2.004,
     "la": 1.245
@@ -57038,69 +56534,6 @@
     "away_n": 5
    }
   },
-  "1653635": {
-   "id": "1653635",
-   "nm": [
-    "Bucaramanga",
-    "Millonarios"
-   ],
-   "lg": "primeraa",
-   "kd": "2026-12-05",
-   "ln": "Primera A",
-   "cn": "Colombia",
-   "ko": "2026-12-05T21:00:00+00:00",
-   "model": {
-    "lh": 0.842,
-    "la": 1.205
-   },
-   "baseline": {
-    "avg_goals": 1.94,
-    "avg_home": 1.2,
-    "avg_away": 0.74,
-    "n": 35
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.2511,
-    "pD": 0.3104,
-    "pA": 0.4385,
-    "pO15": 0.6132,
-    "pU15": 0.3868,
-    "pO25": 0.3362,
-    "pU25": 0.6638,
-    "pO35": 0.1515,
-    "pU35": 0.8485,
-    "pBttsY": 0.4052,
-    "pBttsN": 0.5948,
-    "pDC1X": 0.5615,
-    "pDC12": 0.6896,
-    "pDCX2": 0.7489
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8485,
-    "p_adj": 0.8485,
-    "confidence": {
-     "label": "High",
-     "tier": 0.85,
-     "validated_n": 20
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 35,
-    "home_n": 6,
-    "away_n": 6
-   }
-  },
   "1653636": {
    "id": "1653636",
    "nm": [
@@ -57111,7 +56544,7 @@
    "kd": "2026-12-05",
    "ln": "Primera A",
    "cn": "Colombia",
-   "ko": "2026-12-05T21:00:00+00:00",
+   "ko": "2026-12-05T21:45:00+00:00",
    "model": {
     "lh": 0.744,
     "la": 0.528
@@ -57465,69 +56898,6 @@
     "away_n": 1
    }
   },
-  "1653800": {
-   "id": "1653800",
-   "nm": [
-    "AS Kayes",
-    "Binga"
-   ],
-   "lg": "premieredivision",
-   "kd": "2026-12-04",
-   "ln": "Première Division",
-   "cn": "Mali",
-   "ko": "2026-12-04T16:00:00+00:00",
-   "model": {
-    "lh": 0.931,
-    "la": 0.962
-   },
-   "baseline": {
-    "avg_goals": 1.79,
-    "avg_home": 1,
-    "avg_away": 0.79,
-    "n": 19
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.3255,
-    "pD": 0.3324,
-    "pA": 0.3421,
-    "pO15": 0.571,
-    "pU15": 0.429,
-    "pO25": 0.2944,
-    "pU25": 0.7056,
-    "pO35": 0.1241,
-    "pU35": 0.8759,
-    "pBttsY": 0.3811,
-    "pBttsN": 0.6189,
-    "pDC1X": 0.6579,
-    "pDC12": 0.6676,
-    "pDCX2": 0.6745
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8759,
-    "p_adj": 0.8759,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.9,
-     "validated_n": 10
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 19,
-    "home_n": 3,
-    "away_n": 2
-   }
-  },
   "1653804": {
    "id": "1653804",
    "nm": [
@@ -57664,7 +57034,7 @@
    "kd": "2026-12-05",
    "ln": "Première Division",
    "cn": "Mali",
-   "ko": "2026-12-05T18:30:00+00:00",
+   "ko": "2026-12-05T18:15:00+00:00",
    "model": {
     "lh": 0.839,
     "la": 0.71
