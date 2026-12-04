@@ -169,7 +169,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
   for(const f of ["data/d-1.json","data/d0.json","data/d1.json"]){try{const f0=JSON.parse(fs.readFileSync(f,"utf8"));for(const it of (f0.response||[])){const fid=it.fixture&&it.fixture.id;const lgN=norm(((it.league||{}).name)||"");const meta={ln:((it.league||{}).name)||"",cn:((it.league||{}).country)||"",ko:(it.fixture&&it.fixture.date)||""};if(fid)m0[fid]=meta;if(lgN)slugMap[lgN]=meta;}}catch(e){}}
   // bookmaker odds where a priced copy of the fixture exists at build time
   const dailyOdds = {};
-  const SEL2ODD = { homewin: "homewin", awaywin: "awaywin", over15: "over15goals", over25: "over25goals", under25: "under25goals", under35: "under35goals", bttsyes: "bothteamstoscore", bttsno: "bothteamsnotoscore" };
+  const SEL2ODD = { homewin: "homewin", draw: "draw", awaywin: "awaywin", over15: "over15goals", over25: "over25goals", under25: "under25goals", under35: "under35goals", bttsyes: "bothteamstoscore", bttsno: "bothteamsnotoscore" };
   try { const dj = JSON.parse(fs.readFileSync("data/daily.json", "utf8"));
     const addMk = (id, arr) => { if (!arr) return; const o = {}; for (const x of arr) { if (!x || x.kind !== "single" || !x.odd) continue; o[norm(x.market)] = +x.odd; } if (Object.keys(o).length) dailyOdds[id] = o; };
     for (const r2 of (dj.m || [])) addMk(r2.id, r2.markets);
@@ -197,7 +197,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     const probs4 = {};
     for (const k in P) probs4[k] = +P[k].toFixed(4);
     const cands = [
-      { m: "1X2", sel: "Home win", p: P.pH, t: "1X2" }, { m: "1X2", sel: "Away win", p: P.pA, t: "1X2" },
+      { m: "1X2", sel: "Home win", p: P.pH, t: "1X2" }, { m: "1X2", sel: "Draw", p: P.pD, t: "1X2" }, { m: "1X2", sel: "Away win", p: P.pA, t: "1X2" },
       { m: "DC", sel: "Home or draw", p: P.pDC1X, t: "DC1X" }, { m: "DC", sel: "Home or away", p: P.pDC12, t: "DC12" }, { m: "DC", sel: "Draw or away", p: P.pDCX2, t: "DCX2" },
       { m: "O/U", sel: "Over 1.5", p: P.pO15, t: "O1.5" }, { m: "O/U", sel: "Over 2.5", p: P.pO25, t: "O2.5" },
       { m: "O/U", sel: "Under 2.5", p: P.pU25, t: "U2.5" }, { m: "O/U", sel: "Under 3.5", p: P.pU35, t: "U3.5" },
