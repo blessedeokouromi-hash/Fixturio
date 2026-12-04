@@ -70,7 +70,7 @@ window.fxnMore=function(open){var s=document.getElementById('fxnSheet');if(!s)re
     var pill=document.createElement('a');
     pill.className='fxn-auth';pill.href='/auth.html';pill.textContent='Sign in';
     pill.setAttribute('style','flex:none;margin-left:auto;background:#FFD54A;color:#3A2A00;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;text-decoration:none;line-height:1.3;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)');
-    hd.appendChild(pill);
+    hd.style.gap='12px';hd.appendChild(pill);
   }
 
 // Desktop top nav row
