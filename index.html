@@ -495,8 +495,35 @@ function bestMkt(id){
   }
   l.sort((a,b)=>b.p-a.p);return l[0];
 }
+function upEntry(id){return window.UP?(window.UP[String(id)]||null):null;}
+function upWon(sel,g){var h=g.home,a=g.away;
+  switch(sel){
+    case "Home win":return h>a;case "Draw":return h===a;case "Away win":return a>h;
+    case "Over 1.5":return h+a>1;case "Under 1.5":return h+a<2;
+    case "Over 2.5":return h+a>2;case "Under 2.5":return h+a<3;
+    case "Over 3.5":return h+a>3;case "Under 3.5":return h+a<4;
+    case "BTTS Yes":return h>0&&a>0;case "BTTS No":return h===0||a===0;
+    case "1X":return h>=a;case "X2":return a>=h;case "12":return h!==a;
+  }return null;}
+function upCell(m){
+  var id=String(m.fixture.id),u=upEntry(id);
+  if(!u)return null;
+  if(!u.best)return '<div class="pr"><span class="chip">No qualified market</span></div>';
+  var b=u.best,pc=Math.round(b.p*100),cl=(b.confidence&&b.confidence.label)||"",lv=cl==="High"?3:cl==="Medium"?2:1,cls="",res="";
+  if(DONE.includes(m.fixture.status.short)&&m.goals.home!==null){
+    var w=upWon(b.sel,m.goals);
+    cls=w===true?" ok":w===false?" bad":"";
+    var word=m.goals.home>m.goals.away?"Home win":m.goals.home<m.goals.away?"Away win":"Draw";
+    var mark=w===true?'<span class="rmark" role="img" aria-label="Engine pick won">\u2705</span>':w===false?'<span class="rmark" role="img" aria-label="Engine pick missed">\u274c</span>':"";
+    res='<span class="rs'+cls+'">'+word+"</span>"+mark;
+  }
+  var t="Engine pick: "+b.sel+", "+pc+"% model probability"+(cl?", "+cl.toLowerCase()+" confidence":"")+". Estimates, not guarantees.";
+  return '<div class="pr" title="'+esc(t)+'"><span class="pill'+cls+'">'+esc(b.sel)+' '+pc+'%</span>'+res+valChip(id)+'<span class="sig s'+lv+'" role="img" aria-label="Confidence '+(lv===3?"high":lv===2?"medium":"low")+'"><i></i><i></i><i></i></span></div>';
+}
 function predCell(m){
-  const id=m.fixture.id,bm=bestMkt(id);
+  const id=m.fixture.id;
+  var uc=upCell(m);if(uc!==null)return uc;
+  const bm=bestMkt(id);
   if(!bm)return '<div class="pr"></div>';
   const pc=Math.round(bm.p*100);
   const lv=pc>=60?3:pc>=45?2:1;
@@ -566,7 +593,7 @@ function setFilter(f){filter=f;moreOpen=false;render();}
 
 function render(){
   if(!loaded)return;
-  npCol=!data.some(m=>pred[m.fixture.id]);
+  npCol=!(data.some(m=>pred[m.fixture.id])||(window.UP&&data.some(m=>{var u=window.UP[m.fixture.id];return u&&u.best;})));
   $("wrap").classList.toggle("np",npCol);
   chips();
   const qq=q.trim().toLowerCase();
@@ -863,25 +890,43 @@ function fxStrip(){
     return '<a class="lgcard" href="/standings.html">'+(l.logo?'<img src="'+esc(l.logo)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'')+'<b>'+esc(l.name)+'</b><small>'+esc(l.country||"")+'</small></a>';
   }).join("");
 }
+function featCard(id,row,chip){
+  var ko=row.fixture.date?new Date(row.fixture.date).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
+  return '<a class="featcard" href="/match.html?id='+id+'"><span class="fico" aria-hidden="true">\uD83C\uDFAF</span><span class="ft1"><b>'+esc(row.teams.home.name)+" v "+esc(row.teams.away.name)+'</b><small>'+esc(row.league.name)+(row.league.country?" \u00B7 "+esc(row.league.country):"")+(ko?" \u00B7 "+ko+" today":"")+'</small></span><span class="fchip">'+esc(chip)+'</span></a>';
+}
 function fxAnalysis(){
   var w=$("featWrap"),s=$("featSlot");
   if(!w||!s)return;
-  var best=null,bp=0;
+  var pick=null,row=null;
+  if(window.UP){
+    var bp=-1;
+    Object.keys(window.UP).forEach(function(id){
+      var u=window.UP[id];if(!u||!u.best)return;
+      var t=((u.best.confidence&&u.best.confidence.tier)||0)*100+u.best.p;
+      if(t>bp){bp=t;pick=u;}
+    });
+    if(pick){data.forEach(function(m){if(String(m.fixture.id)===String(pick.id))row=m;});
+      if(!row||DONE.includes(row.fixture.status.short)||isLive(row))pick=null;}
+  }
+  if(pick){
+    var b=pick.best,cl=(b.confidence&&b.confidence.label)?b.confidence.label.toLowerCase()+" confidence":"";
+    w.hidden=false;
+    s.innerHTML=featCard(pick.id,row,b.sel+" "+Math.round(b.p*100)+"%"+(cl?", "+cl:""));
+    return;
+  }
+  var best=null,bp2=0;
   Object.keys(info).forEach(function(id){
     var dm=info[id];
     if(!dm||!dm.markets)return;
-    dm.markets.forEach(function(x){if(x.skip||!x.prob)return;if(x.prob>bp){bp=x.prob;best={id:id,m:x};}});
+    dm.markets.forEach(function(x){if(x.skip||!x.prob)return;if(x.prob>bp2){bp2=x.prob;best={id:id,m:x};}});
   });
-  if(!best||bp<0.62){w.hidden=true;s.innerHTML="";return;}
-  var row=null;
+  if(!best||bp2<0.62){w.hidden=true;s.innerHTML="";return;}
   data.forEach(function(m){if(String(m.fixture.id)===String(best.id))row=m;});
   if(!row){w.hidden=true;s.innerHTML="";return;}
   var lab=MKLAB[best.m.market]||best.m.market;
-  var pc=Math.round(best.m.prob*100);
-  var ko=row.fixture.date?new Date(row.fixture.date).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
   var odd=best.m.odd?" at "+best.m.odd:"";
   w.hidden=false;
-  s.innerHTML='<a class="featcard" href="/match.html?id='+best.id+'"><span class="fico" aria-hidden="true">\uD83C\uDFAF</span><span class="ft1"><b>'+esc(row.teams.home.name)+" v "+esc(row.teams.away.name)+'</b><small>'+esc(row.league.name)+(row.league.country?" \u00B7 "+esc(row.league.country):"")+(ko?" \u00B7 "+ko+" today":"")+'</small></span><span class="fchip">'+esc(lab)+" "+pc+"%"+esc(odd)+'</span></a>';
+  s.innerHTML=featCard(best.id,row,lab+" "+Math.round(best.m.prob*100)+"%"+odd);
 }
 function fxFeeds(){
   fetch("/news.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
@@ -977,8 +1022,11 @@ function card(p){
 }
 fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
   if(!d)return;
+  window.UP=d.picks||{};window.UPmeta={counts:d.counts,model:d.model,generated:d.generated};
+  try{render();}catch(e){}
+  try{fxAnalysis();}catch(e){}
   var picks=Object.values(d.picks||{}).filter(function(p){return p.best;});
-  picks.sort(function(a,b){return b.best.p-a.best.p;});
+  picks.sort(function(a,b){var ca=(a.best.confidence&&a.best.confidence.tier)||0,cb=(b.best.confidence&&b.best.confidence.tier)||0;return cb-ca||b.best.p-a.best.p||((b.sample&&b.sample.lg_matches)||0)-((a.sample&&a.sample.lg_matches)||0);});
   var el=document.getElementById("ubestList");
   if(el){var top=picks.slice(0,10);
     el.innerHTML=top.map(card).join("");
@@ -988,7 +1036,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
     if(!reg)return;
     var comps=Array.isArray(reg)?reg:(reg.competitions||reg.comps||[]);
-    var lower={};comps.forEach(function(c){(c.slugs||[]).forEach(function(sl){lower[sl]=1;});});
+    var lower={};comps.forEach(function(c){((c.kickoff_slugs||c.slugs)||[]).forEach(function(sl){lower[sl]=1;});});
     var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()];}).slice(0,6);
     var el2=document.getElementById("uspotList");
     if(el2){el2.innerHTML=lp.map(card).join("");
@@ -1003,7 +1051,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     document.getElementById("uperfCard").innerHTML='<h3>Walk-forward backtest</h3>'
       +'<p class="note">Every match was predicted using only earlier matches of its league (store: '+esc(d.freshness.store_days)+' days of results, last update '+esc(d.freshness.store_last)+'). Accuracy is shown with its sample size; Brier and log loss measure how well calibrated the probabilities are, lower is better.</p>'
       +'<table class="utable"><thead><tr><th>Market</th><th>Graded</th><th>Accuracy</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>'+rows+'</tbody></table>'
-      +'<p class="note">Pending today: '+d.counts.with_pick+' qualified predictions awaiting their kickoff, from '+d.counts.matched+' evaluated matches. Pending results are graded after the final whistle, nothing is dropped.</p>';
+      +'<p class="note">Pending today: '+d.counts.with_pick+' qualified predictions awaiting their kickoff, from '+d.counts.fixtures_matched+' evaluated matches. Pending results are graded after the final whistle, nothing is dropped.</p>';
   }
 }).catch(function(){});
 })();
