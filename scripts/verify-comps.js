@@ -39,6 +39,7 @@ function get(path) {
   const out = {};
   for (const c of comps) {
     out[c.id] = {};
+    const seeds = new Set((c.seed_clubs || []).map(norm));
     for (const s of (c.kickoff_slugs || [])) {
       const votes = {};
       let rows = 0;
@@ -47,6 +48,7 @@ function get(path) {
         if (!idx) continue;
         for (const m of ((td.days || {})[date] || [])) {
           if (m[0] !== s) continue;
+          if (seeds.size && (!seeds.has(norm(m[1])) || !seeds.has(norm(m[2])))) continue;
           rows++;
           const hit = idx[norm(m[1]) + "|" + norm(m[2])];
           if (hit) for (const h of hit) {
