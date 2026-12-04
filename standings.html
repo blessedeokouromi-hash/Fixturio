@@ -131,5 +131,5 @@ fetch("/standings.json").then(r=>r.ok?r.json():null).then(d=>{
 fetch("/scorers.json").then(r=>r.ok?r.json():null).then(d=>{if(d){if(!S)S={};S.scorers=d.leagues;if(cur)renderSc();}}).catch(function(){});
 </script>
 <script src="/affiliate.js" defer></script>
-<script src="/ads.js" defer></script><script src="/tabbar.js" defer></script>
+<script src="/ads.js" defer></script><script src="/tabbar.js?v=4" defer></script>
 </body></html>
