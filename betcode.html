@@ -301,6 +301,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <button class="mchip" data-f="totgoal">Team goals</button>
 <button class="mchip" data-f="firsthalf">First half</button>
 </div>
+<div class="ck" style="margin-top:10px"><input type="checkbox" id="aihc" checked><label for="aihc" style="margin:0">High confidence picks only</label></div>
 <button class="post" id="aigo" style="margin-top:10px">Build my ticket</button>
 <p class="note" id="aisum" style="margin:8px 0 0"></p>
 </div>
@@ -588,6 +589,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(!M) return c;
     var p=(rec.best.p_adj!=null?rec.best.p_adj:rec.best.p)*100;
     if(!(p>=50)) return c;
+    if($("aihc")&&$("aihc").checked&&(!rec.best.confidence||rec.best.confidence.label!=="High")) return c;
     var od=null;
     if(r.dm&&Array.isArray(r.dm.markets)){
       r.dm.markets.forEach(function(mk){ if(mk.skip) return; if(mk.market===M.mk&&mk.odd!=null&&mk.odd>1.12) od=mk.odd; });
@@ -656,7 +658,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         famCap++;
       }
       if(!legs.length){
-        $("aisum").textContent="Nothing passed the safety bar right now. The AI builder only picks games our model has real team history for (65%+ confidence), so pools are small on quiet days and grow as the results archive backfills. Try again after the next build.";
+        $("aisum").textContent="Nothing passed the safety bar right now. The AI builder only picks games our model has real team history for, and High confidence picks only is switched on, so pools are small on quiet days. Untick High confidence picks only to widen the pool, or try again after the next build.";
       } else {
         $("bpicks").value=legs.map(function(x){ return x.c.ln; }).join("\n");
         var tot=1;

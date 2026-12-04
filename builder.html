@@ -83,7 +83,7 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
 <main id="app">
 <div class="card">
   <h3><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span>Build a bet slip</h3>
-  <p class="note">Choose how many games, your target odds, a market and a bookmaker. Fixturio assembles the safest slip from today's matches to reach your target. Prices marked est are model estimates; real bookmaker prices may differ.</p>
+  <p class="note">Choose how many games, your target odds, a market and a bookmaker. Fixturio assembles the safest slip from today's matches to reach your target. High confidence picks only is on by default; untick it to let in medium-confidence picks too. Prices marked est are model estimates; real bookmaker prices may differ.</p>
   <div class="two">
     <label>Games<span></span>
       <select id="n">
@@ -110,6 +110,9 @@ select,input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid 
       <option value="Under 2.5 goals">Under 2.5 goals</option>
       <option value="BTTS">Both teams to score</option>
     </select>
+  </label>
+  <label style="display:flex;align-items:center;gap:9px;font-weight:600;font-size:13px;margin:2px 0">High confidence picks only
+    <input type="checkbox" id="hc" checked style="width:18px;height:18px;accent-color:var(--amb,#9dff3d)">
   </label>
   <label>Bookmaker (for your booking code)
     <select id="bk"><option>Loading bookmakers…</option></select>
@@ -197,12 +200,13 @@ function pool(marketSel){
     if(!mk||!mkOk(marketSel,mk))return;
     const p=(r.best.p_adj!=null?r.best.p_adj:r.best.p);
     if(!(p>=0.55))return;
+    if($("hc")&&$("hc").checked&&(!r.best.confidence||r.best.confidence.label!=="High"))return;
     let odd=priced[String(r.id)+"|"+mk],est=false;
     if(!(odd>1.12)){
       odd=Math.round(Math.max(1.05,(100/(p*100))*0.92)*100)/100;
       est=true;
     }
-    out.push({id:r.id,match:(r.nm[0]||"")+" vs "+(r.nm[1]||""),league:r.ln||r.lg||"",country:r.cn||"",kickoff:r.ko||"",market:mk,odd:odd,prob:p*100,est:est});
+    out.push({id:r.id,match:(r.nm[0]||"")+" vs "+(r.nm[1]||""),league:r.ln||r.lg||"",country:r.cn||"",kickoff:r.ko||"",market:mk,odd:odd,prob:p*100,est:est,conf:(r.best.confidence&&r.best.confidence.label)||""});
   });
   return out;
 }
@@ -212,7 +216,7 @@ function buildSlip(){
   const N=parseInt($("n").value,10)||5,T=parseFloat($("t").value)||10;
   const bk=$("bk").value;
   const cand=pool($("mk").value);
-  if(!cand.length){e.textContent=(($("#mk").value)?"No upcoming matches still have this market safe enough to pick. Try another market, or pick Any (safest available).":"No upcoming matches left to build from right now. The next slate lands after tonight's build.");e.style.display="block";return;}
+  if(!cand.length){e.textContent=(($("hc")&&$("hc").checked)?"No high-confidence picks are left for this market right now. Untick High confidence picks only to widen the pool to medium-confidence picks, or check back after tonight's build.":(($("#mk").value)?"No upcoming matches still have this market safe enough to pick. Try another market, or pick Any (safest available).":"No upcoming matches left to build from right now. The next slate lands after tonight's build."));e.style.display="block";return;}
   const g=Math.pow(T,1/N),maxOdd=Math.min(7,Math.max(2.6,g*2.2));
   /* rotation: matches used in recent builds rank last, and near-equal picks
      are shuffled, so a rebuild returns a fresh set instead of the same slip */
@@ -293,7 +297,7 @@ function buildSlip(){
   legs.forEach((l,i)=>{
     const t=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
     h+='<div class="legrow"><div class="top2"><b>'+(i+1)+". "+esc(l.match)+'</b><i class="mk">@'+esc(l.odd)+(l.est?" est":"")+"</i></div>";
-    h+='<div class="sub">'+esc(l.market)+" &middot; "+esc(l.league)+(t?" &middot; "+t:"")+"</div></div>";
+    h+='<div class="sub">'+esc(l.market)+" &middot; "+esc(l.league)+(l.conf?" &middot; "+esc(l.conf)+" confidence":"")+(t?" &middot; "+t:"")+"</div></div>";
   });
   $("legs").innerHTML=h;
   $("tot").textContent=P.toFixed(2);
