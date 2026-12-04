@@ -567,7 +567,7 @@ const tryDates=["0","-1","1"];let di=0,searchDone=false;
 function findIt(){
   if(di>=tryDates.length){searchDone=true;render();return;}
   const off=tryDates[di++];
-  fetch("/api/matches?date="+off).then(r=>r.json()).then(d=>{
+  fetch("/api/matches?date="+isoOf(off)).then(r=>r.json()).then(d=>{
     let f=null;
     if(midNum)f=(d.response||[]).find(x=>String(x.fixture.id)===midNum);
     if(!f&&(qHome||qAway))f=(d.response||[]).find(x=>

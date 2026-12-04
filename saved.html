@@ -102,7 +102,7 @@ function render(){
 function start(){
   try{saved=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){saved=[];}
   if(!saved.length){render();return;}
-  const offs=["-1","0","1"];
+  const offs=["-1","0","1"].map(o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10));
   offs.forEach(off=>{
     fetch("/api/matches?date="+off).then(r=>r.json()).then(d=>{
       (d.response||[]).forEach(m=>byId[m.fixture.id]=m);
