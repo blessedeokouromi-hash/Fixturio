@@ -271,7 +271,7 @@ function pcCell(m){
   const s=m.fixture.status.short;
   if(["PST","CANC","ABD","SUSP"].includes(s))return '';
   const p=uniP[m.fixture.id];
-  if(!p||!p.best)return '';
+  if(!p||!p.best||!p.best.confidence||p.best.confidence.label!=='High')return '';
   const b=p.best;
   const pc=Math.round((b.p_adj!=null?b.p_adj:b.p)*100);
   let mark="";
