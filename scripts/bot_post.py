@@ -155,21 +155,25 @@ res = call_bot({"action": "resolve", "bookmaker": "onexbet",
                 "picks": [x["pick"] for x in top]})
 if res is None: print("bot: final resolve failed, no post"); sys.exit(0)
 final = wire(picks_of(res), [{"home_team": x["pick"]["home_team"], "prob": x["prob"]} for x in top])
-plan = res.get("plan_id") if isinstance(res, dict) else None
+rd = res.get("data") if isinstance(res.get("data"), dict) else res
+plan = rd.get("plan_id") if isinstance(rd, dict) else None
 if len(final) < TARGET or not plan:
-    print("bot: final plan incomplete (%s legs), no post" % len(final)); sys.exit(0)
+    print("bot: final plan incomplete (%s legs, plan=%s), no post" % (len(final), plan or "none")); sys.exit(0)
 
 res2 = call_bot({"action": "book", "bookmaker": "onexbet", "plan_id": plan})
 if res2 is None: print("bot: booking failed, no post"); sys.exit(0)
-code = str(res2.get("code") or "")
-bps = res2.get("picks") or []
-fails = res2.get("failures") or []
+rd2 = res2.get("data") if isinstance(res2.get("data"), dict) else res2
+code = str((rd2.get("code") if isinstance(rd2, dict) else "") or "")
+bps = rd2.get("picks") or [] if isinstance(rd2, dict) else []
+fails = rd2.get("failures") or [] if isinstance(rd2, dict) else []
 if not code or fails:
     print("bot: booking incomplete (code=%s failures=%s), no post" % (code or "none", json.dumps(fails)[:160])); sys.exit(0)
-tot = 1.0
-for p in bps:
-    try: tot *= float((p.get("outcome") or {}).get("odds"))
-    except Exception: pass
+try: tot = float(rd2.get("total_odds"))
+except Exception:
+    tot = 1.0
+    for p in bps:
+        try: tot *= float((p.get("outcome") or {}).get("odds"))
+        except Exception: pass
 games = len(bps)
 print("bot: booked %s (%d legs, odds %.2f)" % (code, games, tot))
 
