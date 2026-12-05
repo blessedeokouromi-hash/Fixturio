@@ -331,6 +331,12 @@ module.exports = async (req, res) => {
 
   const bk = cleanCode(body.bookmaker).length ? String(body.bookmaker || "").trim().toLowerCase() : String(body.bookmaker || "").trim().toLowerCase();
 
+  // Server-to-server calls from the Fixturio Bot workflow authenticate with
+  // the service key in the x-bot-key header and bypass the visitor meter:
+  // the bot runs once a day from GitHub Actions, it is not a visitor.
+  const isBot = Boolean((process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim())
+    && String(req.headers["x-bot-key"] || "").trim() === String(process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+
   // ---- Free / read actions (need the key, cost no credits, not metered) ----
   try {
     if (a === "search") {
@@ -460,14 +466,16 @@ module.exports = async (req, res) => {
   let walletUser = null;
   const tok = String(body.token || req.query.token || "");
   if (tok) { try { walletUser = await supa.who(tok, req.headers.host); } catch (e) { walletUser = null; } }
-  if (walletUser) {
-    if (await supa.hitRate("mbcu", walletUser.id, 30, 86400)) {
-      res.status(429).json({ error: "You've reached today's action ceiling. Come back tomorrow.", left: 0, limit: 30 });
+  if (!isBot) {
+    if (walletUser) {
+      if (await supa.hitRate("mbcu", walletUser.id, 30, 86400)) {
+        res.status(429).json({ error: "You've reached today's action ceiling. Come back tomorrow.", left: 0, limit: 30 });
+        return;
+      }
+    } else if (await supa.hitRate("mbc", ip, DAILY_LIMIT, 86400)) {
+      res.status(429).json({ error: "You've used your 3 free bet-code actions for today. Come back tomorrow.", left: 0, limit: DAILY_LIMIT });
       return;
     }
-  } else if (await supa.hitRate("mbc", ip, DAILY_LIMIT, 86400)) {
-    res.status(429).json({ error: "You've used your 3 free bet-code actions for today. Come back tomorrow.", left: 0, limit: DAILY_LIMIT });
-    return;
   }
 
   try {

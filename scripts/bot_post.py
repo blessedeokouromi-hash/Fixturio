@@ -4,7 +4,7 @@
 # build has pushed its fresh daily.json.
 # Steps: read daily.json (repo root) -> take each match's highest-probability
 # market (1X2 or double chance) -> resolve candidates against 1xBet through
-# /api/bot (0 upstream credits) -> book the top 10 exact legs (2 credits) ->
+# /api/mbc with the bot key (0 upstream credits) -> book the top 10 exact legs (2 credits) ->
 # insert the slip into Supabase community_posts. Idempotent: skips if a
 # "Fixturio Bot" post already exists for today. No fabricated data: only
 # matches and prices the bet-code service actually resolved and booked.
@@ -89,7 +89,7 @@ if not cands: sys.exit(0)
 def call_bot(payload):
     data = json.dumps(payload).encode()
     for attempt in range(2):
-        req = urllib.request.Request(SITE + "/api/bot", data=data, method="POST",
+        req = urllib.request.Request(SITE + "/api/mbc", data=data, method="POST",
             headers={"Content-Type": "application/json", "x-bot-key": SUPA_KEY})
         try:
             with urllib.request.urlopen(req, timeout=150) as r:
