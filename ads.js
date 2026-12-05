@@ -1,6 +1,6 @@
 // Config-driven ad loader. Reads /ads.json (edited from the admin dashboard).
-// Frequency limits: popunder on every page (uncapped at the user's request),
-// social bar and banner once per page. Every shown zone pings the tracker for later revenue reporting.
+// Frequency limits: popunder fires on every click (uncapped at the owner's
+// request, 2026-12-05), social bar and banner once per page. Every shown zone pings the tracker for later revenue reporting.
 (function () {
   function track(zone) {
     try { fetch("/api/track?zone=" + zone, { keepalive: true }).catch(function () {}); } catch (e) {}
@@ -85,32 +85,24 @@
         if (document.readyState === "complete") setTimeout(armSb, 4000);
         else window.addEventListener("load", function () { setTimeout(armSb, 4000); });
       }
-      // Popunder waits for the page to finish loading and fires on the
-      // visitor's first tap, so it can never hijack the site mid-load.
-      // Frequency-capped: at most once per 12 hours per visitor (localStorage
-      // gate). An uncapped popunder was redirecting visitors to third-party
-      // sign-up pages (a bookmaker) over and over, which reads as the site
-      // itself misbehaving.
+      // Popunder waits for the page to finish loading so it can never hijack
+      // the site mid-load, then fires on EVERY click/tap at the owner's
+      // request (2026-12-05, uncapped). Adsterra's own dashboard frequency
+      // setting still governs how often the actual pop opens.
       if (cfg.popunder && cfg.popunder.src) {
-        var CAPMS = 12 * 3600 * 1000, last = 0;
-        try { last = parseInt(localStorage.getItem("fx_pu") || "0", 10) || 0; } catch (e) {}
-        if (Date.now() - last >= CAPMS) {
-          var armed = false;
-          var arm = function () {
-            if (armed) return;
-            armed = true;
-            var go = function () {
-              document.removeEventListener("click", go, true);
-              document.removeEventListener("touchstart", go, true);
-              try { localStorage.setItem("fx_pu", String(Date.now())); } catch (e) {}
-              run(cfg.popunder.src, document.body, "popunder");
-            };
-            document.addEventListener("click", go, true);
-            document.addEventListener("touchstart", go, true, { passive: true });
+        var lastPu = 0;
+        var arm = function () {
+          var go = function () {
+            var now = Date.now();
+            if (now - lastPu < 1500) return; // ignore double-tap spam, not real taps
+            lastPu = now;
+            run(cfg.popunder.src, document.body, "popunder");
           };
-          if (document.readyState === "complete") setTimeout(arm, 4000);
-          else window.addEventListener("load", function () { setTimeout(arm, 4000); });
-        }
+          document.addEventListener("click", go, true);
+          document.addEventListener("touchstart", go, true, { passive: true });
+        };
+        if (document.readyState === "complete") setTimeout(arm, 4000);
+        else window.addEventListener("load", function () { setTimeout(arm, 4000); });
       }
       window.fixturioVastUrl = cfg.vast && cfg.vast.url ? cfg.vast.url : null;
       // In-feed slots: small banner units between league blocks on the homepage.
