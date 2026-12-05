@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 SITE = os.environ.get("FIXTURIO_URL", "https://fixturio.vercel.app")
 BOT_NAME = "Fixturio Bot"
+BOT_UID = "e9e2addc-eeaa-4462-9916-37662cce9ac3"  # Fixturio owner's community uid (house account)
 NOTE = "Fixturio Bot: 10 model picks from today's engine. Estimates, not promises. 18+"
 AFF_URL = "https://refpa-65760.com/L?tag=d_6390619m_1599c_&site=6390619&ad=1599"
 TARGET = 10
@@ -38,6 +39,7 @@ def supa(method, path, body=None):
 # 5) insert the community post (columns match community_posts exactly)
 def insert_post(code, games, odds):
     row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
+           "uid": BOT_UID,  # community_posts.uid is NOT NULL; the bot posts under the house account
            "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
            "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
            "created": utcnow().isoformat()}
