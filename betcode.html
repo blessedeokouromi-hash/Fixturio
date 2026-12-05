@@ -997,7 +997,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       if(s.failed) chips.push('<span class="chip2 bad">'+s.failed+" failed</span>");
       $("bchips").innerHTML=chips.join("");
       var rows=[];
-      (data.picks||[]).forEach(function(p){
+      (data.picks||[]).forEach(function(p,i){
         var st=p.status||"";
         var cls = st==="resolved"?"ok":st==="ambiguous"?"warn":"bad";
         var label = st==="resolved"?"resolved":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
