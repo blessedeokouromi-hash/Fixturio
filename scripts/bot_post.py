@@ -35,6 +35,22 @@ def supa(method, path, body=None):
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.status, r.read()
 
+# 5) insert the community post (columns match community_posts exactly)
+def insert_post(code, games, odds):
+    row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
+           "uid": "", "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
+           "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
+           "created": utcnow().isoformat()}
+    try:
+        st, body2 = supa("POST", "/rest/v1/community_posts", row)
+        if st in (200, 201):
+            print("bot: post inserted", row["id"]); return True
+        print("bot: insert status", st, body2[:160]); return False
+    except urllib.error.HTTPError as e:
+        try: print("bot: insert failed:", e.read()[:200])
+        except Exception: print("bot: insert failed", e.code)
+        return False
+
 # 1) idempotence: already posted today?
 try:
     st, body = supa("GET", "/rest/v1/community_posts?name=eq." + urllib.parse.quote(BOT_NAME)
@@ -188,19 +204,4 @@ except Exception:
 games = len(bps)
 print("bot: booked %s (%d legs, odds %.2f)" % (code, games, tot))
 
-# 5) insert the community post (columns match community_posts exactly)
-def insert_post(code, games, odds):
-    row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
-           "uid": "", "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
-           "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
-           "created": utcnow().isoformat()}
-    try:
-        st, body2 = supa("POST", "/rest/v1/community_posts", row)
-        if st in (200, 201):
-            print("bot: post inserted", row["id"]); return True
-        print("bot: insert status", st, body2[:160]); return False
-    except urllib.error.HTTPError as e:
-        try: print("bot: insert failed:", e.read()[:200])
-        except Exception: print("bot: insert failed", e.code)
-        return False
 insert_post(code, games, tot)
