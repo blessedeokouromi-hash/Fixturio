@@ -107,12 +107,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 /* Universal engine card (U3) */
-.umg{display:grid;grid-template-columns:1fr auto 44px;gap:4px 8px;font-size:13px;align-items:center}
+.umg{display:grid;grid-template-columns:1fr auto 44px 30px;gap:4px 8px;font-size:13px;align-items:center}
 .umg .h{grid-column:1/-1;color:var(--mu);font-size:12px;font-weight:600;margin:8px 0 2px}
 .umg .k{color:var(--tx)}
 .umg .v{text-align:right;color:var(--mu)}
 .umg .ub{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .umg .ub i{display:block;height:100%;background:var(--bar)}
+
+.umg .tadd{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--s2);color:var(--tx);font-size:15px;font-weight:800;line-height:1;padding:0}
+.umg .tadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+#slipdock{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:60;max-width:528px;margin:0 auto;background:var(--slip);color:var(--sink);border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#slipdock.show{display:flex}
+#slipdock b{font-size:15px;font-weight:800}
+#slipdock small{font-size:12px;font-weight:600;opacity:.75}
+#slipdock button{border:0;background:var(--sink);color:var(--slip);font-weight:800;font-size:14px;padding:9px 16px;border-radius:10px;margin-left:auto;flex:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+#slipsheet{position:fixed;inset:0;z-index:70;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .clr{flex:1;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:800;padding:12px;border-radius:12px}
+body.slipshow .wrap{padding-bottom:200px}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/match.html">
 <meta property="og:title" content="Match | Fixturio">
@@ -194,6 +216,7 @@ function stTxt(){const s=m.fixture.status.short;if(s==="HT")return "Half time";i
 function render(){
   if(!m){$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';uRender();return;}
   const h=m.teams.home,a=m.teams.away,pred=p?p[mid]:null;
+  window.tMeta={id:String(midNum||mid),home:h.name,away:a.name,lg:m.league?m.league.name:"",cty:m.league&&m.league.country?m.league.country:"",ko:m.fixture&&m.fixture.date?m.fixture.date:""};
   document.title=h.name+" vs "+a.name+" | Fixturio";
   let html='<div class="hero"><div class="lg2">'+esc(m.league.name)+" · "+esc(m.league.country)+" · "+tm(m.fixture.date)+'</div>';
   html+='<div class="trow"><div class="t">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':"")+"<b>"+esc(h.name)+"</b></div>";
@@ -670,7 +693,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(!d)return;
   var p=(d.picks||{})[String(mid)];if(!p)return;
   var esc=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
-  function row(k,v,pv){return '<div class="k">'+esc(k)+'</div><div class="ub"><i style="width:'+Math.round(pv*100)+'%"></i></div><div class="v">'+Math.round(pv*100)+'%</div>';}
+  function row(k,v,pv){return '<div class="k">'+esc(k)+'</div><div class="ub"><i style="width:'+Math.round(pv*100)+'%"></i></div><div class="v">'+Math.round(pv*100)+'%</div><button class="tadd" data-k="'+esc(k)+'" data-p="'+Math.round(pv*100)+'" aria-label="Add '+esc(k)+' to ticket" onclick="tAdd(this)">+</button>';}
   var g='<div class="h">Match result</div>'+row("Home win",p.probs.pH,p.probs.pH)+row("Draw",p.probs.pD,p.probs.pD)+row("Away win",p.probs.pA,p.probs.pA)
     +'<div class="h">Double chance</div>'+row("Home or draw",p.probs.pDC1X,p.probs.pDC1X)+row("Home or away",p.probs.pDC12,p.probs.pDC12)+row("Draw or away",p.probs.pDCX2,p.probs.pDCX2)
     +'<div class="h">Goals</div>'+row("Over 1.5",p.probs.pO15,p.probs.pO15)+row("Over 2.5",p.probs.pO25,p.probs.pO25)+row("Under 2.5",p.probs.pU25,p.probs.pU25)+row("Under 3.5",p.probs.pU35,p.probs.pU35)
@@ -691,7 +714,36 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   var pr=document.getElementById("pn-pr");
   if(pr){pr.innerHTML='<div class="card"><h3>Universal engine analysis</h3>'+inner+'</div>';}
   else{document.getElementById("app").insertAdjacentHTML("beforeend",'<div class="card"><h3>Universal engine analysis</h3>'+inner+'</div>');}
+if(window.slipRepaint)slipRepaint();
 }).catch(function(){});
 }
 </script>
+
+<div id="slipdock" role="button" tabindex="0" onclick="slipOpen()"><b id="slipcnt"></b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My ticket</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button></div><p class="note">Booking codes arrive in the next update.</p></div></div>
+<script>
+var SLIPMAX=40,slipItems=[];
+function tMeta(){return window.tMeta||{};}
+function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
+function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();slipRepaint();}
+function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
+function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My ticket \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 40 games";}}
+function slipRepaint(){document.querySelectorAll(".tadd").forEach(function(b){var k=b.getAttribute("data-k");var t=tMeta();var on=slipItems.some(function(x){return x.key===t.id+"|"+k;});b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+function tAdd(b){var k=b.getAttribute("data-k"),pp=+b.getAttribute("data-p")||0,t=tMeta();var key=t.id+"|"+k;var ex=slipItems.findIndex(function(x){return x.key===key;});
+ if(ex>=0){slipItems.splice(ex,1);}
+ else{
+  var same=slipItems.findIndex(function(x){return x.id===t.id;});
+  if(same>=0){msg("One market per match in a ticket. Remove the other pick from this match first.");return;}
+  if(slipItems.length>=SLIPMAX){msg("Ticket is full. 40 games max.");return;}
+  slipItems.push({key:key,id:t.id,match:t.home+" vs "+t.away,mkt:k,p:pp,odd:null,league:t.lg||"",country:t.cty||"",ko:t.ko||""});
+ }
+ slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your ticket":"Added to ticket ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
+function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+att(x.match)+'</b><small>'+att(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:" \u00B7 no price yet")+'</small></div><button class="sx" aria-label="Remove from ticket" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your ticket is empty. Tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();}
+function slipOpen(){slipList();$("slipsheet").classList.add("open");}
+function slipClose(){$("slipsheet").classList.remove("open");}
+slipLoad();
+</script>
+
 </body></html>
