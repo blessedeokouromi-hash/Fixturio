@@ -208,7 +208,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     let rejectedM = null;
     const minTeamN = Math.min(lp.thN, lp.taN);
     if (st.n < 8) rejectedM = { reason: "league_too_small", detail: st.n + " matches on file for this league (need 8+)" };
-    else if (minTeamN < 2) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file in this league" };
+    else if (minTeamN < 3) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file in this league (need 3+)" };
     let best = null;
     if (!rejectedM) {
       const tierFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 && lv.acc != null ? lv.acc : ((valOverall[c.t] && valOverall[c.t].acc) || null); };
@@ -244,7 +244,7 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), branches: branchCount, matches_excluded: identityExcluded },
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
-    model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch)",
+    model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
     markets: ["1X2", "DC 1X/12/X2", "Over/Under 1.5/2.5/3.5", "BTTS Yes/No"],
     freshness: { store_days: storeDays, store_last: storeLast, stale_days: staleDays, generated: new Date().toISOString() },
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
