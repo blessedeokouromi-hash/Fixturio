@@ -72,12 +72,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .chip2.bad{color:var(--live);border-color:rgba(255,99,99,.5)}
 .chip2.warn{color:var(--amb);border-color:rgba(255,213,74,.55)}
 .rows{margin-top:10px}
-.sel{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .sel .why{font-size:12px;color:var(--mu);margin-top:3px;font-style:normal;width:100%}
 .rmrow{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;margin-left:8px}
 .rmall{border:1px solid #FF5A5F;background:transparent;color:#FF5A5F;border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:800}
 .sel:last-child{border-bottom:0}
-.sel span{color:var(--tx);word-break:break-word}
+.sel>span:first-child{flex:1 1 170px;min-width:0;color:var(--tx);word-break:break-word}
 .sel i{flex:none;font-style:normal;font-weight:800;color:var(--amb)}
 .pair{display:flex;gap:8px;margin-top:8px}
 .pair select{flex:1.2;min-width:0}
