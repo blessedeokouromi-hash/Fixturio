@@ -116,11 +116,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .umg .tadd{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--s2);color:var(--tx);font-size:15px;font-weight:800;line-height:1;padding:0}
 .umg .tadd.on{background:var(--em);border-color:var(--em);color:#07090D}
-#slipdock{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:60;max-width:528px;margin:0 auto;background:var(--slip);color:var(--sink);border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#slipdock.show{display:flex}
-#slipdock b{font-size:15px;font-weight:800}
-#slipdock small{font-size:12px;font-weight:600;opacity:.75}
-#slipdock button{border:0;background:var(--sink);color:var(--slip);font-weight:800;font-size:14px;padding:9px 16px;border-radius:10px;margin-left:auto;flex:none}
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#008C4A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
 @media(min-width:768px){#slipdock{bottom:16px}}
 #slipsheet{position:fixed;inset:0;z-index:70;display:none}
 #slipsheet.open{display:block}
@@ -725,7 +725,7 @@ if(window.slipRepaint)slipRepaint();
 }
 </script>
 
-<div id="slipdock" role="button" tabindex="0" onclick="slipOpen()"><b id="slipcnt"></b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
+<div id="slipdock" role="button" tabindex="0" aria-label="Open your ticket" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My ticket</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
 <button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (\u20a6100)</button>
 <div id="bkres"></div></div></div>
@@ -735,7 +735,7 @@ function tMeta(){return window.fxTMeta||{};}
 function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();slipRepaint();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
-function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My ticket \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 40 games";}}
+function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",true);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);$("sliphint").textContent="pick up to 40 games";}
 function slipRepaint(){document.querySelectorAll(".tadd").forEach(function(b){var k=b.getAttribute("data-k");var t=tMeta();var on=slipItems.some(function(x){return x.key===t.id+"|"+k;});b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
 function tAdd(b){var k=b.getAttribute("data-k"),pp=+b.getAttribute("data-p")||0,t=tMeta();var key=t.id+"|"+k;var ex=slipItems.findIndex(function(x){return x.key===key;});
  if(ex>=0){slipItems.splice(ex,1);}
