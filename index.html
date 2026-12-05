@@ -18,9 +18,9 @@
 <script src="/auth.js" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
 <style>
-:root{--ink:#05070B;--s1:#11151E;--s2:#0B0F15;--line:#1D2530;--tx:#F3F6FA;--mu:#8C99AB;--amb:#F5B544;--live:#FF5A5F;--slip:#F5B544;--sink:#07090D;--em:#19C37D;--lime:#B7F84A;--bar:#B7F84A;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--ink:#F2F4F7;--s1:#FFFFFF;--s2:#F2F4F7;--line:#E4E8EE;--tx:#16283C;--mu:#7C8BA1;--amb:#F5B544;--live:#E4002B;--slip:#F5B544;--sink:#07090D;--em:#008C4A;--lime:#008C4A;--bar:#008C4A;--hdr:#D6001C;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:light}
 body{margin:0;background:radial-gradient(1100px 480px at 50% -140px,rgba(183,248,74,.06),transparent 60%),var(--ink);color:var(--tx);font:500 15px/1.5 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -301,10 +301,6 @@ body.tm .dock{display:block}
 .fxfoot .fnav a:hover{color:var(--lime)}
 .fxfoot .fnote{margin-top:14px;font-size:11.5px;color:var(--mu);line-height:1.6}
 .fxfoot .fnote a{color:var(--mu);text-decoration:underline}
-html[data-theme="light"] .hero{background:linear-gradient(180deg,#FFFFFF,#EFF3F8)}
-html[data-theme="light"] .upk,html[data-theme="light"] .lcard,html[data-theme="light"] .lgcard,html[data-theme="light"] .featcard,html[data-theme="light"] .expcard{background:var(--s1)}
-html[data-theme="light"] .trustbar{background:var(--s1)}
-html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 @media (min-width:768px){
   .wrap{max-width:1060px}
   .dk{max-width:1060px}
@@ -350,6 +346,69 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 .iw-fine{margin:14px 0 0;color:#A7B2C0;font-size:11.5px;text-align:center}
 @media (prefers-reduced-motion:reduce){#introSplash img,#introWelcome,#introOv{animation:none;transition:none}}
 
+
+/* ==== SportyBet-style skin (Dec 5) ==== */
+html[data-theme="dark"]{--lime:#B7F84A;--bar:#16A66A}
+.top{background:var(--hdr);border-bottom:0}
+.ftopbar .fbrand .fname{color:#fff}
+.ftopbar .fdate{color:rgba(255,255,255,.75)}
+.ftopbar .fsearch{background:rgba(255,255,255,.96);border:0;color:#16283C}
+.ftopbar .fbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.ftopbar .fbtn.fprimary{background:#fff;border-color:#fff;color:#B00020;font-weight:800}
+.ftopbar .fbell{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.qnav{display:flex;justify-content:space-between;gap:6px;padding:10px 12px 2px;max-width:1060px;margin:0 auto}
+.qnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--tx);font-size:11px;font-weight:700;min-width:0}
+.qnav .qi{width:44px;height:44px;border-radius:14px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;color:#008C4A}
+.qnav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qnav span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qcards{display:flex;gap:10px;padding:8px 16px 2px;overflow-x:auto;scrollbar-width:none;max-width:1060px;margin:0 auto}
+.qcards::-webkit-scrollbar{display:none}
+.qcard{flex:none;width:134px;background:var(--s1);border:1px solid var(--line);border-top:4px solid var(--hdr);border-radius:12px;padding:11px 12px 10px;font-weight:800;font-size:12.5px;line-height:1.3;letter-spacing:.02em;text-transform:uppercase;color:var(--tx);text-decoration:none}
+.qcard.qg{border-top-color:#008C4A}
+.qcard small{display:block;font-weight:600;font-size:10px;color:var(--mu);text-transform:none;letter-spacing:0;margin-top:4px}
+.chips{gap:16px;padding:8px 16px 0;border-bottom:1px solid var(--line)}
+.chip{border:0;background:none;border-radius:0;box-shadow:none;padding:10px 2px 9px;font-weight:800;font-size:14px;color:var(--mu);border-bottom:3px solid transparent;margin-bottom:-1px}
+.chip.on{background:none;color:var(--tx);border-bottom:3px solid #008C4A;border-radius:0}
+.chip.lc{color:var(--live);border-bottom-color:transparent}
+.chip.lc.on{background:none;color:var(--live);border-bottom-color:var(--live);border-radius:0}
+.ck.on{background:#008C4A;border-color:#008C4A;color:#fff}
+.mkadd.on{background:#008C4A;border-color:#008C4A;color:#fff}
+.tbi.on{color:#008C4A}
+.eico{background:rgba(0,140,74,.1);color:#008C4A}
+.featcard .fico{background:rgba(0,140,74,.12);color:#008C4A}
+.upk::before{background:linear-gradient(180deg,#008C4A,rgba(0,140,74,.15))}
+.ubar i{background:linear-gradient(90deg,#0B9A5F,#008C4A)}
+.trustbar{border-color:rgba(0,140,74,.25);background:linear-gradient(135deg,rgba(0,140,74,.06),transparent 55%),var(--s1)}
+.trustbar b{color:#008C4A}
+.trustbar a{color:#008C4A}
+.upk a.moreln{color:#008C4A}
+#introGo{background:#008C4A;color:#fff}
+.fxfoot .fnav a:hover{color:#008C4A}
+.expcard:hover,.lcard:hover,.lgcard:hover,.featcard:hover,.vcard:hover{border-color:rgba(0,140,74,.45)}
+.dash{padding:12px 16px 0}
+.hero{padding:18px 18px 16px;border-radius:16px}
+.hero h1{font-size:clamp(20px,5.6vw,26px)}
+.hsub{font-size:12.5px;margin-top:8px}
+.hcta{margin-top:12px}
+.hbtn{padding:10px 14px;font-size:13px;background:#008C4A;color:#fff}
+.hbtn.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
+.dstats{margin-top:12px}
+.xwrap{margin:18px 0 0}
+#liveWrap{background:#0D131C;border-radius:18px;padding:14px 14px 8px;margin:18px 12px 0}
+#liveWrap .xk{color:#B7F84A}
+#liveWrap .xhead b{color:#F2F5F7}
+#liveWrap .xhead .xmore{color:#8C99AB}
+#liveWrap .lcard{background:linear-gradient(180deg,#1A222E,#141A24);border-color:#2A3542;color:#F2F5F7}
+#liveWrap .lcard .llg{color:#8C99AB}
+#liveWrap .lcard .lmin{color:#FF6B6B}
+.mw:has(.st.live){background:#0D131C}
+.mw:has(.st.live) .tn>div>span{color:#F2F5F7}
+.mw:has(.st.live) .tn .l{color:#8C99AB}
+.mw:has(.st.live) .st{color:#FF5A5F}
+.mw:has(.st.live) .fav{color:#8C99AB}
+.mw:has(.st.live) .pill{background:#1D2530;border-color:#2A3542;color:#E8EDF4}
+.mw:has(.st.live) .pill.ok{background:#122E20;border-color:#2A6A44;color:#8CE6B0}
+.mw:has(.st.live) .val{background:#F5B544;color:#07090D}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261204-03">
   <link rel="stylesheet" href="/fix.css">
 </head><body>
@@ -363,6 +422,9 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 </header>
 <nav class="tabs tabsx"><a class="on" href="/">Home</a><a href="/live.html">Live</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
+<nav class="qnav" aria-label="Quick links"><a href="#app"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><span>All sports</span></a><a href="/live.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span>Live</span></a><a href="/tools.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg></span><span>Load code</span></a><a href="/picks.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg></span><span>Top 10</span></a><a href="/video.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span><span>Video</span></a><a href="/standings.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg></span><span>Tables</span></a></nav>
+<div class="qcards"><a class="qcard" href="#app">Today&rsquo;s football<small>Full fixture list</small></a><a class="qcard qg" href="/picks.html">Top 10 picks<small>Qualified picks only</small></a><a class="qcard" href="/live.html">Live now<small>Follow every goal</small></a><a class="qcard qg" href="/basketball.html">Basketball<small>Games &amp; picks</small></a></div>
+
 <section class="dash" aria-label="Fixturio overview">
   <section class="hero">
     <p class="hkick">Live scores &middot; Predictions &middot; Insights</p>
@@ -386,6 +448,11 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   <div id="liveStrip" class="lstrip"></div>
 </section>
 
+<div id="days" class="days"></div>
+<div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
+<div id="chips" class="chips"></div>
+<p id="cov" class="cov"></p>
+<main id="app"><p class="msg pad">Loading matches&hellip;</p></main>
 <section id="ubest" class="xwrap" hidden>
   <div class="xhead"><div><span class="xk">Predictions</span><b id="ubestTitle">Today&rsquo;s best predictions</b></div><span class="xlinks"><a class="xmore" href="/global-picks.html">All picks &rarr;</a><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
   <div id="ubestList" class="ublist"></div>
@@ -422,11 +489,7 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   <div id="bigStrip" class="lstrip"></div>
 </section>
 
-<div id="days" class="days"></div>
-<div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
-<div id="chips" class="chips"></div>
-<p id="cov" class="cov"></p>
-<main id="app"><p class="msg pad">Loading matches&hellip;</p></main>
+
 
 <section id="lgWrap" class="xwrap" hidden>
   <div class="xhead"><div><span class="xk">Leagues</span><b>Popular leagues</b></div><a class="xmore" href="/standings.html">Tables &rarr;</a></div>
