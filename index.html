@@ -1005,7 +1005,7 @@ function weShow(){const w=$("wem");if(w)w.classList.add("open");}
 function weDone(){try{localStorage.setItem("fx_welcome","1");}catch(e){}const w=$("wem");if(w)w.classList.remove("open");}
 function slipNameSave(){const i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
 document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{var hs=JSON.parse(localStorage.getItem("fx:herostats")||"null");if(hs&&hs.m){var mm=$("st-m");if(mm){mm.textContent=hs.m;$("st-l").textContent=hs.l;$("st-p").textContent=hs.p;if(hs.lg)$("st-lg").textContent=hs.lg;}}}catch(e){}try{if(!localStorage.getItem("fx_welcome")&&location.search.indexOf("clean=1")<0)weShow();}catch(e){}});
-slipLoad();
+slipLoad();try{document.addEventListener("DOMContentLoaded",slipDock);}catch(e){}
 load();
 setTimeout(function(){if(!loaded){var a=$("app");if(a)a.innerHTML='<p class="msg pad">Still loading slowly or the connection dropped. <button class="more" onclick="location.reload()">Tap to reload</button></p>';}},20000);
 setInterval(()=>{if(day===0)load(true);},60000);
