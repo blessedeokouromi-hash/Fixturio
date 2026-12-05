@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .v b{display:block;padding:8px 10px 2px;font-size:12.5px;font-weight:700;line-height:1.3;max-height:3.3em;overflow:hidden}
 .v .meta{display:flex;gap:6px;align-items:center;padding:0 10px 10px;font-size:10.5px;color:var(--mu);font-weight:600}
 .v .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v .meta .lg{color:var(--amb);flex:none;max-width:58%;overflow:hidden;text-overflow:ellipsis}
+.v .meta .lg{color:var(--amb);flex:none;max-width:58%;overflow:hidden;text-overflow:ellipsis;background:none;border:0;padding:0;margin:0}
 .vf{grid-column:1/-1;display:flex}
 .vf .th{flex:0 0 58%}
 .vf .tx{padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -181,7 +181,7 @@ function track(v,act){
 /* ---- cards ---- */
 function card(v,feat){
   const th=v.thumb?'<span class="th"><img src="'+esc(v.thumb)+'" alt="'+esc(v.title)+'" loading="lazy"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></span></span>':'<span class="th" style="display:block;aspect-ratio:16/9;background:var(--s2)"></span>';
-  const inner=th+'<b>'+esc(v.title)+'</b><span class="meta"><span class="lg">'+esc(shortC(v.competition))+'</span><span>'+ago(v.ts)+'</span></span>';
+  const lgTxt=esc(shortC(v.competition));const inner=th+'<b>'+esc(v.title)+'</b><span class="meta">'+(lgTxt?'<span class="lg">'+lgTxt+'</span>':'')+'<span>'+ago(v.ts)+'</span></span>';
   if(feat)return '<button class="v vf" onclick="playById(\''+v.id+'\')">'+th+'<span class="tx"><span class="badge">FEATURED</span><b>'+esc(v.title)+'</b><small>'+esc(v.competition)+' · '+day(v.ts)+'</small></span></button>';
   return '<button class="v" onclick="playById(\''+v.id+'\')">'+inner+'</button>';
 }
