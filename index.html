@@ -783,15 +783,15 @@ function starMatch(){
   localStorage.setItem("fixturio:saved",JSON.stringify(s.slice(0,60)));
   const b=$("starbtn");if(b){b.classList.toggle("on",i2<0);b.textContent=i2<0?"★ Saved":"☆ Save match";}
 }
-const SLIPMAX=20;let slipItems=[],slipCtx={};
+const SLIPMAX=40;let slipItems=[],slipCtx={};
 function msg(t){const e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
 function slipLoad(){slipItems=[];try{const s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(d0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(d0),items:slipItems}));}catch(e){}}
-function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My slip \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 20 games";}}
+function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My slip \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 40 games";}}
 function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){const id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");const c=slipCtx[id];const on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(x=>x.key===id+"|"+c.rows[i].label));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
 function slipAdd(id,i){const c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;const r=c.rows[i];const key=id+"|"+r.label;const ex=slipItems.findIndex(x=>x.key===key);
   if(ex>=0){slipItems.splice(ex,1);}
-  else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 20 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
+  else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
   slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
 function slipList(){const h=slipItems.length?slipItems.map((x,i)=>'<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>').join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
 function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();}
@@ -1114,7 +1114,7 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <p class="fine">18+ only. Predictions are estimates, not guarantees.</p>
 <button type="button" onclick="weDone()">Got it</button></div></div>
 <div id="slipdock" role="button" tabindex="0" onclick="slipOpen()"><b id="slipcnt"></b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
-<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market to add it here, up to 20 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
 <script>
 function loadTrust(){
   fetch("/track.json").then(r=>r.ok?r.json():null).then(t=>{
