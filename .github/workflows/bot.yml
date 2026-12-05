@@ -3,6 +3,19 @@ on:
   schedule:
     - cron: "45 0,10 * * *"
   workflow_dispatch:
+    inputs:
+      post_code:
+        description: "Re-post an already-booked code, skipping resolve/book"
+        required: false
+        default: ""
+      post_odds:
+        description: "Total odds of that code"
+        required: false
+        default: ""
+      post_games:
+        description: "Legs of that code"
+        required: false
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -19,3 +32,6 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BOT_POST_CODE: ${{ github.event.inputs.post_code || '' }}
+          BOT_POST_ODDS: ${{ github.event.inputs.post_odds || '' }}
+          BOT_POST_GAMES: ${{ github.event.inputs.post_games || '' }}

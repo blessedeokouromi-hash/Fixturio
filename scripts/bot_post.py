@@ -44,6 +44,17 @@ try:
 except Exception as e:
     print("bot: idempotence check failed (continuing):", str(e)[:120])
 
+POST_CODE = os.environ.get("BOT_POST_CODE", "").strip()
+if POST_CODE:
+    # Re-post an already-booked code (e.g. the first insert failed after
+    # booking): no resolve, no book, no new credits.
+    try: tot = float(os.environ.get("BOT_POST_ODDS", "") or 0)
+    except Exception: tot = 0.0
+    try: games = max(1, int(os.environ.get("BOT_POST_GAMES", "") or 10))
+    except Exception: games = 10
+    print("bot: re-posting booked %s (%d legs, odds %.2f), no new booking" % (POST_CODE, games, tot))
+    sys.exit(0 if insert_post(POST_CODE, games, tot) else 1)
+
 # 2) candidates from today's daily.json
 try:
     d = json.load(open("daily.json"))
@@ -177,18 +188,19 @@ except Exception:
 games = len(bps)
 print("bot: booked %s (%d legs, odds %.2f)" % (code, games, tot))
 
-# 5) insert the community post
-row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
-       "uid": "", "name": BOT_NAME, "code": code, "games": games, "odds": round(tot, 2),
-       "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
-       "created": utcnow().isoformat(), "ver": True}
-try:
-    st, _ = supa("POST", "/rest/v1/community_posts", row)
-    if st in (200, 201):
-        print("bot: post inserted", row["id"])
-    else:
-        print("bot: insert status", st); sys.exit(0)
-except urllib.error.HTTPError as e:
-    try: print("bot: insert failed:", e.read()[:200])
-    except Exception: print("bot: insert failed", e.code)
-    sys.exit(0)
+# 5) insert the community post (columns match community_posts exactly)
+def insert_post(code, games, odds):
+    row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
+           "uid": "", "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
+           "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
+           "created": utcnow().isoformat()}
+    try:
+        st, body2 = supa("POST", "/rest/v1/community_posts", row)
+        if st in (200, 201):
+            print("bot: post inserted", row["id"]); return True
+        print("bot: insert status", st, body2[:160]); return False
+    except urllib.error.HTTPError as e:
+        try: print("bot: insert failed:", e.read()[:200])
+        except Exception: print("bot: insert failed", e.code)
+        return False
+insert_post(code, games, tot)
