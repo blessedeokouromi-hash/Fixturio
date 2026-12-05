@@ -73,6 +73,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .chip2.warn{color:var(--amb);border-color:rgba(255,213,74,.55)}
 .rows{margin-top:10px}
 .sel{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sel .why{font-size:12px;color:var(--mu);margin-top:3px;font-style:normal;width:100%}
 .sel:last-child{border-bottom:0}
 .sel span{color:var(--tx);word-break:break-word}
 .sel i{flex:none;font-style:normal;font-weight:800;color:var(--amb)}
@@ -999,7 +1000,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         var cls = st==="resolved"?"ok":st==="ambiguous"?"warn":"bad";
         var label = st==="resolved"?"resolved":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
         var txt = p.requested||((p.event?p.event.home+" v "+p.event.away:"")+" "+(p.market?p.market.canonical||"":""));
-        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i></div>");
+        var why=p.reason?'<div class="why">'+esc(p.reason)+"</div>":'';
+        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i>"+why+"</div>");
       });
       $("brows").innerHTML=rows.join("");
       if(PLAN&&(s.resolved||0)>0&&(s.failed||0)===0){ $("bgo").style.display="block"; }
