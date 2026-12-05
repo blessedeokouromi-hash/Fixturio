@@ -38,7 +38,7 @@ def supa(method, path, body=None):
 # 5) insert the community post (columns match community_posts exactly)
 def insert_post(code, games, odds):
     row = {"id": "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(16)),
-           "uid": "", "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
+           "name": BOT_NAME, "code": code, "games": games, "odds": round(odds, 2),
            "note": NOTE, "bk": "1xBet", "likes": [], "reports": 0,
            "created": utcnow().isoformat()}
     try:
