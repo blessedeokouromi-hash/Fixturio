@@ -1,0 +1,21 @@
+name: Fixturio Bot daily slip
+on:
+  schedule:
+    - cron: "45 0,10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and post the daily 1xBet slip
+        continue-on-error: true
+        run: python3 scripts/bot_post.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

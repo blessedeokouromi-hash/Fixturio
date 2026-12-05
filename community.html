@@ -308,6 +308,7 @@ function stats(){
   $("st-posts").textContent=posts.length;
   $("st-comments").textContent=c;
 }
+try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
 function postCard(p){
   const own=me&&me.id===p.uid;
   const likes=p.likes||[];const liked=me&&likes.indexOf(me.id)>=0;
@@ -327,8 +328,9 @@ function postCard(p){
     cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(cp.dataset.code).then(()=>{cp.textContent="Copied";setTimeout(()=>{cp.textContent="Copy";},1200);}).catch(()=>{});};
     cbx.appendChild(cp);div.appendChild(cbx);
     const chips=document.createElement("div");chips.className="chips";
-    chips.innerHTML='<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.ver?'<span class="chip2 odds">&#10003; Verified</span>':"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
+    chips.innerHTML=(p.name==="Fixturio Bot"?'<span class="chip2 odds">Fixturio Bot</span>':"")+'<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.ver?'<span class="chip2 odds">&#10003; Verified</span>':"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
     div.appendChild(chips);
+    if(p.name==="Fixturio Bot"&&window.AFFURL){var ab=document.createElement("a");ab.href=window.AFFURL;ab.target="_blank";ab.rel="noopener";ab.textContent="Take This Slip to 1xBet";ab.style.cssText="display:inline-block;margin-top:10px;padding:11px 16px;border-radius:10px;font-weight:800;font-size:14px;color:#0B1220;background:linear-gradient(135deg,#A3E635,#65A30D);text-decoration:none";div.appendChild(ab);}
   }
   if(p.mj){const mc=document.createElement("div");mc.className="chips";mc.innerHTML='<span class="chip2">'+esc((p.mj.lg?p.mj.lg+" \u00b7 ":"")+(p.mj.h||"")+" v "+(p.mj.a||"")+(p.mj.ht?" \u00b7 "+p.mj.ht:""))+"</span>";div.appendChild(mc);}
   const ac=document.createElement("div");ac.className="acts";
