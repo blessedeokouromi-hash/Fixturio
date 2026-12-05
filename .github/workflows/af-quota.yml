@@ -1,0 +1,17 @@
+name: AF quota check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read plan status
+        run: node -e "fetch('https://v3.football.api-sports.io/status',{headers:{'x-apisports-key':process.env.API_FOOTBALL_KEY}}).then(async r=>{console.log('HDR remaining:',r.headers.get('x-ratelimit-requests-remaining'),'limit:',r.headers.get('x-ratelimit-requests-limit'));const j=await r.json();console.log(JSON.stringify(j&&j.response?j.response:j).slice(0,800))})"
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
