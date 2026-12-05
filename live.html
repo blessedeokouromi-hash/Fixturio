@@ -6,7 +6,26 @@
 <meta name="theme-color" content="#0c1626">
 <title>Football: Live Scores &amp; Predictions | Fixturio</title>
 <meta name="description" content="Live football match centre on Fixturio: live scores, match minutes, upcoming fixtures, finished results and league tables, updating automatically.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<style id="fx-sporty">
+/* SportyBet dark skin for the Football page (matches the homepage): deep midnight bg,
+   charcoal cards, red header, emerald and gold accents. Page is always dark. */
+html:root,html[data-theme="light"],html[data-theme="dark"]{
+  --ink:#07090D;--s1:#14181F;--s2:#0E1218;--line:#232A33;
+  --tx:#F2F5F7;--mu:#98A2B0;--amb:#F5B544;--live:#E5484D;
+  --slip:#F5B544;--sink:#07090D;--pitch:#07090D;
+  --band:#0E1218;--bar:#008C4A;--hmu:#8CA2C6;--shadow:rgba(2,6,18,.55);
+  --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
+  --badbg:#3A1A1E;--badbd:#7A2F38;--badfg:#FF9AA4;
+  --sigoff:#263450;--g3:#16A66A;--g2:#F5B544;--g1:#E5484D;
+  --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#D6001C;
+  color-scheme:dark;
+}
+body .top{background:#D6001C!important;border-bottom:0}
+body .top .logo b{color:#fff!important}
+body .top>a{color:rgba(255,255,255,.85)!important}
+#themeBtn{display:none!important}
+</style><script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0C1626");});</script><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
