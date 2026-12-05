@@ -48,7 +48,7 @@
       }); })
       .catch(function () {});
   }
-  function hide() { var c = document.getElementById("fx-push-card"); if (c) c.remove(); }
+  function hide() { var c = document.getElementById("fx-push-card"); if (c) c.remove(); try{document.body.classList.remove("fx-pushon");}catch(e){} }
 
   if (Notification.permission === "granted") {
     // Already allowed at some point: make sure a subscription exists and is
@@ -77,7 +77,7 @@
       'padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer">Notify me</button>' +
       '<button id="fx-push-no" aria-label="Dismiss" style="flex:none;background:none;border:0;color:#fff;' +
       'font-size:18px;cursor:pointer;padding:4px">&times;</button>';
-    document.body.appendChild(d);
+    document.body.appendChild(d);try{document.body.classList.add("fx-pushon");}catch(e){}
     document.getElementById("fx-push-yes").addEventListener("click", enable);
     document.getElementById("fx-push-no").addEventListener("click", function () {
       try { localStorage.setItem(KEY, "off"); } catch (e) {}

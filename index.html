@@ -172,6 +172,7 @@ body.tm .dock{display:block}
 #slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 #slipdock small,#slipdock button{display:none}
 @media(min-width:768px){#slipdock{bottom:16px}}
+body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #slipsheet{position:fixed;inset:0;z-index:70;display:none}
 #slipsheet.open{display:block}
 #slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
