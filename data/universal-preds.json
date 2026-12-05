@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T04:55:04.722Z",
+ "generated": "2026-12-05T05:42:28.139Z",
  "date": "2026-12-05",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 45,
   "store_last": "2026-12-04",
   "stale_days": 1,
-  "generated": "2026-12-05T04:55:04.722Z"
+  "generated": "2026-12-05T05:42:28.139Z"
  },
  "validation_summary": {
   "n": 5779,
@@ -339,7 +339,7 @@
   "with_pick": 454,
   "rejected": {
    "league_too_small": 20,
-   "thin_team_history": 500,
+   "thin_team_history": 496,
    "league_baseline_outlier": 1,
    "identity_excluded": 88
   }
@@ -1265,7 +1265,7 @@
    "kd": "2026-12-05",
    "ln": "Super League",
    "cn": "Malawi",
-   "ko": "2026-12-05T12:30:00+00:00",
+   "ko": "2026-12-05T13:00:00+00:00",
    "model": {
     "lh": 1.712,
     "la": 1.226
@@ -13081,7 +13081,7 @@
    "kd": "2026-12-06",
    "ln": "Primera División RFEF - Group 2",
    "cn": "Spain",
-   "ko": "2026-12-06T18:30:00+00:00",
+   "ko": "2026-12-06T19:30:00+00:00",
    "model": {
     "lh": 1.545,
     "la": 0.807
@@ -22552,7 +22552,7 @@
    "kd": "2026-12-06",
    "ln": "Regionalliga - Nord",
    "cn": "Germany",
-   "ko": "2026-12-06T13:00:00+00:00",
+   "ko": "2026-12-06T14:00:00+00:00",
    "model": {
     "lh": 1.483,
     "la": 1.252
@@ -49194,7 +49194,7 @@
    "kd": "2026-12-06",
    "ln": "Serie D - Girone I",
    "cn": "Italy",
-   "ko": "2026-12-06T13:30:00+00:00",
+   "ko": "2026-12-06T14:00:00+00:00",
    "model": {
     "lh": 1.063,
     "la": 1.019
@@ -50146,7 +50146,7 @@
    "kd": "2026-12-06",
    "ln": "Serie D - Girone H",
    "cn": "Italy",
-   "ko": "2026-12-06T13:30:00+00:00",
+   "ko": "2026-12-06T15:30:00+00:00",
    "model": {
     "lh": 1.587,
     "la": 1.235
@@ -50202,7 +50202,7 @@
    "kd": "2026-12-06",
    "ln": "Serie D - Girone H",
    "cn": "Italy",
-   "ko": "2026-12-06T13:30:00+00:00",
+   "ko": "2026-12-06T14:30:00+00:00",
    "model": {
     "lh": 1.318,
     "la": 1.359
@@ -50314,7 +50314,7 @@
    "kd": "2026-12-06",
    "ln": "Serie D - Girone H",
    "cn": "Italy",
-   "ko": "2026-12-06T13:30:00+00:00",
+   "ko": "2026-12-06T14:30:00+00:00",
    "model": {
     "lh": 1.746,
     "la": 0.91
@@ -50426,7 +50426,7 @@
    "kd": "2026-12-06",
    "ln": "Serie D - Girone H",
    "cn": "Italy",
-   "ko": "2026-12-06T13:30:00+00:00",
+   "ko": "2026-12-06T14:00:00+00:00",
    "model": {
     "lh": 1.074,
     "la": 1.482
@@ -53482,10 +53482,10 @@
     "Ulinzi Stars"
    ],
    "lg": "fkfpremierleague",
-   "kd": "2026-12-05",
+   "kd": "2026-12-06",
    "ln": "FKF Premier League",
    "cn": "Kenya",
-   "ko": "2026-12-05T10:30:00+00:00",
+   "ko": "2026-12-06T13:00:00+00:00",
    "model": {
     "lh": 1.352,
     "la": 0.702
@@ -56768,7 +56768,7 @@
    "kd": "2026-12-05",
    "ln": "Premier League",
    "cn": "Botswana",
-   "ko": "2026-12-05T14:00:00+00:00",
+   "ko": "2026-12-05T17:00:00+00:00",
    "model": {
     "lh": 1.257,
     "la": 1.547
@@ -56831,7 +56831,7 @@
    "kd": "2026-12-05",
    "ln": "Premier League",
    "cn": "Botswana",
-   "ko": "2026-12-05T14:00:00+00:00",
+   "ko": "2026-12-05T17:00:00+00:00",
    "model": {
     "lh": 1.646,
     "la": 0.982
@@ -57020,7 +57020,7 @@
    "kd": "2026-12-05",
    "ln": "Premier League",
    "cn": "Botswana",
-   "ko": "2026-12-05T17:00:00+00:00",
+   "ko": "2026-12-05T14:00:00+00:00",
    "model": {
     "lh": 1.117,
     "la": 0.973
