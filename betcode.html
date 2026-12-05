@@ -74,6 +74,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .rows{margin-top:10px}
 .sel{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .sel .why{font-size:12px;color:var(--mu);margin-top:3px;font-style:normal;width:100%}
+.rmrow{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;margin-left:8px}
+.rmall{border:1px solid #FF5A5F;background:transparent;color:#FF5A5F;border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:800}
 .sel:last-child{border-bottom:0}
 .sel span{color:var(--tx);word-break:break-word}
 .sel i{flex:none;font-style:normal;font-weight:800;color:var(--amb)}
@@ -988,7 +990,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       b.disabled=false; b.textContent="Resolve picks (free)";
       if(d.error){ err("berr",d.error); $("brows").innerHTML=""; $("bchips").innerHTML=""; return; }
       var data=d.data||{}; PLAN=data.plan_id||null;
-      var s=data.summary||{};
+      var s=data.summary||{}; LASTPICKS=data.picks||[]; LASTSUM=s;
       var chips=[];
       chips.push('<span class="chip2 ok">'+(s.resolved||0)+" resolved</span>");
       if(s.ambiguous) chips.push('<span class="chip2 warn">'+s.ambiguous+" need a closer look</span>");
@@ -1001,12 +1003,33 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         var label = st==="resolved"?"resolved":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
         var txt = p.requested||((p.event?p.event.home+" v "+p.event.away:"")+" "+(p.market?p.market.canonical||"":""));
         var why=p.reason?'<div class="why">'+esc(p.reason)+"</div>":'';
-        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i>"+why+"</div>");
+        rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i>"+'<button type="button" class="rmrow" data-i="'+i+'">Remove</button>'+why+"</div>");
       });
       $("brows").innerHTML=rows.join("");
+      if(s.failed) $("bchips").innerHTML+=' <button type="button" id="rmfailed" class="rmall">Remove the '+s.failed+' failed pick'+(s.failed>1?"s":"")+'</button>';
       if(PLAN&&(s.resolved||0)>0&&(s.failed||0)===0){ $("bgo").style.display="block"; }
       else if(PLAN){ $("bgo").style.display="none"; err("berr","Fix or remove the failed picks, then resolve again. A different bookmaker often prices them, and resolving can take up to a minute when the service is busy."); }
     });
+  });
+  /* let users drop picks straight from the resolve results */
+  var LASTPICKS=[], LASTSUM={};
+  function dropPicks(idx){
+    var ta=$("bpicks"), ls=ta.value.split(/\n+/).filter(function(s){ return s.trim(); });
+    idx.slice().sort(function(a,b){ return b-a; }).forEach(function(i){ if(i>-1&&i<ls.length) ls.splice(i,1); });
+    ta.value=ls.join("\n");
+    PLAN=null; $("bgo").style.display="none"; $("bres").style.display="none";
+    $("brows").innerHTML=""; $("bchips").innerHTML="";
+    err("berr",idx.length+" pick"+(idx.length>1?"s":"")+" removed. Tap Resolve picks (free) to price what is left.");
+  }
+  $("brows").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".rmrow"):null;
+    if(b) dropPicks([parseInt(b.getAttribute("data-i"),10)]);
+  });
+  $("bchips").addEventListener("click",function(e){
+    if(e.target.id!=="rmfailed") return;
+    var bad=[];
+    (LASTPICKS||[]).forEach(function(p,i){ if(p.status!=="resolved"&&p.status!=="ambiguous") bad.push(i); });
+    if(bad.length) dropPicks(bad);
   });
   $("bgo").addEventListener("click",function(){
     if(!PLAN){ return; }
