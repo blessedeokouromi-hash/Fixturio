@@ -93,7 +93,7 @@ body.tm .wrap.np .m{grid-template-columns:24px 46px 1fr auto 30px}
 .tn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tn .w{font-weight:800}
 .tn .l{color:var(--mu);font-weight:500}
-.pr{display:grid;justify-items:center;gap:5px;min-width:66px}
+.pr{display:grid;justify-items:center;gap:5px;min-width:66px}.pr .nq{color:var(--mu);opacity:.55;font-size:12px;font-weight:400}
 .pill{font-weight:800;font-size:14px;padding:3px 9px;border-radius:7px;background:var(--s2);border:1px solid var(--line)}
 .val{align-self:center;font-size:10px;font-weight:800;letter-spacing:.03em;color:#07090D;background:#F5B544;border-radius:6px;padding:2px 6px;margin-left:4px}
 .pill.ok{background:#12301F;border-color:#2A6A44;color:#8CE6B0}
@@ -662,7 +662,7 @@ function upWon(sel,g){var h=g.home,a=g.away;
 function upCell(m){
   var id=String(m.fixture.id),u=upEntry(id);
   if(!u)return null;
-  if(!u.best)return '<div class="pr"><span class="chip">No qualified market</span></div>';
+  if(!u.best)return '<div class="pr"><span class="nq">&mdash;</span></div>';
   var b=u.best,pc=Math.round(b.p*100),cl=(b.confidence&&b.confidence.label)||"",lv=cl==="High"?3:cl==="Medium"?2:1,cls="",res="";
   if(DONE.includes(m.fixture.status.short)&&m.goals.home!==null){
     var w=upWon(b.sel,m.goals);
@@ -1216,7 +1216,7 @@ function card(p){
   else if(p.rejected) ex="Not picked: "+p.rejected.detail+".";
   return '<div class="upk"><div class="t">'+teamBadges(p)+'<b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
     +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span></div>'
-      :'<div class="mrow2"><span class="chip">No qualified market</span></div>')
+      :'')
     +'<p class="ex">'+esc(ex)+'</p><a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
 }
 fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
