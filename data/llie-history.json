@@ -1793,9 +1793,109 @@
      1
     ]
    ]
+  },
+  "2026-12-04": {
+   "ger-bundesliga-2": [
+    [
+     "arminiabielefeld",
+     "dynamodresden",
+     0,
+     0
+    ]
+   ],
+   "nl-eerste-divisie": [
+    [
+     "helmondsport",
+     "jongutrecht",
+     3,
+     1
+    ],
+    [
+     "mvv",
+     "dordrecht",
+     0,
+     2
+    ],
+    [
+     "fcoss",
+     "almerecityfc",
+     2,
+     0
+    ],
+    [
+     "waalwijk",
+     "jongaz",
+     4,
+     0
+    ],
+    [
+     "vitesse",
+     "vvvvenlo",
+     2,
+     3
+    ]
+   ],
+   "fra-ligue-2": [
+    [
+     "annecy",
+     "laval",
+     3,
+     3
+    ],
+    [
+     "grenoble",
+     "guingamp",
+     1,
+     2
+    ]
+   ],
+   "sco-championship": [
+    [
+     "livingston",
+     "raithrovers",
+     3,
+     1
+    ]
+   ],
+   "it-serie-b": [
+    [
+     "pisa",
+     "sampdoria",
+     2,
+     0
+    ]
+   ],
+   "it-serie-c": [
+    [
+     "provercelli",
+     "lumezzane",
+     2,
+     2
+    ],
+    [
+     "livorno",
+     "vispesaro",
+     0,
+     1
+    ],
+    [
+     "audacecerignola",
+     "sorrento",
+     3,
+     2
+    ]
+   ],
+   "eng-championship": [
+    [
+     "sheffieldutd",
+     "westham",
+     1,
+     1
+    ]
+   ]
   }
  },
- "generated": "2026-12-04T12:32:15.837Z",
+ "generated": "2026-12-05T00:25:37.306Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
