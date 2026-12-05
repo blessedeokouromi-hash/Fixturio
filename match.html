@@ -222,7 +222,7 @@ function stTxt(){const s=m.fixture.status.short;if(s==="HT")return "Half time";i
 function render(){
   if(!m){$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';uRender();return;}
   const h=m.teams.home,a=m.teams.away,pred=p?p[mid]:null;
-  window.tMeta={id:String(midNum||mid),home:h.name,away:a.name,lg:m.league?m.league.name:"",cty:m.league&&m.league.country?m.league.country:"",ko:m.fixture&&m.fixture.date?m.fixture.date:""};
+  window.fxTMeta={id:String(midNum||mid),home:h.name,away:a.name,lg:m.league?m.league.name:"",cty:m.league&&m.league.country?m.league.country:"",ko:m.fixture&&m.fixture.date?m.fixture.date:""};
   document.title=h.name+" vs "+a.name+" | Fixturio";
   let html='<div class="hero"><div class="lg2">'+esc(m.league.name)+" · "+esc(m.league.country)+" · "+tm(m.fixture.date)+'</div>';
   html+='<div class="trow"><div class="t">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':"")+"<b>"+esc(h.name)+"</b></div>";
@@ -731,7 +731,7 @@ if(window.slipRepaint)slipRepaint();
 <div id="bkres"></div></div></div>
 <script>
 var SLIPMAX=40,slipItems=[];
-function tMeta(){return window.tMeta||{};}
+function tMeta(){return window.fxTMeta||{};}
 function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();slipRepaint();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
