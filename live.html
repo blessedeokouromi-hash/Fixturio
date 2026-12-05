@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Live football | Fixturio</title>
 <meta name="description" content="Live football match centre on Fixturio: live scores, match minutes, upcoming fixtures, finished results and league tables, updating automatically.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -163,7 +163,7 @@ const COVERED=[["Premier League","epl"],["English Premier League","epl"],["La Li
 let data=[],filter="all",timer=null,anyLive=false,loaded=false,failed="";
 const $q=$("q"),$lg=$("flg"),$cn=$("fcn");
 
-function tm(t){return new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function dstr(){return new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});}
 function minuteOf(m){
   const el=m.fixture.status.elapsed;
@@ -367,7 +367,7 @@ function buildTools(){
 function setF(f){filter=f;document.querySelectorAll(".fp").forEach(b=>b.classList.toggle("on",b.dataset.f===f));render();}
 function updStamp(){
   const d=data.length?new Date(data[0].generated||Date.now()):null;
-  $("upd").textContent=d?"Updated "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}):"";
+  $("upd").textContent=d?"Updated "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}):"";
   $("sub").textContent=dstr()+(anyLive?" · scores refresh every minute while matches are on":" · next check in 5 minutes");
 }
 function load(manual){
@@ -431,7 +431,7 @@ function renderTable(d,name){
     h+='<tr'+(r.pos<=4?' class="hl"':'')+'><td>'+r.pos+'</td><td class="cl"><b>'+(r.logo?'<img src="'+esc(r.logo)+'" alt="" onerror="this.remove()">':'')+esc(r.team)+'</b></td><td>'+na(r.played)+'</td><td>'+na(r.w)+'</td><td>'+na(r.d)+'</td><td>'+na(r.l)+'</td><td>'+na(r.gf)+'</td><td>'+na(r.ga)+'</td><td>'+(r.gd==null?"–":(r.gd>0?"+":"")+r.gd)+'</td><td class="pts">'+na(r.pts)+'</td></tr>';
   });
   h+='</tbody></table></div>';
-  h+='<p class="note">'+esc(s.league)+(s.season?" · "+esc(s.season):"")+(up?" · updated "+up.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"")+'. Table refreshes as results are confirmed. Top 4 shaded.</p>';
+  h+='<p class="note">'+esc(s.league)+(s.season?" · "+esc(s.season):"")+(up?" · updated "+up.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"")+'. Table refreshes as results are confirmed. Top 4 shaded.</p>';
   return h;
 }
 load();

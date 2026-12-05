@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Booking Code for Today: Generator, Converter &amp; Tips | Fixturio</title>
 <meta name="description" content="Generate a booking code for today’s picks or convert one you already have. 51 bookmakers including SportyBet, Bet9ja, 1xBet, MSport and BetKing. Free conversions daily on Fixturio.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <script src="/auth.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -409,7 +409,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 
   /* ---- pick-from-matches builder (fills the Book picks box) ---- */
   var BDAY=null, BFIX=null, BROWS=[], BSHOW=80, BOPEN={}, BLOADED=false;
-  function bTime(t){ var d=new Date(t); if(isNaN(d)) return ""; return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+  function bTime(t){ var d=new Date(t); if(isNaN(d)) return ""; return d.toLocaleTimeString([], {timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit", minute:"2-digit"}); }
   function bfact(n){ var r=1; for(var i=2;i<=n;i++) r*=i; return r; }
   function bpois(l,k){ return Math.exp(-l)*Math.pow(l,k)/bfact(k); }
   function bChips(r){

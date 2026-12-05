@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Saved matches | Fixturio</title>
 <meta name="description" content="Your saved matches on Fixturio, with live scores while they play.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -77,7 +77,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LIVE=["1H","2H","HT","ET","BT","P","LIVE"];
 let saved=[],byId={},byBB={},done=0;
-const tm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const tm=t=>new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 function stTxt(m){const s=m.fixture.status.short;if(s==="HT")return "HT";if(LIVE.includes(s))return (m.fixture.status.elapsed||"")+"′";if(s==="NS")return tm(m.fixture.date);return s;}
 function rm(ev,id){ev.preventDefault();ev.stopPropagation();if(/^\d+$/.test(id))id=+id;saved=saved.filter(x=>x!==id);localStorage.setItem("fixturio:saved",JSON.stringify(saved));if(window.fxAuth){try{fxAuth.push(saved);}catch(e){}}render();}
 function render(){

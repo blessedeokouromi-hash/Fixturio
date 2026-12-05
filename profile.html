@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Member profile | Fixturio Community</title>
 <meta name="description" content="A Fixturio community member profile. 18+.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -149,7 +149,7 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 let U=new URLSearchParams(location.search).get("u")||"";
 let me=null,data=null,TAB="posts",cKind="slip",bookies=false;
 const CATS={football:"Football",basketball:"Basketball",predictions:"Prediction",discussions:"Discussion",slips:"Betting slip"};
-function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})+" "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function token(){return me?fxAuth.token():Promise.resolve(null);}
 function api(p){return token().then(t=>fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({token:t},p))}));}
 function followAction(act){

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Fixturio Community | Football and basketball talk, slips and analysis</title>
 <meta name="description" content="The Fixturio community: discuss matches, share predictions and betting slips, comment and chat with other sports fans. 18+.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -223,7 +223,7 @@ function post(body,extra){return tk().then(t=>fetch("/api/community",{method:"PO
 if(window.fxAuth){fxAuth.on(function(u){nme=u;if(u)loadNotifs();});}
 function loadNotifs(){post({action:"notifs"}).then(d=>{if(d&&d.notifs){rows=d.notifs;const un=rows.filter(r=>!r.read).length;const b=$("nbadge");if(b){b.textContent=un;b.hidden=un===0;}}}).catch(()=>{});}
 const bell=$("bellbtn");if(bell)bell.onclick=function(){$("npanel").hidden=false;renderList();};
-function fmtWhen(s){try{const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}catch(e){return "";}}
+function fmtWhen(s){try{const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}catch(e){return "";}}
 function renderList(){const el=$("nlist");if(!el)return;
  if(!nme){el.innerHTML='<p style="color:var(--mu)">Sign in to see notifications.</p>';return;}
  if(!rows.length){el.innerHTML='<p style="color:var(--mu)">No notifications yet. Likes, comments and new followers show up here.</p>';return;}
@@ -280,7 +280,7 @@ const EMPTYT={
  basketball:"No basketball posts yet. Tap Create post, pick Basketball prediction, and start the conversation.",
  predictions:"No prediction posts yet. Tap Create post, pick Match analysis, and break down a game.",
  discussions:"No general discussions yet. Tap Create post and start one."};
-function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function fmtDate(s){const d=new Date(s);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function savedIds(){try{return JSON.parse(localStorage.getItem("fx-saved-posts")||"[]");}catch(e){return[];}}
 function followedIds(){return me?(follows||[]).filter(f=>String(f.follower)===String(me.id)).map(f=>String(f.followee)):[];}
 function toggleSave(id){const a=savedIds();const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.unshift(id);localStorage.setItem("fx-saved-posts",JSON.stringify(a.slice(0,200)));render();}

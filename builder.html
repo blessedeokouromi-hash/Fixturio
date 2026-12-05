@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1626">
 <title>Build a bet slip: safest picks for your target odds | Fixturio</title>
 <meta name="description" content="Choose how many games, your target odds and a bookmaker. Fixturio picks the safest legs from today's matches to reach your target. Free slip builder.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <script src="/auth.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -318,7 +318,7 @@ function buildSlip(){
   }catch(e){}
   let h="";
   legs.forEach((l,i)=>{
-    const t=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+    const t=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"numeric",minute:"2-digit"}):"";
     h+='<div class="legrow"><div class="top2"><b>'+(i+1)+". "+esc(l.match)+'</b><i class="mk">@'+esc(l.odd)+(l.est?" est":"")+"</i></div>";
     h+='<div class="sub">'+esc(l.market)+" &middot; "+esc(l.league)+(l.conf?" &middot; "+esc(l.conf)+" confidence":"")+(t?" &middot; "+t:"")+"</div></div>";
   });
@@ -413,7 +413,7 @@ $("bookgo").addEventListener("click",async function(){
     /* keep the on-screen slip in step with what is being priced */
     let h="";
     slip.forEach((l,i)=>{
-      const tm=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+      const tm=l.kickoff?new Date(l.kickoff).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"numeric",minute:"2-digit"}):"";
       h+='<div class="legrow"><div class="top2"><b>'+(i+1)+". "+esc(l.match)+'</b><i class="mk">@'+esc(l.odd)+(l.est?" est":"")+'</i></div>';
       h+='<div class="sub">'+esc(l.market)+" &middot; "+esc(l.league)+(tm?" &middot; "+tm:"")+"</div></div>";
     });

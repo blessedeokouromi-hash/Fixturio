@@ -6,7 +6,7 @@
 <title>Top 10 Football Predictions Today & Weekend Picks | Fixturio</title>
   <meta name="description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 10 matches with the strongest predicted scores and win chances, free on Fixturio.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 :root{--ink:#07090D;--s1:#0E1218;--s2:#14181F;--card:#14181F;--line:#24334F;--tx:#F2F5F7;--mu:#98A2B0;--em:#16A66A;--lime:#B7F84A;--amb:#F5B544;--slip:#f5b544;--sink:#1D1B12;--live:#E5484D;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -166,7 +166,7 @@ body.hasdock .wrap{padding-bottom:96px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const tm=d=>new Date(d).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const tm=d=>new Date(d).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const TIERS=[
   {k:"Bankers",d:"Highest chance of landing, usually smaller payouts.",c:"#F5B544",f:p=>p>=80},
   {k:"Solid",d:"A balanced chance with fair rewards.",c:"#8FB4FF",f:p=>p>=65&&p<80},

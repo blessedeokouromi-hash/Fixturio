@@ -6,7 +6,7 @@
 <meta name="description" content="Football news, transfer headlines and match previews from BBC Sport, Sky Sports and ESPN, refreshed daily on Fixturio.">
 <link rel="canonical" href="https://fixturio.vercel.app/news.html">
 <title>Football news and transfers | Fixturio</title>
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -87,7 +87,7 @@ function render(){
 }
 fetch("/news.json").then(r=>r.ok?r.json():null).then(d=>{
   D=d;
-  if(d&&d.generated)$("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  if(d&&d.generated)$("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit"});
   render();
 }).catch(()=>{$("app").innerHTML='<p class="msg">News could not be loaded. Try again shortly.</p>';});
 </script>

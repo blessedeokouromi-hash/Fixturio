@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fixturio","url":"https://fixturio.vercel.app/","description":"Live football scores, predictions and top picks"}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme.css">
-<script src="/theme.js" defer></script>
+<script src="/theme.js" defer></script><script src="/tz.js"></script>
 <script src="/auth.js" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
 <style>
@@ -467,7 +467,7 @@ const isLive=m=>LIVE.includes(m.fixture.status.short);
 const ana=id=>!!info[id];
 const hasP=id=>!!pred[id]||!!info[id];
 const tr=id=>TOPL.indexOf(id);
-const tm=d=>new Date(d).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const tm=d=>new Date(d).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const dateStr=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
 const img=u=>u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':"";
 
@@ -967,12 +967,12 @@ function fxStrip(){
   if(!bigs.length){bw.hidden=true;return;}
   bw.hidden=false;
   bs2.innerHTML=bigs.map(function(m){
-    var ko=m.fixture.date?new Date(m.fixture.date).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
+    var ko=m.fixture.date?new Date(m.fixture.date).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
     return '<a class="lcard" href="/match.html?id='+m.fixture.id+'"><span class="lmin"><i></i>'+esc(ko)+'</span><span class="llg">'+esc(m.league.name)+'</span><span class="lrow"><span class="lt">'+img(m.teams.home.logo)+'<span>'+esc(m.teams.home.name)+'</span></span><b class="ls">&nbsp;</b></span><span class="lrow"><span class="lt">'+img(m.teams.away.logo)+'<span>'+esc(m.teams.away.name)+'</span></span><b class="ls">&nbsp;</b></span></a>';
   }).join("");
 }
 function featCard(id,row,chip){
-  var ko=row.fixture.date?new Date(row.fixture.date).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
+  var ko=row.fixture.date?new Date(row.fixture.date).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";
   return '<a class="featcard" href="/match.html?id='+id+'"><span class="fico" aria-hidden="true">\uD83C\uDFAF</span><span class="ft1"><b>'+esc(row.teams.home.name)+" v "+esc(row.teams.away.name)+'</b><small>'+esc(row.league.name)+(row.league.country?" \u00B7 "+esc(row.league.country):"")+(ko?" \u00B7 "+ko+" today":"")+'</small></span><span class="fchip">'+esc(chip)+'</span></a>';
 }
 function fxAnalysis(){
@@ -1089,7 +1089,7 @@ document.addEventListener("DOMContentLoaded", loadTrust);
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function bar(p){return '<span class="ubar"><i style="width:'+Math.round(p*100)+'%"></i></span><b style="margin-left:6px">'+Math.round(p*100)+'%</b>';}
 function chipC(c){return c==="High"?"hi":c==="Medium"?"md":"";}
-function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
+function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:(window.FXTZ?FXTZ.zone():"Africa/Lagos")}).format(dt)+(window.FXTZ?FXTZ.suffix():" WAT");}catch(e){return"";}}
 var LOGOMAP=null;
 function teamBadges(p){
   try{

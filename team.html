@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Team | Fixturio</title>
 <meta name="description" content="Team pages on Fixturio: form, results and upcoming fixtures.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -81,7 +81,7 @@ const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
 const tid=+new URLSearchParams(location.search).get("id");
 const tname=new URLSearchParams(location.search).get("n")||"";
 let found=[],league=null,logo="";
-const tm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const tm=t=>new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const dayLbl=o=>new Date(Date.now()+o*864e5).toLocaleDateString([],{weekday:"short"});
 function stTxt(m){const s=m.fixture.status.short;if(s==="HT")return "HT";if(LIVE.includes(s))return (m.fixture.status.elapsed||"")+"′";if(s==="NS")return tm(m.fixture.date);return s;}
 function render(){

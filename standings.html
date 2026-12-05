@@ -6,7 +6,7 @@
 <meta name="description" content="League standings and top scorers for the Premier League, LaLiga, Serie A, Bundesliga and more, updated daily on Fixturio.">
 <link rel="canonical" href="https://fixturio.vercel.app/standings.html">
 <title>League standings and top scorers | Fixturio</title>
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
@@ -118,7 +118,7 @@ function renderSc(){
 }
 fetch("/standings.json").then(r=>r.ok?r.json():null).then(d=>{
   S=d;
-  if(d&&d.generated)$("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  if(d&&d.generated)$("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit"});
   if(d&&d.note){var nt=document.createElement("small");nt.style.display="block";nt.style.margin="8px 16px 0";nt.style.color="var(--mu)";nt.textContent=d.note;$("sel").parentNode.insertBefore(nt,$("sel"));}
   const sel=$("sel");
   if(d&&d.leagues&&d.leagues.length){

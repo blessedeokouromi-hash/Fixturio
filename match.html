@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Match | Fixturio</title>
 <meta name="description" content="Match page on Fixturio: live score, model prediction, recent form, head to head and fan vote.">
-<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script>
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -188,7 +188,7 @@ function hlEmbed(){
     if(hero&&!document.querySelector(".ytemb"))hero.parentNode.insertBefore(box,hero.nextSibling);
   }).catch(function(){});
 }
-function tm(t){return new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
+function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function stTxt(){const s=m.fixture.status.short;if(s==="HT")return "Half time";if(LIVE.includes(s))return (m.fixture.status.elapsed||"")+"′ live";if(s==="NS")return "Kick-off "+tm(m.fixture.date);if(s==="FT")return "Full time";return s;}
 
 function render(){
@@ -510,7 +510,7 @@ function updateDetailPanes(){
     }
   }
   const st=$("detstamp");
-  if(st&&det&&det.generated)st.textContent="Updated "+new Date(det.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  if(st&&det&&det.generated)st.textContent="Updated "+new Date(det.generated).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 }
 /* ---- live detail: one request, cached upstream, polled every minute in play ---- */
 let det=null,detTried=false,detTimer=null;
@@ -665,7 +665,7 @@ function vplay(id){
 <script>
 function uRender(){
 "use strict";
-function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
+function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:(window.FXTZ?FXTZ.zone():"Africa/Lagos")}).format(dt)+(window.FXTZ?FXTZ.suffix():" WAT");}catch(e){return"";}}
 fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
   if(!d)return;
   var p=(d.picks||{})[String(mid)];if(!p)return;
