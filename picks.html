@@ -161,7 +161,7 @@ body.hasdock .wrap{padding-bottom:96px}
 <div id="hero"></div>
 <div id="tiers"></div>
 <div class="bet-cta" data-banner="1"></div><div class="advt">Advertisement</div><div id="ad-native"></div>
-<p class="fine">18+ only. Predictions are estimates, not guarantees. We show our full public record (wins and losses). Please gamble responsibly.</p>
+<p class="fine">18+ only. Predictions are estimates, not guarantees. We show our full public record (wins and losses). Please gamble responsibly. Some links on this page are affiliate links; Fixturio may earn a commission if you sign up through them.</p>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -267,7 +267,7 @@ function pickPaint(d){
   picks=(d.picks||[]).slice(0,10);
   acca=d.acca||null;
   (d.matches||[]).forEach(m=>{mm[m.id]=m;});
-  $("sub").textContent="The day's strongest picks, ranked by confidence. Every published tip is graded after full time — wins and losses shown publicly.";
+  $("sub").textContent="The day's strongest picks, ranked by confidence. Every published tip is graded after full time — wins and losses shown publicly. The % is the market's estimated chance; High/Medium grades the data behind a pick, so they can differ.";
   $("upd").textContent="Built at "+tm(d.generated);
   draw();
   drawAcca();

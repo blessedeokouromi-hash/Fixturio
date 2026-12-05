@@ -440,16 +440,16 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
 </section>
 
 <section id="walWrap" class="xwrap">
-  <div class="xhead"><div><span class="xk">Fixturio wallet</span><b>Go further</b></div><a class="xmore" href="/wallet.html">Open wallet &rarr;</a></div>
+  <div class="xhead"><div><span class="xk">Fixturio wallet</span><b>Convert codes &amp; book slips</b></div><a class="xmore" href="/wallet.html">Open wallet &rarr;</a></div>
   <div class="card" style="margin:0;padding:16px 18px">
-    <b>Convert codes and book slips</b>
+    <b>How the wallet works</b>
     <p class="note" style="margin:6px 0 0">Top up to convert betting codes (&#8358;100 per conversion) and generate booking-code images (&#8358;300&ndash;&#8358;500). No subscription; your balance carries over.</p>
     <a class="hbtn" href="/wallet.html" style="margin-top:14px;display:inline-flex">Open wallet</a>
   </div>
 </section>
 
 <div class="bet-cta" data-banner="1"></div>
-<p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. &#9989; or &#10060; shows whether our best pick won.</p>
+<p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. &#9989; or &#10060; shows whether our best pick won. Some links on this page are affiliate links; Fixturio may earn a commission if you sign up through them.</p>
 <button class="more" type="button" onclick="weShow()">How it works</button>
 
 </div>
@@ -646,6 +646,7 @@ function updHero(){
   $("st-l").textContent=data.length?nl:"\u2013";
   $("st-p").textContent=na2||"\u2013";
   $("st-lg").textContent=(cov&&cov.leagues)?cov.leagues:"\u2013";
+  if(data.length){try{localStorage.setItem("fx:herostats",JSON.stringify({m:data.length,l:nl,p:na2,lg:(cov&&cov.leagues)?cov.leagues:0}));}catch(e){}}
   fxStrip();
 }
 function chips(){
@@ -918,7 +919,7 @@ days();
 function weShow(){const w=$("wem");if(w)w.classList.add("open");}
 function weDone(){try{localStorage.setItem("fx_welcome","1");}catch(e){}const w=$("wem");if(w)w.classList.remove("open");}
 function slipNameSave(){const i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
-document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{if(!localStorage.getItem("fx_welcome")&&location.search.indexOf("clean=1")<0)weShow();}catch(e){}});
+document.addEventListener("DOMContentLoaded",function(){try{const nm=localStorage.getItem("fx_name")||"";if(nm)$("slipname").value=nm;}catch(e){}try{var hs=JSON.parse(localStorage.getItem("fx:herostats")||"null");if(hs&&hs.m){var mm=$("st-m");if(mm){mm.textContent=hs.m;$("st-l").textContent=hs.l;$("st-p").textContent=hs.p;if(hs.lg)$("st-lg").textContent=hs.lg;}}}catch(e){}try{if(!localStorage.getItem("fx_welcome")&&location.search.indexOf("clean=1")<0)weShow();}catch(e){}});
 slipLoad();
 load();
 setTimeout(function(){if(!loaded){var a=$("app");if(a)a.innerHTML='<p class="msg pad">Still loading slowly or the connection dropped. <button class="more" onclick="location.reload()">Tap to reload</button></p>';}},20000);
@@ -1052,7 +1053,7 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <h3>What each tab does</h3>
 <ul>
 <li><b>Matches</b> &mdash; today&rsquo;s games with live scores, filters and search.</li>
-<li><b>Top 10</b> &mdash; our 15 strongest picks of the day plus the daily accumulator.</li>
+<li><b>Top 10</b> &mdash; our 10 strongest picks of the day plus the daily accumulator.</li>
 <li><b>Basketball</b> &mdash; basketball predictions.</li>
 <li><b>Standings</b> &mdash; league tables and top scorers.</li>
 <li><b>News</b> &mdash; football news and transfers.</li>
@@ -1086,7 +1087,7 @@ document.addEventListener("DOMContentLoaded", loadTrust);
 (function(){
 "use strict";
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function bar(p){return '<span class="ubar"><i style="width:'+Math.round(p*100)+'%"></i></span><b>'+Math.round(p*100)+'%</b>';}
+function bar(p){return '<span class="ubar"><i style="width:'+Math.round(p*100)+'%"></i></span><b style="margin-left:6px">'+Math.round(p*100)+'%</b>';}
 function chipC(c){return c==="High"?"hi":c==="Medium"?"md":"";}
 function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return "";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(dt)+" WAT";}catch(e){return"";}}
 var LOGOMAP=null;
@@ -1101,7 +1102,7 @@ function teamBadges(p){
 }
 function card(p){
   var b=p.best, ex="";
-  if(b) ex="Model expects "+p.model.lh+"–"+p.model.la+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
+  if(b) ex="xG model: home "+(+p.model.lh||0).toFixed(2)+" - away "+(+p.model.la||0).toFixed(2)+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
   else if(p.rejected) ex="Not picked: "+p.rejected.detail+".";
   return '<div class="upk"><div class="t">'+teamBadges(p)+'<b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
     +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span></div>'
@@ -1138,7 +1139,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
       var mind="";top.forEach(function(p){var pd=String(p.kd||"").slice(0,10);if(pd&&(!mind||pd<mind))mind=pd;});
       if(mind&&td&&mind>td)ttl.textContent="Next up";else ttl.textContent="Today\u2019s best predictions";
     }
-    document.getElementById("ubestNote").textContent=top.length?("High-confidence picks only, one per league, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" qualified, "+(((d.counts.rejected.league_too_small||0)+(d.counts.rejected.thin_team_history||0)+(d.counts.rejected.league_baseline_outlier||0)+(d.counts.rejected.identity_excluded||0)))+" rejected for thin or cross-competition data. Backtested, not guarantees."):"No high-confidence pick clears the bar today. The full qualified list is on All picks.";
+    document.getElementById("ubestNote").textContent=top.length?("High-confidence picks only, one per league, strongest first. "+d.counts.fixtures_matched+" matches evaluated, "+d.counts.with_pick+" produced qualified picks; the rest were dropped for thin team history or cross-competition exclusions. Backtested, not guarantees."):"No high-confidence pick clears the bar today. The full qualified list is on All picks.";
   }
   fetch("/data/llie-competitions.json").then(function(r){return r.ok?r.json():null;}).then(function(reg){
     if(!reg)return;
