@@ -1,0 +1,32 @@
+name: Restore popunder ad (one-off)
+on:
+  workflow_dispatch:
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Patch admin_settings popunder zone
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          base = os.environ["SUPABASE_URL"].rstrip("/")
+          if not base.startswith("http"):
+              base = "https://" + base
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"}
+          def rest(url, data=None, method=None):
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              return json.load(urllib.request.urlopen(req))
+          row = rest(base + "/rest/v1/admin_settings?id=eq.1&select=config")[0]
+          cfg = row["config"]
+          pu = cfg.get("popunder") or {}
+          src = pu.get("src") or pu.get("_paused")
+          assert src, "no popunder src on file"
+          cfg["popunder"] = {"src": src}
+          rest(base + "/rest/v1/admin_settings?id=eq.1", data=json.dumps({"config": cfg}).encode(), method="PATCH")
+          cfg2 = rest(base + "/rest/v1/admin_settings?id=eq.1&select=config")[0]["config"]
+          print("RESULT popunder:", json.dumps(cfg2.get("popunder")))
+          PY
