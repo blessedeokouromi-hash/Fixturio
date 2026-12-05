@@ -166,11 +166,11 @@ body.tm .dock{display:block}
 .ad-infeed{display:block;margin:10px auto 2px;max-width:760px;text-align:center}
 .mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0}
 .mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
-#slipdock{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:60;max-width:528px;margin:0 auto;background:var(--slip);color:var(--sink);border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#slipdock.show{display:flex}
-#slipdock b{font-size:15px;font-weight:800}
-#slipdock small{font-size:12px;font-weight:600;opacity:.75}
-#slipdock button{border:0;background:var(--sink);color:var(--slip);font-weight:800;font-size:14px;padding:9px 16px;border-radius:10px;margin-left:auto;flex:none}
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#008C4A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
 @media(min-width:768px){#slipdock{bottom:16px}}
 #slipsheet{position:fixed;inset:0;z-index:70;display:none}
 #slipsheet.open{display:block}
@@ -850,7 +850,7 @@ const SLIPMAX=40;let slipItems=[],slipCtx={};
 function msg(t){const e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
 function slipLoad(){slipItems=[];try{const s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(d0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(d0),items:slipItems}));}catch(e){}}
-function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);if(slipItems.length){$("slipcnt").textContent="My slip \u00B7 "+slipItems.length+"/"+SLIPMAX;$("sliphint").textContent="pick up to 40 games";}}
+function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",true);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);$("sliphint").textContent="pick up to 40 games";}
 function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){const id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");const c=slipCtx[id];const on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(x=>x.key===id+"|"+c.rows[i].label));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
 function slipAdd(id,i){const c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;const r=c.rows[i];const key=id+"|"+r.label;const ex=slipItems.findIndex(x=>x.key===key);
   if(ex>=0){slipItems.splice(ex,1);}
@@ -1176,7 +1176,7 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <p>Tap any match for full details, star matches to save them, and turn on <b>notifications</b> to get today&rsquo;s picks and match alerts.</p>
 <p class="fine">18+ only. Predictions are estimates, not guarantees.</p>
 <button type="button" onclick="weDone()">Got it</button></div></div>
-<div id="slipdock" role="button" tabindex="0" onclick="slipOpen()"><b id="slipcnt"></b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
+<div id="slipdock" role="button" tabindex="0" aria-label="Open your ticket" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
 <script>
 function loadTrust(){
