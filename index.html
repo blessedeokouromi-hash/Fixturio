@@ -328,6 +328,28 @@ html[data-theme="light"] .top{background:rgba(255,255,255,.9)}
   .duo .xwrap{margin-top:26px;padding:0}
 }
 
+
+/* first-visit intro (splash + welcome) */
+#introOv{position:fixed;inset:0;z-index:500;background:var(--ink);opacity:1;transition:opacity .35s}
+#introOv.out{opacity:0;pointer-events:none}
+#introSplash{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+#introSplash img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 60px rgba(183,248,74,.28);animation:iPop .7s ease both}
+#introSplash.out{opacity:0;transition:opacity .35s}
+@keyframes iPop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+#introWelcome{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+#introWelcome.in{opacity:1}
+.iw-bg{position:absolute;inset:0;background:url('/intro-hero.jpg') center/cover no-repeat}
+.iw-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.25) 40%,rgba(5,7,11,.94) 78%)}
+.iw-c{position:absolute;left:0;right:0;bottom:0;padding:0 22px calc(26px + env(safe-area-inset-bottom))}
+.iw-c h2{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--tx)}
+.iw-c h2 em{font-style:normal;color:var(--lime)}
+.iw-c>p{margin:0 0 18px;color:var(--mu);font-size:15px;line-height:1.5;max-width:34em}
+#introGo{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;background:var(--lime);color:var(--sink)}
+.iw-sign{margin-top:14px;text-align:center;font-size:14px;color:var(--mu)}
+.iw-sign a{color:var(--tx);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.iw-fine{margin:14px 0 0;color:#6b7684;font-size:11.5px;text-align:center}
+@media (prefers-reduced-motion:reduce){#introSplash img,#introWelcome,#introOv{animation:none;transition:none}}
+
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="fx-build" content="20261204-03">
   <link rel="stylesheet" href="/fix.css">
 </head><body>
@@ -1040,6 +1062,31 @@ function fxFeeds(){
 }
 document.addEventListener("DOMContentLoaded",fxFeeds);
 </script><script src="/markets.js"></script><script src="/share.js"></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/push.js" defer></script>
+<div id="introOv" hidden><div id="introSplash"><img src="/logo.png" alt="Fixturio"></div>
+<div id="introWelcome" hidden><div class="iw-bg"></div><div class="iw-c">
+<h2>Welcome to <em>Fixturio</em></h2>
+<p>Live scores, predictions and insights from 320+ leagues around the world. Free, every day.</p>
+<button id="introGo" type="button">Get started</button>
+<div class="iw-sign">Have an account? <a href="/auth.html">Sign in</a></div>
+<p class="iw-fine">18+ only. Predictions are estimates, not guarantees.</p>
+</div></div></div>
+<script>
+(function(){
+  var ov=document.getElementById("introOv");if(!ov)return;
+  var skip=false;try{skip=localStorage.getItem("fx_intro")=="1"||location.search.indexOf("clean=1")>=0;}catch(e){skip=true;}
+  if(skip){ov.remove();return;}
+  var splash=document.getElementById("introSplash"),wel=document.getElementById("introWelcome"),went=false;
+  function toWelcome(){if(went)return;went=true;splash.classList.add("out");setTimeout(function(){splash.hidden=true;wel.hidden=false;requestAnimationFrame(function(){wel.classList.add("in");});},350);}
+  function done(openTips){try{localStorage.setItem("fx_intro","1");}catch(e){}ov.classList.add("out");setTimeout(function(){ov.remove();if(openTips&&window.weShow){try{weShow();}catch(e){}}},380);}
+  ov.hidden=false;
+  splash.addEventListener("click",toWelcome);
+  setTimeout(toWelcome,2000);
+  document.getElementById("introGo").addEventListener("click",function(){done(true);});
+  var a=document.querySelector("#introWelcome .iw-sign a");
+  if(a)a.addEventListener("click",function(){try{localStorage.setItem("fx_intro","1");}catch(e){}});
+})();
+</script>
+
 <div id="wem" role="dialog" aria-label="How Fixturio works"><div class="wc">
 <h3>Welcome to <em>Fixturio</em></h3>
 <p>Daily <b>football and basketball predictions</b>, live scores, standings and news. Free, every day.</p>
