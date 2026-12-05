@@ -65,6 +65,9 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 .airrow{display:flex;gap:8px;align-items:center;margin-top:8px}
 .airrow input{width:80px}
 .chip2{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mu);background:var(--s1)}
+.echip{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:4px;letter-spacing:.02em}
+.echip.eh{background:rgba(183,248,74,.14);color:var(--bar);border:1px solid rgba(183,248,74,.45)}
+.echip.em{background:var(--s2);color:var(--mu);border:1px solid var(--line)}
 .chip2.ok{color:#16A66A;border-color:rgba(22,166,106,.45)}
 .chip2.bad{color:var(--live);border-color:rgba(255,99,99,.5)}
 .chip2.warn{color:var(--amb);border-color:rgba(255,213,74,.55)}
@@ -480,7 +483,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         var on=cur.indexOf(c.ln)>-1?" on":"";
         return '<button class="mchip'+on+'" data-ln="'+esc(c.ln)+'">'+c.lab+'</button>';
       }).join("");
-      return '<button class="bm" data-mi="'+r.id+'"><b>'+esc(r.home)+' vs '+esc(r.away)+'</b><small>'+esc(r.lg)+(r.co?" \u00b7 "+esc(r.co):"")+" \u00b7 "+bTime(r.t)+(r.dm?' \u00b7 <span class="addn">priced</span>':"")+'</small></button><div class="mrow'+open+'">'+chips+'</div>';
+      return '<button class="bm" data-mi="'+r.id+'"><b>'+esc(r.home)+' vs '+esc(r.away)+'</b><small>'+esc(r.lg)+(r.co?" \u00b7 "+esc(r.co):"")+" \u00b7 "+bTime(r.t)+(r.dm?' \u00b7 <span class="addn">priced</span>':"")+'</small>'+upChip(r)+'</button><div class="mrow'+open+'">'+chips+'</div>';
     }).join("");
     if(hits.length>shown.length) html+='<button class="bm" id="bmore">Show '+(hits.length-shown.length)+' more matches</button>';
     box.innerHTML=html;
@@ -508,6 +511,20 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     }).catch(function(){ var b=$("blist"); if(b) b.innerHTML='<p class="note" style="padding:10px 12px;margin:0">Could not load matches. You can still type picks below.</p>'; });
     return BPROM;
   }
+  /* universal engine picks, matched to the picker rows by team names */
+  var UPMAP={};
+  function nk(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+  function upChip(r){
+    var up=UPMAP[nk(r.home)+"|"+nk(r.away)]||UPMAP[nk(r.away)+"|"+nk(r.home)];
+    if(!up||!up.best) return "";
+    var cf=(up.best.confidence||{}).label||"", pc=Math.round((up.best.p_adj!=null?up.best.p_adj:up.best.p)*100);
+    return '<span class="echip '+(cf==="High"?"eh":"em")+'" title="New engine pick: '+esc(up.best.sel)+', calibrated '+pc+'%. Estimates, not guarantees.">'+esc(cf)+' confidence \u00b7 '+esc(up.best.sel)+' \u00b7 '+pc+'%</span>';
+  }
+  fetch("/data/universal-preds.json").then(function(r){ return r.ok?r.json():null; }).then(function(d){
+    if(!d||!d.picks) return;
+    Object.keys(d.picks).forEach(function(id){ var p=d.picks[id]; if(p&&p.best) UPMAP[nk(p.nm[0])+"|"+nk(p.nm[1])]=p; });
+    if(BLOADED&&BROWS.length) bRender(($("bq").value||"").trim().toLowerCase());
+  }).catch(function(){});
   $("bq").addEventListener("focus",bLoad);
   $("bq").addEventListener("input",function(){ BSHOW=80; bRender(this.value.trim().toLowerCase()); });
   $("blist").addEventListener("click",function(e){
