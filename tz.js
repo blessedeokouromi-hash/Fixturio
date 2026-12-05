@@ -37,7 +37,8 @@
         }
       }
       label();
-      b.style.cssText="position:fixed;right:16px;bottom:78px;z-index:70;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#33383f);background:var(--s1,#16181d);color:var(--fg,#e8eaed);font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";
+      b.style.cssText="padding:7px 12px;border-radius:999px;border:1px solid var(--line,#33383f);background:var(--s1,#16181d);color:var(--fg,#e8eaed);font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer";
+      var st=document.createElement("style"); st.textContent="#fxtzToggle{position:fixed;right:16px;bottom:64px;z-index:70}@media (max-width:767px){#fxtzToggle{bottom:calc(126px + env(safe-area-inset-bottom))}}"; (document.head||document.documentElement).appendChild(st);
       b.onclick=function(){ FXTZ.toggle(); };
       (document.body||document.documentElement).appendChild(b);
     }catch(e){}
