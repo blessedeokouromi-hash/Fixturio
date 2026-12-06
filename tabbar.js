@@ -4,7 +4,7 @@
   var items=[["/standings.html","Standings"],["/news.html","News"],["/video.html","Video"],["/tools.html","Tools"],["/community.html","Community"],["/profile.html","Profile"],["/builder.html","Builder"],["/betcode.html","Codes"],["/wallet.html","Wallet"],["/info.html","About"],["/auth.html","Sign in"]];
   var home=(location.pathname.replace(/index\.html$/,"").replace(/\/+$/,"")||"/")==="/";
   /* On the homepage Video and Codes already sit in the quick-links row (and Codes in the tab bar), so the menu skips them there. */
-  var more=items.filter(function(it){return !(home&&(it[0]==="/video.html"||it[0]==="/betcode.html"));}).map(function(it){return '<a href="'+it[0]+'">'+it[1]+"</a>";}).join("")+'<div class="mrow"><button id="moreTz" type="button" onclick="tzMore()">Kickoff times</button><button id="moreTheme" type="button" onclick="themeMore()">Theme</button></div>';
+  var more=items.filter(function(it){return !(home&&(it[0]==="/video.html"||it[0]==="/betcode.html"));}).map(function(it){return '<a href="'+it[0]+'">'+it[1]+"</a>";}).join("").replace('<a href="/auth.html">Sign in</a>','<a id="fxMoreAuth" href="/auth.html">Sign in</a>')+'<div class="mrow"><button id="moreTz" type="button" onclick="tzMore()">Kickoff times</button><button id="moreTheme" type="button" onclick="themeMore()">Theme</button></div>';
   var tabs = [
     {href:"/", label:"Home", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/>'},
     {href:"/live.html", label:"Football", icon:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4"/>'},
@@ -28,4 +28,12 @@
   window.moreTgl = function(){var m=document.getElementById("morelist");if(!m)return;var t1=document.getElementById("moreTz");if(t1)t1.textContent="Kickoff times: "+((window.FXTZ&&FXTZ.mode&&FXTZ.mode()==="wat")?"Fixed WAT":"Auto (device)");var t2=document.getElementById("moreTheme");if(t2){var cur="dark";try{cur=localStorage.getItem("fx-theme")||"dark"}catch(e){}t2.textContent=cur==="dark"?"Light mode":"Dark mode";}m.classList.toggle("open");};window.tzMore=function(){if(window.FXTZ&&FXTZ.toggle)FXTZ.toggle();};window.themeMore=function(){var b=document.getElementById("themeBtn");if(b)b.click();};
   document.body.appendChild(sheet);
   document.body.appendChild(bar);
+  /* Menu sign-in link flips to Sign out once fxAuth reports a session (auth.js may load after this file, so retry briefly). */
+  (function fxMoreAuth(n){
+    if(!window.fxAuth||!fxAuth.token){if(n>0)setTimeout(function(){fxMoreAuth(n-1);},600);return;}
+    fxAuth.token().then(function(tok){
+      var a=document.getElementById("fxMoreAuth");
+      if(a&&tok){a.textContent="Sign out";a.setAttribute("href","#");a.onclick=function(e){e.preventDefault();fxAuth.signOut().then(function(){location.reload();});};}
+    });
+  })(10);
 })();
