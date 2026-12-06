@@ -131,6 +131,31 @@ button{font:inherit;color:inherit;cursor:pointer}
   nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;margin-bottom:0}
   nav.tabs a.on{border-color:var(--lime);color:var(--lime);background:rgba(0,140,74,.09)}
 }
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#008C4A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
+#slipsheet{position:fixed;inset:0;z-index:120;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli:first-of-type{border-top:0}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .go{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
+.slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
+#slipname{width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:600 15px var(--f)}
+#slipname::placeholder{color:var(--mu)}
+.sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
+body.slipshow .wrap{padding-bottom:200px}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -457,6 +482,32 @@ function renderTable(d,name){
 }
 load();
 </script>
+<div id="slipdock" role="button" tabindex="0" aria-label="Open your ticket" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market on the homepage or a match page to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
+<script>
+(function(){
+"use strict";
+var SLIPMAX=40,slipItems=[];
+function $(id){return document.getElementById(id);}
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function msg(txt){var d=$("fxmsg");if(!d){d=document.createElement("div");d.id="fxmsg";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:300;background:#0C1626;color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s";document.body.appendChild(d);}d.textContent=txt;d.style.opacity="1";clearTimeout(msg._t);msg._t=setTimeout(function(){d.style.opacity="0";},2200);}
+function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
+function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
+function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);$("sliphint").textContent="pick up to 40 games";}
+function slipRepaint(){}
+function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipList();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipList();}
+function slipOpen(){slipList();$("slipsheet").classList.add("open");}
+function slipClose(){$("slipsheet").classList.remove("open");}
+function slipMake(){if(!slipItems.length){msg("Your slip is empty. Tap a match, then tap + next to a market.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}slipClose();window.shareSlip(slipItems.slice(),"My picks on Fixturio");}
+function slipNameSave(){var i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
+window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;
+slipLoad();
+try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}catch(e){}if(v)n.value=v;}}catch(e){}
+})();
+</script>
+<script src="/share-image.js" defer></script>
 <script src="/affiliate.js" defer></script>
 <script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=6" defer></script>
 </body>
