@@ -166,6 +166,8 @@ body.tm .dock{display:block}
 .ad-infeed{display:block;margin:10px auto 2px;max-width:760px;text-align:center}
 .mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0}
 .mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+.pkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;margin-left:auto;flex:0 0 auto}
+.pkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
 #slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#008C4A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #slipdock.show{display:grid}
 #slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -858,8 +860,8 @@ function slipAdd(id,i){const c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;con
   else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
   slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
 function slipList(){const h=slipItems.length?slipItems.map((x,i)=>'<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>').join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
-function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();}
-function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();if(window.pkRepaint)pkRepaint();slipList();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();if(window.pkRepaint)pkRepaint();slipList();}
 function slipOpen(){slipList();$("slipsheet").classList.add("open");}
 function slipClose(){$("slipsheet").classList.remove("open");}
 function slipMake(){slipClose();if(!slipItems.length){msg("Your slip is empty. Tap a match, then tap + next to a market.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}window.shareSlip(slipItems.slice(),"My picks on Fixturio");slipClose();}
@@ -1211,12 +1213,27 @@ function teamBadges(p){
     return b(p.nm[0],L.h)+b(p.nm[1],L.a);
   }catch(e){return"";}
 }
+var cardSrc="ub";
+function pkAdd(btn){
+  var s=btn.getAttribute("data-s"),i=+btn.getAttribute("data-i");
+  var arr=s==="sp"?(window.__uspPicks||[]):(window.__ubTop||[]);
+  var p=arr[i];if(!p||!p.best)return;
+  var key="pk|"+p.id+"|"+p.best.sel;
+  var ex=slipItems.findIndex(function(x){return x.key===key;});
+  if(ex>=0)slipItems.splice(ex,1);
+  else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}
+    slipItems.push({key:key,id:String(p.id),match:p.nm[0]+" vs "+p.nm[1],mkt:p.best.sel,p:Math.round(p.best.p*100),odd:p.best.odd||null,league:p.ln||p.lg||"",country:p.cn||"",ko:p.ko||""});}
+  slipSave();slipDock();pkRepaint();
+  msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");
+  if($("slipsheet").classList.contains("open"))slipList();
+}
+function pkRepaint(){document.querySelectorAll(".pkadd").forEach(function(b){var s=b.getAttribute("data-s"),i=+b.getAttribute("data-i");var arr=s==="sp"?(window.__uspPicks||[]):(window.__ubTop||[]);var p=arr[i];var on=!!(p&&p.best&&slipItems.some(function(x){return x.key==="pk|"+p.id+"|"+p.best.sel;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
 function card(p){
   var b=p.best, ex="";
   if(b) ex="xG model: home "+(+p.model.lh||0).toFixed(2)+" - away "+(+p.model.la||0).toFixed(2)+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
   else if(p.rejected) ex="Not picked: "+p.rejected.detail+".";
   return '<div class="upk"><div class="t">'+teamBadges(p)+'<b>'+esc(p.nm[0])+' v '+esc(p.nm[1])+'</b><span class="lg">'+esc(p.ln||p.lg)+(p.ln&&p.cn?" · "+esc(p.cn):"")+'</span><span class="lg">'+koTxt(p)+'</span></div>'
-    +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span></div>'
+    +(b?'<div class="mrow2"><b>'+esc(b.sel)+'</b>'+bar(b.p)+'<span class="chip '+chipC(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><button class="pkadd" data-s="'+(cardSrc||"ub")+'" data-i="'+(p._i||0)+'" aria-label="Add '+esc(b.sel)+' to slip" onclick="event.stopPropagation();pkAdd(this)">+</button></div>'
       :'')
     +'<p class="ex">'+esc(ex)+'</p><a class="moreln" href="/match.html?id='+encodeURIComponent(p.id)+'">Match analysis &rarr;</a></div>';
 }
@@ -1235,7 +1252,8 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
       var lkey=String(pk.lg||pk.ln||"");
       if(seenleagues[lkey])continue;seenleagues[lkey]=1;top.push(pk);
     }
-    el.innerHTML=top.map(card).join("");
+    cardSrc="ub";top.forEach(function(p,i){p._i=i;});window.__ubTop=top;
+    el.innerHTML=top.map(card).join("");try{pkRepaint();}catch(e){}
     var tbtn=document.getElementById("ubTicket");
     if(tbtn){tbtn.style.display=top.length?"inline-block":"none";
       window.__ubestTop=top.map(function(p){return {id:String(p.id),nm:p.nm,lg:p.lg,ln:p.ln,cn:p.cn,ko:p.ko,kd:p.kd,best:{sel:p.best.sel,p:p.best.p,p_adj:p.best.p_adj,confidence:p.best.confidence}};});
@@ -1259,7 +1277,8 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     var topIds={};top.forEach(function(p){topIds[String(p.id)]=1;});
     var lp=picks.filter(function(p){return lower[String(p.lg||"").toLowerCase()]&&!topIds[String(p.id)];}).slice(0,6);
     var el2=document.getElementById("uspotList");
-    if(el2){el2.innerHTML=lp.map(card).join("");
+    if(el2){cardSrc="sp";lp.forEach(function(p,i){p._i=i;});window.__uspPicks=lp;
+      el2.innerHTML=lp.map(card).join("");try{pkRepaint();}catch(e){}
       document.getElementById("uspot").hidden=!lp.length;
       document.getElementById("uspotNote").textContent=lp.length?"Discoveries from the lower divisions, same engine with stricter small-sample protection.":"No qualified lower-division picks today.";
     }
