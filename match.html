@@ -251,7 +251,7 @@ function render(){
     const mx=Math.max(pred.h,pred.d,pred.a);
     const qlbl={ok:'solid data',thin:'thin data','very-thin':'very thin data'}[pred.q]||'';
     const samp=pred.n?'Based on '+(pred.n.h||0)+' recent home and '+(pred.n.a||0)+' away matches'+(qlbl?' · '+qlbl:''):'';
-    predHtml+='<div class="card"><h3>Model prediction</h3><small style="color:var(--mu)">Top chance '+mx+'% · Expected goals '+pred.x+" – "+pred.y+"</small><small style=\"display:block;color:var(--mu);margin-top:4px\">'+samp+'</small></div>";
+    predHtml+='<div class="card"><h3>Model prediction</h3><small style="color:var(--mu)">Top chance '+mx+'% · Expected goals '+pred.x+' – '+pred.y+'</small>'+(samp?'<small style="display:block;color:var(--mu);margin-top:4px">'+samp+'</small>':'')+'</div>';
     const MAIN=["Match result","Double chance","Total goals","Both teams to score","First half"];
     const all=window.modelRows?modelRows(pred,h.name,a.name):[{g:"Match result",label:h.name+" win",p:pred.h},{g:"Match result",label:"Draw",p:pred.d},{g:"Match result",label:a.name+" win",p:pred.a},{g:"Total goals",label:"Over 2.5",p:pred.o},{g:"Total goals",label:"Under 2.5",p:100-pred.o},{g:"Both teams to score",label:"Yes",p:pred.b},{g:"Both teams to score",label:"No",p:100-pred.b}];
     const grp={},order=[];all.forEach(r=>{if(!grp[r.g]){grp[r.g]=[];order.push(r.g);}grp[r.g].push([r.label,r.p]);});
