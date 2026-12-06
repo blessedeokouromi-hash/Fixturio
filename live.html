@@ -162,6 +162,16 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #slipname::placeholder{color:var(--mu)}
 .sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
 body.slipshow .wrap{padding-bottom:200px}
+
+.bkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.bkrow label{font-size:13px;font-weight:700;flex:none}
+.bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
+.go2{width:100%;margin-top:10px;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:15px;padding:13px;border-radius:12px}
+.go2:disabled{opacity:.6}
+.bkout .codecard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border:1px solid var(--em);background:rgba(0,140,74,.10);border-radius:14px}
+.bkout .code{flex:1;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
+.bkout .cbtn{flex:none;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:14px;padding:10px 14px;border-radius:10px}
+.bkout .cbtn:active{opacity:.8}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -489,7 +499,7 @@ function renderTable(d,name){
 load();
 </script>
 <div id="slipdock" role="button" tabindex="0" aria-label="Open your ticket" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
-<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market on the homepage or a match page to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a market on the homepage or a match page to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
 <script>
 (function(){
 "use strict";
@@ -502,14 +512,148 @@ function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new 
 function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);$("sliphint").textContent="pick up to 40 games";}
 function slipRepaint(){}
 function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
-function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipList();}
-function slipClear(){slipItems=[];slipSave();slipDock();slipList();}
-function slipOpen(){slipList();$("slipsheet").classList.add("open");}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipList();bkReset();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipList();bkReset();}
+function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
 function slipClose(){$("slipsheet").classList.remove("open");}
 function slipMake(){if(!slipItems.length){msg("Your slip is empty. Tap a match, then tap + next to a market.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}slipClose();window.shareSlip(slipItems.slice(),"My picks on Fixturio");}
 function slipNameSave(){var i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
+function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
+function naira(k){try{return "\u20a6"+(Math.round(k)/100).toLocaleString("en-NG");}catch(e){return "\u20a6"+k;}}
+var BK=null;
+function bkReset(){var go=$("bkgo");if(go){go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}window.__bkOk=[];}
+function bkLoad(){
+ var s=$("bksel");if(!s)return;
+ fetch("/api/mbc?action=bookies").then(function(r){return r.json();}).then(function(d){
+  BK=((d&&d.bookies)||[]).filter(function(b){return b.book!==false;});
+  BK.sort(function(a,b){return String(a.name).toLowerCase()<String(b.name).toLowerCase()?-1:1;});
+  var saved="";try{saved=localStorage.getItem("fx_bk")||"";}catch(e){}
+  s.innerHTML='<option value="">Choose a bookmaker</option>'+BK.map(function(b){return '<option value="'+att(b.key)+'">'+att(b.name)+'</option>';}).join("");
+  if(saved&&BK.some(function(b){return b.key===saved;}))s.value=saved;
+ }).catch(function(){var s2=$("bksel");if(s2)s2.innerHTML='<option value="">Bookmakers unavailable right now</option>';});
+}
+function bkName(key){var b=(BK||[]).filter(function(x){return x.key===key;})[0];return b?b.name:key;}
+/* map a slip leg to a bet-code-service pick; null = this market cannot go into a code */
+function legToPick(it){
+ var parts=String(it.match||"").split(/\s+vs\.?\s+/i);
+ if(parts.length!==2)return null;
+ var h=parts[0].trim(),a2=parts[1].trim(),hl=h.toLowerCase(),al=a2.toLowerCase();
+ var p={home_team:h,away_team:a2};
+ var m=String(it.mkt||""),lo=m.toLowerCase(),mm;
+ if((mm=lo.match(/double chance (1x|12|x2)/))){p.market="Double chance";p.outcome=mm[1].toUpperCase();return p;}
+ if(lo==="home or draw"||lo===hl+" or draw"){p.market="Double chance";p.outcome="1X";return p;}
+ if(lo==="home or away"||lo===hl+" or "+al){p.market="Double chance";p.outcome="12";return p;}
+ if(lo==="draw or away"||lo===al+" or draw"){p.market="Double chance";p.outcome="2X";return p;}
+ if(/both teams not/.test(lo)||lo==="btts no"){p.market="BTTS";p.outcome="No";return p;}
+ if(/both teams/.test(lo)||lo==="btts yes"){p.market="BTTS";p.outcome="Yes";return p;}
+ if((mm=lo.match(/^(over|under)\s+([0-9.]+)(\s*goals?|\s*pts)?$/))){p.market="Over/Under";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if(/1st half/.test(lo)){
+  if((mm=lo.match(/1st half (over|under)\s+([0-9.]+)/))){p.market="First Half Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+  if(/draw/.test(lo)){p.market="First Half 1X2";p.outcome="Draw";return p;}
+  if(lo.indexOf("home")>-1||lo.indexOf(hl)>-1){p.market="First Half 1X2";p.outcome="Home";return p;}
+  if(lo.indexOf("away")>-1||lo.indexOf(al)>-1){p.market="First Half 1X2";p.outcome="Away";return p;}
+  return null;
+ }
+ if(lo==="home win"||lo===hl+" win"){p.market="1X2";p.outcome="Home";return p;}
+ if(lo==="away win"||lo===al+" win"){p.market="1X2";p.outcome="Away";return p;}
+ if(lo==="draw"){p.market="1X2";p.outcome="Draw";return p;}
+ return null;
+}
+function ticketBook(){
+ var go=$("bkgo"),out=$("bkres"),s=$("bksel");
+ if(!go||!out)return;
+ if(go.getAttribute("data-stage")==="book"){doBook(s?s.value:"",out,go);return;}
+ if(!slipItems.length){out.innerHTML='<p class="bkfail">Your slip is empty. Tap + next to a pick to add picks first.</p>';return;}
+ var bk=s?s.value:"";
+ if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+ try{localStorage.setItem("fx_bk",bk);}catch(e){}
+ var pairs=slipItems.map(function(it){return {it:it,p:legToPick(it)};});
+ var bad=pairs.filter(function(x){return !x.p;});
+ var chunk=pairs.filter(function(x){return x.p;});
+ if(!chunk.length){out.innerHTML='<p class="bkfail">None of these markets can go into a booking code yet. Bookable markets: match result, double chance, over/under, BTTS and first-half markets.</p>';return;}
+ go.disabled=true;go.textContent="Getting real prices\u2026 (up to a minute)";
+ out.innerHTML='<p class="bkfail">Checking '+chunk.length+' leg'+(chunk.length===1?"":"s")+' against '+att(bkName(bk))+'\u2026</p>';
+ var ERR=null;
+ fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resolve",bookmaker:bk,picks:chunk.map(function(x){return x.p;})})})
+  .then(function(r){return r.json();}).then(function(d){
+   if(!d||d.error){ERR=(d&&d.error)?d.error:"Could not reach the bet-code service. Try again in a moment.";}
+   else{
+    var ps=(d.data&&d.data.picks)||[];
+    chunk.forEach(function(x,i){x.res=ps[i]||{};});
+    window.__bkPlan=(d.data&&d.data.plan_id)||null;
+   }
+   finishResolve(chunk,bad,bk,out,go,ERR);
+  }).catch(function(){finishResolve(chunk,bad,bk,out,go,"Could not reach the bet-code service. Try again in a moment.");});
+}
+function finishResolve(chunk,bad,bk,out,go,ERR){
+ var ok=chunk.filter(function(x){return x.res&&x.res.bookable===true&&x.res.confidence==="exact";});
+ var failed=chunk.filter(function(x){return x.res&&!(x.res.bookable===true&&x.res.confidence==="exact");});
+ window.__bkOk=ok;
+ window.__bkFailKeys=failed.concat(bad).map(function(x){return x.it.key;});
+ var html="";
+ if(ERR)html+='<p class="bkfail">'+att(ERR)+'</p>';
+ else{
+  if(bad.length)html+='<p class="bkfail">'+bad.length+' pick'+(bad.length===1?" was":"s were")+' skipped (wrong market type for a code): '+att(bad.map(function(x){return x.it.mkt;}).join(", "))+'. </p>';
+  if(failed.length)html+='<p class="bkfail">'+failed.length+' leg'+(failed.length===1?"":"s")+' could not be priced at '+att(bkName(bk))+': '+att(failed.map(function(x){return x.it.match+" \u00B7 "+x.it.mkt;}).join("; "))+'. <button class="clr" type="button" style="width:auto;padding:8px 12px;margin-top:6px" onclick="dropFailed()">Remove failed legs</button></p>';
+  if(ok.length)html+='<p class="bkfail">'+ok.length+' leg'+(ok.length===1?"":"s")+' priced and ready.</p>';
+ }
+ out.innerHTML=html||'<p class="bkfail">Nothing could be priced.</p>';
+ go.disabled=false;
+ if(ok.length&&!ERR){go.textContent="Book "+ok.length+" leg"+(ok.length===1?"":"s")+" (\u20a6100)";go.setAttribute("data-stage","book");}
+ else{go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}
+}
+function dropFailed(){
+ var fk=window.__bkFailKeys||[];
+ slipItems=slipItems.filter(function(x){return fk.indexOf(x.key)<0;});
+ slipSave();slipDock();slipRepaint();slipList();
+ window.__bkOk=[];window.__bkFailKeys=[];
+ var go=$("bkgo");if(go){go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}
+ var out=$("bkres");if(out)out.innerHTML='<p class="bkfail">Failed legs removed. Tap generate again.</p>';
+}
+function doBook(bk,out,go){
+ if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+ var ok=window.__bkOk||[];
+ if(!ok.length){out.innerHTML='<p class="bkfail">No priced legs to book. Tap generate first.</p>';return;}
+ var T=window.fxAuth;
+ if(!T||!T.ready){out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs \u20a6100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+ go.disabled=true;go.textContent="Checking your wallet\u2026";
+ T.ready().then(function(){return T.token();}).then(function(t){
+  if(!t){go.disabled=false;go.textContent="Book "+ok.length+" leg"+(ok.length===1?"":"s")+" (\u20a6100)";out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs \u20a6100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+  return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});}).then(function(g){
+   if(g.error){go.disabled=false;go.textContent="Book "+ok.length+" legs (\u20a6100)";out.innerHTML='<p class="bkfail">Could not check your wallet. Try again shortly.</p>';return;}
+   if((g.balance||0)<(g.price||10000)){go.disabled=false;go.textContent="Book "+ok.length+" legs (\u20a6100)";out.innerHTML='<p class="bkfail">Your wallet needs '+naira(g.price||10000)+' to generate a booking code. Top up on the Wallet page.</p>';return;}
+   go.textContent="Generating your code\u2026";
+   var body={action:"book",bookmaker:bk,token:t,strict:true,accept_odds_change:false};
+   if(window.__bkPlan)body.plan_id=window.__bkPlan;
+   else body.picks=ok.map(function(x){
+    var q={home_team:x.p.home_team,away_team:x.p.away_team,market:(x.res.market&&x.res.market.canonical)||x.p.market,outcome:(x.res.outcome&&x.res.outcome.canonical)||x.p.outcome};
+    if(x.p.line!=null)q.line=x.p.line;else if(x.res&&x.res.line!=null)q.line=x.res.line;
+    if(x.res&&x.res.event&&x.res.event.id)q.event_id=x.res.event.id;
+    return q;});
+   return fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
+    var dd=(d&&d.data)||{};var code=String(dd.code||"");
+    go.disabled=false;go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");
+    if(!code){out.innerHTML='<p class="bkfail">'+att((d&&d.error)?d.error:"Booking did not go through. Try again in a moment.")+'</p>';return;}
+    var tot=(dd.total_odds!=null?dd.total_odds:"");
+    var nf=Array.isArray(dd.failures)?dd.failures.length:0;
+    out.innerHTML='<div class="bkout"><p class="bkfail">Booking code for '+att(bkName(bk))+':</p><div class="codecard"><div class="code">'+att(code)+'</div><button class="cbtn" type="button" data-code="'+att(code)+'" onclick="bkCopy(this)">Copy</button></div><p class="bkfail">'+(tot!==""?"Total odds "+att(tot)+". ":"")+'Type this code into the '+att(bkName(bk))+' app to load the ticket.'+(nf?" "+nf+" leg"+(nf===1?"":"s")+" were left out at the bookmaker.":"")+'</p>'+(bk==="onexbet"&&window.AFFURL?'<p style="margin:8px 0 0"><a href="'+att(window.AFFURL)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open 1xBet</a></p>':"")+'</div>';
+    window.__bkOk=[];
+    fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:t,amount:10000,kind:"book"})}).then(function(r){return r.json();}).then(function(c){
+     if(c&&c.balance!=null)out.innerHTML+='<p class="bkfail">'+(c.charged?"\u20a6100 charged \u00b7 ":"")+'wallet balance '+naira(c.balance)+'</p>';
+    }).catch(function(){});
+   });
+  });
+ }).catch(function(){go.disabled=false;go.textContent="Generate booking code (\u20a6100)";out.innerHTML='<p class="bkfail">Something went wrong. Try again in a moment.</p>';});
+}
+function bkCopy(btn){
+ var code=btn.getAttribute("data-code")||"";
+ function done(){btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Copy";},1800);}
+ function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();if(ok)done();else msg("Could not copy. Long-press the code to copy it.");}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
+}
 window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;
 slipLoad();
+try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
 try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}catch(e){}if(v)n.value=v;}}catch(e){}
 })();
 </script>
