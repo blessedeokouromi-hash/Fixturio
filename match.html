@@ -140,7 +140,10 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
 .go2{width:100%;margin-top:10px;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:15px;padding:13px;border-radius:12px}
 .go2:disabled{opacity:.6}
-.bkout .code{font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
+.bkout .codecard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border:1px solid var(--em);background:rgba(0,140,74,.10);border-radius:14px}
+.bkout .code{flex:1;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
+.bkout .cbtn{flex:none;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:14px;padding:10px 14px;border-radius:10px}
+.bkout .cbtn:active{opacity:.8}
 body.slipshow .wrap{padding-bottom:200px}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/match.html">
@@ -179,6 +182,12 @@ function star(){
 }
 const NICE={"Home win":"Home win","Away win":"Away win","Double chance 1X (home or draw)":"Home or draw","Double chance X2 (away or draw)":"Away or draw","Double chance 12 (no draw)":"Home or away","Over 2.5 goals":"Over 2.5 goals","Under 2.5 goals":"Under 2.5 goals","Both teams to score":"BTTS: yes","Both teams not to score":"BTTS: no"};
 function msg(t){const e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
+function bkCopy(btn){
+ var code=btn.getAttribute("data-code")||"";
+ function done(){btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Copy";},1800);}
+ function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();if(ok)done();else msg("Could not copy. Long-press the code to copy it.");}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
+}
 function shareM(){
   if(!m){msg("Match is still loading. Try again.");return;}
   let mkt=null,pp=null,odd=null;
@@ -870,7 +879,7 @@ function doBook(bk,out,go){
     if(!code){out.innerHTML='<p class="bkfail">'+att((d&&d.error)?d.error:"Booking did not go through. Try again in a moment.")+'</p>';return;}
     var tot=(dd.total_odds!=null?dd.total_odds:"");
     var nf=Array.isArray(dd.failures)?dd.failures.length:0;
-    out.innerHTML='<div class="bkout"><p class="bkfail">Booking code for '+att(bkName(bk))+':</p><div class="code">'+att(code)+'</div><p class="bkfail">'+(tot!==""?"Total odds "+att(tot)+". ":"")+'Type this code into the '+att(bkName(bk))+' app to load the ticket.'+(nf?" "+nf+" leg"+(nf===1?"":"s")+" were left out at the bookmaker.":"")+'</p>'+(bk==="onexbet"&&window.AFFURL?'<p style="margin:8px 0 0"><a href="'+att(window.AFFURL)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open 1xBet</a></p>':"")+'</div>';
+    out.innerHTML='<div class="bkout"><p class="bkfail">Booking code for '+att(bkName(bk))+':</p><div class="codecard"><div class="code">'+att(code)+'</div><button class="cbtn" type="button" data-code="'+att(code)+'" onclick="bkCopy(this)">Copy</button></div><p class="bkfail">'+(tot!==""?"Total odds "+att(tot)+". ":"")+'Type this code into the '+att(bkName(bk))+' app to load the ticket.'+(nf?" "+nf+" leg"+(nf===1?"":"s")+" were left out at the bookmaker.":"")+'</p>'+(bk==="onexbet"&&window.AFFURL?'<p style="margin:8px 0 0"><a href="'+att(window.AFFURL)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open 1xBet</a></p>':"")+'</div>';
     window.__bkOk=[];
     fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:t,amount:10000,kind:"book"})}).then(function(r){return r.json();}).then(function(c){
      if(c&&c.balance!=null)out.innerHTML+='<p class="bkfail">'+(c.charged?"\u20a6100 charged \u00b7 ":"")+'wallet balance '+naira(c.balance)+'</p>';
