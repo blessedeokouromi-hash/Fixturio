@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .score{font-size:44px;font-weight:800;letter-spacing:-.02em;text-align:center;min-width:88px;padding:0 10px}
 .score small{display:inline-block;font-size:12px;font-weight:800;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--s2);color:var(--mu);letter-spacing:.04em;text-transform:uppercase}
 .score.live small{color:#fff;background:var(--live)}
+@media (max-width:480px){.trow{gap:6px}.score{font-size:32px;min-width:0;padding:0 6px}.score small{font-size:10.5px;padding:3px 9px}.t img{width:50px;height:50px}.t{padding-top:6px}.t b{font-size:13px;line-height:1.25}}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .ytemb{position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
 .ytemb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -78,7 +79,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adslot:empty{display:none}
 .msg{margin:24px 16px;color:var(--mu)}
 
-.f5m{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:5px 6px;flex-wrap:wrap;row-gap:5px}
+.f5m{margin-top:8px}
+.f5m .frow{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:4px}
 .f5m .lb{font-size:11px;color:var(--mu);font-weight:600}
 .f5m .fvs{color:var(--mu)}
 .fb{font-style:normal;display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:4px;font-size:10px;font-weight:800;color:#fff;margin:0 2px}
@@ -241,7 +243,7 @@ function render(){
   html+='<div class="t">'+(a.logo?'<img src="'+esc(a.logo)+'" alt="">':"")+"<b>"+esc(a.name)+"</b></div></div>";
   if(pred&&pred.form&&(pred.form.h||pred.form.a)){
     const fch=v=>String(v||"").split(" ").filter(Boolean).slice(-5).map(c=>'<i class="fb '+c.toLowerCase()+'">'+c+'</i>').join("");
-    html+='<div class="f5m"><span class="lb">'+esc(h.name.split(" ")[0])+'</span>'+fch(pred.form.h)+'<span class="fvs">·</span>'+fch(pred.form.a)+'<span class="lb">'+esc(a.name.split(" ")[0])+'</span></div>';
+    html+='<div class="f5m"><div class="frow"><span class="lb">'+esc(h.name.split(" ")[0])+'</span>'+fch(pred.form.h)+'</div><div class="frow"><span class="lb">'+esc(a.name.split(" ")[0])+'</span>'+fch(pred.form.a)+'</div></div>';
   }
   html+='<div class="acts"><button id="sv" onclick="star()">☆ Save match</button><button onclick="share()">Share</button><button onclick="shareM()">Share as image</button>' +'<button onclick="hl()">▶ Highlights</button>'+ '</div></div>';
   let predHtml="",formHtml="",h2hHtml="";
