@@ -866,7 +866,7 @@ function slipLoad(){slipItems=[];try{const s=JSON.parse(localStorage.getItem("fx
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(d0),items:slipItems}));}catch(e){}}
 function slipDock(){const d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);$("sliphint").textContent="pick up to 40 games";}
 function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){const id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");const c=slipCtx[id];const on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(x=>x.key===id+"|"+c.rows[i].label));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
-function slipAdd(id,i){const c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;const r=c.rows[i];const key=id+"|"+r.label;const ex=slipItems.findIndex(x=>x.key===key);
+function slipAdd(id,i){const c=slipCtx[id]||(window.slipCtx||slipCtx)[id];if(!c||!c.rows||!c.rows[i])return;const r=c.rows[i];const key=id+"|"+r.label;const ex=slipItems.findIndex(x=>x.key===key);
   if(ex>=0){slipItems.splice(ex,1);}
   else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
   slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
