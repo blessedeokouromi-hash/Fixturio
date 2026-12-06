@@ -1,104 +1,104 @@
 {
- "generated": "2026-12-05T05:42:27.585Z",
+ "generated": "2026-12-06T00:26:57.729Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
-   "n": 24,
+   "n": 33,
    "markets": {
     "1X2": {
-     "n": 24,
-     "hits": 10,
-     "acc": 0.417
+     "n": 33,
+     "hits": 15,
+     "acc": 0.455
     },
     "O2.5": {
-     "n": 24,
-     "hits": 14,
-     "acc": 0.583
+     "n": 33,
+     "hits": 19,
+     "acc": 0.576
     },
     "BTTS": {
-     "n": 24,
-     "hits": 14,
-     "acc": 0.583
+     "n": 33,
+     "hits": 18,
+     "acc": 0.545
     }
    }
   },
   "eng-league-one": {
-   "n": 25,
+   "n": 26,
    "markets": {
     "1X2": {
-     "n": 25,
+     "n": 26,
      "hits": 11,
-     "acc": 0.44
+     "acc": 0.423
     },
     "O2.5": {
-     "n": 25,
+     "n": 26,
      "hits": 19,
-     "acc": 0.76
+     "acc": 0.731
     },
     "BTTS": {
-     "n": 25,
-     "hits": 15,
-     "acc": 0.6
+     "n": 26,
+     "hits": 16,
+     "acc": 0.615
     }
    }
   },
   "eng-league-two": {
-   "n": 25,
+   "n": 27,
    "markets": {
     "1X2": {
-     "n": 25,
-     "hits": 7,
-     "acc": 0.28
+     "n": 27,
+     "hits": 8,
+     "acc": 0.296
     },
     "O2.5": {
-     "n": 25,
-     "hits": 13,
-     "acc": 0.52
+     "n": 27,
+     "hits": 15,
+     "acc": 0.556
     },
     "BTTS": {
-     "n": 25,
-     "hits": 16,
-     "acc": 0.64
+     "n": 27,
+     "hits": 18,
+     "acc": 0.667
     }
    }
   },
   "sco-championship": {
-   "n": 1,
+   "n": 4,
    "markets": {
     "1X2": {
-     "n": 1,
-     "hits": 1,
-     "acc": 1
+     "n": 4,
+     "hits": 2,
+     "acc": 0.5
     },
     "O2.5": {
-     "n": 1,
-     "hits": 0,
-     "acc": 0
+     "n": 4,
+     "hits": 3,
+     "acc": 0.75
     },
     "BTTS": {
-     "n": 1,
-     "hits": 1,
-     "acc": 1
+     "n": 4,
+     "hits": 3,
+     "acc": 0.75
     }
    }
   },
   "sco-league-one": {
-   "n": 0,
+   "n": 5,
    "markets": {
     "1X2": {
-     "n": 0,
-     "hits": 0,
-     "acc": null
+     "n": 5,
+     "hits": 2,
+     "acc": 0.4
     },
     "O2.5": {
-     "n": 0,
-     "hits": 0,
-     "acc": null
+     "n": 5,
+     "hits": 1,
+     "acc": 0.2
     },
     "BTTS": {
-     "n": 0,
-     "hits": 0,
-     "acc": null
+     "n": 5,
+     "hits": 4,
+     "acc": 0.8
     }
    }
   },
@@ -163,22 +163,22 @@
    }
   },
   "ger-bundesliga-2": {
-   "n": 2,
+   "n": 3,
    "markets": {
     "1X2": {
-     "n": 2,
-     "hits": 0,
-     "acc": 0
+     "n": 3,
+     "hits": 1,
+     "acc": 0.333
     },
     "O2.5": {
-     "n": 2,
-     "hits": 1,
-     "acc": 0.5
+     "n": 3,
+     "hits": 2,
+     "acc": 0.667
     },
     "BTTS": {
-     "n": 2,
+     "n": 3,
      "hits": 1,
-     "acc": 0.5
+     "acc": 0.333
     }
    }
   },
@@ -203,42 +203,42 @@
    }
   },
   "it-serie-b": {
-   "n": 23,
+   "n": 28,
    "markets": {
     "1X2": {
-     "n": 23,
-     "hits": 13,
-     "acc": 0.565
+     "n": 28,
+     "hits": 15,
+     "acc": 0.536
     },
     "O2.5": {
-     "n": 23,
-     "hits": 10,
-     "acc": 0.435
+     "n": 28,
+     "hits": 15,
+     "acc": 0.536
     },
     "BTTS": {
-     "n": 23,
-     "hits": 10,
-     "acc": 0.435
+     "n": 28,
+     "hits": 14,
+     "acc": 0.5
     }
    }
   },
   "it-serie-c": {
-   "n": 39,
+   "n": 50,
    "markets": {
     "1X2": {
-     "n": 39,
-     "hits": 15,
-     "acc": 0.385
+     "n": 50,
+     "hits": 25,
+     "acc": 0.5
     },
     "O2.5": {
-     "n": 39,
-     "hits": 22,
-     "acc": 0.564
+     "n": 50,
+     "hits": 26,
+     "acc": 0.52
     },
     "BTTS": {
-     "n": 39,
-     "hits": 18,
-     "acc": 0.462
+     "n": 50,
+     "hits": 21,
+     "acc": 0.42
     }
    }
   },
@@ -264,22 +264,22 @@
   }
  },
  "overall": {
-  "n": 151,
+  "n": 188,
   "markets": {
    "1X2": {
-    "n": 151,
-    "hits": 64,
-    "acc": 0.424
+    "n": 188,
+    "hits": 86,
+    "acc": 0.457
    },
    "O2.5": {
-    "n": 151,
-    "hits": 85,
-    "acc": 0.563
+    "n": 188,
+    "hits": 106,
+    "acc": 0.564
    },
    "BTTS": {
-    "n": 151,
-    "hits": 79,
-    "acc": 0.523
+    "n": 188,
+    "hits": 99,
+    "acc": 0.527
    }
   }
  }
