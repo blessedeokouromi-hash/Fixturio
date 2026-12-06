@@ -69,6 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:768px){.wrap{max-width:860px}}
 </style>
 <style>
+
 #slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#008C4A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #slipdock.show{display:grid}
 #slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -92,10 +93,6 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .slact{display:flex;gap:10px;margin-top:14px}
 .slact .go{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
 .slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
-.mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;flex:none;cursor:pointer}
-.mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
-</head><body>
-<div class="wrap">
 .bkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
 .bkrow label{font-size:13px;font-weight:700;flex:none}
 .bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
@@ -110,8 +107,8 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
 .bkfail{margin:8px 0 0;font-size:14px;color:var(--amb)}
 </style>
-</head>
-<body>
+</head><body>
+<div class="wrap">
 <div class="wrap">
 <header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a></header>
 <nav class="tabs tabsx"><a href="/">Home</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><span id="upd"></span><a href="/wallet.html">Wallet</a></nav>
