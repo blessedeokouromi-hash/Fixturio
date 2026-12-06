@@ -138,6 +138,7 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
 .slact{display:flex;gap:10px;margin-top:14px}
 .slact .clr{flex:1;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:800;padding:12px;border-radius:12px}
+.slact .go{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:var(--bar);color:#fff}
 .bkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
 .bkrow label{font-size:13px;font-weight:700;flex:none}
 .bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
@@ -739,7 +740,7 @@ if(window.slipRepaint)slipRepaint();
 </script>
 
 <div id="slipdock" role="button" tabindex="0" aria-label="Open your slip" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
-<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()" style="width:100%;margin-top:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
 <button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (\u20a6100)</button>
 <div id="bkres"></div></div></div>
 <script>
@@ -762,6 +763,8 @@ function tAdd(b){var k=b.getAttribute("data-k"),pp=+b.getAttribute("data-p")||0,
 function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+att(x.match)+'</b><small>'+att(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:" \u00B7 no price yet")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
 function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();bkReset();}
 function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();bkReset();}
+function slipMake(){if(!slipItems.length){msg("Your slip is empty. Tap + next to a market to add it.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}slipClose();window.shareSlip(slipItems.slice(),"My picks on Fixturio");}
+function slipNameSave(){var i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
 function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
 function slipClose(){$("slipsheet").classList.remove("open");}
 
