@@ -25,7 +25,7 @@ body .top{background:rgba(5,7,11,.92)!important;-webkit-backdrop-filter:blur(10p
 body .top .logo b{color:#fff!important}
 body .top>a{color:rgba(255,255,255,.85)!important}
 #themeBtn{display:none!important}
-</style><script>window.addEventListener("error",function(e){var d=document.getElementById("fxerr");if(!d){d=document.createElement("div");d.id="fxerr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#5b1010;color:#fff;font:12px monospace;padding:8px;max-height:40vh;overflow:auto;white-space:pre-wrap";document.body.appendChild(d);}d.textContent+="[err] "+e.message+" @ "+(e.filename||"")+":"+e.lineno+":"+e.colno+"\n";});</script><script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0C1626");});</script><script src="/theme.js" defer></script><script src="/tz.js"></script>
+</style><script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0C1626");});</script><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
@@ -278,7 +278,7 @@ function mkWon(mk,g){
   return null;
 }
 let uniP={};
-fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch((e)=>{});
+fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch(()=>{});
 function mkListL(p){
   const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
   const l=[
