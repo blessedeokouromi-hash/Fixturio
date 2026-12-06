@@ -1,6 +1,6 @@
 // Config-driven ad loader. Reads /ads.json (edited from the admin dashboard).
-// Frequency limits: popunder fires on every click (uncapped at the owner's
-// request, 2026-12-05), social bar and banner once per page. Every shown zone pings the tracker for later revenue reporting.
+// Frequency limits: popunder removed 2026-12-06 at the owner's request, social bar
+// and banner once per page. Every shown zone pings the tracker for later revenue reporting.
 (function () {
   function track(zone) {
     try { fetch("/api/track?zone=" + zone, { keepalive: true }).catch(function () {}); } catch (e) {}

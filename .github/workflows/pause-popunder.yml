@@ -1,0 +1,37 @@
+name: pause-popunder
+on:
+  workflow_dispatch:
+jobs:
+  pause:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove popunder from admin_settings
+        env:
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          base = os.environ["SB_URL"].rstrip("/")
+          key = os.environ["SB_KEY"]
+          def req(method, url, data=None):
+              body = json.dumps(data).encode() if data is not None else None
+              r = urllib.request.Request(url, method=method, data=body)
+              r.add_header("apikey", key)
+              r.add_header("Authorization", "Bearer " + key)
+              r.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(r) as resp:
+                  raw = resp.read()
+              return json.loads(raw) if raw else None
+          rows = req("GET", base + "/rest/v1/admin_settings?id=eq.1")
+          cfg = rows[0]["config"]
+          pop = cfg.get("popunder", {}) or {}
+          src = pop.get("src", "")
+          if src:
+              pop["_paused"] = src
+              pop["_paused_reason"] = "removed 2026-12-06 at owner's request; restore by moving _paused back into src"
+          pop["src"] = ""
+          cfg["popunder"] = pop
+          req("PATCH", base + "/rest/v1/admin_settings?id=eq.1", {"config": cfg})
+          print("AFTER:", json.dumps(cfg["popunder"]))
+          PY
