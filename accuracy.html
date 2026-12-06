@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<meta name="description" content="Fixturio's real, tracked prediction record. Every pick is graded the next day: win rates with sample sizes, model calibration and daily accumulator results, all shown as they are.">
+<link rel="canonical" href="https://fixturio.vercel.app/accuracy.html">
+<title>Our Real Prediction Record, Tracked Daily | Fixturio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/fix.css">
+<meta property="og:title" content="Fixturio's real prediction record, tracked daily">
+<meta property="og:description" content="Every pick graded the next day. Win rates with sample sizes, model calibration, daily accumulator results. No cherry-picking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/accuracy.html">
+<style>
+:root{--ink:#F2F4F7;--s1:#FFFFFF;--s2:#F2F4F7;--line:#E4E8EE;--tx:#16283C;--mu:#7C8BA1;--amb:#F5B544;--em:#008C4A;--bad:#D6001C;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-theme="dark"]{--ink:#07090D;--s1:#0E1420;--s2:#141B2A;--line:#222B3E;--tx:#F2F5FA;--mu:#8B9AB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.6 var(--f);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+.top img{width:30px;height:30px;border-radius:8px}
+.top b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.top a{margin-left:auto;font-size:13px;font-weight:700;color:var(--em);text-decoration:none}
+h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
+.lede{margin:0 0 4px;color:var(--mu)}
+.card{margin:14px 0 0;padding:16px;background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.card h2{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:0 0 8px;color:var(--mu);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.stat{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--em)}
+.stat span{font-size:12.5px;color:var(--mu);display:block;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+th{text-align:left;color:var(--mu);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.won{background:rgba(0,140,74,.14);color:var(--em)}
+.pill.lost{background:rgba(214,0,28,.12);color:var(--bad)}
+.pill.pend{background:var(--s2);color:var(--mu);border:1px solid var(--line)}
+.fine{color:var(--mu);font-size:12.5px;margin:16px 0 0}
+header nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 2px}
+header nav a{font-size:12.5px;font-weight:700;text-decoration:none;color:var(--mu);padding:6px 11px;border:1px solid var(--line);border-radius:999px}
+header nav a.on{color:var(--em);border-color:var(--em)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b><a href="/">Predictions</a></div>
+  <nav>
+    <a href="/">Today</a><a href="/picks.html">Top 10</a><a href="/standings.html">Standings</a><a href="/info.html">About</a>
+  </nav>
+</header>
+<h1>Our real record</h1>
+<p class="lede">Every pick we publish is graded after the matches finish. Nothing is deleted, and this page shows the numbers exactly as they come out of that grading.</p>
+<div id="root"><p class="lede">Loading the latest graded numbers…</p></div>
+<p class="fine">18+ only. Predictions are estimates, not guarantees. Betting involves risk; never stake money you cannot afford to lose.</p>
+</div>
+<script>
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmtD(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Africa/Lagos"});}catch(e){return d;}}
+function pct(w,l){var n=w+l;return n?Math.round(100*w/n)+"%":"-";}
+function statCard(big,label){return '<div class="stat"><b>'+big+'</b><span>'+label+'</span></div>';}
+function accaPill(r){if(r==="won")return '<span class="pill won">Won</span>';if(r==="lost")return '<span class="pill lost">Lost</span>';return '<span class="pill pend">'+esc(r||"pending")+'</span>';}
+Promise.all([
+  fetch("/track.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+  fetch("/grading.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+  fetch("/history.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+]).then(function(rs){
+  var t=rs[0],g=rs[1],h=rs[2],out="";
+  if(!t){document.getElementById("root").innerHTML='<p class="lede">The record is being updated. Check back shortly.</p>';return;}
+  var d30=t.d30||{},d7=t.d7||{};
+  var n30=(d30.won||0)+(d30.lost||0),n7=(d7.won||0)+(d7.lost||0);
+  out+='<div class="card"><h2>Top picks record</h2><p>These are the featured picks published on the site, graded the day after they went up. Periods do not overlap.</p>'
+    +'<div class="stats">'
+    +statCard(d30.rate!=null?d30.rate+"%":"-",d30.won+" won / "+d30.lost+" lost in the last 30 days ("+n30+" picks)")
+    +statCard(d7.rate!=null?d7.rate+"%":"-",d7.won+" won / "+d7.lost+" lost in the last 7 days ("+n7+" picks)")
+    +statCard(String(t.days||"-")+" days","tracked every day since "+esc(t.since||"-"))
+    +'</div></div>';
+  var m=t.model;
+  if(m){
+    out+='<div class="card"><h2>How the model itself is doing</h2><p>The engine also gets graded, separately from the featured picks, on every qualified prediction it publishes.</p>'
+      +'<div class="stats">'
+      +statCard(m.hit!=null?m.hit+"%":"-",m.n+" picks graded since "+esc(m.since||"-")+" ("+(m.days||"-")+" days)")
+      +statCard(m.btts?("BTTS pred "+m.btts.pred+"% / real "+m.btts.real+"%"):"-","both teams to score, predicted vs actual")
+      +statCard(m.goals?("Pred "+m.goals[0]+" vs Real "+m.goals[1]) : "-","average goals per match, predicted vs actual")
+      +statCard(m.brier!=null?(m.brier/100).toFixed(3):"-","Brier score, lower is better (0 is perfect)")
+      +'</div></div>';
+  }
+  if(g&&g.days&&g.days.length){
+    var acca=g.days.filter(function(d){return d.acca&&d.acca.result;});
+    if(acca.length){
+      var won=acca.filter(function(d){return d.acca.result==="won";}).length;
+      out+='<div class="card"><h2>Daily accumulator results</h2><p>The ready-made accumulator posted each day, with the win chance the model gave it the night before. '+won+' of '+acca.length+' have won so far.</p>'
+        +'<table><tr><th>Date</th><th>Legs</th><th>Model win chance</th><th>Result</th></tr>';
+      acca.slice().reverse().slice(0,14).forEach(function(d){
+        out+='<tr><td>'+fmtD(d.date)+'</td><td>'+(d.acca.legs||"-")+'</td><td>'+(d.acca.prob!=null?(d.acca.prob/100)+"%":"-")+'</td><td>'+accaPill(d.acca.result)+'</td></tr>';
+      });
+      out+='</table></div>';
+    }
+  }
+  if(h&&h.days&&h.days.length){
+    var tot=0,tl=0;
+    h.days.forEach(function(d){tot+=d.won||0;tl+=d.lost||0;});
+    out+='<div class="card"><h2>Day by day</h2><p>The full daily tally behind the headline numbers: '+tot+' picks won, '+tl+' lost across '+h.days.length+' days.</p>'
+      +'<table><tr><th>Date</th><th>Won</th><th>Lost</th><th>Rate</th></tr>';
+      h.days.slice().reverse().slice(0,14).forEach(function(d){
+        var n=(d.won||0)+(d.lost||0);
+        out+='<tr><td>'+fmtD(d.date)+'</td><td>'+(d.won||0)+'</td><td>'+(d.lost||0)+'</td><td>'+(n?pct(d.won||0,d.lost||0):"-")+'</td></tr>';
+      });
+    out+='</table><p style="margin-top:8px">Showing the most recent 14 days of '+h.days.length+'.</p></div>';
+  }
+  out+='<div class="card"><h2>What we do not claim</h2><p>No pick is ever a guarantee. A 74% record over one month says nothing certain about next week. We publish the misses alongside the wins, including the days the record dipped, and we update these numbers automatically every night from the same grading run that tracks the site.</p></div>';
+  if(t.updated)out+='<p class="fine">Numbers last updated '+esc(new Date(t.updated).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Lagos"}))+'.</p>';
+  document.getElementById("root").innerHTML=out;
+}).catch(function(){document.getElementById("root").innerHTML='<p class="lede">The record is being updated. Check back shortly.</p>';});
+</script>
+</body>
+</html>
