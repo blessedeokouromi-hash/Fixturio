@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T00:26:58.282Z",
+ "generated": "2026-12-06T05:23:26.561Z",
  "date": "2026-12-06",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 45,
   "store_last": "2026-12-05",
   "stale_days": 1,
-  "generated": "2026-12-06T00:26:58.282Z"
+  "generated": "2026-12-06T05:23:26.561Z"
  },
  "validation_summary": {
   "n": 6514,
@@ -335,7 +335,7 @@
   }
  },
  "counts": {
-  "fixtures_matched": 659,
+  "fixtures_matched": 660,
   "with_pick": 241,
   "rejected": {
    "league_too_small": 4,
@@ -30833,7 +30833,7 @@
    "kd": "2026-12-06",
    "ln": "National League - National",
    "cn": "New-Zealand",
-   "ko": "2026-12-06T01:00:00+00:00",
+   "ko": "2026-12-06T01:30:00+00:00",
    "model": {
     "lh": 1.576,
     "la": 2.051
@@ -34965,6 +34965,62 @@
     "lg_matches": 27,
     "home_n": 3,
     "away_n": 3
+   }
+  },
+  "1648541": {
+   "id": "1648541",
+   "nm": [
+    "Maya",
+    "Majestic"
+   ],
+   "lg": "ligue",
+   "kd": "2026-12-06",
+   "ln": "Ligue 1",
+   "cn": "Burkina-Faso",
+   "ko": "2026-12-06T15:30:00+00:00",
+   "model": {
+    "lh": 0.853,
+    "la": 0.562
+   },
+   "baseline": {
+    "avg_goals": 2.04,
+    "avg_home": 1.3,
+    "avg_away": 0.74,
+    "n": 23
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.3939,
+    "pD": 0.3856,
+    "pA": 0.2205,
+    "pO15": 0.4194,
+    "pU15": 0.5806,
+    "pO25": 0.1703,
+    "pU25": 0.8297,
+    "pO35": 0.0555,
+    "pU35": 0.9445,
+    "pBttsY": 0.2528,
+    "pBttsN": 0.7472,
+    "pDC1X": 0.7795,
+    "pDC12": 0.6144,
+    "pDCX2": 0.6061
+   },
+   "best": null,
+   "rejected": {
+    "reason": "thin_team_history",
+    "detail": "a team has only 2 match(es) on file in this league (need 3+)"
+   },
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 23,
+    "home_n": 2,
+    "away_n": 2
    }
   },
   "1648544": {
