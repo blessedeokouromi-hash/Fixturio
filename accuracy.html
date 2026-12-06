@@ -80,7 +80,7 @@ Promise.all([
     +'<div class="stats">'
     +statCard(d30.rate!=null?d30.rate+"%":"-",d30.won+" won / "+d30.lost+" lost in the last 30 days ("+n30+" picks)")
     +statCard(d7.rate!=null?d7.rate+"%":"-",d7.won+" won / "+d7.lost+" lost in the last 7 days ("+n7+" picks)")
-    +statCard(String(t.days||"-")+" days","tracked every day since "+esc(t.since||"-"))
+    +statCard(String(t.days||"-")+" days","tracked every day since "+(t.since?new Date(t.since+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Lagos"}):"-"))
     +'</div></div>';
   var m=t.model;
   if(m){
