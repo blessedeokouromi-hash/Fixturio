@@ -242,7 +242,7 @@ function render(){
   html+='<div id="hscore" class="score'+(LIVE.includes(m.fixture.status.short)?" live":"")+'">'+(m.goals.home===null?"v":m.goals.home+" – "+m.goals.away)+'<small id="hstat">'+esc(stTxt())+'</small></div>';
   html+='<div class="t">'+(a.logo?'<img src="'+esc(a.logo)+'" alt="">':"")+"<b>"+esc(a.name)+"</b></div></div>";
   if(pred&&pred.form&&(pred.form.h||pred.form.a)){
-    const fch=v=>String(v||"").split(" ").filter(Boolean).slice(-5).map(c=>'<i class="fb '+c.toLowerCase()+'">'+c+'</i>').join("");
+    const fch=v=>String(v||"").toUpperCase().replace(/[^WDL]/g,"").split("").slice(-5).map(c=>'<i class="fb '+c.toLowerCase()+'">'+c+'</i>').join("");
     html+='<div class="f5m"><div class="frow"><span class="lb">'+esc(h.name.split(" ")[0])+'</span>'+fch(pred.form.h)+'</div><div class="frow"><span class="lb">'+esc(a.name.split(" ")[0])+'</span>'+fch(pred.form.a)+'</div></div>';
   }
   html+='<div class="acts"><button id="sv" onclick="star()">☆ Save match</button><button onclick="share()">Share</button><button onclick="shareM()">Share as image</button>' +'<button onclick="hl()">▶ Highlights</button>'+ '</div></div>';
