@@ -278,7 +278,7 @@ function mkWon(mk,g){
   return null;
 }
 let uniP={};
-fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch(()=>{});
+fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch((e)=>{});
 function mkListL(p){
   const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
   const l=[
