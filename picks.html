@@ -321,6 +321,9 @@ pickLoad(0);
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
 <script src="/share-image.js"></script><script src="/share.js"></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=7" defer></script>
   <script src="/up-overlay.js" defer></script>
+<script>
+(function(){
+"use strict";
 var slipCtx=window.slipCtx||{},SLIPMAX=40,slipItems=[];
 function msg(txt){var d=$("fxmsg");if(!d){d=document.createElement("div");d.id="fxmsg";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:300;background:#0C1626;color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s";document.body.appendChild(d);}d.textContent=txt;d.style.opacity="1";clearTimeout(msg._t);msg._t=setTimeout(function(){d.style.opacity="0";},2200);}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
@@ -471,7 +474,7 @@ function bkCopy(btn){
  function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();if(ok)done();else msg("Could not copy. Long-press the code to copy it.");}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
 }
-window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;
+window.slipAdd=slipAdd;window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;
 slipLoad();
 try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
 try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}catch(e){}if(v)n.value=v;}}catch(e){}

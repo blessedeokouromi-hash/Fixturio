@@ -712,7 +712,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(!d)return;
   var p=(d.picks||{})[String(mid)];if(!p)return;
   var esc=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
-  function row(k,v,pv){return '<div class="k">'+esc(k)+'</div><div class="ub"><i style="width:'+Math.round(pv*100)+'%"></i></div><div class="v">'+Math.round(pv*100)+'%</div><button class="tadd" data-k="'+esc(k)+'" data-p="'+Math.round(pv*100)+'" aria-label="Add '+esc(k)+' to ticket" onclick="tAdd(this)">+</button>';}
+  function row(k,v,pv){return '<div class="k">'+esc(k)+'</div><div class="ub"><i style="width:'+Math.round(pv*100)+'%"></i></div><div class="v">'+Math.round(pv*100)+'%</div><button class="tadd" data-k="'+esc(k)+'" data-p="'+Math.round(pv*100)+'" aria-label="Add '+esc(k)+' to slip" onclick="tAdd(this)">+</button>';}
   var g='<div class="h">Match result</div>'+row("Home win",p.probs.pH,p.probs.pH)+row("Draw",p.probs.pD,p.probs.pD)+row("Away win",p.probs.pA,p.probs.pA)
     +'<div class="h">Double chance</div>'+row("Home or draw",p.probs.pDC1X,p.probs.pDC1X)+row("Home or away",p.probs.pDC12,p.probs.pDC12)+row("Draw or away",p.probs.pDCX2,p.probs.pDCX2)
     +'<div class="h">Goals</div>'+row("Over 1.5",p.probs.pO15,p.probs.pO15)+row("Over 2.5",p.probs.pO25,p.probs.pO25)+row("Under 2.5",p.probs.pU25,p.probs.pU25)+row("Under 3.5",p.probs.pU35,p.probs.pU35)
@@ -738,8 +738,8 @@ if(window.slipRepaint)slipRepaint();
 }
 </script>
 
-<div id="slipdock" role="button" tabindex="0" aria-label="Open your ticket" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
-<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My ticket</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
+<div id="slipdock" role="button" tabindex="0" aria-label="Open your slip" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
 <button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (\u20a6100)</button>
 <div id="bkres"></div></div></div>
 <script>
@@ -754,12 +754,12 @@ function tAdd(b){var k=b.getAttribute("data-k"),pp=+b.getAttribute("data-p")||0,
  if(ex>=0){slipItems.splice(ex,1);}
  else{
   var same=slipItems.findIndex(function(x){return x.id===t.id;});
-  if(same>=0){msg("One market per match in a ticket. Remove the other pick from this match first.");return;}
+  if(same>=0){msg("One market per match in a slip. Remove the other pick from this match first.");return;}
   if(slipItems.length>=SLIPMAX){msg("Ticket is full. 40 games max.");return;}
   slipItems.push({key:key,id:t.id,match:t.home+" vs "+t.away,mkt:k,p:pp,odd:null,league:t.lg||"",country:t.cty||"",ko:t.ko||""});
  }
- slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your ticket":"Added to ticket ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();bkReset();}
-function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+att(x.match)+'</b><small>'+att(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:" \u00B7 no price yet")+'</small></div><button class="sx" aria-label="Remove from ticket" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your ticket is empty. Tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
+ slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();bkReset();}
+function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+att(x.match)+'</b><small>'+att(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:" \u00B7 no price yet")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
 function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();bkReset();}
 function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();bkReset();}
 function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
@@ -809,7 +809,7 @@ function ticketBook(){
  var go=$("bkgo"),out=$("bkres"),s=$("bksel");
  if(!go||!out)return;
  if(go.getAttribute("data-stage")==="book"){doBook(s?s.value:"",out,go);return;}
- if(!slipItems.length){out.innerHTML='<p class="bkfail">Your ticket is empty. Tap + next to a market to add picks first.</p>';return;}
+ if(!slipItems.length){out.innerHTML='<p class="bkfail">Your slip is empty. Tap + next to a market to add picks first.</p>';return;}
  var bk=s?s.value:"";
  if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
  try{localStorage.setItem("fx_bk",bk);}catch(e){}
