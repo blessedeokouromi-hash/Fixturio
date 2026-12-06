@@ -29,11 +29,14 @@
   document.body.appendChild(sheet);
   document.body.appendChild(bar);
   /* Menu sign-in link flips to Sign out once fxAuth reports a session (auth.js may load after this file, so retry briefly). */
+  function fxMenuAuth(){
+    var a=document.getElementById("fxMoreAuth");
+    if(!a||!window.fxAuth||!fxAuth.user)return;
+    if(fxAuth.user()){a.textContent="Sign out";a.setAttribute("href","#");a.onclick=function(e){e.preventDefault();fxAuth.signOut().then(function(){location.reload();});};}
+  }
   (function fxMoreAuth(n){
-    if(!window.fxAuth||!fxAuth.token){if(n>0)setTimeout(function(){fxMoreAuth(n-1);},600);return;}
-    fxAuth.token().then(function(tok){
-      var a=document.getElementById("fxMoreAuth");
-      if(a&&tok){a.textContent="Sign out";a.setAttribute("href","#");a.onclick=function(e){e.preventDefault();fxAuth.signOut().then(function(){location.reload();});};}
-    });
-  })(10);
+    if(!window.fxAuth||!fxAuth.on){if(n>0)setTimeout(function(){fxMoreAuth(n-1);},600);return;}
+    try{fxAuth.on(function(){fxMenuAuth();});}catch(e){}
+    fxMenuAuth();
+  })(20);
 })();
