@@ -96,6 +96,7 @@ function bar(label,v){return '<div class="bar"><span><b>'+label+'</b><span>'+pct
 var $=function(id){return document.getElementById(id);};
 var SLIPMAX=40,slipItems=[],slipCtx={};
 function dateStr(o){return new Date(Date.now()+o*864e5).toISOString().slice(0,10);}
+function koTxt(iso){try{if(!iso||String(iso).length<=10)return"";var dt=new Date(iso);if(isNaN(dt))return"";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:(window.FXTZ?FXTZ.zone():"Africa/Lagos")}).format(dt)+(window.FXTZ?FXTZ.suffix():" WAT");}catch(e){return"";}}
 function msg(t){var e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(0),items:slipItems}));}catch(e){}}
@@ -248,17 +249,18 @@ function bkCopy(btn){
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",slipLoad);}else{slipLoad();}
 function card(x){
   var pk=x.pick||null, p=x.probs, s=x.sample;
-  if(pk&&x.id){slipCtx[x.id]={home:x.nm[0],away:x.nm[1],lg:COMP[x.comp]||x.comp,cty:"",ko:x.kd||"",rows:[{label:pk.sel,p:Math.round(pk.p*100)}]};}
+  if(pk&&x.id){slipCtx[x.id]={home:x.nm[0],away:x.nm[1],lg:COMP[x.comp]||x.comp,cty:"",ko:(KO[x.id]||x.kd||""),rows:[{label:pk.sel,p:Math.round(pk.p*100)}]};}
   var h='<div class="card"><div class="tm">'+esc(x.nm[0])+' <small>vs</small> '+esc(x.nm[1])+' <small>'+esc(x.lg||"")+'</small></div>';
   if(pk){h+='<div class="pick"><b>'+esc(pk.sel)+'</b><span class="chip '+esc(pk.confidence.label)+'">'+esc(pk.confidence.label)+' confidence</span><small style="color:var(--mu)">'+pct(pk.p)+' model probability</small><button class="mkadd" data-id="'+esc(x.id)+'" data-i="0" type="button" aria-label="Add '+esc(pk.sel)+' to slip" onclick="event.stopPropagation();slipAdd(\''+esc(x.id)+'\',0)">+</button></div>';}
   else{h+='<div class="pick" style="color:var(--mu)">No market clears our confidence bar for this one</div>';}
   h+=bar("Home win",p.pH)+bar("Draw",p.pD)+bar("Away win",p.pA);
   h+=bar("Over 2.5",p.pO25)+bar("BTTS yes",p.pBttsY);
-  h+='<div class="meta">'+esc(COMP[x.comp]||x.comp)+ ' &middot; '+esc(x.kd||"")+' &middot; '+s.comp_matches+' league matches on file, these teams: '+s.home_matches+' and '+s.away_matches+'</div></div>';
+  h+='<div class="meta">'+esc(COMP[x.comp]||x.comp)+ ' &middot; '+esc(x.kd||"")+(KO[x.id]?' &middot; '+esc(koTxt(KO[x.id])):'')+' &middot; '+s.comp_matches+' league matches on file, these teams: '+s.home_matches+' and '+s.away_matches+'</div></div>';
   return h;
 }
-Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),fetch("/data/llie-validation.json").then(function(r){return r.json()}).catch(function(){return null})]).then(function(rs){
+Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),fetch("/data/llie-validation.json").then(function(r){return r.json()}).catch(function(){return null}),fetch("/data/d0.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(rs){
   var d=rs[0],v=rs[1];
+  var KO={};try{(rs[2]&&rs[2].response||[]).forEach(function(f){if(f&&f.fixture&&f.fixture.id&&f.fixture.date)KO[f.fixture.id]=f.fixture.date;});}catch(e){}
   if(!d||!d.picks||!d.picks.length){document.getElementById("app").innerHTML='<div class="empty">No predictions yet. The first batch lands after tonight\'s build.</div>';return;}
   var lead=d.counts.with_pick+" confident picks from "+d.counts.fixtures_matched+" matched fixtures"+(v&&v.overall&&v.overall.n?" &middot; validated on "+v.overall.n+" walk-forward predictions: 1X2 "+pct(v.overall.markets["1X2"].acc)+", Over 2.5 "+pct(v.overall.markets["O2.5"].acc)+", BTTS "+pct(v.overall.markets["BTTS"].acc):"");
   document.getElementById("lead").innerHTML=lead+" &middot; estimates, not guarantees.";
@@ -292,10 +294,10 @@ Promise.all([fetch("/data/universal-preds.json").then(function(r){return r.ok?r.
   if(!rows.length){h+='<div class="note">No qualified engine picks for these competitions today.</div>';}
   rows.forEach(function(r){
     var fid=r[0],p=r[1],b=p.best;
-    slipCtx[fid]={home:p.nm?p.nm[0]:"",away:p.nm?p.nm[1]:"",lg:(p.lg||"")+(p.cn?" \u00b7 "+p.cn:""),cty:p.cn||"",ko:"",rows:[{label:b.sel,p:Math.round((b.p_adj||b.p)*100)}]};
+    slipCtx[fid]={home:p.nm?p.nm[0]:"",away:p.nm?p.nm[1]:"",lg:(p.lg||"")+(p.cn?" \u00b7 "+p.cn:""),cty:p.cn||"",ko:p.ko||"",rows:[{label:b.sel,p:Math.round((b.p_adj||b.p)*100)}]};
     h+='<div class="card"><div class="tm">'+esc(p.nm?p.nm[0]:"")+' <small>vs</small> '+esc(p.nm?p.nm[1]:"")+' <small>'+esc((p.lg||"")+(p.cn?" \u00b7 "+p.cn:""))+'</small></div>'
       +'<div class="pick"><b>'+esc(b.sel)+'</b><span class="chip '+esc(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><small style="color:var(--mu)">'+Math.round((b.p_adj||b.p)*100)+'% calibrated'+(b.confidence.validated_n?' \u00b7 validated on '+b.confidence.validated_n+' matches':'')+'</small><button class="mkadd" data-id="'+esc(fid)+'" data-i="0" type="button" aria-label="Add '+esc(b.sel)+' to slip" onclick="event.stopPropagation();slipAdd(\''+esc(fid)+'\',0)">+</button></div>'
-      +'<div class="meta"><a href="/match.html?id='+esc(fid)+'">Match analysis \u2192</a></div></div>';
+      +'<div class="meta">'+(p.ko?'<span>'+esc(koTxt(p.ko))+' &middot; </span>':'')+'<a href="/match.html?id='+esc(fid)+'">Match analysis \u2192</a></div></div>';
   });
   app.innerHTML=h;if(window.slipRepaint)slipRepaint();
 }).catch(function(){app.innerHTML="";});
