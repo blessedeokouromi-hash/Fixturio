@@ -278,7 +278,7 @@ function mkWon(mk,g){
   return null;
 }
 let uniP={};
-fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded)render();}}).catch(()=>{});
+fetch("/data/universal-preds.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.picks){uniP=d.picks;if(loaded){try{render();}catch(e){fxdbg(e,"render-preds");}}}}).catch(()=>{});
 function mkListL(p){
   const H=+p.h/100,D=+p.d/100,A=+p.a/100,O=p.o==null?null:+p.o/100,B=p.b==null?null:+p.b/100;
   const l=[
@@ -375,6 +375,7 @@ function card(m){
     +'</a>';
 }
 function cat(s){if(LIVE.includes(s))return"live";if(DONE.includes(s))return"finished";if(["PST","CANC","ABD","SUSP"].includes(s))return"other";return"upcoming";}
+function fxdbg(e,ctx){var d=document.getElementById("fxdbgbox");if(!d){d=document.createElement("div");d.id="fxdbgbox";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#5b1010;color:#fff;font:12px monospace;padding:8px;max-height:40vh;overflow:auto;white-space:pre-wrap";document.body.appendChild(d);}d.textContent+="[dbg] "+(ctx||"")+" :: "+(e&&e.message)+" :: "+String(e&&e.stack||"").split("\n").slice(0,3).join(" | ")+"\n";}
 function render(){
   if(!loaded){return;}
   const qv=$q.value.trim().toLowerCase(),lv=$lg.value,cv=$cn.value;
@@ -410,7 +411,7 @@ function render(){
     const lgm=leagueMeta[key]||{};
     const name=lgm.name||key.split("|")[0];
     list.sort((a,b)=>(a.fixture.timestamp||0)-(b.fixture.timestamp||0));
-    html+='<section class="lsec"><div class="lgh">'+(lgm.logo?'<img src="'+esc(lgm.logo)+'" alt="" onerror="this.remove()">':'')+'<b>'+esc(name)+'</b>'+(lgm.country?'<span>'+esc(lgm.country)+'</span>':'')+'<i>'+list.length+'</i></div>'+list.map(card).join("")+'</section>';
+    html+='<section class="lsec"><div class="lgh">'+(lgm.logo?'<img src="'+esc(lgm.logo)+'" alt="" onerror="this.remove()">':'')+'<b>'+esc(name)+'</b>'+(lgm.country?'<span>'+esc(lgm.country)+'</span>':'')+'<i>'+list.length+'</i></div>'+list.map(function(mm){try{return card(mm);}catch(e){fxdbg(e,"card "+(mm&&mm.fixture&&mm.fixture.id));return "";}}).join("")+'</section>';
   });
   app.innerHTML=html;
   buildChips();
@@ -444,7 +445,7 @@ function load(manual){
     if(!d||!d.response){failed="empty";renderErr();return;}
     data=d.response;loaded=true;failed="";
     anyLive=data.some(m=>LIVE.includes(m.fixture.status.short));
-    buildTools();render();updStamp();schedule();
+    buildTools();try{render();}catch(e){fxdbg(e,"render-load");}updStamp();schedule();
   }).catch(()=>{
     clearTimeout(t);
     if(navigator.onLine===false){failed="offline";}else{failed="net";}
