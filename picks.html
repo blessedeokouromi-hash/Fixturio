@@ -231,7 +231,7 @@ function chips(p){
 function rowHTML(i){
   const p=picks[i];
   const pa=String(p.match||"").split(/\s+vs\.?\s+/i);
-  slipCtx[p.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:p.league||"",cty:p.country||"",ko:p.kickoff||"",rows:[{label:p.market,p:p.probability,odd:null}]};
+  (window.slipCtx=window.slipCtx||{})[p.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:p.league||"",cty:p.country||"",ko:p.kickoff||"",rows:[{label:p.market,p:p.probability,odd:null}]};
   var lgx=(window.flagName?window.flagName(p.country)+" ":"")+esc(p.league)+(p.country?" · "+esc(p.country):"")+" · "+tm(p.kickoff);
   return '<a class="pk" href="/match.html?id='+p.fixture+'"><div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+'</div><div>'+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+'%</b></div><button class="mkadd" data-id="'+p.fixture+'" data-i="0" aria-label="Add '+esc(p.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+p.fixture+'\',0)">+</button></a>';
 }
@@ -239,7 +239,7 @@ function rowHTML(i){
 function draw(){
   if(!picks.length)return;
   const h=picks[0];
-  {const pa=String(h.match||"").split(/\s+vs\.?\s+/i);slipCtx[h.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:h.league||"",cty:h.country||"",ko:h.kickoff||"",rows:[{label:h.market,p:h.probability,odd:null}]};}
+  {const pa=String(h.match||"").split(/\s+vs\.?\s+/i);(window.slipCtx=window.slipCtx||{})[h.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:h.league||"",cty:h.country||"",ko:h.kickoff||"",rows:[{label:h.market,p:h.probability,odd:null}]};}
   $("hero").innerHTML='<article class="hero"><div><small>'+(h.banker?"Today\'s banker":"Pick of the day")+'</small><div class="mt">'+esc(h.match)+'</div><div class="lgn">'+(window.flagName?window.flagName(h.country)+" ":"")+esc(h.league)+(h.country?" · "+esc(h.country):"")+" · "+tm(h.kickoff)+'</div>'+formRow(h.fixture)+'<div class="mk">'+esc(h.market)+"</div><div>"+chips(h)+'<button class="mkadd" data-id="'+h.fixture+'" data-i="0" aria-label="Add '+esc(h.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+h.fixture+'\',0)">+</button></div></div><div>'+dial(h.probability,112)+"</div></article>";
   $("tiers").innerHTML=TIERS.map(t=>{
     const idx=picks.map((p,i)=>i).filter(i=>i>0&&t.f(picks[i].probability));
@@ -321,7 +321,7 @@ pickLoad(0);
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
 <script src="/share-image.js"></script><script src="/share.js"></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=7" defer></script>
   <script src="/up-overlay.js" defer></script>
-var SLIPMAX=40,slipItems=[],slipCtx={};
+var slipCtx=window.slipCtx||{},SLIPMAX=40,slipItems=[];
 function msg(txt){var d=$("fxmsg");if(!d){d=document.createElement("div");d.id="fxmsg";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:300;background:#0C1626;color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s";document.body.appendChild(d);}d.textContent=txt;d.style.opacity="1";clearTimeout(msg._t);msg._t=setTimeout(function(){d.style.opacity="0";},2200);}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
