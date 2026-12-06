@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<meta name="description" content="Yesterday's Fixturio picks, graded after full time. See the real result of every featured pick and share the record card straight to WhatsApp.">
+<link rel="canonical" href="https://fixturio.vercel.app/results.html">
+<title>Yesterday's Picks, Graded: The Real Results | Fixturio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
+<script src="/share-image.js" defer></script>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/fix.css">
+<meta property="og:title" content="Yesterday's picks, graded honestly | Fixturio">
+<meta property="og:description" content="Every featured pick graded after full time. See the real results and share yesterday's record card to WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/results.html">
+<style>
+:root{--ink:#F2F4F7;--s1:#FFFFFF;--s2:#F2F4F7;--line:#E4E8EE;--tx:#16283C;--mu:#7C8BA1;--em:#008C4A;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-theme="dark"]{--ink:#07090D;--s1:#0E1420;--s2:#141B2A;--line:#222B3E;--tx:#F2F5FA;--mu:#8B9AB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.6 var(--f);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+.top img{width:30px;height:30px;border-radius:8px}
+.top b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.top a{margin-left:auto;font-size:13px;font-weight:700;color:var(--em);text-decoration:none}
+h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
+.lede{margin:0 0 4px;color:var(--mu)}
+.card{margin:14px 0 0;padding:16px;background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.card h2{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:0 0 8px;color:var(--mu);font-size:14px}
+#cardimg{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.acts .go{display:block;text-align:center;padding:14px;background:var(--em);color:#fff;border-radius:12px;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.acts .alt{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--tx);text-decoration:none;font-size:14px}
+header nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 2px}
+header nav a{font-size:12.5px;font-weight:700;text-decoration:none;color:var(--mu);padding:6px 11px;border:1px solid var(--line);border-radius:999px}
+header nav a.on{color:var(--em);border-color:var(--em)}
+.fine{color:var(--mu);font-size:12.5px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b><a href="/">Predictions</a></div>
+  <nav>
+    <a href="/">Today</a><a href="/picks.html">Top 10</a><a href="/standings.html">Standings</a><a href="/accuracy.html">Record</a><a href="/results.html" class="on">Results</a><a href="/info.html">About</a>
+  </nav>
+</header>
+<h1>Yesterday's results</h1>
+<p class="lede">The featured picks we published yesterday, graded after full time. Share the card straight to WhatsApp.</p>
+<div id="root"><p class="lede">Loading yesterday's graded results…</p></div>
+<p class="fine">18+ only. Predictions are estimates, not guarantees.</p>
+</div>
+<script>
+function lagosToday(){
+  var s=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  return s;
+}
+function lagosYesterday(){
+  var s=lagosToday();
+  var d=new Date(s+"T12:00:00Z");
+  d.setUTCDate(d.getUTCDate()-1);
+  return d.toISOString().slice(0,10);
+}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+Promise.all([
+  fetch("/history.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+  fetch("/track.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+  fetch("/grading.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+]).then(function(rs){
+  var h=rs[0],t=rs[1],g=rs[2];
+  var y=lagosYesterday();
+  var day=null;
+  if(h&&h.days)day=h.days.filter(function(x){return x.date===y;})[0]||null;
+  var acca=null;
+  if(g&&g.days)acca=g.days.filter(function(x){return x.date===y&&x.acca;})[0]||null;
+  var root=document.getElementById("root");
+  if(!day){root.innerHTML='<div class="card"><p>Nothing was graded for yesterday yet. The nightly update usually lands in the early morning; check back shortly.</p></div>';return;}
+  var dateLine=new Date(y+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Lagos"});
+  var sinceLine=t&&t.since?new Date(t.since+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Lagos"}):null;
+  window.yesterdayData={dateLine:dateLine,day:day,acca:acca?acca.acca:null,t:t||{},sinceLine:sinceLine};
+  var won=day.won||0,lost=day.lost||0,n=won+lost;
+  var r30=t&&t.d30&&t.d30.won+t.d30.lost?Math.round(100*t.d30.won/(t.d30.won+t.d30.lost))+"%":"-";
+  var wa="Yesterday on Fixturio: "+won+" won, "+lost+" lost"+(n?", our featured picks":"")+". Last 30 days: "+r30+" ("+(t&&t.d30?t.d30.won:"?")+" of "+(t&&t.d30?t.d30.won+t.d30.lost:"?")+" picks). Every result shown, nothing deleted: https://fixturio.vercel.app/accuracy.html (18+, estimates not guarantees)";
+  var html='<div class="card"><h2>Your record card for '+esc(dateLine)+'</h2><p>Built from the same grading files the site uses, so the numbers are always the real ones.</p><img id="cardimg" alt="Share card: yesterday\'s Fixturio results, '+esc(dateLine)+'">'
+    +'<div class="acts"><button class="go" type="button" onclick="shareYesterday()">Share the card</button>'
+    +'<a class="alt" id="walink" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(wa)+'">Send a WhatsApp message instead</a>'
+    +'<a class="alt" href="/accuracy.html">See the full record &rarr;</a></div></div>';
+  root.innerHTML=html;
+  var ready=document.fonts&&document.fonts.load?document.fonts.load("800 40px Manrope").catch(function(){}):Promise.resolve();
+  var logo=new Image();
+  var load=new Promise(function(res){logo.onload=logo.onerror=res;});
+  logo.src="/logo.png?v=2";
+  Promise.all([ready,load]).then(function(){
+    try{
+      var c=window.drawYesterdayCard(window.yesterdayData,logo);
+      document.getElementById("cardimg").src=c.toDataURL("image/png");
+    }catch(e){
+      var im=document.getElementById("cardimg");if(im)im.style.display="none";
+    }
+  });
+}).catch(function(){
+  document.getElementById("root").innerHTML='<div class="card"><p>The grading files are being updated. Check back shortly.</p></div>';
+});
+</script>
+</body>
+</html>

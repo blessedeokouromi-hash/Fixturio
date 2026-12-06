@@ -389,5 +389,107 @@
       });
     });
   }
+
+  function pillY(x, txt, px, py, good) {
+    var w = Math.max(56, x.measureText(txt).width + 28);
+    x.fillStyle = good ? "rgba(76,175,125,0.22)" : "rgba(228,0,43,0.18)";
+    rr(x, px - w, py, w, 40, 20); x.fill();
+    x.fillStyle = good ? "#4CAF7D" : "#E4002B";
+    x.fillText(txt, px - w + 14, py + 9);
+  }
+
+  function drawYesterday(o, logoImg) {
+    var W = 1080, H = 1350, P = 56;
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    x.textBaseline = "top"; x.textAlign = "left";
+    x.fillStyle = INK; x.fillRect(0, 0, W, H);
+    if (logoImg && logoImg.complete && logoImg.naturalWidth) {
+      clip(x, P, 40, 110, 110, 26, function () { x.drawImage(logoImg, P, 40, 110, 110); });
+      x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 3;
+      rr(x, P, 40, 110, 110, 26); x.stroke();
+    } else {
+      x.fillStyle = AMB; rr(x, P, 40, 110, 110, 26); x.fill();
+      x.fillStyle = GREEN; x.font = "800 70px Manrope, system-ui, sans-serif";
+      x.fillText("f", P + 37, 64);
+    }
+    x.fillStyle = TX; x.font = "800 56px Manrope, system-ui, sans-serif";
+    x.fillText("Fixturio", P + 140, 48);
+    x.fillStyle = MU; x.font = "600 27px Manrope, system-ui, sans-serif";
+    x.fillText(o.dateLine || "", P + 142, 114);
+    x.fillStyle = TX; x.font = "800 66px Manrope, system-ui, sans-serif";
+    x.fillText("Yesterday's record", P, 200);
+    x.fillStyle = MU; x.font = "600 27px Manrope, system-ui, sans-serif";
+    x.fillText("Our featured picks, graded after full time. Nothing hidden.", P, 282);
+    var d = o.day || {}, t = o.t || {};
+    var won = d.won || 0, lost = d.lost || 0, n = won + lost;
+    var cw = Math.floor((W - P * 2 - 16) / 2);
+    x.fillStyle = CARD; rr(x, P, 348, cw, 150, 18); x.fill();
+    x.fillStyle = AMB; x.font = "800 50px Manrope, system-ui, sans-serif";
+    x.fillText(won + " won / " + lost + " lost", P + 24, 374);
+    x.fillStyle = MU; x.font = "600 22px Manrope, system-ui, sans-serif";
+    x.fillText(n ? "yesterday's featured picks (" + n + " graded)" : "no featured picks graded that day", P + 24, 448);
+    var rate30 = t.d30 && (t.d30.won + t.d30.lost) ? Math.round(100 * t.d30.won / (t.d30.won + t.d30.lost)) + "%" : "\u2014";
+    x.fillStyle = CARD; rr(x, P + cw + 16, 348, cw, 150, 18); x.fill();
+    x.fillStyle = "#4CAF7D"; x.font = "800 50px Manrope, system-ui, sans-serif";
+    x.fillText(rate30, P + cw + 40, 374);
+    x.fillStyle = MU; x.font = "600 22px Manrope, system-ui, sans-serif";
+    x.fillText("last 30 days \u00B7 " + (t.d30 ? (t.d30.won + " of " + (t.d30.won + t.d30.lost) + " picks") : "no data"), P + cw + 40, 448);
+    var rows = (d.picks || []).slice(0, 5);
+    var top = 528, RH = 92;
+    rows.forEach(function (p, i) {
+      var y = top + i * (RH + 8);
+      x.fillStyle = CARD; rr(x, P, y, W - P * 2, RH, 14); x.fill();
+      x.fillStyle = TX; x.font = "800 28px Manrope, system-ui, sans-serif";
+      var mw = W - P * 2 - 240;
+      fit(x, p.match, "800", 28, mw); x.fillText(p.match, P + 24, y + 12);
+      var mk = (p.market || "") + (p.probability ? "  \u00B7  " + p.probability + "%" : "");
+      x.fillStyle = AMB; x.font = "700 22px Manrope, system-ui, sans-serif";
+      fit(x, mk, "700", 22, mw); x.fillText(mk, P + 24, y + 50);
+      x.font = "800 24px Manrope, system-ui, sans-serif";
+      pillY(x, (p.result === "won" ? "W" : "L") + (p.score ? " " + p.score : ""), W - P - 16, y + 26, p.result === "won");
+    });
+    var accaY = top + Math.min(5, Math.max(1, rows.length)) * (RH + 8) + 8;
+    if (o.acca && o.acca.result) {
+      var a = o.acca, ap = null;
+      try { var pv = a.prob / Math.pow(100, a.legs || 2) * 100; if (pv > 0 && pv <= 100) ap = Math.round(pv) + "%"; } catch (e) {}
+      x.fillStyle = CARD; rr(x, P, accaY, W - P * 2, RH, 14); x.fill();
+      x.fillStyle = TX; x.font = "800 28px Manrope, system-ui, sans-serif";
+      x.fillText("Daily accumulator \u00B7 " + (a.legs || 2) + " legs", P + 24, accaY + 12);
+      x.fillStyle = MU; x.font = "600 22px Manrope, system-ui, sans-serif";
+      x.fillText("the ready-made slip we post each day" + (ap ? " \u00B7 our model's chance: " + ap : ""), P + 24, accaY + 50);
+      x.font = "800 24px Manrope, system-ui, sans-serif";
+      pillY(x, a.result === "won" ? "Won" : a.result === "lost" ? "Lost" : String(a.result), W - P - 16, accaY + 26, a.result === "won");
+      accaY += RH + 8;
+    }
+    var fy = Math.max(accaY + 18, 1130);
+    x.fillStyle = MU; x.font = "600 24px Manrope, system-ui, sans-serif";
+    x.fillText("Tracked every day since " + (o.sinceLine || "\u2014") + " \u00B7 " + (t.days || "?") + " days, every result kept", P, fy);
+    x.fillStyle = MU; x.font = "500 21px Manrope, system-ui, sans-serif";
+    x.fillText("18+ only. Estimates, not guarantees.", P, fy + 44);
+    x.fillStyle = AMB; x.font = "800 40px Manrope, system-ui, sans-serif";
+    x.fillText("fixturio.vercel.app", P, fy + 96);
+    return c;
+  }
+
+  function shareYesterday(text) {
+    var o = window.yesterdayData;
+    if (!o || !o.day) { toast("No graded results for yesterday yet. Check back after tonight's update."); return; }
+    var ready = document.fonts && document.fonts.load
+      ? document.fonts.load("800 40px Manrope").catch(function () {})
+      : Promise.resolve();
+    ready.then(function () {
+      var logo = new Image();
+      var load = new Promise(function (res) { logo.onload = logo.onerror = res; });
+      logo.src = "/logo.png?v=2";
+      load.then(function () {
+        var c = drawYesterday(o, logo);
+        saveOrShare(c, "fixturio-yesterday.png", text || "Yesterday's football picks, graded honestly", "Card ready. Nice one.");
+      });
+    });
+  }
+  window.shareYesterday = shareYesterday;
+  window.drawYesterdayCard = drawYesterday;
+
   window.shareSlip = shareSlip;
 })();
