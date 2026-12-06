@@ -1228,6 +1228,7 @@ function pkAdd(btn){
   if($("slipsheet").classList.contains("open"))slipList();
 }
 function pkRepaint(){document.querySelectorAll(".pkadd").forEach(function(b){var s=b.getAttribute("data-s"),i=+b.getAttribute("data-i");var arr=s==="sp"?(window.__uspPicks||[]):(window.__ubTop||[]);var p=arr[i];var on=!!(p&&p.best&&slipItems.some(function(x){return x.key==="pk|"+p.id+"|"+p.best.sel;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+window.pkAdd=pkAdd;window.pkRepaint=pkRepaint;
 function card(p){
   var b=p.best, ex="";
   if(b) ex="xG model: home "+(+p.model.lh||0).toFixed(2)+" - away "+(+p.model.la||0).toFixed(2)+" goals. League sample: "+p.sample.lg_matches+" matches on file, these teams: "+p.sample.home_n+" and "+p.sample.away_n+".";
