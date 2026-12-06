@@ -96,6 +96,7 @@ function bar(label,v){return '<div class="bar"><span><b>'+label+'</b><span>'+pct
 var $=function(id){return document.getElementById(id);};
 var SLIPMAX=40,slipItems=[],slipCtx={};
 function dateStr(o){return new Date(Date.now()+o*864e5).toISOString().slice(0,10);}
+var KO={};
 function koTxt(iso){try{if(!iso||String(iso).length<=10)return"";var dt=new Date(iso);if(isNaN(dt))return"";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:(window.FXTZ?FXTZ.zone():"Africa/Lagos")}).format(dt)+(window.FXTZ?FXTZ.suffix():" WAT");}catch(e){return"";}}
 function msg(t){var e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
@@ -260,7 +261,7 @@ function card(x){
 }
 Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),fetch("/data/llie-validation.json").then(function(r){return r.json()}).catch(function(){return null}),fetch("/data/d0.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(rs){
   var d=rs[0],v=rs[1];
-  var KO={};try{(rs[2]&&rs[2].response||[]).forEach(function(f){if(f&&f.fixture&&f.fixture.id&&f.fixture.date)KO[f.fixture.id]=f.fixture.date;});}catch(e){}
+  try{(rs[2]&&rs[2].response||[]).forEach(function(f){if(f&&f.fixture&&f.fixture.id&&f.fixture.date)KO[f.fixture.id]=f.fixture.date;});}catch(e){}
   if(!d||!d.picks||!d.picks.length){document.getElementById("app").innerHTML='<div class="empty">No predictions yet. The first batch lands after tonight\'s build.</div>';return;}
   var lead=d.counts.with_pick+" confident picks from "+d.counts.fixtures_matched+" matched fixtures"+(v&&v.overall&&v.overall.n?" &middot; validated on "+v.overall.n+" walk-forward predictions: 1X2 "+pct(v.overall.markets["1X2"].acc)+", Over 2.5 "+pct(v.overall.markets["O2.5"].acc)+", BTTS "+pct(v.overall.markets["BTTS"].acc):"");
   document.getElementById("lead").innerHTML=lead+" &middot; estimates, not guarantees.";
