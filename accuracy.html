@@ -98,8 +98,10 @@ Promise.all([
       var won=acca.filter(function(d){return d.acca.result==="won";}).length;
       out+='<div class="card"><h2>Daily accumulator results</h2><p>The ready-made accumulator posted each day, with the win chance the model gave it the night before. '+won+' of '+acca.length+' have won so far.</p>'
         +'<table><tr><th>Date</th><th>Legs</th><th>Model win chance</th><th>Result</th></tr>';
+      function accaPct(a){try{var p=a.prob/Math.pow(100,a.legs||2)*100;if(p>0&&p<=100)return Math.round(p*100)/100+"%";}catch(e){}return null;}
       acca.slice().reverse().slice(0,14).forEach(function(d){
-        out+='<tr><td>'+fmtD(d.date)+'</td><td>'+(d.acca.legs||"-")+'</td><td>'+(d.acca.prob!=null?(d.acca.prob/100)+"%":"-")+'</td><td>'+accaPill(d.acca.result)+'</td></tr>';
+        var pc=accaPct(d.acca);
+        out+='<tr><td>'+fmtD(d.date)+'</td><td>'+(d.acca.legs||"-")+'</td><td>'+(pc||"-")+'</td><td>'+accaPill(d.acca.result)+'</td></tr>';
       });
       out+='</table></div>';
     }
