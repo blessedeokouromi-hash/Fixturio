@@ -105,7 +105,7 @@ const fmt=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFraction
 let legs=[{o:"",r:"win"},{o:"",r:"win"},{o:"",r:"win"}];
 
 function drawLegs(){
-  $("legs").innerHTML=legs.map((l,i)=>'<div class="leg"><span class="n">'+(i+1)+'</span><label class="f"><span>Odds</span><input inputmode="decimal" placeholder="1.85" value="'+esc(l.o)+'" oninput="setO('+i+',this.value)"></label><label class="f"><span>Result</span><select onchange="setR('+i+',this.value)"><option value="win"'+(l.r==="win"?" selected":"")+'>Pending or won</option><option value="void"'+(l.r==="void"?" selected":"")+'>Void</option><option value="lose"'+(l.r==="lose"?" selected":"")+'>Lost</option></select></label><button class="x" onclick="rm('+i+')" aria-label="Remove leg '+(i+1)+'">✕</button></div>').join("");
+  $("legs").innerHTML=legs.map((l,i)=>'<div class="leg"><span class="n">'+(i+1)+'</span><label class="f"><span>Odds</span><input inputmode="decimal" placeholder="1.85" value="'+esc(l.o)+'" oninput="setO('+i+',this.value)"></label><label class="f"><span>Result</span><select onchange="setR('+i+',this.value)"><option value="win"'+(l.r==="win"?" selected":"")+'>Pending/won</option><option value="void"'+(l.r==="void"?" selected":"")+'>Void</option><option value="lose"'+(l.r==="lose"?" selected":"")+'>Lost</option></select></label><button class="x" onclick="rm('+i+')" aria-label="Remove leg '+(i+1)+'">✕</button></div>').join("");
   calc();
 }
 function setO(i,v){legs[i].o=v;calc();}
