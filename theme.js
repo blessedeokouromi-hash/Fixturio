@@ -1,7 +1,7 @@
 (function () {
   /* share.js also injects this file; make the second copy exit quietly. */
   if (document.getElementById("themeBtn")) return;
-  var KEY = "fx-theme", root = document.documentElement;
+  var KEY = "fx-theme-v2", root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var sys = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
