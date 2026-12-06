@@ -133,8 +133,8 @@ function msg(t){var e=document.createElement("div");e.className="fxmsg";e.textCo
 function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
 function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(0),items:slipItems}));}catch(e){}}
 function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);}
-function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){var id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");var c=slipCtx[id];var on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(function(x){return x.key===id+"|"+c.rows[i].label;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
-function slipAdd(id,i){var c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;var r=c.rows[i];var key=id+"|"+r.label;var ex=slipItems.findIndex(function(x){return x.key===key;});
+function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){var id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");var c=slipCtx[id]||(window.slipCtx||slipCtx)[id];var on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(function(x){return x.key===id+"|"+c.rows[i].label;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+function slipAdd(id,i){var c=slipCtx[id]||(window.slipCtx||slipCtx)[id];if(!c||!c.rows||!c.rows[i])return;var r=c.rows[i];var key=id+"|"+r.label;var ex=slipItems.findIndex(function(x){return x.key===key;});
   if(ex>=0){slipItems.splice(ex,1);}
   else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
   slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
