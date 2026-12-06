@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lgh b{font-size:13.5px;font-weight:800}
 .lgh span{font-size:11.5px;color:var(--mu)}
 .lgh i{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);background:var(--s2);border-radius:999px;padding:2px 8px}
-.mcard{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:0 8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 10px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.mcard{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:0 8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 10px;margin-top:8px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
 .scx{grid-column:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
 .pc{display:flex;align-items:center;gap:3px;max-width:100%}
 .pc .pl{display:inline-block;font-size:9.5px;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;white-space:nowrap;background:rgba(74,222,156,.13);border:1px solid rgba(74,222,156,.35);color:var(--tx)}
@@ -82,11 +82,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc .rm.bad{color:#E5484D}
 .mcard.live{border-color:rgba(255,91,91,.45);background:linear-gradient(90deg,rgba(255,91,91,.08),var(--s1) 34%)}
 .mcard.live::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#E5484D}
-.st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:42px}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:56px}
 .st b{font-size:14px;font-weight:800;white-space:nowrap}
 .st small{font-size:9.5px;color:var(--mu);font-weight:700;white-space:nowrap}
 .st .red{color:#E5484D}
 .st .gold{color:#F5B544}
+.minb{display:inline-flex;align-items:center;gap:4px;background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.35);color:#E5484D;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.minb .dot{width:6px;height:6px;border-radius:50%;background:#E5484D;animation:pulse 1.6s ease-in-out infinite;flex:none}
+.minb.gold{background:rgba(245,181,68,.14);border-color:rgba(245,181,68,.35);color:#F5B544}
+.minb.gold .dot{background:#F5B544}
+.minb.done{background:var(--s2);border-color:var(--line);color:var(--mu)}
+.minb.done .dot{background:var(--mu);animation:none}
 .tm{display:flex;align-items:center;gap:8px;min-width:0;padding:3px 0}
 .tm img{width:18px;height:18px;object-fit:contain;flex:none}
 .tm b{font-size:13.5px;font-weight:700;white-space:normal;line-height:1.2;min-width:0}
@@ -227,10 +233,10 @@ function stCell(m){
   if(LIVE.includes(s)){
     const mi=minuteOf(m);
     const txt=s==="HT"?"HT":(mi!=null?mi+"′":"LIVE");
-    const cls=s==="HT"?"gold":"red";
-    return '<b class="'+cls+'">'+esc(txt)+'</b><small>'+esc(LABEL[s]||s)+'</small>';
+    const cls=s==="HT"?"minb gold":"minb";
+    return '<b class="'+cls+'">'+(s==="HT"?"":'<i class="dot" aria-hidden="true"></i>')+esc(txt)+'</b><small>'+esc(LABEL[s]||s)+'</small>';
   }
-  if(DONE.includes(s))return '<b>'+esc(s==="FT"?"FT":s)+'</b><small>'+esc(LABEL[s])+'</small>';
+  if(DONE.includes(s))return '<b class="minb done">'+esc(s==="FT"?"FT":s)+'</b><small>'+esc(LABEL[s])+'</small>';
   if(["PST","CANC","ABD","SUSP"].includes(s))return '<b style="font-size:11px">'+esc(s)+'</b><small>'+esc(LABEL[s])+'</small>';
   return '<b style="font-size:12.5px;color:var(--mu)">'+esc(m.fixture.timestamp?tm(m.fixture.timestamp*1000):"")+'</b><small>kick-off</small>';
 }
