@@ -12,7 +12,7 @@
 <script src="/auth.js" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
 <style>
-:root{--ink:#07090D;--s1:#0E1218;--s2:#14181F;--line:#24334F;--tx:#F2F5F7;--mu:#98A2B0;--em:#16A66A;--amb:#F5B544;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--ink:#07090D;--s1:#0E1218;--s2:#14181F;--line:#24334F;--tx:#F2F5F7;--mu:#98A2B0;--em:#16A66A;--amb:#F5B544;--slip:#F5B544;--sink:#07090D;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{color-scheme:dark}
 body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.45 var(--f);-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding-bottom:40px}
@@ -38,6 +38,33 @@ h1{font-size:22px;font-weight:800;margin:18px 16px 4px;letter-spacing:-.02em}
 .note{margin:14px 16px;padding:12px 14px;background:var(--s2);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--mu)}
 .empty{margin:20px 16px;color:var(--mu);text-align:center;padding:30px 10px;border:1px dashed var(--line);border-radius:14px}
 .fnav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:8px 16px 0;font-size:13px}.fnav a{color:var(--mu);text-decoration:none}
+body.slipshow .wrap{padding-bottom:200px}
+.mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;flex:none;cursor:pointer}
+.mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#16A66A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);border:0}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#0B5B3A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
+#slipsheet{position:fixed;inset:0;z-index:120;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .go{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:var(--slip);color:var(--sink)}
+.slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
+#slipname{width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:600 15px var(--f)}
+#slipname::placeholder{color:var(--mu)}
+.sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
+.fxmsg{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#07090D;color:#F2F5F7;font:700 14px Manrope,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:99999;max-width:88vw;text-align:center}
 </style>
 </head>
 <body>
@@ -57,10 +84,31 @@ var COMP={"eng-championship":"English Championship","eng-league-one":"English Le
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pct(p){return (100*p).toFixed(0)+"%"}
 function bar(label,v){return '<div class="bar"><span><b>'+label+'</b><span>'+pct(v)+'</span></span><i><b style="width:'+Math.round(100*v)+'%"></b></i></div>'}
+var $=function(id){return document.getElementById(id);};
+var SLIPMAX=40,slipItems=[],slipCtx={};
+function dateStr(o){return new Date(Date.now()+o*864e5).toISOString().slice(0,10);}
+function msg(t){var e=document.createElement("div");e.className="fxmsg";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2400);}
+function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem("fx_slip")||"null");if(s&&s.date===dateStr(0)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
+function slipSave(){try{localStorage.setItem("fx_slip",JSON.stringify({date:dateStr(0),items:slipItems}));}catch(e){}}
+function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);}
+function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){var id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");var c=slipCtx[id];var on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(function(x){return x.key===id+"|"+c.rows[i].label;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+function slipAdd(id,i){var c=slipCtx[id];if(!c||!c.rows||!c.rows[i])return;var r=c.rows[i];var key=id+"|"+r.label;var ex=slipItems.findIndex(function(x){return x.key===key;});
+  if(ex>=0){slipItems.splice(ex,1);}
+  else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),league:c.lg,country:c.cty,ko:c.ko});}
+  slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
+function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00b7 '+x.p+'%'+(x.odd?" \u00b7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>'}).join(""):'<p class="note">Your slip is empty. Tap + next to a pick to add it.</p>';$("sliprows").innerHTML=h;}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();slipList();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();}
+function slipOpen(){slipList();$("slipsheet").classList.add("open");}
+function slipClose(){$("slipsheet").classList.remove("open");}
+function slipMake(){slipClose();if(!slipItems.length){msg("Your slip is empty. Tap + next to a pick.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}window.shareSlip(slipItems.slice(),"My picks on Fixturio");slipClose();}
+function slipNameSave(){var i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",slipLoad);}else{slipLoad();}
 function card(x){
   var pk=x.pick||null, p=x.probs, s=x.sample;
+  if(pk&&x.id){slipCtx[x.id]={home:x.nm[0],away:x.nm[1],lg:COMP[x.comp]||x.comp,cty:"",ko:x.kd||"",rows:[{label:pk.sel,p:Math.round(pk.p*100)}]};}
   var h='<div class="card"><div class="tm">'+esc(x.nm[0])+' <small>vs</small> '+esc(x.nm[1])+' <small>'+esc(x.lg||"")+'</small></div>';
-  if(pk){h+='<div class="pick"><b>'+esc(pk.sel)+'</b><span class="chip '+esc(pk.confidence.label)+'">'+esc(pk.confidence.label)+' confidence</span><small style="color:var(--mu)">'+pct(pk.p)+' model probability</small></div>';}
+  if(pk){h+='<div class="pick"><b>'+esc(pk.sel)+'</b><span class="chip '+esc(pk.confidence.label)+'">'+esc(pk.confidence.label)+' confidence</span><small style="color:var(--mu)">'+pct(pk.p)+' model probability</small><button class="mkadd" data-id="'+esc(x.id)+'" data-i="0" type="button" aria-label="Add '+esc(pk.sel)+' to slip" onclick="event.stopPropagation();slipAdd(\''+esc(x.id)+'\',0)">+</button></div>';}
   else{h+='<div class="pick" style="color:var(--mu)">No market clears our confidence bar for this one</div>';}
   h+=bar("Home win",p.pH)+bar("Draw",p.pD)+bar("Away win",p.pA);
   h+=bar("Over 2.5",p.pO25)+bar("BTTS yes",p.pBttsY);
@@ -83,7 +131,7 @@ Promise.all([fetch("/data/llie-preds.json").then(function(r){return r.json()}),f
     arr.forEach(function(x){html+=card(x);});
   });
   if(d.cup_excluded&&d.cup_excluded.length){html+='<div class="note">Cup ties between league members are shown here but excluded from league-based picks: '+d.cup_excluded.map(function(c){return esc(c.nm[0])+" vs "+esc(c.nm[1])}).join(", ")+'.</div>';}
-  document.getElementById("app").innerHTML=html;
+  document.getElementById("app").innerHTML=html;slipRepaint();
 }).catch(function(){document.getElementById("app").innerHTML='<div class="empty">Could not load predictions. Try again shortly.</div>';});
 </script>
 <div id="upanel"></div>
@@ -102,14 +150,18 @@ Promise.all([fetch("/data/universal-preds.json").then(function(r){return r.ok?r.
   if(!rows.length){h+='<div class="note">No qualified engine picks for these competitions today.</div>';}
   rows.forEach(function(r){
     var fid=r[0],p=r[1],b=p.best;
+    slipCtx[fid]={home:p.nm?p.nm[0]:"",away:p.nm?p.nm[1]:"",lg:(p.lg||"")+(p.cn?" \u00b7 "+p.cn:""),cty:p.cn||"",ko:"",rows:[{label:b.sel,p:Math.round((b.p_adj||b.p)*100)}]};
     h+='<div class="card"><div class="tm">'+esc(p.nm?p.nm[0]:"")+' <small>vs</small> '+esc(p.nm?p.nm[1]:"")+' <small>'+esc((p.lg||"")+(p.cn?" \u00b7 "+p.cn:""))+'</small></div>'
-      +'<div class="pick"><b>'+esc(b.sel)+'</b><span class="chip '+esc(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><small style="color:var(--mu)">'+Math.round((b.p_adj||b.p)*100)+'% calibrated'+(b.confidence.validated_n?' \u00b7 validated on '+b.confidence.validated_n+' matches':'')+'</small></div>'
+      +'<div class="pick"><b>'+esc(b.sel)+'</b><span class="chip '+esc(b.confidence.label)+'">'+esc(b.confidence.label)+' confidence</span><small style="color:var(--mu)">'+Math.round((b.p_adj||b.p)*100)+'% calibrated'+(b.confidence.validated_n?' \u00b7 validated on '+b.confidence.validated_n+' matches':'')+'</small><button class="mkadd" data-id="'+esc(fid)+'" data-i="0" type="button" aria-label="Add '+esc(b.sel)+' to slip" onclick="event.stopPropagation();slipAdd(\''+esc(fid)+'\',0)">+</button></div>'
       +'<div class="meta"><a href="/match.html?id='+esc(fid)+'">Match analysis \u2192</a></div></div>';
   });
-  app.innerHTML=h;
+  app.innerHTML=h;if(window.slipRepaint)slipRepaint();
 }).catch(function(){app.innerHTML="";});
 })();
 </script>
+<div id="slipdock" role="button" tabindex="0" aria-label="Open your slip" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div></div></div>
+<script src="/share-image.js" defer></script>
 <script src="/tabbar.js?v=6" defer></script>
 <script src="/ads.js" defer></script>
 </body>
