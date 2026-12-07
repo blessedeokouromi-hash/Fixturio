@@ -19,7 +19,15 @@
     "Chile":"\u{1F1E8}\u{1F1F1}","Uruguay":"\u{1F1FA}\u{1F1FE}","Indonesia":"\u{1F1EE}\u{1F1E9}",
     "India":"\u{1F1EE}\u{1F1F3}","World":"\u{1F30D}","Europe":"\u{1F30D}"
   };
-  var INK = "#0B1220", CARD = "#131C30", GREEN = "#123F33", TX = "#E8EDF7", MU = "#8B98B4", AMB = "#F5B544";
+  // Palette mirrors the app's premium look (theme.css): deep midnight
+  // background, charcoal cards, white text, electric lime accents.
+  var INK = "#07090D", CARD = "#14181F", GREEN = "#0E1218", TX = "#F2F5F7", MU = "#98A2B0", AMB = "#B7F84A";
+  function glow(x, W, top) {
+    var g = x.createRadialGradient(W * 0.9, -60, 40, W * 0.9, -60, 640);
+    g.addColorStop(0, "rgba(183,248,74,0.14)");
+    g.addColorStop(1, "rgba(183,248,74,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, top || 420);
+  }
 
   function hhmm(d) {
     return new Date(d).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -62,6 +70,7 @@
     // Header band, the app's green
     x.fillStyle = GREEN; x.fillRect(0, 0, W, 300);
     x.fillStyle = AMB; x.fillRect(0, 300, W, 6);
+    glow(x, W, 306);
 
     if (logoImg && logoImg.complete && logoImg.naturalWidth) {
       clip(x, P, 64, 130, 130, 30, function () { x.drawImage(logoImg, P, 64, 130, 130); });
@@ -117,7 +126,7 @@
       x.fillText(p.probability + "%", W - P - 24, y + 16);
       var bw = 150, bx = W - P - 24 - bw, by = y + 72;
       x.fillStyle = "rgba(139,152,180,0.35)"; rr(x, bx, by, bw, 10, 5); x.fill();
-      x.fillStyle = p.probability >= 75 ? AMB : "#4CAF7D";
+      x.fillStyle = p.probability >= 75 ? AMB : "#16A66A";
       rr(x, bx, by, Math.max(14, bw * p.probability / 100), 10, 5); x.fill();
       x.textAlign = "left"; x.textBaseline = "top";
       y += RH;
@@ -185,6 +194,7 @@
     x.fillStyle = INK; x.fillRect(0, 0, W, H);
     x.fillStyle = GREEN; x.fillRect(0, 0, W, 300);
     x.fillStyle = AMB; x.fillRect(0, 300, W, 6);
+    glow(x, W, 306);
     if (logoImg && logoImg.complete && logoImg.naturalWidth) {
       clip(x, P, 64, 130, 130, 30, function () { x.drawImage(logoImg, P, 64, 130, 130); });
       x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 3;
@@ -237,7 +247,7 @@
       x.fillText(p.probability + "%", W - P - 24, y + 16);
       var bw = 150, bx = W - P - 24 - bw, by = y + 72;
       x.fillStyle = "rgba(139,152,180,0.35)"; rr(x, bx, by, bw, 10, 5); x.fill();
-      x.fillStyle = p.probability >= 75 ? AMB : "#4CAF7D";
+      x.fillStyle = p.probability >= 75 ? AMB : "#16A66A";
       rr(x, bx, by, Math.max(14, bw * p.probability / 100), 10, 5); x.fill();
       x.textAlign = "left"; x.textBaseline = "top";
       y += RH;
@@ -300,6 +310,7 @@
     x.fillStyle = INK; x.fillRect(0, 0, W, H);
     x.fillStyle = GREEN; x.fillRect(0, 0, W, 240);
     x.fillStyle = AMB; x.fillRect(0, 240, W, 6);
+    glow(x, W, 246);
     if (logoImg && logoImg.complete && logoImg.naturalWidth) {
       clip(x, P, 52, 110, 110, 26, function () { x.drawImage(logoImg, P, 52, 110, 110); });
       x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 3;
@@ -350,7 +361,7 @@
         x.fillText(it.p + "%", W - P - 10, y + 4 + dy);
         var bw = 110, bx = W - P - 10 - bw, by = y + 42 + dy;
         x.fillStyle = "rgba(139,152,180,0.35)"; rr(x, bx, by, bw, 8, 4); x.fill();
-        x.fillStyle = it.p >= 70 ? AMB : "#4CAF7D";
+        x.fillStyle = it.p >= 70 ? AMB : "#16A66A";
         rr(x, bx, by, Math.max(10, bw * it.p / 100), 8, 4); x.fill();
         x.textAlign = "left"; x.textBaseline = "top";
         y += RH;
@@ -394,7 +405,7 @@
     var w = Math.max(56, x.measureText(txt).width + 28);
     x.fillStyle = good ? "rgba(76,175,125,0.22)" : "rgba(228,0,43,0.18)";
     rr(x, px - w, py, w, 40, 20); x.fill();
-    x.fillStyle = good ? "#4CAF7D" : "#E4002B";
+    x.fillStyle = good ? "#16A66A" : "#E4002B";
     x.fillText(txt, px - w + 14, py + 9);
   }
 
@@ -404,6 +415,7 @@
     var x = c.getContext("2d");
     x.textBaseline = "top"; x.textAlign = "left";
     x.fillStyle = INK; x.fillRect(0, 0, W, H);
+    glow(x, W, 360);
     if (logoImg && logoImg.complete && logoImg.naturalWidth) {
       clip(x, P, 40, 110, 110, 26, function () { x.drawImage(logoImg, P, 40, 110, 110); });
       x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 3;
@@ -431,7 +443,7 @@
     x.fillText(n ? "yesterday's featured picks (" + n + " graded)" : "no featured picks graded that day", P + 24, 448);
     var rate30 = t.d30 && (t.d30.won + t.d30.lost) ? Math.round(100 * t.d30.won / (t.d30.won + t.d30.lost)) + "%" : "\u2014";
     x.fillStyle = CARD; rr(x, P + cw + 16, 348, cw, 150, 18); x.fill();
-    x.fillStyle = "#4CAF7D"; x.font = "800 50px Manrope, system-ui, sans-serif";
+    x.fillStyle = "#16A66A"; x.font = "800 50px Manrope, system-ui, sans-serif";
     x.fillText(rate30, P + cw + 40, 374);
     x.fillStyle = MU; x.font = "600 22px Manrope, system-ui, sans-serif";
     x.fillText("last 30 days \u00B7 " + (t.d30 ? (t.d30.won + " of " + (t.d30.won + t.d30.lost) + " picks") : "no data"), P + cw + 40, 448);
