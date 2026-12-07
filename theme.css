@@ -169,7 +169,7 @@ html[data-theme="light"] body .tabbar{background:rgba(255,255,255,.96)
 html:not([data-theme="dark"]) body header.top > a[href="/"]:not(.logo){color:var(--amb)
 
 /* Header wallet pill: signed-in balance always visible, like a bookmaker app */
-.wbpill{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(74,222,156,.16);color:#0F9D58;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border:1px solid rgba(74,222,156,.4);text-decoration:none;white-space:nowrap
+.wbpill{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(74,222,156,.16);color:#16A66A;font-weight:800;font-size:13.5px;letter-spacing:-.01em;border:1px solid rgba(74,222,156,.4);text-decoration:none;white-space:nowrap
 .wbpill:hover{background:rgba(74,222,156,.26)
 @media (max-width:600px){.wbpill{padding:7px 11px;font-size:12.5px
 
@@ -218,7 +218,7 @@ html[data-theme="dark"]{
 html[data-theme="light"]{
   --fx-bg:#F6F8FA; --fx-card:#FFFFFF; --fx-card-2:#F2F5F7;
   --fx-line:#E3E8EF; --fx-line-soft:#EDF1F5;
-  --fx-text:#0E1726; --fx-muted:#5C6B7E;
+  --fx-text:#14181F; --fx-muted:#5C6B7E;
   --fx-accent:#15803D; --fx-accent-ink:#FFFFFF; --fx-lime:#B7F84A; --fx-blue:#3B6FE0;
   --fx-ok:#15803D; --fx-warn:#B45309; --fx-err:#DC2626; --fx-live:var(--live);
   --fx-shadow:0 6px 24px rgba(10,20,40,.08);
