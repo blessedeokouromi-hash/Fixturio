@@ -741,7 +741,7 @@ if(window.slipRepaint)slipRepaint();
 
 <div id="slipdock" role="button" tabindex="0" aria-label="Open your slip" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipOpen()">View</button></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="note">Tap + next to a market to add it here, up to 40 games. One market per match.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()" style="width:100%;margin-top:14px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div>
-<button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (\u20a6100)</button>
+<button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (&#8358;100)</button>
 <div id="bkres"></div></div></div>
 <script>
 var SLIPMAX=40,slipItems=[];
