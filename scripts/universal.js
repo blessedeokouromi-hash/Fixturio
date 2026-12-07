@@ -67,7 +67,7 @@ function lambdas(st, hN, aN) {
 }
 
 const MARKETS = ["1X2","O1.5","O2.5","U2.5","U3.5","BTTS"];
-const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.60, "U3.5": 0.60, "BTTS": 0.60 };
+const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.60, "U3.5": 0.60, "BTTS": 0.60 }; // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish
 
 (async () => {
   const td = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
@@ -200,10 +200,10 @@ const THRESH = { "1X2": 0.55, "DC": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.
     for (const k in P) probs4[k] = +P[k].toFixed(4);
     const cands = [
       { m: "1X2", sel: "Home win", p: P.pH, t: "1X2" }, { m: "1X2", sel: "Draw", p: P.pD, t: "1X2" }, { m: "1X2", sel: "Away win", p: P.pA, t: "1X2" },
-      { m: "DC", sel: "Home or draw", p: P.pDC1X, t: "DC1X" }, { m: "DC", sel: "Home or away", p: P.pDC12, t: "DC12" }, { m: "DC", sel: "Draw or away", p: P.pDCX2, t: "DCX2" },
+      { m: "DC", sel: "Home or draw", p: P.pDC1X, t: "DC1X" }, { m: "DC", sel: "Home or away", p: P.pDC12, t: "DC12" }, { m: "DC", sel: "Draw or away", p: P.pDCX2, t: "DCX2" }, // stage: DC publishes now (validated 0.70 threshold, calibration-weighted like goal lines)
       { m: "O/U", sel: "Over 1.5", p: P.pO15, t: "O1.5" }, { m: "O/U", sel: "Over 2.5", p: P.pO25, t: "O2.5" },
       { m: "O/U", sel: "Under 2.5", p: P.pU25, t: "U2.5" }, { m: "O/U", sel: "Under 3.5", p: P.pU35, t: "U3.5" },
-      { m: "BTTS", sel: "BTTS Yes", p: P.pBttsY, t: "BTTS" }, { m: "BTTS", sel: "BTTS No", p: P.pBttsN, t: "BTTS" }
+      // BTTS withheld from publication for now (dry run: High tier 6 picks at 50%); it stays fully validated and graded
     ];
     let rejectedM = null;
     const minTeamN = Math.min(lp.thN, lp.taN);
