@@ -78,5 +78,15 @@
   "cup_excluded": 0,
   "history_matches": 325,
   "validation": "2026-12-06T05:23:25.871Z"
+ },
+ {
+  "at": "2026-12-07T00:26:43.904Z",
+  "run": "predict",
+  "date": "2026-12-07",
+  "matched": 18,
+  "with_pick": 12,
+  "cup_excluded": 7,
+  "history_matches": 348,
+  "validation": "2026-12-07T00:26:43.864Z"
  }
 ]
