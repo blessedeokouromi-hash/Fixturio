@@ -55,7 +55,9 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Build video highlights
         continue-on-error: true
-        run: node scripts/highlightly.js
+        run: |
+          node scripts/highlightly.js
+          node scripts/youtube.js
         env:
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
       - name: Backfill half-time scores
