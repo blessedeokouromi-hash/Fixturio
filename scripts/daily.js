@@ -557,7 +557,12 @@ function reason(m) {
       const rank = r => { const b = r.best, c = b.confidence || {}; return [(c.label === "High" ? 0 : 1), -(c.tier || 0), -b.p_adj]; };
       recs.sort((a, b) => { const ka = rank(a), kb = rank(b); for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]; return 0; });
       engineRecs = recs;
-      enginePicks = recs.slice(0, 10).map(r => {
+      // Publication bar: a pick goes on the board only when its calibrated
+      // confidence is 70% or better. The graded history (228 settled picks,
+      // Nov 8 - Dec 6) shows displayed 50-69% picks win exactly 50% of them:
+      // coin flips dressed as predictions. Anything below the bar stays on the
+      // match page as context, never on the picks list.
+      enginePicks = recs.map(r => {
         const b = r.best, c = b.confidence || {}, sm = r.sample || {};
         return {
           fixture: r.id, match: r.nm[0] + " vs " + r.nm[1], market: b.sel,
@@ -570,7 +575,7 @@ function reason(m) {
           dataQ: (sm.home_n || 0) >= 3 && (sm.away_n || 0) >= 3 ? "ok" : "thin",
           cupish: false, modelOnly: false, engine: true, sample: sm
         };
-      });
+      }).filter(p => p.probability >= 70).slice(0, 10);
       const banker = enginePicks.find(p => p.confidence === "High" && p.probability >= 75);
       if (banker) banker.banker = true;
     }
@@ -583,15 +588,17 @@ function reason(m) {
   const picks = [];
   poolMatches.forEach(m => {
     // Best market first: rank every market by blended probability, ignore the
-    // ones the model and the odds disagree on, and hold picks to a 50%
-    // calibrated floor (55% raw before the calibration scale) so coin-flip
-    // markets never become recommendations.
+    // ones the model and the odds disagree on, and hold picks to a 70%
+    // calibrated floor so coin-flip markets never become recommendations
+    // (the graded history shows displayed 50-69% picks win exactly 50%).
+    // A match with no market above the bar contributes no pick at all.
     if (!(m.markets || []).length) return;
     const trivial = x => /over 0\.5|under 0\.5|first half/i.test(x.market);
     let ranked = m.markets.filter(x => !x.skip && !trivial(x)).sort((x, y) => y.prob - x.prob);
     if (!ranked.length) ranked = m.markets.filter(x => !x.skip).sort((x, y) => y.prob - x.prob);
-    const usable = ranked.filter(x => calib(x.prob) >= 0.50);
-    const best = usable[0] || ranked[0];
+    const usable = ranked.filter(x => calib(x.prob) >= 0.70);
+    if (!usable.length) return;
+    const best = usable[0];
     // Second choice: the best other market on the same match, so a card never
     // repeats the one market the model happens to like everywhere that day.
     const second = usable.find(x => x !== best && x.market !== best.market)
@@ -747,7 +754,7 @@ function reason(m) {
     // leg at least 65% model probability, total odds 2.00-8.00, joint win
     // chance first. Chosen from the same independent pool so the acca never
     // borrows the picks list.
-    const pool = allCands().filter(p => p.probability >= 65)
+    const pool = allCands().filter(p => p.probability >= 70)
       .sort((a, b) => b.probability - a.probability);
     const seenM = {};
     const uniqM = pool.filter(p => (seenM[p.fixture] ? false : (seenM[p.fixture] = 1, true))).slice(0, 12);
