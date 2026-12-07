@@ -8,6 +8,7 @@
     var links = document.querySelectorAll('a[href*="match.html?id="]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
+      if (a.classList.contains("pk") || a.classList.contains("row")) continue; /* picks.html and today-predictions rows already show market, probability and confidence chips */
       if (a.querySelector(".upl")) continue;
       var m = /[?&]id=(\d+)/.exec(a.getAttribute("href") || "");
       if (!m) continue;
