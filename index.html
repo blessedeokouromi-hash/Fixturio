@@ -339,26 +339,23 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
 
 
-/* first-visit intro (splash + welcome) */
+/* first-visit intro (Sofascore-style full-screen welcome, Dec 7) */
  #introOv{position:fixed;inset:0;z-index:500;background:#05070B;opacity:1;transition:opacity .35s}
 #introOv.out{opacity:0;pointer-events:none}
-#introSplash{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
-#introSplash img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 60px rgba(183,248,74,.28);animation:iPop .7s ease both}
-#introSplash.out{opacity:0;transition:opacity .35s}
-@keyframes iPop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
 #introWelcome{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 #introWelcome.in{opacity:1}
-.iw-bg{position:absolute;inset:0;background:url('/intro-hero.jpg') center/cover no-repeat}
-.iw-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.25) 40%,rgba(5,7,11,.94) 78%)}
-.iw-c{position:absolute;left:0;right:0;bottom:0;padding:0 22px calc(26px + env(safe-area-inset-bottom))}
-.iw-c h2{margin:0 0 8px;font-size:30px;font-weight:800;color:#F3F6FA}
+.iw-bg{position:absolute;inset:0;background:url('/intro-hero.jpg?v=2') center/cover no-repeat}
+.iw-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.38) 0%,rgba(5,7,11,.55) 55%,rgba(5,7,11,.9) 100%)}
+.iw-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px calc(30px + env(safe-area-inset-bottom))}
+.iw-logo{width:104px;height:104px;border-radius:24px;margin-bottom:24px;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+.iw-c h2{margin:0 0 10px;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .iw-c h2 em{font-style:normal;color:var(--lime)}
-.iw-c>p{margin:0 0 18px;color:#C9D3DF;font-size:15px;line-height:1.5;max-width:34em}
-#introGo{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;background:var(--lime);color:var(--sink)}
-.iw-sign{margin-top:14px;text-align:center;font-size:14px;color:#C9D3DF}
-.iw-sign a{color:#F3F6FA;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
-.iw-fine{margin:14px 0 0;color:#A7B2C0;font-size:11.5px;text-align:center}
-@media (prefers-reduced-motion:reduce){#introSplash img,#introWelcome,#introOv{animation:none;transition:none}}
+.iw-c>p{margin:0 0 28px;color:#E6ECF4;font-size:15.5px;line-height:1.5;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+#introGo{width:100%;max-width:420px;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#0B1220}
+.iw-sign{margin-top:16px;text-align:center;font-size:14px;color:#DDE5EE;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.iw-sign a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+.iw-fine{margin:16px 0 0;color:rgba(255,255,255,.78);font-size:11.5px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:reduce){#introWelcome,#introOv{animation:none;transition:none}}
 
 
 /* ==== SportyBet-style skin (Dec 5) ==== */
@@ -396,7 +393,6 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
 .trustbar b{color:#008C4A}
 .trustbar a{color:#008C4A}
 .upk a.moreln{color:#008C4A}
-#introGo{background:#008C4A;color:#fff}
 .fxfoot .fnav a:hover{color:#008C4A}
 .expcard:hover,.lcard:hover,.lgcard:hover,.featcard:hover,.vcard:hover{border-color:rgba(0,140,74,.45)}
 .dash{padding:12px 16px 0}
@@ -1252,8 +1248,9 @@ function fxFeeds(){
 }
 document.addEventListener("DOMContentLoaded",fxFeeds);
 </script><script src="/markets.js"></script><script src="/share.js"></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/push.js" defer></script>
-<div id="introOv" hidden><div id="introSplash"><img src="/logo.png" alt="Fixturio"></div>
+<div id="introOv" hidden>
 <div id="introWelcome" hidden><div class="iw-bg"></div><div class="iw-c">
+<img class="iw-logo" src="/logo.png" alt="Fixturio">
 <h2>Welcome to <em>Fixturio</em></h2>
 <p>Live scores, predictions and insights from 320+ leagues around the world. Free, every day.</p>
 <button id="introGo" type="button">Get started</button>
@@ -1263,14 +1260,13 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <script>
 (function(){
   var ov=document.getElementById("introOv");if(!ov)return;
+  var force=location.search.indexOf("intro=1")>=0;
   var skip=false;try{skip=localStorage.getItem("fx_intro")=="1"||location.search.indexOf("clean=1")>=0;}catch(e){skip=true;}
-  if(skip){ov.remove();return;}
-  var splash=document.getElementById("introSplash"),wel=document.getElementById("introWelcome"),went=false;
-  function toWelcome(){if(went)return;went=true;splash.classList.add("out");setTimeout(function(){splash.hidden=true;wel.hidden=false;requestAnimationFrame(function(){wel.classList.add("in");});},350);}
+  if(skip&&!force){ov.remove();return;}
+  var wel=document.getElementById("introWelcome");
   function done(openTips){try{localStorage.setItem("fx_intro","1");}catch(e){}ov.classList.add("out");setTimeout(function(){ov.remove();if(openTips&&window.weShow){try{weShow();}catch(e){}}},380);}
   ov.hidden=false;
-  splash.addEventListener("click",toWelcome);
-  setTimeout(toWelcome,2000);
+  wel.hidden=false;requestAnimationFrame(function(){wel.classList.add("in");});
   document.getElementById("introGo").addEventListener("click",function(){done(true);});
   var a=document.querySelector("#introWelcome .iw-sign a");
   if(a)a.addEventListener("click",function(){try{localStorage.setItem("fx_intro","1");}catch(e){}});
