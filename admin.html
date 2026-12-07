@@ -2,47 +2,47 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c1626">
+<meta name="theme-color" content="#07090D">
 <meta name="robots" content="noindex">
 <title>Admin | Fixturio</title>
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
-button,textarea,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
-.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:32px;height:32px;flex:none}
-.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em}
-.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.tabs a.on{color:#fff;border-color:var(--amb)}
+*{box-sizing:border-box
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%
+button,textarea,input{font:inherit;color:inherit
+button{cursor:pointer
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))
+.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none
+.logo svg{width:32px;height:32px;flex:none
+.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none
+.tabs::-webkit-scrollbar{display:none
+.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap
+.tabs a.on{color:#fff;border-color:var(--amb)
 
-.card{margin:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
-.card h3{margin:0 0 8px;font-size:16px;font-weight:800}
-.card p{margin:8px 0;font-size:13px;color:var(--mu)}
-.card code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
-input{width:100%;padding:11px 12px;background:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:16px;margin:8px 0}
-textarea{width:100%;min-height:260px;background:var(--ink);border:1px solid var(--line);border-radius:8px;font:13px/1.5 monospace;padding:10px;margin:8px 0}
-.go{padding:11px 18px;border:0;border-radius:8px;background:var(--amb);color:var(--ink);font-weight:800}
-.st{display:inline-block;margin-left:10px;font-size:13px;color:var(--mu)}
-.ok{color:#8CE6B0}.bad{color:#FF9AA4}
+.card{margin:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1)
+.card h3{margin:0 0 8px;font-size:16px;font-weight:800
+.card p{margin:8px 0;font-size:13px;color:var(--mu)
+.card code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px
+input{width:100%;padding:11px 12px;background:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:16px;margin:8px 0
+textarea{width:100%;min-height:260px;background:var(--ink);border:1px solid var(--line);border-radius:8px;font:13px/1.5 monospace;padding:10px;margin:8px 0
+.go{padding:11px 18px;border:0;border-radius:8px;background:var(--amb);color:var(--ink);font-weight:800
+.st{display:inline-block;margin-left:10px;font-size:13px;color:var(--mu)
+.ok{color:#8CE6B0.bad{color:#FF9AA4
 
 /* Stage 5 polish */
 @media(min-width:768px){
-  .wrap{max-width:960px}
-  .dk{max-width:960px}
-  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
-  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
-  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
-  .tabs span{position:absolute;left:-9999px}
-  .tabs{scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-}
+  .wrap{max-width:960px
+  .dk{max-width:960px
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)
+  .tabs span{position:absolute;left:-9999px
+  .tabs{scrollbar-width:none
+  .tabs::-webkit-scrollbar{display:none
+
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 </head><body>
 <div class="wrap">
