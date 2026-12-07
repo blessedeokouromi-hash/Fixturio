@@ -118,6 +118,13 @@ body.hasdock .wrap{padding-bottom:96px}
 .acca .tot2 span{font-size:13px;color:#8ca2c6}
 .acca .tot2 b{font-size:30px;font-weight:800;color:#f5b544}
 .acca .betfine{color:#9db8ab}
+.acca .acode{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px dashed rgba(245,181,68,.45)}
+.acca .acl{display:block;font-size:10.5px;font-weight:700;color:#AEBFDD;letter-spacing:.08em;text-transform:uppercase}
+.acca .arow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.acca .acc{font-size:24px;font-weight:800;color:#f5b544;letter-spacing:.08em}
+.acca .acopy{padding:8px 16px;border-radius:999px;border:1px solid rgba(245,181,68,.6);background:transparent;color:#f5b544;font-weight:700;font-size:13px;cursor:pointer}
+.acca .acopy:active{background:rgba(245,181,68,.15)}
+.acca .ahint{display:block;margin-top:8px;font-size:11px;color:#AEBFDD;line-height:1.5}
 .f5{margin-top:4px;font-size:12px;color:var(--mu);display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .f5 .vs{color:var(--mu)}
 .fb{font-style:normal;display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:4px;font-size:9px;font-weight:800;color:#fff}
@@ -203,8 +210,18 @@ function drawAcca(){
   const box=$("acca");
   if(!acca||!acca.legs||acca.legs.length<2){box.innerHTML="";return;}
   const legs=acca.legs.map(l=>'<div class="lg"><div><b>'+esc(l.match)+'</b><small>'+(window.flagName?window.flagName(l.country)+" ":"")+esc(l.league||"")+(l.country?" · "+esc(l.country):"")+' · '+tm(l.kickoff)+'</small><i>'+esc(l.market)+'</i></div><span>@'+esc(l.odd)+'</span></div>').join("");
-  box.innerHTML='<section class="acca"><b class="at">Acca of the day</b><p class="ad">'+acca.legs.length+' legs combined, picked from the safest legs across every league we follow.</p>'+legs+'<div class="tot2"><span>Total odds</span><b>'+esc(acca.total)+'</b></div><div class="bet-cta" data-cta="top" style="margin:14px 0 0"></div></section>';
+  const code=String(acca.code||"").trim();
+  const codeBox=code?'<div class="acode"><span class="acl">'+esc(acca.bk||"1xBet")+' booking code</span><div class="arow"><b class="acc">'+esc(code)+'</b><button class="acopy" type="button">Copy</button></div><small class="ahint">1xBet app or site: Menu &rarr; My bets &rarr; enter this code to load the exact slip. Odds may shift before you confirm.</small></div>':'';
+  box.innerHTML='<section class="acca"><b class="at">Acca of the day</b><p class="ad">'+acca.legs.length+' legs combined, picked from the safest legs across every league we follow.</p>'+legs+'<div class="tot2"><span>Total odds</span><b>'+esc(acca.total)+'</b></div>'+codeBox+'<div class="bet-cta" data-cta="top" style="margin:14px 0 0"></div></section>';
+  const cp=box.querySelector(".acopy");
+  if(cp)cp.addEventListener("click",function(){
+    const c=String((acca&&acca.code)||"");
+    const done=()=>{cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy",1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){fbCopy(c);done();});
+    else{fbCopy(c);done();}
+  });
 }
+function fbCopy(t){const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
 
 function formRow(mid){
   const m=mm[mid];

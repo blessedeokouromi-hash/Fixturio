@@ -17,7 +17,7 @@ on:
         required: false
         default: ""
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: bot
   cancel-in-progress: false
@@ -35,3 +35,10 @@ jobs:
           BOT_POST_CODE: ${{ github.event.inputs.post_code || '' }}
           BOT_POST_ODDS: ${{ github.event.inputs.post_odds || '' }}
           BOT_POST_GAMES: ${{ github.event.inputs.post_games || '' }}
+      - name: Book the acca of the day and attach its code
+        if: github.event.inputs.post_code == ''
+        continue-on-error: true
+        run: python3 scripts/book_acca.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
