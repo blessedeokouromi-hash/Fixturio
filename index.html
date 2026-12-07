@@ -234,9 +234,6 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .dt small{font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
 .dt b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .dt b.livel{color:var(--live)}
-.dstats.slim{margin-top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.dstats.slim .dt{justify-content:center;padding:7px 4px;border-radius:10px;gap:4px}
-@media(max-width:430px){.dstats.slim .dt{padding:6px 2px}.dstats.slim .dt b{font-size:13.5px}}
 .xwrap{margin:26px 0 0;padding:0 16px}
 .xhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px}
 .xhead>div{min-width:0}
@@ -442,19 +439,7 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
 <nav class="qnav" aria-label="Quick links"><a href="#app"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/></svg></span><span>All sports</span></a><a href="/live.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span>Football</span></a><a href="/tools.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg></span><span>Codes</span></a><a href="/picks.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg></span><span>Top 10</span></a><a href="/video.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span><span>Video</span></a><a href="/standings.html"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg></span><span>Tables</span></a></nav>
 <div class="qcards"><a class="qcard" href="#app">Today&rsquo;s football<small>Full fixture list</small></a><a class="qcard qg" href="/picks.html">Top 10 picks<small>Qualified picks only</small></a><a class="qcard" href="/live.html">Live now<small>Follow every goal</small></a><a class="qcard qg" href="/basketball.html">Basketball<small>Games &amp; picks</small></a></div>
 
-<section class="dash" aria-label="Fixturio overview">
-  <div class="dstats slim">
-    <div class="dt"><small>Matches</small><b id="st-m">&ndash;</b></div>
-    <div class="dt"><small>Live now</small><b id="st-l" class="livel">&ndash;</b></div>
-    <div class="dt"><small>Top picks</small><b id="st-p">&ndash;</b></div>
-    <div class="dt"><small>Leagues</small><b id="st-lg">&ndash;</b></div>
-  </div>
-</section>
 
-<section id="liveWrap" class="xwrap" hidden>
-  <div class="xhead"><div><span class="xk">Live football</span><b><i class="dot2"></i>Live now <i id="liveCount" class="lcount"></i></b></div><a class="xmore" href="/live.html">All live matches &rarr;</a></div>
-  <div id="liveStrip" class="lstrip"></div>
-</section>
 
 <div id="days" class="days"></div>
 <div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
