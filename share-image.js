@@ -165,20 +165,25 @@
           if (!b) return;
           var f = null;
           try { f = new File([b], "fixturio-today.png", { type: "image/png" }); } catch (e) {}
+          var save = function () {
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(b);
+            a.download = "fixturio-today.png";
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            toast("Image saved. Check your downloads or gallery.");
+          };
           if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
             navigator.share({ files: [f], title: "Fixturio", text: "Today's football picks" }).then(function () {
               toast("Shared. Nice one.");
             }).catch(function () {
-              toast("Share cancelled. Tap again to save it instead.");
+              // Share cancelled: save the file instead, which is what the
+              // "tap again" toast always promised but never actually did.
+              save();
             });
             return;
           }
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(b);
-          a.download = "fixturio-today.png";
-          a.click();
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-          toast("Image saved. Check your downloads or gallery.");
+          save();
         }, "image/png");
       });
     });
@@ -266,20 +271,25 @@
       if (!b) return;
       var f = null;
       try { f = new File([b], filename, { type: "image/png" }); } catch (e) {}
+      var save = function () {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = filename;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        toast("Image saved. Check your downloads or gallery.");
+      };
       if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
         navigator.share({ files: [f], title: "Fixturio", text: text }).then(function () {
           toast(okMsg);
         }).catch(function () {
-          toast("Share cancelled. Tap again to save it instead.");
+          // Share cancelled: save the file instead, which is what the
+          // "tap again" toast always promised but never actually did.
+          save();
         });
         return;
       }
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(b);
-      a.download = filename;
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      toast("Image saved. Check your downloads or gallery.");
+      save();
     }, "image/png");
   }
 
