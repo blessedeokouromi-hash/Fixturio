@@ -117,7 +117,9 @@ function renderSc(){
   $("scorers").innerHTML=h;
 }
 fetch("/standings.json").then(r=>r.ok?r.json():null).then(d=>{
+  const keptSc=S&&S.scorers;
   S=d;
+  if(keptSc)S.scorers=keptSc;
   if(d&&d.generated)$("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit"});
   if(d&&d.note){var nt=document.createElement("small");nt.style.display="block";nt.style.margin="8px 16px 0";nt.style.color="var(--mu)";nt.textContent=d.note;$("sel").parentNode.insertBefore(nt,$("sel"));}
   const sel=$("sel");
