@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T00:26:44.375Z",
+ "generated": "2026-12-07T05:47:16.074Z",
  "date": "2026-12-07",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 45,
   "store_last": "2026-12-06",
   "stale_days": 1,
-  "generated": "2026-12-07T00:26:44.375Z"
+  "generated": "2026-12-07T05:47:16.074Z"
  },
  "validation_summary": {
   "n": 7117,
@@ -335,7 +335,7 @@
   }
  },
  "counts": {
-  "fixtures_matched": 222,
+  "fixtures_matched": 223,
   "with_pick": 154,
   "rejected": {
    "league_too_small": 4,
@@ -6760,7 +6760,7 @@
    "kd": "2026-12-08",
    "ln": "Division 1",
    "cn": "Saudi-Arabia",
-   "ko": "2026-12-08T14:50:00+00:00",
+   "ko": "2026-12-08T12:50:00+00:00",
    "model": {
     "lh": 1.512,
     "la": 0.879
@@ -8841,6 +8841,62 @@
     "lg_matches": 14,
     "home_n": 3,
     "away_n": 3
+   }
+  },
+  "1631002": {
+   "id": "1631002",
+   "nm": [
+    "Hakla SC",
+    "Koforidua"
+   ],
+   "lg": "divisiononeleague",
+   "kd": "2026-12-07",
+   "ln": "Division One League",
+   "cn": "Ghana",
+   "ko": "2026-12-07T15:00:00+00:00",
+   "model": {
+    "lh": 1.231,
+    "la": 0.582
+   },
+   "baseline": {
+    "avg_goals": 1.78,
+    "avg_home": 1.22,
+    "avg_away": 0.56,
+    "n": 32
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.5156,
+    "pD": 0.3145,
+    "pA": 0.1699,
+    "pO15": 0.5468,
+    "pU15": 0.4532,
+    "pO25": 0.2728,
+    "pU25": 0.7272,
+    "pO35": 0.1108,
+    "pU35": 0.8892,
+    "pBttsY": 0.3183,
+    "pBttsN": 0.6817,
+    "pDC1X": 0.8301,
+    "pDC12": 0.6855,
+    "pDCX2": 0.4844
+   },
+   "best": null,
+   "rejected": {
+    "reason": "thin_team_history",
+    "detail": "a team has only 1 match(es) on file in this league (need 3+)"
+   },
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 32,
+    "home_n": 1,
+    "away_n": 1
    }
   },
   "1632561": {
