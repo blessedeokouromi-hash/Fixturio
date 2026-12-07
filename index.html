@@ -346,15 +346,20 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #introWelcome.in{opacity:1}
 .iw-bg{position:absolute;inset:0;background:url('/intro-hero.jpg?v=2') center/cover no-repeat}
 .iw-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.38) 0%,rgba(5,7,11,.55) 55%,rgba(5,7,11,.9) 100%)}
-.iw-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px calc(30px + env(safe-area-inset-bottom))}
-.iw-logo{width:104px;height:104px;border-radius:24px;margin-bottom:24px;box-shadow:0 10px 40px rgba(0,0,0,.55)}
-.iw-c h2{margin:0 0 10px;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.iw-c h2 em{font-style:normal;color:var(--lime)}
-.iw-c>p{margin:0 0 28px;color:#E6ECF4;font-size:15.5px;line-height:1.5;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.55)}
-#introGo{width:100%;max-width:420px;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#0B1220}
-.iw-sign{margin-top:16px;text-align:center;font-size:14px;color:#DDE5EE;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.iw-c{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;flex-direction:column;padding:36px 22px calc(24px + env(safe-area-inset-bottom))}
+.iw-top h2{margin:0 0 10px;font-size:33px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.iw-top h2 em{font-style:normal;color:var(--lime)}
+.iw-top p{margin:0;color:#EFF4FA;font-size:16px;line-height:1.5;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.iw-mid{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.iw-logo{width:150px;height:150px;border-radius:34px;box-shadow:0 16px 54px rgba(0,0,0,.55)}
+.iw-spark{position:absolute;color:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.iw-spark.s1{width:34px;height:34px;top:calc(50% - 96px);left:calc(50% - 112px)}
+.iw-spark.s2{width:17px;height:17px;top:calc(50% + 50px);left:calc(50% - 120px)}
+.iw-bottom{display:flex;flex-direction:column;align-items:center}
+#introGo{width:100%;border:0;border-radius:999px;padding:17px;font-weight:800;font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#0B1220}
+.iw-sign{margin-top:16px;text-align:center;font-size:14.5px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .iw-sign a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
-.iw-fine{margin:16px 0 0;color:rgba(255,255,255,.78);font-size:11.5px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.iw-fine{margin:14px 0 0;color:rgba(255,255,255,.78);font-size:11.5px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){#introWelcome,#introOv{animation:none;transition:none}}
 
 
@@ -1250,9 +1255,16 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 </script><script src="/markets.js"></script><script src="/share.js"></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script><script src="/ads.js" defer></script><script src="/push.js" defer></script>
 <div id="introOv" hidden>
 <div id="introWelcome" hidden><div class="iw-bg"></div><div class="iw-c">
-<img class="iw-logo" src="/logo.png" alt="Fixturio">
+<div class="iw-top">
 <h2>Welcome to <em>Fixturio</em></h2>
 <p>Live scores, predictions and insights from 320+ leagues around the world. Free, every day.</p>
+</div>
+<div class="iw-mid">
+<svg class="iw-spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="iw-spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<img class="iw-logo" src="/logo.png" alt="Fixturio">
+</div>
+<div class="iw-bottom">
 <button id="introGo" type="button">Get started</button>
 <div class="iw-sign">Have an account? <a href="/auth.html">Sign in</a></div>
 <p class="iw-fine">18+ only. Predictions are estimates, not guarantees.</p>
