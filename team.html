@@ -2,62 +2,62 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#0c1626">
 <meta name="robots" content="noindex">
 <title>Team | Fixturio</title>
 <meta name="description" content="Team pages on Fixturio: form, results and upcoming fixtures.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
-*{box-sizing:border-box
-body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%
-button{font:inherit;color:inherit;cursor:pointer
-:focus-visible{outline:2px solid var(--amb);outline-offset:2px
-.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))
-.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none
-.logo svg{width:32px;height:32px;flex:none
-.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em
-.top>a{color:var(--hmu);text-decoration:none;font-weight:700
-.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none
-.tabs::-webkit-scrollbar{display:none
-.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap
-.tabs a.on{color:#fff;border-color:var(--amb)
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:32px;height:32px;flex:none}
+.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.top>a{color:var(--hmu);text-decoration:none;font-weight:700}
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:#fff;border-color:var(--amb)}
 
-.tabs span{margin-left:auto;font-size:12px;color:var(--hmu)
-.hero{margin:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--s1);display:flex;gap:14px;align-items:center
-.hero img{width:56px;height:56px;object-fit:contain
-.hero b{display:block;font-size:20px;font-weight:800
-.hero small{color:var(--mu);font-size:13px
-.rec{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap
-.rec span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700
-.rec .W{background:#122E20;border-color:#2A6A44;color:#8CE6B0
-.rec .L{background:#3A1A1E;border-color:#7A2F38;color:#FF9AA4
-.rows{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)
-.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;color:inherit
-.row:first-child{border-top:0
-.row .st{font-size:13px;font-weight:700;color:var(--mu);text-align:center
-.row .st.live{color:var(--live)
-.row .n{min-width:0
-.row .n div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600
-.row .n small{color:var(--mu);font-size:12px
-.row .sc{font-weight:800;white-space:nowrap
-.msg{margin:24px 16px;color:var(--mu)
-.fine{margin:16px 16px 0;font-size:12px;color:var(--mu)
-.adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center
-.adslot:empty{display:none
-h3.sec{margin:20px 16px 8px;font-size:15px;font-weight:800
+.tabs span{margin-left:auto;font-size:12px;color:var(--hmu)}
+.hero{margin:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--s1);display:flex;gap:14px;align-items:center}
+.hero img{width:56px;height:56px;object-fit:contain}
+.hero b{display:block;font-size:20px;font-weight:800}
+.hero small{color:var(--mu);font-size:13px}
+.rec{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rec span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.rec .W{background:#122E20;border-color:#2A6A44;color:#8CE6B0}
+.rec .L{background:#3A1A1E;border-color:#7A2F38;color:#FF9AA4}
+.rows{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.row:first-child{border-top:0}
+.row .st{font-size:13px;font-weight:700;color:var(--mu);text-align:center}
+.row .st.live{color:var(--live)}
+.row .n{min-width:0}
+.row .n div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .n small{color:var(--mu);font-size:12px}
+.row .sc{font-weight:800;white-space:nowrap}
+.msg{margin:24px 16px;color:var(--mu)}
+.fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
+.adslot{min-height:60px;margin:12px 16px;display:flex;justify-content:center;align-items:center}
+.adslot:empty{display:none}
+h3.sec{margin:20px 16px 8px;font-size:15px;font-weight:800}
 
 /* Stage 5 polish */
 @media(min-width:768px){
-  .wrap{max-width:760px
-  .dk{max-width:760px
-  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center
-  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0
-  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)
-  .tabs span{position:absolute;left:-9999px
-  .tabs{scrollbar-width:none
-  .tabs::-webkit-scrollbar{display:none
-
+  .wrap{max-width:760px}
+  .dk{max-width:760px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+}
 </style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/team.html">
 <meta property="og:title" content="Team | Fixturio">
