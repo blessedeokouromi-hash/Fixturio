@@ -686,7 +686,11 @@ function reason(m) {
     if (!x) return;
     candAcca.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: Math.round(r.best.p_adj * 100), kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ, confidence: r.best.confidence ? r.best.confidence.label : null, validated: r.best.confidence && r.best.confidence.tier != null ? Math.round(r.best.confidence.tier * 100) : null });
   });
-  if (!candAcca.length) {
+  // The full priced pool (every priced leg of the day, thin-data caps and
+  // calibration applied), used directly by the mid acca below so it never
+  // depends on how many legs the engine's own best picks happen to supply.
+  const allCands = () => {
+    const out = [];
     poolMatches.forEach(m => {
       (m.markets || []).forEach(x => {
         if (x.skip || !(x.odd >= 1.12) || /over 0\.5|under 0\.5|first half/i.test(x.market)) return;
@@ -695,10 +699,12 @@ function reason(m) {
         // joint chance is computed from those capped numbers.
         const prob = Math.min(capFor(m), Math.round(calib(x.prob) * 100));
         if (prob < 55) return;
-        candAcca.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: prob, kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ });
+        out.push({ fixture: m.id, match: m.home + " vs " + m.away, market: x.market, odd: x.odd, probability: prob, kickoff: m.kickoff, league: m.league, country: m.country, dataQ: m.dataQ });
       });
     });
-  }
+    return out;
+  };
+  if (!candAcca.length) candAcca = allCands();
   const valS = p => Math.log(p.probability / 100) / Math.log(p.odd);
   const buildSlip = order => {
     const seenF = {}, seenLg = {}, seenCt = {}, seenMk = {};
@@ -736,9 +742,38 @@ function reason(m) {
     }
   }
   if (!accaBest) {
-    // Fallback: the strongest short combination between 1.50 and 2.00, chosen
-    // from the same independent pool so the acca never borrows the picks list.
-    const short = candAcca.slice().sort((a, b) => b.probability - a.probability).slice(0, 30);
+    // No 20-50 slip is reachable from today's priced pool. Build the strongest
+    // mid acca instead of collapsing to a two-leg ~1.5 total: 3-5 legs, every
+    // leg at least 65% model probability, total odds 2.00-8.00, joint win
+    // chance first. Chosen from the same independent pool so the acca never
+    // borrows the picks list.
+    const pool = allCands().filter(p => p.probability >= 65)
+      .sort((a, b) => b.probability - a.probability);
+    const seenM = {};
+    const uniqM = pool.filter(p => (seenM[p.fixture] ? false : (seenM[p.fixture] = 1, true))).slice(0, 12);
+    const combos = [];
+    const rec = (start, chosen, total, hit, lg, ct) => {
+      if (chosen.length >= 3 && total >= 2 && total <= 8) combos.push({ legs: chosen.slice(), total, hit });
+      if (chosen.length >= 5) return;
+      for (let i = start; i < uniqM.length; i++) {
+        const p = uniqM[i];
+        const nt = total * p.odd;
+        if (nt > 8) continue;
+        if ((lg[p.league] || 0) >= 2) continue;
+        if ((ct[p.country] || 0) >= 4) continue;
+        chosen.push(p); lg[p.league] = (lg[p.league] || 0) + 1; ct[p.country] = (ct[p.country] || 0) + 1;
+        rec(i + 1, chosen, nt, hit * p.probability / 100, lg, ct);
+        lg[p.league]--; ct[p.country]--; chosen.pop();
+      }
+    };
+    rec(0, [], 1, 1, {}, {});
+    const good = combos.filter(c => c.hit >= 0.25)
+      .sort((a, b) => (b.hit - a.hit) || (b.legs.length - a.legs.length));
+    if (good.length) accaBest = good[0];
+  }
+  if (!accaBest) {
+    // Last resort: the strongest short combination between 1.50 and 2.00.
+    const short = allCands().slice().sort((a, b) => b.probability - a.probability).slice(0, 30);
     const seenS = {};
     const uniqShort = short.filter(p => (seenS[p.fixture] ? false : (seenS[p.fixture] = 1, true)));
     const consider = legs => {
