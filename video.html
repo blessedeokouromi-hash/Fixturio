@@ -256,7 +256,7 @@ function load(attempt){
     HL=hl||{items:[],error:"offline"};
     jget("/videos.json",0,ch=>{CH=ch;after();});
     function after(){
-      if(HL.generated){$("upd").textContent="Built "+new Date(HL.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
+      if(HL.generated){var _u=$("upd");if(_u)_u.textContent="Built "+new Date(HL.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
       if(attempt<1&&!HL.items.length&&!HL.error){setTimeout(()=>load(1),2500);return;}
       sync();syncFavs();
     }

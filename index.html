@@ -981,7 +981,7 @@ function fetchMatches(d0,attempt){
     failed=(!data.length&&d.errors&&Object.keys(d.errors).length)?"Match data is temporarily unavailable. Please try again in a few minutes.":"";
     loaded=true;render();feedSkip=false;
     try{localStorage.setItem("fx_matches_"+dateStr(d0),JSON.stringify(d.response));}catch(e){}
-    $("upd").textContent="Updated "+tm(new Date());
+    var _u=$("upd");if(_u)_u.textContent="Updated "+tm(new Date());
   }).catch(()=>{
     clearTimeout(t);if(d0!==day)return;
     if(attempt<1){setTimeout(()=>{if(d0===day)fetchMatches(d0,attempt+1);},3000);return;}
