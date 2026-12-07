@@ -8,7 +8,7 @@ const fs = require("fs");
 const crypto = require("crypto");
 const supa = require("../lib/supa");
 
-const FEED_URL = "https://www.scorebat.com/video-api/v3/feed/";
+const FEED_URL = "https://www.scorebat.com/video-api/v3/free-feed/";
 const KEEP_DAYS = 21; // highlights older than ~3 weeks are not useful on the page
 
 // Competitions treated as "popular" for the Popular matches section.
