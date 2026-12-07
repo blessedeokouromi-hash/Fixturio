@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T05:47:15.436Z",
+ "generated": "2026-12-07T19:42:09.960Z",
  "date": "2026-12-07",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
@@ -120,7 +120,7 @@
    "lg": "serieb",
    "comp": "it-serie-b",
    "kd": "2026-12-08",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 2.949,
     "la": 0.968

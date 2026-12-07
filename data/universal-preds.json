@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T05:47:16.074Z",
+ "generated": "2026-12-07T19:42:10.577Z",
  "date": "2026-12-07",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 45,
   "store_last": "2026-12-06",
   "stale_days": 1,
-  "generated": "2026-12-07T05:47:16.074Z"
+  "generated": "2026-12-07T19:42:10.577Z"
  },
  "validation_summary": {
   "n": 7117,
@@ -335,8 +335,8 @@
   }
  },
  "counts": {
-  "fixtures_matched": 223,
-  "with_pick": 154,
+  "fixtures_matched": 233,
+  "with_pick": 164,
   "rejected": {
    "league_too_small": 4,
    "thin_team_history": 86,
@@ -387,13 +387,13 @@
     "pDCX2": 0.5106
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7001,
-    "p_adj": 0.7001,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7238,
+    "p_adj": 0.7238,
     "confidence": {
      "label": "Medium",
-     "tier": 0.76,
+     "tier": 0.754,
      "validated_n": 7117
     }
    },
@@ -1640,13 +1640,13 @@
     "pDCX2": 0.2617
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.88,
-    "p_adj": 0.6415,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8958,
+    "p_adj": 0.7535,
     "confidence": {
      "label": "Medium",
-     "tier": 0.624,
+     "tier": 0.743,
      "validated_n": 109
     }
    },
@@ -2389,13 +2389,13 @@
     "pDCX2": 0.4324
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.7732,
-    "p_adj": 0.722,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7428,
+    "p_adj": 0.7361,
     "confidence": {
      "label": "Medium",
-     "tier": 0.721,
+     "tier": 0.736,
      "validated_n": 390
     }
    },
@@ -3250,13 +3250,13 @@
     "pDCX2": 0.6342
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.713,
-    "p_adj": 0.713,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7152,
+    "p_adj": 0.7152,
     "confidence": {
      "label": "Medium",
-     "tier": 0.76,
+     "tier": 0.754,
      "validated_n": 7117
     }
    },
@@ -3803,10 +3803,10 @@
     "pDCX2": 0.3926
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7282,
-    "p_adj": 0.7282,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7609,
+    "p_adj": 0.7609,
     "confidence": {
      "label": "Medium",
      "tier": 0.9,
@@ -3985,13 +3985,13 @@
     "pDCX2": 0.6331
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.6941,
-    "p_adj": 0.6941,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7091,
+    "p_adj": 0.7091,
     "confidence": {
      "label": "High",
-     "tier": 0.786,
+     "tier": 0.714,
      "validated_n": 42
     }
    },
@@ -4111,13 +4111,13 @@
     "pDCX2": 0.5942
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.6848,
-    "p_adj": 0.6848,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7081,
+    "p_adj": 0.7081,
     "confidence": {
      "label": "Medium",
-     "tier": 0.786,
+     "tier": 0.714,
      "validated_n": 42
     }
    },
@@ -5077,6 +5077,69 @@
     "away_n": 3
    }
   },
+  "1593039": {
+   "id": "1593039",
+   "nm": [
+    "Rebel",
+    "Atlet"
+   ],
+   "lg": "druhaliga",
+   "kd": "2026-12-08",
+   "ln": "Druha Liga",
+   "cn": "Ukraine",
+   "ko": "2026-12-08T13:00:00+00:00",
+   "model": {
+    "lh": 1.796,
+    "la": 1.571
+   },
+   "baseline": {
+    "avg_goals": 3.23,
+    "avg_home": 2.02,
+    "avg_away": 1.21,
+    "n": 43
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.4288,
+    "pD": 0.236,
+    "pA": 0.3352,
+    "pO15": 0.8542,
+    "pU15": 0.1458,
+    "pO25": 0.6538,
+    "pU25": 0.3462,
+    "pO35": 0.4343,
+    "pU35": 0.5657,
+    "pBttsY": 0.6655,
+    "pBttsN": 0.3345,
+    "pDC1X": 0.6648,
+    "pDC12": 0.764,
+    "pDCX2": 0.5712
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8542,
+    "p_adj": 0.7956,
+    "confidence": {
+     "label": "High",
+     "tier": 0.781,
+     "validated_n": 32
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 43,
+    "home_n": 6,
+    "away_n": 6
+   }
+  },
   "1593378": {
    "id": "1593378",
    "nm": [
@@ -5483,13 +5546,13 @@
     "pDCX2": 0.5354
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.6596,
-    "p_adj": 0.6596,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7077,
+    "p_adj": 0.7077,
     "confidence": {
      "label": "Medium",
-     "tier": 0.842,
+     "tier": 0.868,
      "validated_n": 38
     }
    },
@@ -5910,13 +5973,13 @@
     "pDCX2": 0.4115
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7979,
-    "p_adj": 0.7979,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8155,
+    "p_adj": 0.7981,
     "confidence": {
      "label": "High",
-     "tier": 0.882,
+     "tier": 0.794,
      "validated_n": 34
     }
    },
@@ -5973,13 +6036,13 @@
     "pDCX2": 0.4305
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8647,
-    "p_adj": 0.7119,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8562,
+    "p_adj": 0.8058,
     "confidence": {
      "label": "Medium",
-     "tier": 0.676,
+     "tier": 0.794,
      "validated_n": 34
     }
    },
@@ -6099,13 +6162,13 @@
     "pDCX2": 0.7875
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7035,
-    "p_adj": 0.7035,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7306,
+    "p_adj": 0.7107,
     "confidence": {
      "label": "High",
-     "tier": 0.882,
+     "tier": 0.706,
      "validated_n": 34
     }
    },
@@ -6162,13 +6225,13 @@
     "pDCX2": 0.8249
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7751,
-    "p_adj": 0.7477,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7683,
+    "p_adj": 0.7683,
     "confidence": {
      "label": "Medium",
-     "tier": 0.733,
+     "tier": 0.933,
      "validated_n": 15
     }
    },
@@ -6225,13 +6288,13 @@
     "pDCX2": 0.7962
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7729,
-    "p_adj": 0.7469,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7575,
+    "p_adj": 0.7575,
     "confidence": {
      "label": "Medium",
-     "tier": 0.733,
+     "tier": 0.933,
      "validated_n": 15
     }
    },
@@ -6288,13 +6351,13 @@
     "pDCX2": 0.6982
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8157,
-    "p_adj": 0.7507,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7529,
+    "p_adj": 0.7529,
     "confidence": {
      "label": "Medium",
-     "tier": 0.727,
+     "tier": 0.773,
      "validated_n": 22
     }
    },
@@ -7331,13 +7394,13 @@
     "pDCX2": 0.9185
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8552,
-    "p_adj": 0.7334,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.8494,
+    "p_adj": 0.7676,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7394,13 +7457,13 @@
     "pDCX2": 0.6593
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.801,
-    "p_adj": 0.6951,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7025,
+    "p_adj": 0.7025,
     "confidence": {
      "label": "Medium",
-     "tier": 0.693,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7520,13 +7583,13 @@
     "pDCX2": 0.5036
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8303,
-    "p_adj": 0.6957,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7075,
+    "p_adj": 0.7075,
     "confidence": {
      "label": "Medium",
-     "tier": 0.693,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7583,13 +7646,13 @@
     "pDCX2": 0.517
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.7912,
-    "p_adj": 0.6949,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7182,
+    "p_adj": 0.7182,
     "confidence": {
      "label": "Medium",
-     "tier": 0.693,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7646,13 +7709,13 @@
     "pDCX2": 0.6903
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8917,
-    "p_adj": 0.7341,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7812,
+    "p_adj": 0.7663,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7709,13 +7772,13 @@
     "pDCX2": 0.4878
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7131,
-    "p_adj": 0.7131,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.732,
+    "p_adj": 0.732,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7772,13 +7835,13 @@
     "pDCX2": 0.7391
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7625,
-    "p_adj": 0.7316,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7401,
+    "p_adj": 0.7401,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7835,13 +7898,13 @@
     "pDCX2": 0.7258
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8024,
-    "p_adj": 0.7324,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7518,
+    "p_adj": 0.7518,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -7954,13 +8017,13 @@
     "pDCX2": 0.6534
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8441,
-    "p_adj": 0.7332,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7596,
+    "p_adj": 0.7596,
     "confidence": {
      "label": "Medium",
-     "tier": 0.731,
+     "tier": 0.766,
      "validated_n": 401
     }
    },
@@ -8143,13 +8206,13 @@
     "pDCX2": 0.7304
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.7248,
-    "p_adj": 0.7248,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7257,
+    "p_adj": 0.7257,
     "confidence": {
      "label": "High",
-     "tier": 0.815,
+     "tier": 0.777,
      "validated_n": 157
     }
    },
@@ -8332,13 +8395,13 @@
     "pDCX2": 0.3253
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8912,
-    "p_adj": 0.7853,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8516,
+    "p_adj": 0.7999,
     "confidence": {
      "label": "Medium",
-     "tier": 0.763,
+     "tier": 0.789,
      "validated_n": 38
     }
    },
@@ -8696,13 +8759,13 @@
     "pDCX2": 0.4137
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8255,
-    "p_adj": 0.7739,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8065,
+    "p_adj": 0.792,
     "confidence": {
      "label": "Medium",
-     "tier": 0.763,
+     "tier": 0.789,
      "validated_n": 38
     }
    },
@@ -8759,13 +8822,13 @@
     "pDCX2": 0.8585
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8407,
-    "p_adj": 0.7207,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7282,
+    "p_adj": 0.7282,
     "confidence": {
      "label": "Medium",
-     "tier": 0.694,
+     "tier": 0.917,
      "validated_n": 36
     }
    },
@@ -8822,13 +8885,13 @@
     "pDCX2": 0.4887
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8242,
-    "p_adj": 0.6512,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.713,
+    "p_adj": 0.713,
     "confidence": {
      "label": "Medium",
-     "tier": 0.651,
+     "tier": 0.754,
      "validated_n": 7117
     }
    },
@@ -9270,6 +9333,69 @@
     "away_n": 4
    }
   },
+  "1635250": {
+   "id": "1635250",
+   "nm": [
+    "Kitara",
+    "Mbarara City"
+   ],
+   "lg": "premierleague",
+   "kd": "2026-12-07",
+   "ln": "Premier League",
+   "cn": "Uganda",
+   "ko": "2026-12-07T13:00:00+00:00",
+   "model": {
+    "lh": 1.49,
+    "la": 0.673
+   },
+   "baseline": {
+    "avg_goals": 2.68,
+    "avg_home": 1.46,
+    "avg_away": 1.22,
+    "n": 649
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.5638,
+    "pD": 0.2741,
+    "pA": 0.1622,
+    "pO15": 0.6422,
+    "pU15": 0.3578,
+    "pO25": 0.3675,
+    "pU25": 0.6325,
+    "pO35": 0.1735,
+    "pU35": 0.8265,
+    "pBttsY": 0.3852,
+    "pBttsN": 0.6148,
+    "pDC1X": 0.8378,
+    "pDC12": 0.7259,
+    "pDCX2": 0.4362
+   },
+   "best": {
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7259,
+    "p_adj": 0.7259,
+    "confidence": {
+     "label": "High",
+     "tier": 0.736,
+     "validated_n": 390
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 649,
+    "home_n": 5,
+    "away_n": 5
+   }
+  },
   "1635350": {
    "id": "1635350",
    "nm": [
@@ -9375,10 +9501,10 @@
     "pDCX2": 0.815
    },
    "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.734,
-    "p_adj": 0.734,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7501,
+    "p_adj": 0.7363,
     "confidence": {
      "label": "High",
      "tier": 0.736,
@@ -10005,13 +10131,13 @@
     "pDCX2": 0.7984
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8236,
-    "p_adj": 0.6765,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7133,
+    "p_adj": 0.7133,
     "confidence": {
      "label": "Medium",
-     "tier": 0.669,
+     "tier": 0.777,
      "validated_n": 157
     }
    },
@@ -10971,13 +11097,13 @@
     "pDCX2": 0.4519
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.7586,
-    "p_adj": 0.7218,
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7414,
+    "p_adj": 0.7361,
     "confidence": {
      "label": "High",
-     "tier": 0.721,
+     "tier": 0.736,
      "validated_n": 390
     }
    },
@@ -11191,7 +11317,7 @@
    "kd": "2026-12-07",
    "ln": "I-League",
    "cn": "India",
-   "ko": "2026-12-07T13:00:00+00:00",
+   "ko": "2026-12-07T12:30:00+00:00",
    "model": {
     "lh": 1.529,
     "la": 1.573
@@ -12084,13 +12210,13 @@
     "pDCX2": 0.3269
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8142,
-    "p_adj": 0.8142,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.9045,
+    "p_adj": 0.815,
     "confidence": {
      "label": "High",
-     "tier": 0.882,
+     "tier": 0.794,
      "validated_n": 34
     }
    },
@@ -12238,10 +12364,10 @@
     "Novin Ahvaz"
    ],
    "lg": "azadeganleague",
-   "kd": "2026-12-08",
+   "kd": "2026-12-07",
    "ln": "Azadegan League",
    "cn": "Iran",
-   "ko": "2026-12-08T11:30:00+00:00",
+   "ko": "2026-12-07T11:30:00+00:00",
    "model": {
     "lh": 0.849,
     "la": 0.72
@@ -12490,10 +12616,10 @@
     "Havadar"
    ],
    "lg": "azadeganleague",
-   "kd": "2026-12-08",
+   "kd": "2026-12-07",
    "ln": "Azadegan League",
    "cn": "Iran",
-   "ko": "2026-12-08T13:45:00+00:00",
+   "ko": "2026-12-07T13:45:00+00:00",
    "model": {
     "lh": 1.058,
     "la": 0.734
@@ -12892,7 +13018,7 @@
    "kd": "2026-12-07",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-07T13:00:00+00:00",
+   "ko": "2026-12-07T16:00:00+00:00",
    "model": {
     "lh": 1.112,
     "la": 1.351
@@ -13470,13 +13596,13 @@
     "pDCX2": 0.5061
    },
    "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.6932,
-    "p_adj": 0.6932,
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.7482,
+    "p_adj": 0.7383,
     "confidence": {
      "label": "Medium",
-     "tier": 0.867,
+     "tier": 0.733,
      "validated_n": 15
     }
    },
@@ -13909,6 +14035,510 @@
     "lg_matches": 46,
     "home_n": 6,
     "away_n": 4
+   }
+  },
+  "1654443": {
+   "id": "1654443",
+   "nm": [
+    "BEA Mountain",
+    "Downtown"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T12:30:00+00:00",
+   "model": {
+    "lh": 2.609,
+    "la": 0.545
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.8124,
+    "pD": 0.1347,
+    "pA": 0.0529,
+    "pO15": 0.8257,
+    "pU15": 0.1743,
+    "pO25": 0.6104,
+    "pU25": 0.3896,
+    "pO35": 0.3872,
+    "pU35": 0.6128,
+    "pBttsY": 0.3921,
+    "pBttsN": 0.6079,
+    "pDC1X": 0.9471,
+    "pDC12": 0.8653,
+    "pDCX2": 0.1876
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8257,
+    "p_adj": 0.8257,
+    "confidence": {
+     "label": "High",
+     "tier": 0.852,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 5,
+    "away_n": 8
+   }
+  },
+  "1654444": {
+   "id": "1654444",
+   "nm": [
+    "Discoveries",
+    "Heaven Eleven"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T12:30:00+00:00",
+   "model": {
+    "lh": 2.467,
+    "la": 1.152
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.6579,
+    "pD": 0.1853,
+    "pA": 0.1569,
+    "pO15": 0.88,
+    "pU15": 0.12,
+    "pO25": 0.7006,
+    "pU25": 0.2994,
+    "pO35": 0.4888,
+    "pU35": 0.5112,
+    "pBttsY": 0.6297,
+    "pBttsN": 0.3703,
+    "pDC1X": 0.8431,
+    "pDC12": 0.8147,
+    "pDCX2": 0.3421
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.88,
+    "p_adj": 0.8556,
+    "confidence": {
+     "label": "High",
+     "tier": 0.852,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 8,
+    "away_n": 7
+   }
+  },
+  "1654445": {
+   "id": "1654445",
+   "nm": [
+    "LISCR",
+    "Borough"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T12:30:00+00:00",
+   "model": {
+    "lh": 2.239,
+    "la": 0.9
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.6726,
+    "pD": 0.1945,
+    "pA": 0.1329,
+    "pO15": 0.8251,
+    "pU15": 0.1749,
+    "pO25": 0.6073,
+    "pU25": 0.3927,
+    "pO35": 0.3839,
+    "pU35": 0.6161,
+    "pBttsY": 0.5346,
+    "pBttsN": 0.4654,
+    "pDC1X": 0.8671,
+    "pDC12": 0.8055,
+    "pDCX2": 0.3274
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8251,
+    "p_adj": 0.8251,
+    "confidence": {
+     "label": "High",
+     "tier": 0.852,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 6,
+    "away_n": 8
+   }
+  },
+  "1654446": {
+   "id": "1654446",
+   "nm": [
+    "Watanga",
+    "Shaita"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T12:30:00+00:00",
+   "model": {
+    "lh": 1.796,
+    "la": 1.184
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.5117,
+    "pD": 0.2426,
+    "pA": 0.2457,
+    "pO15": 0.8033,
+    "pU15": 0.1967,
+    "pO25": 0.5723,
+    "pU25": 0.4277,
+    "pO35": 0.3483,
+    "pU35": 0.6517,
+    "pBttsY": 0.5842,
+    "pBttsN": 0.4158,
+    "pDC1X": 0.7543,
+    "pDC12": 0.7574,
+    "pDCX2": 0.4883
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8033,
+    "p_adj": 0.8033,
+    "confidence": {
+     "label": "High",
+     "tier": 0.852,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 7,
+    "away_n": 8
+   }
+  },
+  "1654447": {
+   "id": "1654447",
+   "nm": [
+    "Black Man Warrior",
+    "Freeport"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T16:00:00+00:00",
+   "model": {
+    "lh": 1.334,
+    "la": 1.072
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.4202,
+    "pD": 0.2861,
+    "pA": 0.2937,
+    "pO15": 0.6993,
+    "pU15": 0.3007,
+    "pO25": 0.4319,
+    "pU25": 0.5681,
+    "pO35": 0.2226,
+    "pU35": 0.7774,
+    "pBttsY": 0.4909,
+    "pBttsN": 0.5091,
+    "pDC1X": 0.7063,
+    "pDC12": 0.7139,
+    "pDCX2": 0.5798
+   },
+   "best": {
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7139,
+    "p_adj": 0.7139,
+    "confidence": {
+     "label": "High",
+     "tier": 0.796,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 7,
+    "away_n": 7
+   }
+  },
+  "1654448": {
+   "id": "1654448",
+   "nm": [
+    "Fassell",
+    "NPA Anchors"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T16:00:00+00:00",
+   "model": {
+    "lh": 1.498,
+    "la": 0.885
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.5095,
+    "pD": 0.2739,
+    "pA": 0.2166,
+    "pO15": 0.694,
+    "pU15": 0.306,
+    "pO25": 0.4259,
+    "pU25": 0.5741,
+    "pO35": 0.2177,
+    "pU35": 0.7823,
+    "pBttsY": 0.4622,
+    "pBttsN": 0.5378,
+    "pDC1X": 0.7834,
+    "pDC12": 0.7261,
+    "pDCX2": 0.4905
+   },
+   "best": {
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7261,
+    "p_adj": 0.7261,
+    "confidence": {
+     "label": "High",
+     "tier": 0.796,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 6,
+    "away_n": 7
+   }
+  },
+  "1654450": {
+   "id": "1654450",
+   "nm": [
+    "LPRC Oilers",
+    "Wologizi"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T16:00:00+00:00",
+   "model": {
+    "lh": 1.589,
+    "la": 0.922
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.524,
+    "pD": 0.2634,
+    "pA": 0.2126,
+    "pO15": 0.7209,
+    "pU15": 0.2791,
+    "pO25": 0.459,
+    "pU25": 0.541,
+    "pO35": 0.2447,
+    "pU35": 0.7553,
+    "pBttsY": 0.4852,
+    "pBttsN": 0.5148,
+    "pDC1X": 0.7874,
+    "pDC12": 0.7366,
+    "pDCX2": 0.476
+   },
+   "best": {
+    "market": "DC",
+    "sel": "Home or away",
+    "p": 0.7366,
+    "p_adj": 0.7366,
+    "confidence": {
+     "label": "High",
+     "tier": 0.796,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 7,
+    "away_n": 8
+   }
+  },
+  "1654451": {
+   "id": "1654451",
+   "nm": [
+    "Paynesville",
+    "Golden Dream"
+   ],
+   "lg": "lfafirstdivision",
+   "kd": "2026-12-07",
+   "ln": "LFA First Division",
+   "cn": "Liberia",
+   "ko": "2026-12-07T10:00:00+00:00",
+   "model": {
+    "lh": 1.918,
+    "la": 1.116
+   },
+   "baseline": {
+    "avg_goals": 2.98,
+    "avg_home": 1.54,
+    "avg_away": 1.45,
+    "n": 65
+   },
+   "team_flags": {
+    "new_league_h": false,
+    "new_league_a": false
+   },
+   "probs": {
+    "pH": 0.5553,
+    "pD": 0.2316,
+    "pA": 0.2131,
+    "pO15": 0.8111,
+    "pU15": 0.1889,
+    "pO25": 0.5845,
+    "pU25": 0.4155,
+    "pO35": 0.3605,
+    "pU35": 0.6395,
+    "pBttsY": 0.5789,
+    "pBttsN": 0.4211,
+    "pDC1X": 0.7869,
+    "pDC12": 0.7684,
+    "pDCX2": 0.4447
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8111,
+    "p_adj": 0.8111,
+    "confidence": {
+     "label": "High",
+     "tier": 0.852,
+     "validated_n": 54
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 65,
+    "home_n": 7,
+    "away_n": 8
    }
   }
  }
