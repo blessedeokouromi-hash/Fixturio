@@ -166,7 +166,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </head><body>
 <div class="wrap">
 <header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a></header>
-<nav class="tabs"><a href="/">Home</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/builder.html">Builder</a><a href="/betcode.html" class="on">Codes</a><a href="/wallet.html">Wallet</a></nav>
+<nav class="tabs tabsx"><a href="/">Home</a><a href="/live.html">Football</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a class="on" href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
 <div class="adslot" id="ad-banner"></div>
 <div class="cfg" id="cfg">The bet-code tools need the service key, which is not connected yet. Everything here is ready and switches on once it is saved.</div>
 <div id="hubtop">
@@ -193,10 +193,10 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <button class="tcard" data-cat="betcodes" data-p="split"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v5M12 9c0 3-6 2-6 8M12 9c0 3 6 2 6 8M4 20h4M16 20h4"/></svg></span><span class="ttxt"><b>Split Bet Codes</b><span>Cut a slip into smaller parts</span></span></button>
 <button class="tcard" data-cat="betcodes" data-p="conv" data-m="all"><span class="tico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.5V12M12 12l-5.5 5M12 12l5.5 5"/></svg></span><span class="ttxt"><b>Convert to All</b><span>Fan one code to every bookmaker</span></span></button>
 <button class="tcard" data-cat="betcodes" data-p="conv" data-m="bulk"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="ttxt"><b>Bulk Convert</b><span>2 to 4 codes in one run</span></span></button>
-<button class="tcard" data-cat="betcodes" data-p="book"><span class="tico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg></span><span class="ttxt"><b>Book a code</b><span>Fresh code from your picks <i>2 cr</i></span></span></button>
+<button class="tcard" data-cat="betcodes" data-p="book"><span class="tico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg></span><span class="ttxt"><b>Book a code</b><span>Fresh code from your picks <i>₦100</i></span></span></button>
 <p class="tglab" data-cat="match">Match and bet slip tools</p>
-<button class="tcard" data-cat="match" data-p="track"><span class="tico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="ttxt"><b>Live Match Tracker</b><span>Follow a ticket live <i>1 cr</i></span></span></button>
-<button class="tcard" data-cat="match" data-p="view"><span class="tico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><span class="ttxt"><b>View Bet Slip</b><span>Games, odds, live status <i>1 cr</i></span></span></button>
+<button class="tcard" data-cat="match" data-p="track"><span class="tico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="ttxt"><b>Live Match Tracker</b><span>Follow a ticket live <i>free</i></span></span></button>
+<button class="tcard" data-cat="match" data-p="view"><span class="tico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg></span><span class="ttxt"><b>View Bet Slip</b><span>Games, odds, live status <i>free</i></span></span></button>
 
 <p class="tglab" data-cat="directory">Bookmaker directory</p>
 <button class="tcard" data-cat="directory" data-p="bookies"><span class="tico"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0z"/><path d="M12 5v13"/></svg></span><span class="ttxt"><b>Supported Bookmakers</b><span>51 African &amp; international bookies</span></span></button>
@@ -212,7 +212,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <main id="app">
 
 <div class="card" id="p-conv">
-<h3>Convert a bet code<span class="cost">2 cr per target</span></h3>
+<h3>Convert a bet code<span class="cost">₦50 per code</span></h3>
 <p class="note" style="margin-top:0">Move a booking code between bookmakers. Choose one target, fan out to every bookmaker, or convert a short list at once. Sign in first: your first conversion each day is free, then ₦50 from your wallet.</p>
 <div class="seg" id="cseg"><button data-m="one" class="on">One code</button><button data-m="all">To all</button><button data-m="bulk">Bulk list</button></div>
 <div id="row-code"><label for="code">Booking code</label><input id="code" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP"></div>
@@ -234,12 +234,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 
 <div class="card res" id="p-view">
-<h3>View a slip<span class="cost">1 cr, image 2 cr</span></h3>
+<h3>View a slip<span class="cost">free</span></h3>
 <p class="note" style="margin-top:0">Open any booking code as clean text: every game, market, odds and result on the slip.</p>
 <label for="vcode">Booking code</label><input id="vcode" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP">
 <label for="bkview">Bookmaker</label><select id="bkview"><option value="">Select bookmaker</option></select>
 <button class="post" id="vgo">View slip</button>
-<button class="addrow" id="vimg" type="button" style="display:block;margin-top:10px">Get it as a shareable image (2 cr)</button>
+<button class="addrow" id="vimg" type="button" style="display:block;margin-top:10px">Get it as a shareable image (free)</button>
 <p class="err" id="verr" style="display:none"></p>
 <div class="chips" id="vchips" style="margin-top:12px"></div>
 <div class="rows" id="vrows"></div>
@@ -247,7 +247,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 
 <div class="card res" id="p-merge">
-<h3>Merge bet codes<span class="cost">2 cr + extras</span></h3>
+<h3>Merge bet codes<span class="cost">free</span></h3>
 <p class="note" style="margin-top:0">Combine 2 to 30 codes into one slip on one bookmaker. Duplicate games are removed.</p>
 <div id="mpairs"></div>
 <button class="addrow" id="madd" type="button">+ Add another code</button>
@@ -264,7 +264,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 
 <div class="card res" id="p-split">
-<h3>Split a slip<span class="cost">2 cr + 1 per part</span></h3>
+<h3>Split a slip<span class="cost">free</span></h3>
 <p class="note" style="margin-top:0">Break one long slip into 2 to 20 smaller codes on the same bookmaker.</p>
 <label for="scode">Booking code</label><input id="scode" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP">
 <label for="bksplit">Bookmaker</label><select id="bksplit"><option value="">Select bookmaker</option></select>
@@ -286,8 +286,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 
 <div class="card res" id="p-book">
-<h3>Book a fresh code<span class="cost">resolve free, book 2 cr</span></h3>
-<p class="note" style="margin-top:0">Type your picks, resolve the prices (free), then book a brand-new code on your bookmaker. One pick per line:<br><b>Home vs Away | Market | Outcome | line | odds</b><br>Line and odds are optional, e.g. <span style="color:var(--tx)">Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90</span></p>
+<h3>Book a fresh code<span class="cost">check prices free, book ₦100</span></h3>
+<p class="note" style="margin-top:0">Type your picks, check the real prices (free), then book a brand-new code on your bookmaker. One pick per line:<br><b>Home vs Away | Market | Outcome | line | odds</b><br>Line and odds are optional, e.g. <span style="color:var(--tx)">Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90</span></p>
 <div id="bpick">
 <label for="bq">Or pick today's matches directly</label>
 <input id="bq" autocomplete="off" placeholder="Search a team, league or country">
@@ -296,7 +296,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 <div class="aicard" id="aicard">
 <b>Let the AI build your ticket</b>
-<p class="note" style="margin:4px 0 0">Tell it how many games you want and (optionally) which market types. It picks the safest markets from our prediction engine, then resolve prices them free before you book. Prefer picking yourself? Ignore this and use the list above.</p>
+<p class="note" style="margin:4px 0 0">Tell it how many games you want and (optionally) which market types. It picks the safest markets from our prediction engine, then checking real prices runs free before you book. Prefer picking yourself? Ignore this and use the list above.</p>
 <div class="airrow"><label for="ainum">Games</label><input id="ainum" type="number" min="1" max="10" value="3"></div>
 <div class="chips" id="aimk">
 <button class="mchip on" data-f="any">AI chooses</button>
@@ -314,10 +314,10 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 <label for="bpicks">Your picks</label>
 <textarea id="bpicks" placeholder="Arsenal vs Chelsea | Over/Under | Over | 2.5 | 1.90&#10;Real Madrid vs Sevilla | 1X2 | Home"></textarea>
 <label for="bkbook">Bookmaker</label><select id="bkbook"><option value="">Select bookmaker</option></select>
-<div class="ck"><input type="checkbox" id="bstrict" checked><label for="bstrict" style="margin:0">Strict: every pick must resolve, or no code</label></div>
+<div class="ck"><input type="checkbox" id="bstrict" checked><label for="bstrict" style="margin:0">Strict: every pick must price, or no code</label></div>
 <div class="ck"><input type="checkbox" id="bodds"><label for="bodds" style="margin:0">Allow odds changes</label></div>
-<button class="post" id="rgo">Resolve picks (free)</button>
-<button class="post" id="bgo" style="display:none;margin-top:10px">Book the code (2 cr)</button>
+<button class="post" id="rgo">Check real prices (free)</button>
+<button class="post" id="bgo" style="display:none;margin-top:10px">Book the code (₦100)</button>
 <p class="err" id="berr" style="display:none"></p>
 <div class="chips" id="bchips" style="margin-top:10px"></div>
 <div class="rows" id="brows"></div>
@@ -330,7 +330,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 </div>
 
 <div class="card res" id="p-track">
-<h3>Track a slip live<span class="cost">1 cr to start</span></h3>
+<h3>Track a slip live<span class="cost">free</span></h3>
 <p class="note" style="margin-top:0">Follow a SportyBet, Football.com or Betway slip game by game: goals, full-time results and ticket progress.</p>
 <label for="tcode">Booking code</label><input id="tcode" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP">
 <label for="bktrack">Bookmaker</label><select id="bktrack"><option value="">Select bookmaker</option></select>
@@ -685,7 +685,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         legs.forEach(function(x){ tot*= x.c.odd!=null?Number(x.c.odd):Math.max(1.05,(100/x.c.prob)*0.92); });
         tot=Math.round(tot*100)/100;
         var hadOdds=legs.filter(function(x){ return x.c.odd!=null; }).length;
-        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Markets are mixed and games rotate between builds. Resolve is free and shows the real prices before you book.";
+        $("aisum").textContent="Built "+legs.length+" game"+(legs.length>1?"s":"")+" from "+cands.length+" candidates"+(legs.length<n?" (only that many passed the safety bar)":"")+". Estimated total odds ~"+tot+". Markets are mixed and games rotate between builds. Checking prices is free and shows the real prices before you book.";
         legs.forEach(function(x){ if(mem.used.indexOf(x.r.id)===-1) mem.used.push(x.r.id); });
         aiSaveUsed(mem);
         bRender($("bq").value.trim().toLowerCase());
@@ -859,11 +859,11 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(!code||!bk){ err("verr","View the slip first, then get the image."); return; }
     var b=this; b.disabled=true; b.textContent="Drawing...";
     fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:"view_image",code:code,bookmaker:bk}, window.__mbcTok?{token:window.__mbcTok}:{}))}).then(function(r){
-      b.disabled=false; b.textContent="Get it as a shareable image (2 cr)";
+      b.disabled=false; b.textContent="Get it as a shareable image (free)";
       var ct=r.headers.get("content-type")||"";
       if(ct.indexOf("image/")===0){ return r.blob().then(function(bl){ $("vimgbox").innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="Slip image" style="width:100%;border-radius:12px;border:1px solid var(--line)">'; }); }
       return r.json().then(function(d){ err("verr",d.error||"Could not draw the image."); });
-    }).catch(function(){ b.disabled=false; b.textContent="Get it as a shareable image (2 cr)"; err("verr","Could not draw the image. Try again."); });
+    }).catch(function(){ b.disabled=false; b.textContent="Get it as a shareable image (free)"; err("verr","Could not draw the image. Try again."); });
   });
 
   /* ================= MERGE ================= */
@@ -987,12 +987,12 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     PLAN=null; $("bgo").style.display="none"; $("bres").style.display="none";
     var b=this; b.disabled=true; b.textContent="Resolving...";
     post("resolve",{bookmaker:bk,picks:pr.picks,strict:$("bstrict").checked,accept_odds_change:$("bodds").checked},function(d){
-      b.disabled=false; b.textContent="Resolve picks (free)";
+      b.disabled=false; b.textContent="Check real prices (free)";
       if(d.error){ err("berr",d.error); $("brows").innerHTML=""; $("bchips").innerHTML=""; return; }
       var data=d.data||{}; PLAN=data.plan_id||null;
       var s=data.summary||{}; LASTPICKS=data.picks||[]; LASTSUM=s;
       var chips=[];
-      chips.push('<span class="chip2 ok">'+(s.resolved||0)+" resolved</span>");
+      chips.push('<span class="chip2 ok">'+(s.resolved||0)+" priced</span>");
       if(s.ambiguous) chips.push('<span class="chip2 warn">'+s.ambiguous+" need a closer look</span>");
       if(s.failed) chips.push('<span class="chip2 bad">'+s.failed+" failed</span>");
       $("bchips").innerHTML=chips.join("");
@@ -1000,7 +1000,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       (data.picks||[]).forEach(function(p,i){
         var st=p.status||"";
         var cls = st==="resolved"?"ok":st==="ambiguous"?"warn":"bad";
-        var label = st==="resolved"?"resolved":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
+        var label = st==="resolved"?"priced":st==="ambiguous"?"need a closer look":st==="market_missing"?"market not priced here":st;
         var txt = p.requested||((p.event?p.event.home+" v "+p.event.away:"")+" "+(p.market?p.market.canonical||"":""));
         var why=p.reason?'<div class="why">'+esc(p.reason)+"</div>":'';
         rows.push('<div class="sel"><span>'+txt+"</span><i"+'><span class="chip2 '+cls+'">'+label+"</span></i>"+'<button type="button" class="rmrow" data-i="'+i+'">Remove</button>'+why+"</div>");
@@ -1008,7 +1008,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
       $("brows").innerHTML=rows.join("");
       if(s.failed) $("bchips").innerHTML+=' <button type="button" id="rmfailed" class="rmall">Remove the '+s.failed+' failed pick'+(s.failed>1?"s":"")+'</button>';
       if(PLAN&&(s.resolved||0)>0&&(s.failed||0)===0){ $("bgo").style.display="block"; }
-      else if(PLAN){ $("bgo").style.display="none"; err("berr","Fix or remove the failed picks, then resolve again. A different bookmaker often prices them, and resolving can take up to a minute when the service is busy."); }
+      else if(PLAN){ $("bgo").style.display="none"; err("berr","Fix or remove the failed picks, then check prices again. A different bookmaker often prices them, and checking can take up to a minute when the service is busy."); }
     });
   });
   /* let users drop picks straight from the resolve results */
@@ -1019,7 +1019,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     ta.value=ls.join("\n");
     PLAN=null; $("bgo").style.display="none"; $("bres").style.display="none";
     $("brows").innerHTML=""; $("bchips").innerHTML="";
-    err("berr",idx.length+" pick"+(idx.length>1?"s":"")+" removed. Tap Resolve picks (free) to price what is left.");
+    err("berr",idx.length+" pick"+(idx.length>1?"s":"")+" removed. Tap Check real prices (free) to price what is left.");
   }
   $("brows").addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest(".rmrow"):null;
@@ -1039,16 +1039,16 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(!T){ err("berr","Sign in to book. Booking a code costs \u20a6100 from your wallet."); return; }
     b.disabled=true; b.textContent="Checking your wallet...";
     T.ready().then(function(){ return T.token(); }).then(function(t){
-      if(!t){ b.disabled=false; b.textContent="Book the code (2 cr)"; err("berr","Sign in to book. Booking a code costs \u20a6100 from your wallet."); return null; }
+      if(!t){ b.disabled=false; b.textContent="Book the code (₦100)"; err("berr","Sign in to book. Booking a code costs \u20a6100 from your wallet."); return null; }
       window.__bookTok=t;
       return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});});
     }).then(function(g){
       if(!g){ return; }
-      if(g.error){ b.disabled=false; b.textContent="Book the code (2 cr)"; err("berr","Could not check your wallet. Try again shortly."); return; }
-      if((g.balance||0)<g.price){ b.disabled=false; b.textContent="Book the code (2 cr)"; err("berr","Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page."); return; }
+      if(g.error){ b.disabled=false; b.textContent="Book the code (₦100)"; err("berr","Could not check your wallet. Try again shortly."); return; }
+      if((g.balance||0)<g.price){ b.disabled=false; b.textContent="Book the code (₦100)"; err("berr","Your wallet needs "+naira(g.price)+" to book a code. Top up on the Wallet page."); return; }
       b.textContent="Booking...";
       post("book",{bookmaker:$("bkbook").value,plan_id:PLAN,strict:$("bstrict").checked,accept_odds_change:$("bodds").checked},function(d){
-        b.disabled=false; b.textContent="Book the code (2 cr)";
+        b.disabled=false; b.textContent="Book the code (₦100)";
         if(d.error){ err("berr",d.error); return; }
         var data=d.data||{};
         $("bcode").textContent=data.code||"";
@@ -1065,7 +1065,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
           if(c&&c.balance!=null) $("bchips2").innerHTML+='<span class="chip2 '+(c.charged?"":"ok")+'">'+(c.charged?("\u20a6100 charged \u00b7 balance "+naira(c.balance)):"")+"</span>";
         }).catch(function(){}); }
       });
-    }).catch(function(){ b.disabled=false; b.textContent="Book the code (2 cr)"; err("berr","Network hiccup. Try again."); });
+    }).catch(function(){ b.disabled=false; b.textContent="Book the code (₦100)"; err("berr","Network hiccup. Try again."); });
   });
   copyBtn($("bcopy"),function(){return $("bcode").textContent.trim()});
 

@@ -1,0 +1,348 @@
+{
+ "stored_check_pass": true,
+ "store_days": 45,
+ "store_first": "2026-10-22",
+ "store_last": "2026-12-05",
+ "stored_total": 12376,
+ "graded": 6514,
+ "stale": false,
+ "identity_excluded": 172,
+ "branches": {
+  "leaguetwo": 1,
+  "serieb": 1,
+  "bundesliga": 2,
+  "seriecgironeb": 1,
+  "leagueone": 2,
+  "seriecgironec": 1,
+  "championship": 2,
+  "eerstedivisie": 1,
+  "ligue": 11,
+  "seriecgironea": 1
+ },
+ "current": {
+  "best_dist": {
+   "('O/U', 'Over 1.5', 'Medium')": 833,
+   "('O/U', 'Under 3.5', 'Medium')": 359,
+   "('O/U', 'Over 1.5', 'High')": 107,
+   "('O/U', 'Under 3.5', 'High')": 95,
+   "('O/U', 'Under 2.5', 'Medium')": 5
+  },
+  "pool": {
+   "O1.5": {
+    "n": 1224,
+    "hits": 950,
+    "L": {
+     "Medium": {
+      "n": 1073,
+      "hits": 839
+     },
+     "High": {
+      "n": 151,
+      "hits": 111
+     }
+    }
+   },
+   "U3.5": {
+    "n": 854,
+    "hits": 635,
+    "L": {
+     "Medium": {
+      "n": 732,
+      "hits": 544
+     },
+     "High": {
+      "n": 122,
+      "hits": 91
+     }
+    }
+   },
+   "U2.5": {
+    "n": 111,
+    "hits": 71,
+    "L": {
+     "Medium": {
+      "n": 108,
+      "hits": 68
+     },
+     "High": {
+      "n": 3,
+      "hits": 3
+     }
+    }
+   },
+   "O2.5": {
+    "n": 219,
+    "hits": 149,
+    "L": {
+     "Medium": {
+      "n": 215,
+      "hits": 146
+     },
+     "High": {
+      "n": 4,
+      "hits": 3
+     }
+    }
+   },
+   "BTTS": {
+    "n": 181,
+    "hits": 118,
+    "L": {
+     "Medium": {
+      "n": 175,
+      "hits": 115
+     },
+     "High": {
+      "n": 6,
+      "hits": 3
+     }
+    }
+   },
+   "1X2": {
+    "n": 106,
+    "hits": 78,
+    "L": {
+     "Low": {
+      "n": 56,
+      "hits": 36
+     },
+     "Medium": {
+      "n": 49,
+      "hits": 41
+     },
+     "High": {
+      "n": 1,
+      "hits": 1
+     }
+    }
+   }
+  },
+  "rej": {
+   "league_too_small": 265,
+   "thin_team_history": 4845,
+   "league_baseline_outlier": 5
+  },
+  "eligible": 1399
+ },
+ "wide": {
+  "best_dist": {
+   "('DC12', '12', 'Medium')": 260,
+   "('O/U', 'Under 3.5', 'Medium')": 272,
+   "('O/U', 'Over 1.5', 'Medium')": 577,
+   "('DC12', '12', 'High')": 80,
+   "('DC1X', '1X', 'Medium')": 81,
+   "('O/U', 'Over 1.5', 'High')": 65,
+   "('O/U', 'Under 3.5', 'High')": 55,
+   "('DCX2', 'X2', 'Medium')": 3,
+   "('O/U', 'Under 2.5', 'Medium')": 3,
+   "('DC1X', '1X', 'High')": 3
+  },
+  "pool": {
+   "DC12": {
+    "n": 908,
+    "hits": 720,
+    "L": {
+     "Medium": {
+      "n": 771,
+      "hits": 608
+     },
+     "High": {
+      "n": 137,
+      "hits": 112
+     }
+    }
+   },
+   "O1.5": {
+    "n": 1224,
+    "hits": 950,
+    "L": {
+     "Medium": {
+      "n": 1073,
+      "hits": 839
+     },
+     "High": {
+      "n": 151,
+      "hits": 111
+     }
+    }
+   },
+   "U3.5": {
+    "n": 854,
+    "hits": 635,
+    "L": {
+     "Medium": {
+      "n": 732,
+      "hits": 544
+     },
+     "High": {
+      "n": 122,
+      "hits": 91
+     }
+    }
+   },
+   "DC1X": {
+    "n": 321,
+    "hits": 270,
+    "L": {
+     "Medium": {
+      "n": 293,
+      "hits": 244
+     },
+     "High": {
+      "n": 28,
+      "hits": 26
+     }
+    }
+   },
+   "U2.5": {
+    "n": 111,
+    "hits": 71,
+    "L": {
+     "Medium": {
+      "n": 108,
+      "hits": 68
+     },
+     "High": {
+      "n": 3,
+      "hits": 3
+     }
+    }
+   },
+   "O2.5": {
+    "n": 219,
+    "hits": 149,
+    "L": {
+     "Medium": {
+      "n": 215,
+      "hits": 146
+     },
+     "High": {
+      "n": 4,
+      "hits": 3
+     }
+    }
+   },
+   "BTTS": {
+    "n": 181,
+    "hits": 118,
+    "L": {
+     "Medium": {
+      "n": 175,
+      "hits": 115
+     },
+     "High": {
+      "n": 6,
+      "hits": 3
+     }
+    }
+   },
+   "DCX2": {
+    "n": 38,
+    "hits": 30,
+    "L": {
+     "Medium": {
+      "n": 30,
+      "hits": 23
+     },
+     "High": {
+      "n": 8,
+      "hits": 7
+     }
+    }
+   },
+   "1X2": {
+    "n": 106,
+    "hits": 78,
+    "L": {
+     "Low": {
+      "n": 56,
+      "hits": 36
+     },
+     "Medium": {
+      "n": 49,
+      "hits": 41
+     },
+     "High": {
+      "n": 1,
+      "hits": 1
+     }
+    }
+   }
+  },
+  "rej": {
+   "league_too_small": 265,
+   "thin_team_history": 4845,
+   "league_baseline_outlier": 5
+  },
+  "eligible": 1399
+ },
+ "gained": 0,
+ "switched": 427,
+ "pool_cur": 2695,
+ "pool_wide": 3962,
+ "overall": {
+  "1X2": {
+   "n": 6514,
+   "hits": 3010,
+   "brier": 0.6397,
+   "ll": 1.063,
+   "acc": 0.462
+  },
+  "O1.5": {
+   "n": 6514,
+   "hits": 4974,
+   "brier": 0.1767,
+   "ll": 0.5391,
+   "acc": 0.764
+  },
+  "O2.5": {
+   "n": 6514,
+   "hits": 3680,
+   "brier": 0.2472,
+   "ll": 0.6906,
+   "acc": 0.565
+  },
+  "U2.5": {
+   "n": 6514,
+   "hits": 3680,
+   "brier": 0.2472,
+   "ll": 0.6906,
+   "acc": 0.565
+  },
+  "U3.5": {
+   "n": 6514,
+   "hits": 4219,
+   "brier": 0.2267,
+   "ll": 0.6508,
+   "acc": 0.648
+  },
+  "BTTS": {
+   "n": 6514,
+   "hits": 3534,
+   "brier": 0.254,
+   "ll": 0.7036,
+   "acc": 0.543
+  },
+  "DC1X": {
+   "n": 6514,
+   "hits": 4433,
+   "brier": 0.2125,
+   "ll": 0.6176,
+   "acc": 0.681
+  },
+  "DC12": {
+   "n": 6514,
+   "hits": 4938,
+   "brier": 0.1823,
+   "ll": 0.5502,
+   "acc": 0.758
+  },
+  "DCX2": {
+   "n": 6514,
+   "hits": 3764,
+   "brier": 0.2449,
+   "ll": 0.6866,
+   "acc": 0.578
+  }
+ }
+}
