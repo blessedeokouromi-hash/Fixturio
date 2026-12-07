@@ -656,7 +656,7 @@ function vidMatches(v){
   if(!ok)return false;
   if(v.ts&&m.fixture&&m.fixture.date){
     const ko=Date.parse(m.fixture.date);
-    if(!isNaN(ko)&&Math.abs(v.ts*1000-ko)>36*3600*1000)return false;
+    if(!isNaN(ko)&&Math.abs((v.ts>1e12?v.ts:v.ts*1000)-ko)>36*3600*1000)return false;
   }
   return true;
 }

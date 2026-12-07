@@ -114,7 +114,7 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const LS_W="fixturio:vidwatch",LS_F="fixturio:vidfavs";
 function lsGet(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return Array.isArray(v)?v:d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function day(ts){const d=new Date(ts*1000);return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});}
+function day(ts){if(ts>1e12)ts=ts/1000;const d=new Date(ts*1000);return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});}
 function ago(ts){if(ts>1e12)ts=ts/1000;const s=Math.max(1,(Date.now()/1000-ts));if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago";}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
 /* ---- filters ---- */
