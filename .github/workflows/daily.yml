@@ -55,9 +55,9 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Build video highlights
         continue-on-error: true
-        run: node scripts/scorebat.js
+        run: node scripts/highlightly.js
         env:
-          SCOREBAT_TOKEN: ${{ secrets.SCOREBAT_TOKEN }}
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
       - name: Backfill half-time scores
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true
