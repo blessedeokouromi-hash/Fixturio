@@ -234,6 +234,9 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .dt small{font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
 .dt b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .dt b.livel{color:var(--live)}
+.dstats.slim{margin-top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dstats.slim .dt{justify-content:center;padding:7px 4px;border-radius:10px;gap:4px}
+@media(max-width:430px){.dstats.slim .dt{padding:6px 2px}.dstats.slim .dt b{font-size:13.5px}}
 .xwrap{margin:26px 0 0;padding:0 16px}
 .xhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px}
 .xhead>div{min-width:0}
@@ -440,21 +443,12 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
 <div class="qcards"><a class="qcard" href="#app">Today&rsquo;s football<small>Full fixture list</small></a><a class="qcard qg" href="/picks.html">Top 10 picks<small>Qualified picks only</small></a><a class="qcard" href="/live.html">Live now<small>Follow every goal</small></a><a class="qcard qg" href="/basketball.html">Basketball<small>Games &amp; picks</small></a></div>
 
 <section class="dash" aria-label="Fixturio overview">
-  <section class="hero">
-    <p class="hkick">Live scores &middot; Predictions &middot; Insights</p>
-    <h1>Football intelligence. <em>Smarter match decisions.</em></h1>
-    <p class="hsub">Explore live football, advanced match analysis, statistical predictions and insights from leagues around the world. Free, every day.</p>
-    <div class="hcta">
-      <a class="hbtn" href="/picks.html">Explore predictions</a>
-      <a class="hbtn ghost" href="/live.html">View live matches</a>
-    </div>
-    <div class="dstats">
-      <div class="dt"><small>Matches</small><b id="st-m">&ndash;</b></div>
-      <div class="dt"><small>Live now</small><b id="st-l" class="livel">&ndash;</b></div>
-      <div class="dt"><small>Top picks</small><b id="st-p">&ndash;</b></div>
-      <div class="dt"><small>Leagues</small><b id="st-lg">&ndash;</b></div>
-    </div>
-  </section>
+  <div class="dstats slim">
+    <div class="dt"><small>Matches</small><b id="st-m">&ndash;</b></div>
+    <div class="dt"><small>Live now</small><b id="st-l" class="livel">&ndash;</b></div>
+    <div class="dt"><small>Top picks</small><b id="st-p">&ndash;</b></div>
+    <div class="dt"><small>Leagues</small><b id="st-lg">&ndash;</b></div>
+  </div>
 </section>
 
 <section id="liveWrap" class="xwrap" hidden>
