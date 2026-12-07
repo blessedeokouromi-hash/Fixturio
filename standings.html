@@ -122,7 +122,7 @@ fetch("/standings.json").then(r=>r.ok?r.json():null).then(d=>{
   if(d&&d.note){var nt=document.createElement("small");nt.style.display="block";nt.style.margin="8px 16px 0";nt.style.color="var(--mu)";nt.textContent=d.note;$("sel").parentNode.insertBefore(nt,$("sel"));}
   const sel=$("sel");
   if(d&&d.leagues&&d.leagues.length){
-    sel.innerHTML=d.leagues.map(l=>'<option value="'+l.id+'">'+esc(l.name)+" · "+esc(l.country)+"</option>").join("");
+    sel.innerHTML=d.leagues.map(l=>'<option value="'+l.id+'">'+esc(l.name)+(l.country?" · "+esc(l.country):"")+"</option>").join("");
     const want=new URLSearchParams(location.search).get("league");
     if(want&&d.leagues.some(l=>String(l.id)===want))sel.value=want;
     pick();

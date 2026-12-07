@@ -5,10 +5,15 @@
 const fs = require("fs");
 const KEY = process.env.FOOTBALL_DATA_KEY;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Each competition carries its own country fallback: the API has been
+// omitting competition.area from the standings response, which left the
+// league picker reading "Premier League ·" with nothing after the dot.
 const COMPS = [
-  ["PL", "Premier League"], ["CL", "UEFA Champions League"], ["PD", "La Liga"], ["SA", "Serie A"],
-  ["FL1", "Ligue 1"], ["BL1", "Bundesliga"], ["DED", "Eredivisie"], ["PPL", "Primeira Liga"],
-  ["BSA", "Serie A Brazil"]
+  ["PL", "Premier League", "England"], ["CL", "UEFA Champions League", "Europe"],
+  ["PD", "La Liga", "Spain"], ["SA", "Serie A", "Italy"],
+  ["FL1", "Ligue 1", "France"], ["BL1", "Bundesliga", "Germany"],
+  ["DED", "Eredivisie", "Netherlands"], ["PPL", "Primeira Liga", "Portugal"],
+  ["BSA", "Serie A Brazil", "Brazil"]
 ];
 
 async function api(path) {
@@ -50,7 +55,7 @@ function formMap(matches) {
 (async () => {
   if (!KEY) { console.log("FOOTBALL_DATA_KEY missing; keeping the site as it is"); return; }
   const leagues = [], scorers = [];
-  for (const [code, label] of COMPS) {
+  for (const [code, label, countryFix] of COMPS) {
     const d = await api("/competitions/" + code + "/standings");
     if (!d || !d.standings) { await sleep(7000); continue; }
     const tab = d.standings.find(s => s.type === "TOTAL") || d.standings[0];
@@ -64,8 +69,22 @@ function formMap(matches) {
       }));
       const fm = formMap(await matchesAll(code));
       rows.forEach(r => { r.f = fm[r.t.id] ? fm[r.t.id].join("") : (r.f || ""); });
-      leagues.push({ id: code, name: code === "PD" ? "La Liga" : (code === "BSA" ? "Serie A Brazil" : d.competition.name), country: d.competition.area ? d.competition.area.name : "", logo: d.competition.emblem || "", rows });
+      leagues.push({ id: code, name: code === "PD" ? "La Liga" : (code === "BSA" ? "Serie A Brazil" : d.competition.name), country: (d.competition.area && d.competition.area.name) || countryFix || "", logo: d.competition.emblem || "", rows });
       console.log(code + ": " + rows.length + " teams, season " + (d.season ? d.season.startDate.slice(0, 4) : "?"));
+    // Top scorers: one call per competition, same 8-second spacing. The page
+    // renders the list only when the data is there, so a league without
+    // scorers simply shows nothing.
+    const sd = await api("/competitions/" + code + "/scorers");
+    if (sd && sd.scorers && sd.scorers.length) {
+      scorers.push({ id: code, name: label, list: sd.scorers.slice(0, 10).map(scorer => ({
+        n: (scorer.player && scorer.player.name) || "",
+        t: (scorer.team && scorer.team.name) || "",
+        g: scorer.goals || 0
+      })) });
+      console.log(code + " scorers: " + scorers[scorers.length - 1].list.length);
+    } else {
+      console.log(code + " scorers: none from the API");
+    }
     }
   }
   if (!leagues.length) { console.log("No tables from football-data.org; keeping the site as it is"); return; }
