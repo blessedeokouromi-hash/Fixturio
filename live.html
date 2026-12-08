@@ -225,6 +225,9 @@ const COVERED=[["Premier League","epl"],["English Premier League","epl"],["La Li
 let data=[],filter="all",timer=null,anyLive=false,loaded=false,failed="";
 const $q=$("q"),$lg=$("flg"),$cn=$("fcn");
 function lk(m){return (m.league&&m.league.name||"Other")+"|"+(m.league&&m.league.country||"");}
+  const LGPRIORITY=["uefa champions league","premier league","laliga","serie a","bundesliga","ligue 1","uefa europa league","uefa europa conference league","eredivisie","championship","primeira liga","super lig","saudi pro league","brasileirao serie a","liga profesional argentina","major league soccer","jupiler pro league","scottish premiership","copa del rey","coppa italia","dfb pokal","coupe de france","efl cup","fa cup","taca de portugal","wc qualification africa","wc qualification europe","wc qualification south america","african nations championship","international friendly"];
+function lgnorm(g){const nm=String(g[0]).split("|")[0].toLowerCase();return nm.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function lgTier(g){const nm=lgnorm(g);const i=LGPRIORITY.indexOf(nm);return i<0?LGPRIORITY.length:i;}
 
 function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function dstr(){return new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});}
@@ -402,6 +405,8 @@ function render(){
   const groups=new Map();
   rows.forEach(m=>{const k=lk(m);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m);});
   const arr=[...groups.entries()].sort((x,y)=>{
+    const tx=lgTier(x),ty=lgTier(y);
+    if(tx!==ty)return tx-ty;
     const lx=x[1].some(m=>cat(m.fixture.status.short)==="live"),ly=y[1].some(m=>cat(m.fixture.status.short)==="live");
     if(lx!==ly)return lx?-1:1;
     return y[1].length-x[1].length;
