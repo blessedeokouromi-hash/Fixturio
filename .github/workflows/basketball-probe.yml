@@ -1,0 +1,15 @@
+name: Basketball engine probe
+on:
+  workflow_dispatch: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Probe history availability
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+        run: node scripts/basketball-history.js --probe
