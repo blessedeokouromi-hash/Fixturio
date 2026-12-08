@@ -62,23 +62,19 @@ const row = (g, s) => ({
 
 async function probe2() {
   const rem = { v: null };
-  console.log("PROBE2 A: /games?league=132&season=2024 (NBA last completed season)");
-  try {
-    const rows = await call("/games?league=132&season=" + PRIOR_SEASON, rem);
-    const fin = rows.filter(isFinished);
-    const dates = fin.map((g) => String(g.date || "").slice(0, 10)).sort();
-    console.log("A OK: " + rows.length + " games, " + fin.length + " finished-with-scores, dates " + (dates[0] || "?") + " to " + (dates[dates.length - 1] || "?"));
-    const s = fin[0];
-    if (s) console.log("sample: " + JSON.stringify({ d: s.date, h: s.teams.home.name, a: s.teams.away.name, hs: s.scores.home.total, as: s.scores.away.total }));
-  } catch (e) { console.log("A BLOCKED: " + e.message); }
-  await sleep(SLEEP_MS);
-  console.log("PROBE2 B: /games?date=yesterday (inside the allowed window)");
-  try {
-    const rows = await call("/games?date=" + dayShift(today(), -1), rem);
-    const fin = rows.filter((g) => keepGame(g) && isFinished(g));
-    console.log("B OK: " + rows.length + " games total, " + fin.length + " finished in KEEP leagues, sample " + JSON.stringify(fin[0] ? { lg: fin[0].league.name, lgid: fin[0].league.id, h: fin[0].teams.home.name, hs: fin[0].scores.home.total } : null));
-  } catch (e) { console.log("B BLOCKED: " + e.message); }
-  console.log("PROBE2 done, remaining quota: " + (rem.v != null ? rem.v : "unknown"));
+  for (const q of ["league=12&season=2024-2025", "league=132&season=2024-2025"]) {
+    console.log("PROBE3 /games?" + q);
+    try {
+      const rows = await call("/games?" + q, rem);
+      const fin = rows.filter(isFinished);
+      const dates = fin.map((g) => String(g.date || "").slice(0, 10)).sort();
+      console.log("OK: " + rows.length + " games, " + fin.length + " finished-with-scores, dates " + (dates[0] || "?") + " to " + (dates[dates.length - 1] || "?"));
+      const s2 = fin[0];
+      if (s2) console.log("sample: " + JSON.stringify({ d: s2.date, lg: s2.league.name, h: s2.teams.home.name, a: s2.teams.away.name, hs: s2.scores.home.total, as: s2.scores.away.total, st: s2.status.short }));
+    } catch (e) { console.log("BLOCKED: " + e.message); }
+    await sleep(SLEEP_MS);
+  }
+  console.log("PROBE3 done, remaining quota: " + (rem.v != null ? rem.v : "unknown"));
 }
 
 (async () => {
