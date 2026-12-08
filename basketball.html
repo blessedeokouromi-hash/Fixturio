@@ -101,6 +101,7 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
 .adslot{min-height:50px;margin:10px 16px;display:flex;justify-content:center;align-items:center}
 .adslot:empty{display:none}
 .fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
+.eng{font-size:11px;color:var(--mu);margin-top:2px;white-space:nowrap} .eng.high{color:var(--lime)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--s1);border-top:1px solid var(--line);padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
 .tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;font-size:11px;font-weight:800;color:var(--mu);text-decoration:none;border:0;appearance:none;-webkit-appearance:none;background:var(--s1);font-family:inherit}
 .tbi svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -217,6 +218,7 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <div class="sr" id="srrow"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search basketball games" autocomplete="off"></div>
 <div id="chips" class="chips"></div>
 <p id="cov" class="cov"></p>
+<p id="engnote" class="fine" hidden></p>
 <main id="app">
 <div class="card acca" id="acca-card" hidden>
 <h3>Acca of the day</h3>
@@ -229,7 +231,7 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <div id="lgcs"></div>
 <div id="bbstand" class="card" hidden></div>
 <div class="bet-cta" data-banner="1"></div>
-<p class="fine">Predictions are estimates based on bookmaker odds, not guarantees. 18+ only. Basketball is one day at a time: the build runs once every morning. A ✅ or ❌ on a finished game shows whether our pick won.</p>
+<p class="fine">Predictions are estimates based on bookmaker odds, not guarantees. 18+ only. Where a game shows an Engine line, that is our own form-based model blended with those odds; it only appears once both teams have enough games on file. Basketball is one day at a time: the build runs once every morning. A ✅ or ❌ on a finished game shows whether our pick won.</p>
 </main>
 </div>
 <script>
@@ -237,6 +239,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LIVE=["Q1","Q2","Q3","Q4","OT","BT","HT","LIVE"],DONE=["FT","AOT","POST"];
 let BB=null,mode="all",q="",lgsNow=[],lgClosed=new Set(),pickSet=new Set(),open=new Set(),panels={};
+let ENGINE=null;
 function setQ(v){q=(v||"").toLowerCase().trim();draw();}
 function setMode(m){mode=m;draw();}
 function saved(){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s;}
@@ -274,6 +277,14 @@ function draw(){
   $("chips").innerHTML=chipRow();
   const cov=$("cov");
   cov.textContent=gs.length?("Best pick and confidence bars for "+gs.length+" games. More green bars means more confident."):"";
+  const en=$("engnote");
+  if(en){
+    if(ENGINE&&ENGINE.generated){
+      const c=ENGINE.counts||{},v=ENGINE.validation;
+      en.hidden=false;
+      en.textContent="Engine: our own form and scoring-margin model, built from "+((c.stored_prior||0).toLocaleString())+" last-season and "+(c.stored_cur||0)+" this-season games, blended with the bookmaker odds. It only shows for games where both teams have enough games on file."+(v?(" Backtest on last season's games: "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games ("+v.from+" to "+v.to+")."):"");
+    } else en.hidden=true;
+  }
   const byLg={};gs.forEach(g=>{(byLg[g.league]=byLg[g.league]||[]).push(g);});
   lgsNow=Object.keys(byLg).sort((x,y)=>byLg[y].length-byLg[x].length||x.localeCompare(y));
   if(!gs.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No games here.</p>';return;}
@@ -298,6 +309,9 @@ function totMark(g,best){
   return "";
 }
 function gameRow(g){
+  const eg=ENGINE&&ENGINE.games?ENGINE.games[g.game_id]:null;
+  const em=eg&&eg.qualified?(eg.moneyline||eg.totals):null;
+  const egl=em?('<div class="eng'+(em.confidence==="high"?" high":"")+'">Engine '+(em.line?((em.side==="over"?"Over ":"Under ")+em.line):(em.side==="home"?"Home":"Away"))+" "+Math.round(em.p_blend*100)+"%"+(eg.sample&&(eg.sample.home_form||eg.sample.away_form)?(" · form "+(eg.sample.home_form||"?")+" / "+(eg.sample.away_form||"?")):"")+" · "+em.confidence+"</div>"):"";
   const best=bestOf(g);
   const lv=LIVE.includes(g.status),dn=DONE.includes(g.status);
   const hasScore=g.sc_h!=null&&g.sc_a!=null;
@@ -309,7 +323,7 @@ function gameRow(g){
   const sgc=dn?"":'<span class="'+sig+'"><i></i><i></i><i></i></span>';
   const logo=t=>t?'<img src="'+esc(t)+'" alt="" loading="lazy">':"";
   const scCell=hasScore?'<div class="sc'+(lv?" live":"")+'"><div>'+g.sc_h+'</div><div>'+g.sc_a+"</div></div>":(best.odd?"<div>"+best.odd+"</div><small>odd</small>":"");
-  return '<div class="mw"><div class="m" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div></div><div class="pr">'+pill+sgc+'</div><div class="sc">'+scCell+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div></div>";
+  return '<div class="mw"><div class="m" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div></div><div class="pr">'+pill+sgc+egl+'</div><div class="sc">'+scCell+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div></div>";
 }
 function panel(g){
   const win=winnerOf(g);
@@ -333,6 +347,7 @@ function tog(id){
 }
 function paint(d){
   BB=d;window.bbData=d;
+  if(!ENGINE){try{fetch("/api/basketball?action=engine").then(r=>r.json()).then(j=>{if(j&&j.generated){ENGINE=j;draw();}}).catch(()=>{});}catch(e){}}
   drawLive();
   pickSet=new Set((d.picks||[]).map(p=>p.game_id));
   $("days").hidden=false;

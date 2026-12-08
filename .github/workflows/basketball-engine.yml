@@ -1,0 +1,28 @@
+name: Basketball engine
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "35 0 * * *"
+permissions:
+  contents: write
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Collect basketball results
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+        run: node scripts/basketball-history.js
+      - name: Run basketball engine
+        run: node scripts/basketball-engine.js
+      - name: Commit engine data
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -q origin main || true
+          git add data/basketball-results.json data/basketball-engine.json || true
+          if git diff --cached --quiet; then echo "No engine changes"; else git commit -q -m "Basketball engine: history + predictions [skip ci]" && git pull --rebase -q origin main && git push -q origin main && echo PUSHED; fi
