@@ -4,7 +4,7 @@
    Tokens keep their historical names so every page re-skins without edits. */
 html:root{
   --ink:#07090D;--s1:#14181F;--s2:#0E1218;--line:#232A33;
-  --tx:#F2F5F7;--mu:#98A2B0;--amb:#16A66A;--live:#E5484D;
+  --tx:#F2F5F7;--mu:#98A2B0;--amb:#16A66A;--live:#E5484D;--em:#16A66A;
   --slip:#F5B544;--sink:#07090D;--pitch:#07090D;
   --band:#0E1218;--bar:#16A66A;--hmu:#8CA2C6;--shadow:rgba(2,6,18,.55);
   --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
@@ -18,7 +18,7 @@ html:root{
 /* Light is strictly opt-in (visitor taps Light mode); device preference never decides */
 html[data-theme="light"]{
   --ink:#F2F5FA;--s1:#FFFFFF;--s2:#EDF1F8;--line:#D9E1EE;
-  --tx:#101D30;--mu:#4A5A76;--amb:#0E9C6E;--live:#D64550;
+  --tx:#101D30;--mu:#4A5A76;--amb:#0E9C6E;--live:#D64550;--em:#0E9C6E;
   --slip:#F5B544;--sink:#101D30;--pitch:#FFFFFF;
   --band:#EAF0F8;--bar:#0E9C6E;--hmu:#5B6C88;--shadow:rgba(16,29,48,.08);
   --okbg:#E3F6ED;--okbd:#A7DCC0;--okfg:#0B6B47;
@@ -29,7 +29,7 @@ html[data-theme="light"]{
 }
 html[data-theme="dark"]{
   --ink:#07090D;--s1:#14181F;--s2:#0E1218;--line:#232A33;
-  --tx:#F2F5F7;--mu:#98A2B0;--amb:#16A66A;--live:#E5484D;
+  --tx:#F2F5F7;--mu:#98A2B0;--amb:#16A66A;--live:#E5484D;--em:#16A66A;
   --slip:#F5B544;--sink:#07090D;--pitch:#07090D;
   --band:#0E1218;--bar:#16A66A;--hmu:#8CA2C6;--shadow:rgba(2,6,18,.55);
   --okbg:#122E20;--okbd:#2A6A44;--okfg:#8CE6B0;
