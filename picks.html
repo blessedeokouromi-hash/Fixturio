@@ -492,7 +492,7 @@ function bkCopy(btn){
  function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();if(ok)done();else msg("Could not copy. Long-press the code to copy it.");}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
 }
-window.slipAdd=slipAdd;window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;
+window.slipAdd=slipAdd;window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipMake=slipMake;window.slipNameSave=slipNameSave;window.slipList=slipList;window.ticketBook=ticketBook;window.dropFailed=dropFailed;window.bkCopy=bkCopy;
 slipLoad();
 try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
 try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}catch(e){}if(v)n.value=v;}}catch(e){}
