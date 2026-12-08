@@ -1,12 +1,17 @@
 // Refreshes live basketball games and scores: 1 API request per run.
-// Runs every 30 minutes on the free basketball plan (100 calls/day): about
-// 48 live calls plus the daily build's ~25 stay under the cap. Skips itself
-// when the day's budget is nearly out so live refreshes never push the
-// account into suspension. A score the API has not reported is stored as
-// null and shown as missing on the page, never guessed.
+// The free basketball plan has no live=all endpoint ("The Live field do not
+// exist"), so this re-reads today's games by date and keeps the ones that
+// are actually in play. Runs every 30 minutes: about 48 calls plus the
+// daily build's ~25 stay under the 100/day cap. Skips itself when the
+// day's budget is nearly out so live refreshes never push the account into
+// suspension. A score the API has not reported is stored as null and shown
+// as missing on the page, never guessed.
 const fs = require("fs");
 const KEY = process.env.BASKETBALL_KEY;
 const FLOOR = 10;
+const HOST = "https://v1.basketball.api-sports.io";
+const INPLAY_SHORT = new Set(["Q1", "Q2", "Q3", "Q4", "OT", "BT", "HT", "LIVE"]);
+const INPLAY_LONG = /quarter|halftime|over ?time|awaiting over|in ?play/i;
 
 (async () => {
   fs.mkdirSync("data", { recursive: true });
@@ -21,7 +26,7 @@ const FLOOR = 10;
   }
   let r;
   try {
-    r = await fetch("https://v1.basketball.api-sports.io/games?live=all", { headers: { "x-apisports-key": KEY } });
+    r = await fetch(HOST + "/games?date=" + date, { headers: { "x-apisports-key": KEY } });
   } catch (e) { console.log("Live refresh failed: " + (e && e.message || e)); return; }
   const rem = parseInt(r.headers.get("x-ratelimit-remaining") || "", 10);
   let d = null;
@@ -30,7 +35,11 @@ const FLOOR = 10;
     console.log("Skipped live refresh: " + JSON.stringify(d.errors));
     return;
   }
-  const games = (d.response || []).map(g => ({
+  const games = (d.response || []).filter(g => {
+    const st = g.status || {};
+    const s = String(st.short || "").toUpperCase();
+    return INPLAY_SHORT.has(s) || INPLAY_LONG.test(String(st.long || ""));
+  }).map(g => ({
     id: g.id,
     time: g.time || null,
     status: (g.status && (g.status.short || g.status.long)) || null,
