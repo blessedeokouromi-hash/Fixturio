@@ -161,6 +161,35 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .bkout .code{flex:1;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
 .bkout .cbtn{flex:none;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:14px;padding:10px 14px;border-radius:10px}
 .bkout .cbtn:active{opacity:.8}
+.livecard{margin:12px 16px 0;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.livehead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--s2)}
+.livehead b{font-weight:800;font-size:15px}
+.livehead small{color:var(--mu);font-size:12px;margin-left:auto}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none;animation:bbpulse 1.6s ease-in-out infinite}
+@keyframes bbpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.livenote{margin:0;padding:10px 14px;font-size:13px;color:var(--mu);border-top:1px solid var(--line)}
+.lgl{display:flex;align-items:center;gap:8px;padding:10px 14px 4px}
+.lgl b{font-weight:800;font-size:13px}
+.lgl small{color:var(--mu);font-size:11px}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line)}
+.lteams{flex:1;min-width:0}
+.lteams b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsc{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lsc .lmiss{color:var(--mu);font-weight:600;font-size:12px}
+.lstat{flex:none;width:74px;text-align:right;font-size:11px;color:var(--live);font-weight:700}
+.lnote{margin:0;padding:2px 14px 10px;font-size:11.5px;color:var(--mu)}
+#bbstand h3{margin:0 0 10px;font-size:16px}
+.btabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.btab{border:1px solid var(--line);background:transparent;color:var(--tx);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.btab.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.sgrp{font-weight:800;font-size:12px;color:var(--mu);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.stbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.stbl th{color:var(--mu);font-size:11px;font-weight:700;text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
+.stbl th.r,.stbl td.r{text-align:right}
+.stbl td{padding:5px 0;border-bottom:1px solid var(--line)}
+.stbl tr:last-child td{border-bottom:0}
+.stbl .pos{color:var(--mu);width:22px}
+.sfoot{margin:10px 0 0;font-size:11px;color:var(--mu)}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -196,7 +225,9 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <div id="acca-legs"></div>
 </div>
 <div style="margin:12px 16px 0" id="sharerow"><button class="add" onclick="shareImageBB()">Share as image</button></div>
+<div id="liveband"></div>
 <div id="lgcs"></div>
+<div id="bbstand" class="card" hidden></div>
 <div class="bet-cta" data-banner="1"></div>
 <p class="fine">Predictions are estimates based on bookmaker odds, not guarantees. 18+ only. Basketball is one day at a time: the build runs once every morning. A ✅ or ❌ on a finished game shows whether our pick won.</p>
 </main>
@@ -302,6 +333,7 @@ function tog(id){
 }
 function paint(d){
   BB=d;window.bbData=d;
+  drawLive();
   pickSet=new Set((d.picks||[]).map(p=>p.game_id));
   $("days").hidden=false;
   curOff=0;
@@ -344,7 +376,7 @@ function loadDay(off){
   open.clear();
   try{const c=JSON.parse(localStorage.getItem("fx_bb_"+ds)||"null");if(c&&c.date===ds){paint(c);return;}}catch(e){}
   $("acca-card").hidden=true;
-  $("srrow").style.display="none";$("chips").style.display="none";$("cov").style.display="none";
+  $("srrow").style.display="none";$("chips").style.display="none";$("cov").style.display="none";var lb=$("liveband");if(lb)lb.style.display="none";
   $("lgcs").innerHTML='<p class="note" style="margin:14px 16px">Loading…</p>';
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
   fetch("/api/basketball?date="+ds,{cache:"no-store",signal:ctl.signal}).then(r=>{clearTimeout(t);return r.json();}).then(d=>{
@@ -364,6 +396,64 @@ function bbTop(attempt){
   }).catch(()=>{clearTimeout(t);if(BB)return;if(attempt<1){setTimeout(()=>bbTop(1),3000);return;}$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">Could not load basketball picks. Check your connection and reload.</p>';});
 }
 bbTop(0);
+let LIVEd=null,SD=null,bbStandTab=null;
+function agoTxt(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return "just now";if(m<60)return m+" min ago";const h=Math.floor(m/60);return h+"h "+(m%60)+"m ago";}
+async function loadLive(){
+  try{const r=await fetch("/api/basketball?action=live",{cache:"no-store"});const d=await r.json();if(d&&typeof d==="object"&&Array.isArray(d.games))LIVEd=d;}catch(e){}
+  drawLive();
+}
+function drawLive(){
+  const el=$("liveband");if(!el)return;
+  if(!BB||BB.date!==new Date().toISOString().slice(0,10)){el.style.display="none";return;}
+  el.style.display="";
+  const games=(LIVEd&&LIVEd.games)||[];
+  const gen=LIVEd&&LIVEd.generated?Date.parse(LIVEd.generated):0;
+  const fresh=gen&&Date.now()-gen<3*3600e3;
+  if(!games.length){el.innerHTML=fresh?'<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b><small>nothing live right now</small></div><p class="livenote">Scores refresh every 30 minutes.</p></div>':"";return;}
+  const by={};games.forEach(g=>{(by[g.league||"Other"]=by[g.league||"Other"]||[]).push(g);});
+  let h='<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b>'+(gen?'<small>updated '+agoTxt(gen)+'</small>':'')+'</div>';
+  Object.keys(by).sort((a,b)=>by[b].length-by[a].length).forEach(lg=>{
+    const items=by[lg];
+    h+='<div class="lgl"><b>'+esc(lg)+'</b><small>'+esc(items[0].country||"")+'</small><span class="cnt">'+items.length+'</span></div>';
+    h+=items.slice(0,10).map(liveRow).join("");
+    if(items.length>10)h+='<p class="lnote">+'+(items.length-10)+' more live in '+esc(lg)+'</p>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+}
+function liveRow(g){
+  const miss=g.sh==null||g.sa==null;
+  const st=String(g.status||"").replace(/^Quarter /,"Q").replace(/^Halftime$/,"HT").replace(/^Over ?time$/i,"OT");
+  return '<div class="lrow"><div class="lteams"><b>'+esc(g.home||"")+'</b><b>'+esc(g.away||"")+'</b></div><div class="lsc">'+(miss?'<span class="lmiss">no score yet</span>':esc(g.sh)+" \u2013 "+esc(g.sa))+'</div><div class="lstat">'+esc(st)+'</div></div>';
+}
+async function loadStandings(){
+  try{const r=await fetch("/api/basketball?action=standings",{cache:"no-store"});const d=await r.json();if(d&&Array.isArray(d.leagues)&&d.leagues.length)SD=d;}catch(e){}
+  drawStandings();
+}
+function drawStandings(){
+  const el=$("bbstand");if(!el)return;
+  if(!SD||!SD.leagues||!SD.leagues.length){el.hidden=true;return;}
+  if(!bbStandTab||!SD.leagues.some(l=>l.name===bbStandTab))bbStandTab=SD.leagues[0].name;
+  const L=SD.leagues.find(l=>l.name===bbStandTab);
+  const gen=SD.generated?new Date(SD.generated):null;
+  let h='<h3>Standings</h3><div class="btabs">'+SD.leagues.map(l=>'<button class="btab'+(l.name===bbStandTab?" on":"")+'" onclick="bbStandSet(this)" data-n="'+esc(l.name)+'">'+esc(l.name)+'</button>').join("")+'</div>';
+  const groups={};
+  (L.rows||[]).forEach(r=>{const k=r.group||"Standings";(groups[k]=groups[k]||[]).push(r);});
+  Object.keys(groups).sort().forEach(k=>{
+    const rows=groups[k].slice().sort((a,b)=>(a.pos==null?999:a.pos)-(b.pos==null?999:b.pos));
+    if(Object.keys(groups).length>1)h+='<div class="sgrp">'+esc(k)+'</div>';
+    h+='<table class="stbl"><tr><th class="pos">#</th><th>Team</th><th class="r">W</th><th class="r">L</th><th class="r">PCT</th></tr>';
+    h+=rows.map(r=>{
+      const pct=r.pct==null||r.pct===""?"":(typeof r.pct==="number"?r.pct.toFixed(3).replace(/^0\./,"."):String(r.pct));
+      return '<tr><td class="pos">'+esc(r.pos==null?"":r.pos)+'</td><td>'+esc(r.team||"")+'</td><td class="r">'+esc(r.w==null?"":r.w)+'</td><td class="r">'+esc(r.l==null?"":r.l)+'</td><td class="r">'+esc(pct)+'</td></tr>';
+    }).join("");
+    h+='</table>';
+  });
+  h+='<p class="sfoot">Updated '+(gen?gen.toLocaleDateString([],{month:"short",day:"numeric"}):"")+'. Records come straight from the league data, never estimated.</p>';
+  el.hidden=false;el.innerHTML=h;
+}
+function bbStandSet(b){bbStandTab=b.getAttribute("data-n");drawStandings();}
+loadLive();loadStandings();setInterval(loadLive,5*60*1000);
 </script>
 <div id="slipdock" onclick="slipOpen()" role="button" aria-label="My slip"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/></svg><b id="slipcnt">0</b><small id="sliphint"></small></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" style="width:100%" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>

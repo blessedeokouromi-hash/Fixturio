@@ -1,9 +1,22 @@
-// Basketball picks, served from the file the daily job keeps fresh, so any
+// Basketball picks, served from files the daily job keeps fresh, so any
 // number of visitors costs the basketball API nothing.
-// No live fallback: basketball data only exists when the build ran with a key.
+// ?action=live serves the 30-minute live-scores file; ?action=standings
+// serves the weekly NBA/Euroleague tables. No live fallback: basketball
+// data only exists when a build ran with a key.
 module.exports = async (req, res) => {
   try {
-    const dt = (new URL(req.url, "https://x").searchParams.get("date") || "").match(/^\d{4}-\d{2}-\d{2}$/);
+    const u = new URL(req.url, "https://x");
+    const act = u.searchParams.get("action");
+    if (act === "live" || act === "standings") {
+      const file = act === "live" ? "/data/basketball-live.json" : "/data/basketball-standings.json";
+      const base = "https://" + req.headers.host;
+      const r = await fetch(base + file, { headers: { "Cache-Control": "no-cache" } });
+      if (!r.ok) return res.status(200).json(act === "live" ? { generated: null, games: [] } : { generated: null, leagues: [] });
+      const d = await r.json();
+      res.setHeader("Cache-Control", act === "live" ? "s-maxage=60, stale-while-revalidate=120" : "s-maxage=3600, stale-while-revalidate=7200");
+      return res.status(200).json(d);
+    }
+    const dt = (u.searchParams.get("date") || "").match(/^\d{4}-\d{2}-\d{2}$/);
     const file = dt ? "/data/bb-" + dt[0] + ".json" : "/data/basketball.json";
     const base = "https://" + req.headers.host;
     const r = await fetch(base + file, { headers: { "Cache-Control": "no-cache" } });

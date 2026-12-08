@@ -1,0 +1,30 @@
+name: Basketball standings rebuild
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 8 * * 1"
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build standings
+        run: node scripts/basketball-standings.js
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+      - name: Save results
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/basketball-standings.json
+          git commit -m "Basketball standings rebuild" || echo "No changes"
+          git pull --rebase origin main || true
+          git push
