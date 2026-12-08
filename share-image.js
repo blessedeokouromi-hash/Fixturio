@@ -93,7 +93,7 @@
     x.fillText("Today's top " + N + " picks", P + 172, 200);
     x.fillStyle = "rgba(232,237,247,0.6)";
     x.font = "500 24px Manrope, system-ui, sans-serif";
-    x.fillText("Confidence from odds and form", P + 174, 246);
+    x.fillText("Confidence from form and market data", P + 174, 246);
 
     var y = 348;
     rows.slice(0, N).forEach(function (p, i) {
@@ -221,7 +221,7 @@
     x.fillText("\u{1F3C0} Basketball, today's top " + N + " picks", P + 172, 200);
     x.fillStyle = "rgba(232,237,247,0.6)";
     x.font = "500 24px Manrope, system-ui, sans-serif";
-    x.fillText("Based on bookmaker odds, not guarantees", P + 174, 246);
+    x.fillText("Based on market data, not guarantees", P + 174, 246);
 
     var y = 348;
     rows.slice(0, N).forEach(function (p, i) {
@@ -335,10 +335,10 @@
     x.fillStyle = "rgba(232,237,247,0.75)"; x.font = "600 27px Manrope, system-ui, sans-serif";
     x.fillText(dateLine || "", P + 142, 126);
     x.fillStyle = AMB; x.font = "700 28px Manrope, system-ui, sans-serif";
-    x.fillText(title || ("My slip \u00B7 " + list.length + (list.length === 1 ? " game" : " games")), P + 142, 168);
+    x.fillText(title || ("Match insights \u00B7 " + list.length + (list.length === 1 ? " game" : " games")), P + 142, 168);
     if (name) {
       x.fillStyle = TX; x.font = "600 26px Manrope, system-ui, sans-serif";
-      x.fillText("Slip by " + name, P + 142, 202);
+      x.fillText("Analysis by " + name, P + 142, 202);
     }
     var top = 288, bottom = 1688;
     if (list.length) {
@@ -377,14 +377,10 @@
         y += RH;
       });
     }
-    var chance = 1, oddKnown = list.length > 0, cum = 1;
-    list.forEach(function (it) {
-      chance *= (it.p || 0) / 100;
-      var o = parseFloat(it.odd);
-      if (!o || isNaN(o)) oddKnown = false; else cum *= o;
-    });
+    var chance = 1;
+    list.forEach(function (it) { chance *= (it.p || 0) / 100; });
     x.fillStyle = AMB; x.font = "800 36px Manrope, system-ui, sans-serif";
-    x.fillText("Combined chance ~" + (list.length ? (chance >= 0.01 ? Math.round(chance * 100) + "%" : "<1%") : "\u2014") + (oddKnown ? "  \u00B7  odds " + cum.toFixed(2) : ""), P, 1726);
+    x.fillText("Overall confidence ~" + (list.length ? (chance >= 0.01 ? Math.round(chance * 100) + "%" : "<1%") : "\u2014"), P, 1726);
     x.fillStyle = MU; x.font = "500 21px Manrope, system-ui, sans-serif";
     x.fillText("18+ only. Estimates, not guarantees.", P, 1782);
     x.fillStyle = AMB; x.font = "800 40px Manrope, system-ui, sans-serif";
@@ -406,7 +402,7 @@
       load.then(function () {
         var dateLine = new Date().toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
         var c = drawSlip(items, dateLine, logo, title, name);
-        saveOrShare(c, "fixturio-slip.png", text || "My football picks", "Slip image ready. Nice one.");
+        saveOrShare(c, "fixturio-analysis.png", text || "Today\u2019s football analysis", "Analysis image ready. Nice one.");
       });
     });
   }
@@ -479,7 +475,7 @@
       x.fillStyle = TX; x.font = "800 28px Manrope, system-ui, sans-serif";
       x.fillText("Daily accumulator \u00B7 " + (a.legs || 2) + " legs", P + 24, accaY + 12);
       x.fillStyle = MU; x.font = "600 22px Manrope, system-ui, sans-serif";
-      x.fillText("the ready-made slip we post each day" + (ap ? " \u00B7 our model's chance: " + ap : ""), P + 24, accaY + 50);
+      x.fillText("today\u2019s featured picks" + (ap ? " \u00B7 our model's chance: " + ap : ""), P + 24, accaY + 50);
       x.font = "800 24px Manrope, system-ui, sans-serif";
       pillY(x, a.result === "won" ? "Won" : a.result === "lost" ? "Lost" : String(a.result), W - P - 16, accaY + 26, a.result === "won");
       accaY += RH + 8;
