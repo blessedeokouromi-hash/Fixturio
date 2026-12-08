@@ -126,6 +126,41 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
   .lg{padding:12px 18px}
   .m{padding-left:20px}
 }
+
+/* Bet slip + booking (basketball) */
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#16A66A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);border:0}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
+.mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;flex:none;cursor:pointer}
+.mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+#slipsheet{position:fixed;inset:0;z-index:120;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli:first-of-type{border-top:0}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
+.bkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.bkrow label{font-size:13px;font-weight:700;flex:none}
+.bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
+.go2{width:100%;margin-top:10px;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:15px;padding:13px;border-radius:12px}
+.go2:disabled{opacity:.6}
+.bkfail{font-size:13px;color:var(--mu);margin:10px 0 0}
+.bkout .codecard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border:1px solid var(--em);background:rgba(0,140,74,.10);border-radius:14px}
+.bkout .code{flex:1;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
+.bkout .cbtn{flex:none;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:14px;padding:10px 14px;border-radius:10px}
+.bkout .cbtn:active{opacity:.8}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -248,12 +283,13 @@ function gameRow(g){
 function panel(g){
   const win=winnerOf(g);
   const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:true})));
-  return rows.map(r=>{
+  try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
+  return rows.map((r,i)=>{
     let mark="";
     if(r.tot){const L=parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
     const sig="sig "+(r.p>=70?"s3":r.p>=50?"s2":"s1");
-    return '<div class="prow"><span>'+esc(r.lab)+(mark?'<span class="rmark">'+mark+"</span>":"")+'</span><span class="'+sig+'"><i></i><i></i><i></i></span><span><b>'+Math.round(r.p)+"%</b>"+(r.odd?" · @"+r.odd:"")+"</span></div>";
+    return '<div class="prow"><span>'+esc(r.lab)+(mark?'<span class="rmark">'+mark+"</span>":"")+'</span><span class="'+sig+'"><i></i><i></i><i></i></span><span><b>'+Math.round(r.p)+"%</b>"+(r.odd?" · @"+r.odd:"")+(r.pick?'<button class="mkadd" data-id="'+g.game_id+'" data-i="'+i+'" onclick="slipAdd(\''+g.game_id+'\','+i+');event.stopPropagation()" aria-label="Add to slip">+</button>':'')+"</span></div>";
   }).join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="pSave('+g.game_id+')">'+(saved().indexOf("bb:"+g.game_id)>=0?"\u2605 Saved":"\u2606 Save match")+"</button></div>";
 }
 function tog(id){
@@ -262,6 +298,7 @@ function tog(id){
   if(open.has(id))open.delete(id);
   else{open.add(id);panels[id]=panel(g);}
   draw();
+  try{window.slipRepaint&&window.slipRepaint();}catch(e){}
 }
 function paint(d){
   BB=d;window.bbData=d;
@@ -327,6 +364,149 @@ function bbTop(attempt){
   }).catch(()=>{clearTimeout(t);if(BB)return;if(attempt<1){setTimeout(()=>bbTop(1),3000);return;}$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">Could not load basketball picks. Check your connection and reload.</p>';});
 }
 bbTop(0);
+</script>
+<div id="slipdock" onclick="slipOpen()" role="button" aria-label="My slip"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/></svg><b id="slipcnt">0</b><small id="sliphint"></small></div>
+<div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" style="width:100%" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
+<script>
+(function(){
+"use strict";
+var slipCtx=window.slipCtx||{};window.slipCtx=slipCtx;
+var SLIPMAX=40,SLIPKEY="fx_bb_slip",slipItems=[];
+function msg(txt){var d=$("fxmsg");if(!d){d=document.createElement("div");d.id="fxmsg";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:300;background:#0C1626;color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s";document.body.appendChild(d);}d.textContent=txt;d.style.opacity="1";clearTimeout(msg._t);msg._t=setTimeout(function(){d.style.opacity="0";},2200);}
+function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
+function naira(k){try{return "\u20a6"+(Math.round(k)/100).toLocaleString("en-NG");}catch(e){return "\u20a6"+k;}}
+function slipLoad(){slipItems=[];try{var s=JSON.parse(localStorage.getItem(SLIPKEY)||"null");if(s&&s.date===new Date().toISOString().slice(0,10)&&Array.isArray(s.items))slipItems=s.items;}catch(e){}if(slipItems.length>SLIPMAX)slipItems=slipItems.slice(0,SLIPMAX);slipDock();}
+function slipSave(){try{localStorage.setItem(SLIPKEY,JSON.stringify({date:new Date().toISOString().slice(0,10),items:slipItems}));}catch(e){}}
+function slipDock(){var d=$("slipdock");if(!d)return;d.classList.toggle("show",slipItems.length>0);document.body.classList.toggle("slipshow",slipItems.length>0);$("slipcnt").textContent=String(slipItems.length);var h=$("sliphint");if(h)h.textContent="pick up to 40 games";}
+function slipRepaint(){document.querySelectorAll(".mkadd").forEach(function(b){var id=b.getAttribute("data-id"),i=+b.getAttribute("data-i");var c=slipCtx[id]||(window.slipCtx||slipCtx)[id];var on=!!(c&&c.rows&&c.rows[i]&&slipItems.some(function(x){return x.key===id+"|"+c.rows[i].label;}));b.classList.toggle("on",on);b.textContent=on?"\u2713":"+";});}
+function slipAdd(id,i){var c=slipCtx[id]||(window.slipCtx||slipCtx)[id];if(!c||!c.rows||!c.rows[i])return;var r=c.rows[i];var key=id+"|"+r.label;var ex=slipItems.findIndex(function(x){return x.key===key;});
+ if(ex>=0){slipItems.splice(ex,1);}
+ else{if(slipItems.length>=SLIPMAX){msg("Slip is full. 40 games max.");return;}slipItems.push({key:key,id:id,match:c.home+" vs "+c.away,mkt:r.label,p:r.p,odd:(r.odd==null?null:r.odd),pk:r.pick,league:c.lg,country:c.cty,ko:c.ko});}
+ slipSave();slipDock();slipRepaint();msg(ex>=0?"Removed from your slip":"Added to slip ("+slipItems.length+"/"+SLIPMAX+")");if($("slipsheet").classList.contains("open"))slipList();}
+function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
+function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipList();slipRepaint();bkReset();}
+function slipClear(){slipItems=[];slipSave();slipDock();slipList();slipRepaint();bkReset();}
+function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
+function slipClose(){$("slipsheet").classList.remove("open");}
+var BK=null;
+function bkReset(){var go=$("bkgo");if(go){go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}window.__bbOk=[];window.__bbPlan=null;}
+function bkLoad(){
+ var s=$("bksel");if(!s)return;
+ fetch("/api/mbc?action=bookies").then(function(r){return r.json();}).then(function(d){
+  BK=((d&&d.bookies)||[]).filter(function(b){return b.book!==false;});
+  BK.sort(function(a,b){return String(a.name).toLowerCase()<String(b.name).toLowerCase()?-1:1;});
+  var saved="";try{saved=localStorage.getItem("fx_bk")||"";}catch(e){}
+  s.innerHTML='<option value="">Choose a bookmaker</option>'+BK.map(function(b){return '<option value="'+att(b.key)+'">'+att(b.name)+'</option>';}).join("");
+  if(saved&&BK.some(function(b){return b.key===saved;}))s.value=saved;
+ }).catch(function(){var s2=$("bksel");if(s2)s2.innerHTML='<option value="">Bookmakers unavailable right now</option>';});
+}
+function bkName(key){var b=(BK||[]).filter(function(x){return x.key===key;})[0];return b?b.name:key;}
+function legToPick(it){return it.pk||null;}
+function ticketBook(){
+ var go=$("bkgo"),out=$("bkres"),s=$("bksel");
+ if(!go||!out)return;
+ if(go.getAttribute("data-stage")==="book"){doBook(s?s.value:"",out,go);return;}
+ if(!slipItems.length){out.innerHTML='<p class="bkfail">Your slip is empty. Tap + next to a pick to add picks first.</p>';return;}
+ var bk=s?s.value:"";
+ if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+ try{localStorage.setItem("fx_bk",bk);}catch(e){}
+ var pairs=slipItems.map(function(it){return {it:it,p:legToPick(it)};});
+ var bad=pairs.filter(function(x){return !x.p;});
+ var chunk=pairs.filter(function(x){return x.p;});
+ if(!chunk.length){out.innerHTML='<p class="bkfail">None of these markets can go into a booking code yet. Bookable markets: match result (incl. overtime) and over/under totals.</p>';return;}
+ go.disabled=true;go.textContent="Getting real prices\u2026 (up to a minute)";
+ out.innerHTML='<p class="bkfail">Checking '+chunk.length+' leg'+(chunk.length===1?"":"s")+' against '+att(bkName(bk))+'\u2026</p>';
+ var ERR=null;
+ fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resolve",sport:"basketball",bookmaker:bk,picks:chunk.map(function(x){return x.p;})})})
+  .then(function(r){return r.json();}).then(function(d){
+   if(!d||d.error){ERR=(d&&d.error)?d.error:"Could not reach the bet-code service. Try again in a moment.";}
+   else{
+    var ps=(d.data&&d.data.picks)||[];
+    chunk.forEach(function(x,i){x.res=ps[i]||{};});
+    window.__bbPlan=(d.data&&d.data.plan_id)||null;
+   }
+   finishResolve(chunk,bad,bk,out,go,ERR);
+  }).catch(function(){finishResolve(chunk,bad,bk,out,go,"Could not reach the bet-code service. Try again in a moment.");});
+}
+function finishResolve(chunk,bad,bk,out,go,ERR){
+ var ok=chunk.filter(function(x){return x.res&&x.res.bookable===true&&x.res.confidence==="exact";});
+ var failed=chunk.filter(function(x){return x.res&&!(x.res.bookable===true&&x.res.confidence==="exact");});
+ window.__bbOk=ok;
+ window.__bbFailKeys=failed.concat(bad).map(function(x){return x.it.key;});
+ var html="";
+ if(ERR)html+='<p class="bkfail">'+att(ERR)+'</p>';
+ else{
+  if(bad.length)html+='<p class="bkfail">'+bad.length+' pick'+(bad.length===1?" was":"s were")+' skipped (wrong market type for a code): '+att(bad.map(function(x){return x.it.mkt;}).join(", "))+'. </p>';
+  if(failed.length)html+='<p class="bkfail">'+failed.length+' leg'+(failed.length===1?"":"s")+' could not be priced at '+att(bkName(bk))+': '+att(failed.map(function(x){return x.it.match+" \u00B7 "+x.it.mkt;}).join("; "))+'. <button class="clr" type="button" style="width:auto;padding:8px 12px;margin-top:6px" onclick="dropFailed()">Remove failed legs</button></p>';
+  if(ok.length)html+='<p class="bkfail">'+ok.length+' leg'+(ok.length===1?"":"s")+' priced and ready.</p>';
+ }
+ out.innerHTML=html||'<p class="bkfail">Nothing could be priced.</p>';
+ go.disabled=false;
+ if(ok.length&&!ERR){go.textContent="Book "+ok.length+" leg"+(ok.length===1?"":"s")+" (\u20a6100)";go.setAttribute("data-stage","book");}
+ else{go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}
+}
+function dropFailed(){
+ var fk=window.__bbFailKeys||[];
+ slipItems=slipItems.filter(function(x){return fk.indexOf(x.key)<0;});
+ slipSave();slipDock();slipRepaint();slipList();
+ window.__bbOk=[];window.__bbFailKeys=[];
+ var go=$("bkgo");if(go){go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}
+ var out=$("bkres");if(out)out.innerHTML='<p class="bkfail">Failed legs removed. Tap generate again.</p>';
+}
+function doBook(bk,out,go){
+ if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+ var ok=window.__bbOk||[];
+ if(!ok.length){out.innerHTML='<p class="bkfail">No priced legs to book. Tap generate first.</p>';return;}
+ var T=window.fxAuth;
+ if(!T||!T.ready){out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs \u20a6100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+ go.disabled=true;go.textContent="Checking your wallet\u2026";
+ T.ready().then(function(){return T.token();}).then(function(t){
+  if(!t){go.disabled=false;go.textContent="Book "+ok.length+" leg"+(ok.length===1?"":"s")+" (\u20a6100)";out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs \u20a6100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+  return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});}).then(function(g){
+   if(g.error){go.disabled=false;go.textContent="Book "+ok.length+" legs (\u20a6100)";out.innerHTML='<p class="bkfail">Could not check your wallet. Try again shortly.</p>';return;}
+   if((g.balance||0)<(g.price||10000)){go.disabled=false;go.textContent="Book "+ok.length+" legs (\u20a6100)";out.innerHTML='<p class="bkfail">Your wallet needs '+naira(g.price||10000)+' to generate a booking code. Top up on the Wallet page.</p>';return;}
+   go.textContent="Generating your code\u2026";
+   var body={action:"book",sport:"basketball",bookmaker:bk,token:t,strict:true,accept_odds_change:false};
+   if(window.__bbPlan)body.plan_id=window.__bbPlan;
+   else body.picks=ok.map(function(x){
+    var q={home_team:x.p.home_team,away_team:x.p.away_team,market:(x.res.market&&x.res.market.canonical)||x.p.market,outcome:(x.res.outcome&&x.res.outcome.canonical)||x.p.outcome};
+    if(x.p.line!=null)q.line=x.p.line;else if(x.res&&x.res.line!=null)q.line=x.res.line;
+    if(x.res&&x.res.event&&x.res.event.id)q.event_id=x.res.event.id;
+    return q;});
+   return fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
+    var dd=(d&&d.data)||{};var code=String(dd.code||"");
+    go.disabled=false;go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");
+    if(!code){out.innerHTML='<p class="bkfail">'+att((d&&d.error)?d.error:"Booking did not go through. Try again in a moment.")+'</p>';return;}
+    var tot=(dd.total_odds!=null?dd.total_odds:"");
+    var nf=Array.isArray(dd.failures)?dd.failures.length:0;
+    out.innerHTML='<div class="bkout"><p class="bkfail">Booking code for '+att(bkName(bk))+':</p><div class="codecard"><div class="code">'+att(code)+'</div><button class="cbtn" type="button" data-code="'+att(code)+'" onclick="bkCopy(this)">Copy</button></div><p class="bkfail">'+(tot!==""?"Total odds "+att(tot)+". ":"")+'Type this code into the '+att(bkName(bk))+' app to load the ticket.'+(nf?" "+nf+" leg"+(nf===1?"":"s")+" were left out at the bookmaker.":"")+'</p>'+(bk==="onexbet"&&window.AFFURL?'<p style="margin:8px 0 0"><a href="'+att(window.AFFURL)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open 1xBet</a></p>':'')+'</div>';
+    window.__bbOk=[];
+    fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:t,amount:10000,kind:"book"})}).then(function(r){return r.json();}).then(function(c){
+     if(c&&c.balance!=null)out.innerHTML+='<p class="bkfail">'+(c.charged?"\u20a6100 charged \u00B7 ":"")+'wallet balance '+naira(c.balance)+'</p>';
+    }).catch(function(){});
+   });
+  });
+ }).catch(function(){go.disabled=false;go.textContent="Generate booking code (\u20a6100)";out.innerHTML='<p class="bkfail">Something went wrong. Try again in a moment.</p>';});
+}
+function bkCopy(btn){
+ var code=btn.getAttribute("data-code")||"";
+ function done(){btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Copy";},1800);}
+ function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();if(ok)done();else msg("Could not copy. Long-press the code to copy it.");}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
+}
+function pickOf(g,lab){
+ var lo=String(lab||"").toLowerCase();
+ if(lo==="home team to win")return {home_team:g.h,away_team:g.a,market:"Winner (incl. Overtime)",outcome:"home"};
+ if(lo==="away team to win")return {home_team:g.h,away_team:g.a,market:"Winner (incl. Overtime)",outcome:"away"};
+ var m=lo.match(/^(over|under)\s+([0-9.]+)/);
+ if(m)return {home_team:g.h,away_team:g.a,market:"Over/Under",outcome:m[1],line:m[2]};
+ return null;
+}
+window.slipAdd=slipAdd;window.slipOpen=slipOpen;window.slipClose=slipClose;window.slipDel=slipDel;window.slipClear=slipClear;window.slipList=slipList;window.slipRepaint=slipRepaint;window.ticketBook=ticketBook;window.dropFailed=dropFailed;window.bkCopy=bkCopy;
+window.slipReg=function(g,rows){slipCtx[String(g.game_id)]={home:g.h,away:g.a,lg:g.league||"",cty:g.country||"",ko:g.time||"",rows:rows.map(function(r){r.pick=pickOf(g,r.lab);return {label:r.lab,p:Math.round(r.p||0),odd:r.odd,pick:r.pick};})};};
+slipLoad();
+try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
+})();
 </script>
 <script src="/share-image.js"></script><script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>

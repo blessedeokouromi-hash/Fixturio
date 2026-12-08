@@ -135,7 +135,7 @@ async function preSearch(body) {
   });
   const r = await fetch(BASE + "/events/search", { method: "POST", headers: headers(), body: JSON.stringify({
     bookmaker: String(body.bookmaker || "sportybet").toLowerCase(),
-    sport: "football",
+    sport: String(body.sport || "football").toLowerCase(),
     queries: queries,
     include_markets: true,
     include_unbookable: false,
