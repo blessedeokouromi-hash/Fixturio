@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T20:20:29.395Z",
- "days_covered": 24,
+ "generated": "2026-12-08T00:29:03.381Z",
+ "days_covered": 25,
  "competitions": {
   "eng-championship": {
    "matches": 50,
@@ -108,26 +108,26 @@
    "last": "2026-12-06"
   },
   "it-serie-c": {
-   "matches": 105,
-   "avg_goals": 2.63,
-   "home_win_pct": 38.1,
-   "draw_pct": 37.1,
-   "btts_pct": 56.2,
-   "avg_home_goals": 1.37,
-   "avg_away_goals": 1.26,
+   "matches": 106,
+   "avg_goals": 2.62,
+   "home_win_pct": 38.7,
+   "draw_pct": 36.8,
+   "btts_pct": 55.7,
+   "avg_home_goals": 1.38,
+   "avg_away_goals": 1.25,
    "first": "2026-10-26",
-   "last": "2026-12-06"
+   "last": "2026-12-07"
   },
   "nl-eerste-divisie": {
-   "matches": 30,
-   "avg_goals": 3.5,
-   "home_win_pct": 60,
-   "draw_pct": 10,
-   "btts_pct": 50,
-   "avg_home_goals": 2.17,
-   "avg_away_goals": 1.33,
+   "matches": 34,
+   "avg_goals": 3.44,
+   "home_win_pct": 64.7,
+   "draw_pct": 8.8,
+   "btts_pct": 52.9,
+   "avg_home_goals": 2.18,
+   "avg_away_goals": 1.26,
    "first": "2026-11-02",
-   "last": "2026-12-06"
+   "last": "2026-12-07"
   }
  }
 }
