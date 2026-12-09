@@ -1,0 +1,13 @@
+name: key lens
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lens:
+    runs-on: ubuntu-latest
+    steps:
+      - name: length only (never the value)
+        env:
+          K: ${{ secrets.API_FOOTBALL_KEY }}
+        run: echo "KEYLEN=${#K}"
