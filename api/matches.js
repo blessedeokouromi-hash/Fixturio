@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
     let date = String(req.query.date || today);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = today;
     let diff = Math.round((new Date(date) - new Date(today)) / 864e5);
-    if (Math.abs(diff) > 1) { diff = 0; date = today; }
+    if (Math.abs(diff) > 2) { diff = 0; date = today; }
     const base = "https://" + req.headers.host;
 
     // League badges: build rows carry team crests but no league logo, and
@@ -150,6 +150,13 @@ module.exports = async (req, res) => {
       (await fromFile(diff)) ||
       (diff === 0 ? await fromFile(1, 0) : null) ||
       (diff === -1 ? await fromFile(0, 0) : null);
+    // Tomorrow and the day after are file-served only: the saved list from the
+    // daily build is the answer, and a missing or stale file returns an empty
+    // list rather than spending the football API on a visitor's request.
+    if (diff === 1 || diff === 2) {
+      res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1200");
+      return res.status(200).json(saved || { date: date, generated: now.toISOString(), response: [] });
+    }
     if (saved) {
       if (diff === 0 || diff === -1) {
         try { await rescueStatuses(saved.response || []); } catch (e) {}

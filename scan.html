@@ -118,27 +118,32 @@ var POOL=[], /* {id,home,away,league,kickoff,pred:{mkt,prob,odd}|null} */
 function isoDay(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
 function today(){var d=new Date();return isoDay(d.getTime()-d.getTimezoneOffset()*0);}
 function loadPool(){
+  var over={FT:1,AET:1,PEN:1,ABD:1,SUSP:1,PST:1,CANC:1,AWD:1,WO:1};
+  function dayStr(off){var d=new Date(Date.now()+off*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
   var jobs=[
     fetch("/daily.json?v="+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){
       if(!d)return [];
-      var today=isoDay(Date.now());
       return (d.matches||[]).map(function(m){
         var bm=bestBookable(m.markets||[]);
-        return {id:"d"+m.id,home:m.home,away:m.away,league:m.league,country:m.country,kickoff:m.kickoff,
-          pred:bm?{mkt:bm.market,prob:bm.prob,odd:bm.odd||null}:null};
+        return {id:"d"+m.id,home:m.home,away:m.away,league:m.league,country:m.country,kickoff:m.kickoff,day:0,
+          fid:m.id,
+          pred:bm?{mkt:bm.market,prob:bm.prob,odd:bm.odd||null,src:"engine"}:null};
       });
-    }),
-    fetch("/api/matches?date=0",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    })
+  ];
+  for(var off=0;off<=2;off++)(function(off){
+    jobs.push(fetch("/api/matches?date="+dayStr(off),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
       if(!d)return [];
-      var over={FT:1,AET:1,PEN:1,ABD:1,SUSP:1,PST:1,CANC:1,AWD:1,WO:1};
+      if(d.date&&d.date!==dayStr(off))return [];
       return (d.response||[]).map(function(m){
         var st=m.fixture&&m.fixture.status&&m.fixture.status.short;
         if(over[st])return null;
         var L=(m.league&&m.league.name)||"",C=(m.league&&m.league.country)||"";
-        return {id:"f"+(m.fixture&&m.fixture.id),home:(m.teams&&m.teams.home&&m.teams.home.name)||"",away:(m.teams&&m.teams.away&&m.teams.away.name)||"",league:L,country:C,kickoff:(m.fixture&&m.fixture.date)||"",pred:null};
+        return {id:"f"+(m.fixture&&m.fixture.id),home:(m.teams&&m.teams.home&&m.teams.home.name)||"",away:(m.teams&&m.teams.away&&m.teams.away.name)||"",league:L,country:C,kickoff:(m.fixture&&m.fixture.date)||"",day:off,
+          fid:(m.fixture&&m.fixture.id)||null,hid:(m.teams&&m.teams.home&&m.teams.home.id)||null,aid:(m.teams&&m.teams.away&&m.teams.away.id)||null,pred:null};
       }).filter(Boolean);
-    })
-  ];
+    }));
+  })(off);
   return Promise.all(jobs).then(function(rs){
     var seen={};
     POOL=[];
@@ -287,40 +292,70 @@ function run(file){
 }
 function render(hits,nw){
   MATCHED=[];LEGS=[];
-  var glist=$("glist");glist.innerHTML="";
-  var withPred=0,without=0;
   hits.forEach(function(h){
     var g=h.g;
     var started=g.kickoff&&(new Date(g.kickoff).getTime()<Date.now());
-    var it={id:g.id,home:g.home,away:g.away,league:g.league,kickoff:g.kickoff,pred:g.pred,on:!!g.pred&&!started};
-    MATCHED.push(it);
-    if(g.pred)withPred++;else without++;
-    var d=document.createElement("div");d.className="gm"+(g.pred?"":" nop");
-    var when="";try{when=new Date(g.kickoff).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}catch(e){}
-    var lg=[g.league,g.country].filter(Boolean).join(" · ");
-    var pk="";
-    if(g.pred){
-      pk='<div class="pk">'+att(g.pred.mkt)+' · '+Math.round(g.pred.prob*100)+'%'+(g.pred.odd?' <span class="od">Odd '+att(g.pred.odd)+'</span>':"")+'</div>';
-    }else if(started){pk='<div class="pk">Already started or finished; not bookable.</div>';}
-    else{pk='<div class="pk">No qualified prediction for this game yet.</div>';}
-    d.innerHTML='<input type="checkbox" class="ck2" data-i="'+it.id+'"'+(it.on?" checked":"")+(!g.pred||started?" disabled":"")+'><div class="gt"><b>'+att(g.home)+' vs '+att(g.away)+'</b><small>'+att(lg)+(when?' · '+when:"")+'</small>'+pk+'</div>';
-    glist.appendChild(d);
+    MATCHED.push({id:g.id,home:g.home,away:g.away,league:g.league,country:g.country,kickoff:g.kickoff,day:g.day,fid:g.fid,hid:g.hid,aid:g.aid,started:started,pred:g.pred,on:!!g.pred&&!started});
   });
-  glist.addEventListener("change",onTick);
-  $("skipnote").textContent=(withPred+" of "+MATCHED.length+" identified games carry a qualified prediction today. Games without one are shown but not bookable; matches we could not identify in today's schedule are never guessed.");
   setStatus("");
   $("pbar").style.display="none";
-  if(MATCHED.length){
+  if(!MATCHED.length){
     $("c2").style.display="block";
-    if(!withPred){
-      $("tostep2").style.display="none";
-    }
-    syncLegs();c3show();
-  }else{
-    $("c2").style.display="block";
-    glist.innerHTML='<p class="note">No games from your screenshot were found in today\u2019s schedule. Clearer team names help; screenshots from betting apps or league tables work best.</p>';
+    $("glist").innerHTML='<p class="note">No games from your screenshot were found in the next three days of fixtures. Clearer team names help; screenshots from betting apps or league tables work best.</p>';
     $("skipnote").textContent="";
+    return;
   }
+  paint();
+  fetchFresh();
+}
+function paint(){
+  var glist=$("glist");
+  var withPred=0;
+  glist.innerHTML="";
+  MATCHED.forEach(function(it){
+    if(it.pred)withPred++;
+    var d=document.createElement("div");d.className="gm"+(it.pred?"":" nop");
+    var when="";var daylabel="";
+    try{var kd=new Date(it.kickoff);
+      when=kd.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+      var todayd=isoDay(Date.now());
+      if(isoDay(kd.getTime())!==todayd)daylabel=kd.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+    }catch(e){}
+    var lg=[it.league,it.country].filter(Boolean).join(" · ");
+    var note="";
+    if(it.pred&&it.pred.src==="quick")note='<small class="qn">Quick model · last '+att(it.pred.n||5)+' games · small sample</small>';
+    var pk="";
+    if(it.pred){
+      pk='<div class="pk">'+att(it.pred.mkt)+' · '+Math.round(it.pred.prob*100)+'%'+(it.pred.odd?' <span class="od">Odd '+att(it.pred.odd)+'</span>':"")+'</div>';
+    }else if(it.started){pk='<div class="pk">Already started or finished; not bookable.</div>';}
+    else{pk='<div class="pk">No qualified prediction for this game yet.</div>';}
+    d.innerHTML='<input type="checkbox" class="ck2" data-i="'+it.id+'"'+(it.on?" checked":"")+(!it.pred||it.started?" disabled":"")+'><div class="gt"><b>'+att(it.home)+' vs '+att(it.away)+'</b><small>'+att(lg)+(daylabel?' · '+att(daylabel):"")+(when?' · '+when:"")+'</small>'+note+pk+'</div>';
+    glist.appendChild(d);
+  });
+  if(!glistBound){glist.addEventListener("change",onTick);glistBound=true;}
+  $("skipnote").textContent=(withPred+" of "+MATCHED.length+" identified games carry a qualified prediction in the next three days. Games without one are shown but not bookable; matches we could not identify are never guessed.");
+  $("c2").style.display="block";
+  syncLegs();c3show();
+}
+var glistBound=false;
+/* games without a stored prediction get one computed on the spot, from each
+   team's last five games and the fixture's bookmaker odds; the server caches
+   every one it computes */
+function fetchFresh(){
+  var need=MATCHED.filter(function(x){return !x.pred&&!x.started&&x.fid&&x.hid&&x.aid;});
+  if(!need.length)return;
+  setStatus("Computing fresh predictions for "+need.length+" game"+(need.length===1?"":"s")+"…");
+  fetch("/api/scan-predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({matches:need.map(function(x){return {id:x.fid,home:x.home,away:x.away,hid:x.hid,aid:x.aid,ko:x.kickoff};})})}).then(function(r){return r.json();}).then(function(d){
+    var by={};((d&&d.results)||[]).forEach(function(r0){by[r0.id]=r0;});
+    need.forEach(function(x){
+      var r0=by[x.fid];
+      if(r0&&r0.ok&&r0.markets){
+        var bm=bestBookable(r0.markets);
+        if(bm){x.pred={mkt:bm.market,prob:bm.prob,odd:bm.odd||null,src:"quick",n:r0.n,why:r0.why};x.on=true;}
+      }
+    });
+    paint();setStatus("");
+  }).catch(function(){setStatus("");});
 }
 function onTick(e){
   var id=e.target&&e.target.getAttribute&&e.target.getAttribute("data-i");if(!id)return;
