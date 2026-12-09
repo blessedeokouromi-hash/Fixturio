@@ -2337,9 +2337,101 @@
      0
     ]
    ]
+  },
+  "2026-12-08": {
+   "it-serie-b": [
+    [
+     "benevento",
+     "padova",
+     3,
+     1
+    ],
+    [
+     "carrarese",
+     "pisa",
+     2,
+     0
+    ],
+    [
+     "vicenzavirtus",
+     "mantova",
+     1,
+     4
+    ],
+    [
+     "ascoli",
+     "juvestabia",
+     3,
+     3
+    ],
+    [
+     "sampdoria",
+     "modena",
+     1,
+     0
+    ]
+   ],
+   "nl-eerste-divisie": [
+    [
+     "vvvvenlo",
+     "waalwijk",
+     0,
+     3
+    ]
+   ],
+   "eng-championship": [
+    [
+     "blackburn",
+     "norwich",
+     2,
+     2
+    ],
+    [
+     "millwall",
+     "sheffieldutd",
+     2,
+     2
+    ],
+    [
+     "qpr",
+     "wolves",
+     0,
+     1
+    ],
+    [
+     "swansea",
+     "bolton",
+     1,
+     2
+    ],
+    [
+     "westbrom",
+     "cardiff",
+     1,
+     1
+    ],
+    [
+     "wrexham",
+     "charlton",
+     2,
+     0
+    ],
+    [
+     "birmingham",
+     "watford",
+     3,
+     3
+    ],
+    [
+     "westham",
+     "middlesbrough",
+     0,
+     2
+    ]
+   ]
   }
  },
- "generated": "2026-12-08T09:30:14.238Z",
+ "generated": "2026-12-09T00:27:41.755Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
