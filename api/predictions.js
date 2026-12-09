@@ -1,4 +1,10 @@
+// GET: a stored engine prediction for one fixture, from the build's own store.
+// POST { matches: [...] }: fresh on-demand predictions for the screenshot-to-slip
+// flow (games not on today's slate), handled by lib/scan-predict.js.
+const scanPredict = require("../lib/scan-predict");
+
 module.exports = async (req, res) => {
+  if (req.method === "POST") return scanPredict(req, res);
   res.setHeader("Cache-Control", "s-maxage=1800");
   try {
     const id = parseInt(req.query.fixture, 10);

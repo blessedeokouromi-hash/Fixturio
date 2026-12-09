@@ -345,7 +345,7 @@ function fetchFresh(){
   var need=MATCHED.filter(function(x){return !x.pred&&!x.started&&x.fid&&x.hid&&x.aid;});
   if(!need.length)return;
   setStatus("Computing fresh predictions for "+need.length+" game"+(need.length===1?"":"s")+"…");
-  fetch("/api/scan-predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({matches:need.map(function(x){return {id:x.fid,home:x.home,away:x.away,hid:x.hid,aid:x.aid,ko:x.kickoff};})})}).then(function(r){return r.json();}).then(function(d){
+  fetch("/api/predictions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({matches:need.map(function(x){return {id:x.fid,home:x.home,away:x.away,hid:x.hid,aid:x.aid,ko:x.kickoff};})})}).then(function(r){return r.json();}).then(function(d){
     var by={};((d&&d.results)||[]).forEach(function(r0){by[r0.id]=r0;});
     need.forEach(function(x){
       var r0=by[x.fid];
