@@ -12,10 +12,13 @@ module.exports = async (req, res) => {
     try {
       const r = await fetch("https://v3.football.api-sports.io/fixtures?team=" + req.query.tid + "&last=10",
         { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY } });
+      const k = process.env.API_FOOTBALL_KEY || "";
       const d = await r.json();
       const rows = (d && d.response) || [];
       return res.status(200).json({
         status: r.status,
+        klen: k.length,
+        kshape: k.startsWith("sk_") ? "sk_" : (k.startsWith("{{") ? "brace" : "other"),
         remaining: r.headers.get("x-ratelimit-requests-remaining"),
         errors: d && d.errors ? d.errors : null,
         n: rows.length,
