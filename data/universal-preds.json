@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T00:27:42.205Z",
+ "generated": "2026-12-09T09:07:11.705Z",
  "date": "2026-12-09",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,7 +12,7 @@
   "store_days": 45,
   "store_last": "2026-12-08",
   "stale_days": 1,
-  "generated": "2026-12-09T00:27:42.205Z"
+  "generated": "2026-12-09T09:07:11.705Z"
  },
  "validation_summary": {
   "n": 7068,
@@ -335,11 +335,11 @@
   }
  },
  "counts": {
-  "fixtures_matched": 233,
-  "with_pick": 126,
+  "fixtures_matched": 228,
+  "with_pick": 120,
   "rejected": {
    "league_too_small": 15,
-   "thin_team_history": 75,
+   "thin_team_history": 77,
    "league_baseline_outlier": 0,
    "identity_excluded": 4
   }
@@ -1087,11 +1087,11 @@
     "away_n": 4
    }
   },
-  "1565495": {
-   "id": "1565495",
+  "1565515": {
+   "id": "1565515",
    "nm": [
-    "Obolon'-Brovar",
-    "Kryvbas KR"
+    "Kolos Kovalivka",
+    "Polessya"
    ],
    "lg": "premierleague",
    "kd": "2026-12-09",
@@ -1099,8 +1099,8 @@
    "cn": "Ukraine",
    "ko": "2026-12-09T11:00:00+00:00",
    "model": {
-    "lh": 1.049,
-    "la": 0.919
+    "lh": 0.861,
+    "la": 1.985
    },
    "baseline": {
     "avg_goals": 2.68,
@@ -1113,89 +1113,26 @@
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.3721,
-    "pD": 0.3241,
-    "pA": 0.3039,
-    "pO15": 0.5921,
-    "pU15": 0.4079,
-    "pO25": 0.3147,
-    "pU25": 0.6853,
-    "pO35": 0.1372,
-    "pU35": 0.8628,
-    "pBttsY": 0.3974,
-    "pBttsN": 0.6026,
-    "pDC1X": 0.6961,
-    "pDC12": 0.6759,
-    "pDCX2": 0.6279
+    "pH": 0.1499,
+    "pD": 0.2186,
+    "pA": 0.6315,
+    "pO15": 0.7816,
+    "pU15": 0.2184,
+    "pO25": 0.5414,
+    "pU25": 0.4586,
+    "pO35": 0.3183,
+    "pU35": 0.6817,
+    "pBttsY": 0.5028,
+    "pBttsN": 0.4972,
+    "pDC1X": 0.3685,
+    "pDC12": 0.7814,
+    "pDCX2": 0.8501
    },
    "best": {
     "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8628,
-    "p_adj": 0.7288,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.726,
-     "validated_n": 380
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 632,
-    "home_n": 4,
-    "away_n": 4
-   }
-  },
-  "1565523": {
-   "id": "1565523",
-   "nm": [
-    "FC Kharkiv",
-    "Karpaty"
-   ],
-   "lg": "premierleague",
-   "kd": "2026-12-09",
-   "ln": "Premier League",
-   "cn": "Ukraine",
-   "ko": "2026-12-09T11:00:00+00:00",
-   "model": {
-    "lh": 0.91,
-    "la": 1.553
-   },
-   "baseline": {
-    "avg_goals": 2.68,
-    "avg_home": 1.47,
-    "avg_away": 1.21,
-    "n": 632
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.2149,
-    "pD": 0.2674,
-    "pA": 0.5178,
-    "pO15": 0.7112,
-    "pU15": 0.2888,
-    "pO25": 0.4469,
-    "pU25": 0.5531,
-    "pO35": 0.2347,
-    "pU35": 0.7653,
-    "pBttsY": 0.4773,
-    "pBttsN": 0.5227,
-    "pDC1X": 0.4822,
-    "pDC12": 0.7326,
-    "pDCX2": 0.7851
-   },
-   "best": {
-    "market": "DC",
-    "sel": "Home or away",
-    "p": 0.7326,
-    "p_adj": 0.732,
+    "sel": "Over 1.5",
+    "p": 0.7816,
+    "p_adj": 0.733,
     "confidence": {
      "label": "Medium",
      "tier": 0.732,
@@ -1209,7 +1146,7 @@
    },
    "sample": {
     "lg_matches": 632,
-    "home_n": 4,
+    "home_n": 3,
     "away_n": 4
    }
   },
@@ -2585,6 +2522,62 @@
     "away_n": 5
    }
   },
+  "1600379": {
+   "id": "1600379",
+   "nm": [
+    "Amazulu",
+    "Milford FC"
+   ],
+   "lg": "premiersoccerleague",
+   "kd": "2026-12-09",
+   "ln": "Premier Soccer League",
+   "cn": "South-Africa",
+   "ko": "2026-12-09T17:30:00+00:00",
+   "model": {
+    "lh": 1.265,
+    "la": 0.815
+   },
+   "baseline": {
+    "avg_goals": 1.88,
+    "avg_home": 1.08,
+    "avg_away": 0.8,
+    "n": 25
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.4631,
+    "pD": 0.3038,
+    "pA": 0.2331,
+    "pO15": 0.6217,
+    "pU15": 0.3783,
+    "pO25": 0.345,
+    "pU25": 0.655,
+    "pO35": 0.1576,
+    "pU35": 0.8424,
+    "pBttsY": 0.4064,
+    "pBttsN": 0.5936,
+    "pDC1X": 0.7669,
+    "pDC12": 0.6962,
+    "pDCX2": 0.5369
+   },
+   "best": null,
+   "rejected": {
+    "reason": "thin_team_history",
+    "detail": "a team has only 1 match(es) on file in this league (need 3+)"
+   },
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 25,
+    "home_n": 1,
+    "away_n": 1
+   }
+  },
   "1600797": {
    "id": "1600797",
    "nm": [
@@ -3558,6 +3551,69 @@
     "away_n": 3
    }
   },
+  "1611423": {
+   "id": "1611423",
+   "nm": [
+    "MC Alger",
+    "ES Setif"
+   ],
+   "lg": "ligue",
+   "kd": "2026-12-10",
+   "ln": "Ligue 1",
+   "cn": "Algeria",
+   "ko": "2026-12-10T19:00:00+00:00",
+   "model": {
+    "lh": 0.907,
+    "la": 0.454
+   },
+   "baseline": {
+    "avg_goals": 1.44,
+    "avg_home": 0.96,
+    "avg_away": 0.48,
+    "n": 25
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.4443,
+    "pD": 0.3839,
+    "pA": 0.1718,
+    "pO15": 0.3999,
+    "pU15": 0.6001,
+    "pO25": 0.1572,
+    "pU25": 0.8428,
+    "pO35": 0.0494,
+    "pU35": 0.9506,
+    "pBttsY": 0.2228,
+    "pBttsN": 0.7772,
+    "pDC1X": 0.8282,
+    "pDC12": 0.6161,
+    "pDCX2": 0.5557
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Under 3.5",
+    "p": 0.9506,
+    "p_adj": 0.9506,
+    "confidence": {
+     "label": "Medium",
+     "tier": 1,
+     "validated_n": 13
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 25,
+    "home_n": 3,
+    "away_n": 3
+   }
+  },
   "1612293": {
    "id": "1612293",
    "nm": [
@@ -4020,46 +4076,46 @@
     "away_n": 3
    }
   },
-  "1620217": {
-   "id": "1620217",
+  "1621414": {
+   "id": "1621414",
    "nm": [
-    "Alexandros Florinas",
-    "Anagennisi Artas"
+    "Hapoel Nazareth Illit",
+    "Hapoel Ironi Arraba"
    ],
-   "lg": "gammaethnikigroup",
-   "kd": "2026-12-09",
-   "ln": "Gamma Ethniki - Group 3",
-   "cn": "Greece",
-   "ko": "2026-12-09T13:00:00+00:00",
+   "lg": "ligaalef",
+   "kd": "2026-12-10",
+   "ln": "Liga Alef",
+   "cn": "Israel",
+   "ko": "2026-12-10T16:00:00+00:00",
    "model": {
-    "lh": 1.307,
-    "la": 1.368
+    "lh": 2.499,
+    "la": 0.719
    },
    "baseline": {
-    "avg_goals": 2.5,
-    "avg_home": 1.51,
-    "avg_away": 0.99,
-    "n": 187
+    "avg_goals": 2.93,
+    "avg_home": 1.7,
+    "avg_away": 1.22,
+    "n": 67
    },
    "team_flags": {
     "new_league_h": true,
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.3501,
-    "pD": 0.2718,
-    "pA": 0.3781,
-    "pO15": 0.7529,
-    "pU15": 0.2471,
-    "pO25": 0.5001,
-    "pU25": 0.4999,
-    "pO35": 0.2803,
-    "pU35": 0.7197,
-    "pBttsY": 0.5498,
-    "pBttsN": 0.4502,
-    "pDC1X": 0.6219,
-    "pDC12": 0.7282,
-    "pDCX2": 0.6499
+    "pH": 0.7586,
+    "pD": 0.1587,
+    "pA": 0.0827,
+    "pO15": 0.8348,
+    "pU15": 0.1652,
+    "pO25": 0.6239,
+    "pU25": 0.3761,
+    "pO35": 0.4016,
+    "pU35": 0.5984,
+    "pBttsY": 0.4743,
+    "pBttsN": 0.5257,
+    "pDC1X": 0.9173,
+    "pDC12": 0.8413,
+    "pDCX2": 0.2414
    },
    "best": null,
    "rejected": {
@@ -4071,8 +4127,8 @@
     "a": false
    },
    "sample": {
-    "lg_matches": 187,
-    "home_n": 3,
+    "lg_matches": 67,
+    "home_n": 4,
     "away_n": 2
    }
   },
@@ -4137,6 +4193,132 @@
     "lg_matches": 67,
     "home_n": 5,
     "away_n": 3
+   }
+  },
+  "1621696": {
+   "id": "1621696",
+   "nm": [
+    "Hapoel Herzliya",
+    "Hapoel Hadera"
+   ],
+   "lg": "ligaalef",
+   "kd": "2026-12-10",
+   "ln": "Liga Alef",
+   "cn": "Israel",
+   "ko": "2026-12-10T17:30:00+00:00",
+   "model": {
+    "lh": 1.348,
+    "la": 1.981
+   },
+   "baseline": {
+    "avg_goals": 2.93,
+    "avg_home": 1.7,
+    "avg_away": 1.22,
+    "n": 67
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.2555,
+    "pD": 0.2275,
+    "pA": 0.5171,
+    "pO15": 0.8496,
+    "pU15": 0.1504,
+    "pO25": 0.6463,
+    "pU25": 0.3537,
+    "pO35": 0.426,
+    "pU35": 0.574,
+    "pBttsY": 0.6429,
+    "pBttsN": 0.3571,
+    "pDC1X": 0.4829,
+    "pDC12": 0.7725,
+    "pDCX2": 0.7445
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.8496,
+    "p_adj": 0.7782,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.766,
+     "validated_n": 47
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 67,
+    "home_n": 4,
+    "away_n": 4
+   }
+  },
+  "1621699": {
+   "id": "1621699",
+   "nm": [
+    "Maccabi Yavne",
+    "Hapoel Ramat HaSharon"
+   ],
+   "lg": "ligaalef",
+   "kd": "2026-12-10",
+   "ln": "Liga Alef",
+   "cn": "Israel",
+   "ko": "2026-12-10T16:35:00+00:00",
+   "model": {
+    "lh": 1.701,
+    "la": 1.158
+   },
+   "baseline": {
+    "avg_goals": 2.93,
+    "avg_home": 1.7,
+    "avg_away": 1.22,
+    "n": 67
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.4952,
+    "pD": 0.2509,
+    "pA": 0.2539,
+    "pO15": 0.7844,
+    "pU15": 0.2156,
+    "pO25": 0.5444,
+    "pU25": 0.4556,
+    "pO35": 0.3212,
+    "pU35": 0.6788,
+    "pBttsY": 0.5663,
+    "pBttsN": 0.4337,
+    "pDC1X": 0.7461,
+    "pDC12": 0.7491,
+    "pDCX2": 0.5048
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.7844,
+    "p_adj": 0.7687,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.766,
+     "validated_n": 47
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 67,
+    "home_n": 4,
+    "away_n": 4
    }
   },
   "1621701": {
@@ -5518,510 +5700,6 @@
     "away_n": 3
    }
   },
-  "1630675": {
-   "id": "1630675",
-   "nm": [
-    "Kabwe Warriors",
-    "Chirundu Utd"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 1.279,
-    "la": 0.927
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.4391,
-    "pD": 0.2979,
-    "pA": 0.263,
-    "pO15": 0.6535,
-    "pU15": 0.3465,
-    "pO25": 0.379,
-    "pU25": 0.621,
-    "pO35": 0.1819,
-    "pU35": 0.8181,
-    "pBttsY": 0.4427,
-    "pBttsN": 0.5573,
-    "pDC1X": 0.737,
-    "pDC12": 0.7021,
-    "pDCX2": 0.5609
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8181,
-    "p_adj": 0.7726,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 4,
-    "away_n": 5
-   }
-  },
-  "1630676": {
-   "id": "1630676",
-   "nm": [
-    "Man Utd Zambia Academy",
-    "Konkola Blades"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 1.063,
-    "la": 0.801
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.4049,
-    "pD": 0.3311,
-    "pA": 0.2639,
-    "pO15": 0.5626,
-    "pU15": 0.4374,
-    "pO25": 0.2867,
-    "pU25": 0.7133,
-    "pO35": 0.1193,
-    "pU35": 0.8807,
-    "pBttsY": 0.3674,
-    "pBttsN": 0.6326,
-    "pDC1X": 0.7361,
-    "pDC12": 0.6689,
-    "pDCX2": 0.5951
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.8807,
-    "p_adj": 0.776,
-    "confidence": {
-     "label": "High",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 6,
-    "away_n": 5
-   }
-  },
-  "1630677": {
-   "id": "1630677",
-   "nm": [
-    "Nkana",
-    "NAPSA Stars"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 1.371,
-    "la": 0.591
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.5543,
-    "pD": 0.2911,
-    "pA": 0.1546,
-    "pO15": 0.5892,
-    "pU15": 0.4108,
-    "pO25": 0.3129,
-    "pU25": 0.6871,
-    "pO35": 0.136,
-    "pU35": 0.864,
-    "pBttsY": 0.3385,
-    "pBttsN": 0.6615,
-    "pDC1X": 0.8454,
-    "pDC12": 0.7089,
-    "pDCX2": 0.4457
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.864,
-    "p_adj": 0.7751,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 4,
-    "away_n": 5
-   }
-  },
-  "1630680": {
-   "id": "1630680",
-   "nm": [
-    "Trident",
-    "Nchanga Rangers"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 0.754,
-    "la": 0.718
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.3188,
-    "pD": 0.384,
-    "pA": 0.2972,
-    "pO15": 0.4388,
-    "pU15": 0.5612,
-    "pO25": 0.1841,
-    "pU25": 0.8159,
-    "pO35": 0.0621,
-    "pU35": 0.9379,
-    "pBttsY": 0.2774,
-    "pBttsN": 0.7226,
-    "pDC1X": 0.7028,
-    "pDC12": 0.616,
-    "pDCX2": 0.6812
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.9379,
-    "p_adj": 0.7791,
-    "confidence": {
-     "label": "High",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 5,
-    "away_n": 5
-   }
-  },
-  "1630681": {
-   "id": "1630681",
-   "nm": [
-    "Zanaco",
-    "Makeni All Stars"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 1.97,
-    "la": 0.809
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.6411,
-    "pD": 0.2181,
-    "pA": 0.1408,
-    "pO15": 0.7704,
-    "pU15": 0.2296,
-    "pO25": 0.5257,
-    "pU25": 0.4743,
-    "pO35": 0.3035,
-    "pU35": 0.6965,
-    "pBttsY": 0.4824,
-    "pBttsN": 0.5176,
-    "pDC1X": 0.8592,
-    "pDC12": 0.7819,
-    "pDCX2": 0.3589
-   },
-   "best": {
-    "market": "DC",
-    "sel": "Home or draw",
-    "p": 0.8592,
-    "p_adj": 0.7408,
-    "confidence": {
-     "label": "High",
-     "tier": 0.734,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 5,
-    "away_n": 5
-   }
-  },
-  "1630682": {
-   "id": "1630682",
-   "nm": [
-    "ZESCO United",
-    "Roan United"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-09",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 2.388,
-    "la": 0.801
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.7221,
-    "pD": 0.1747,
-    "pA": 0.1032,
-    "pO15": 0.8313,
-    "pU15": 0.1687,
-    "pO25": 0.6178,
-    "pU25": 0.3822,
-    "pO35": 0.395,
-    "pU35": 0.605,
-    "pBttsY": 0.5044,
-    "pBttsN": 0.4956,
-    "pDC1X": 0.8968,
-    "pDC12": 0.8253,
-    "pDCX2": 0.2779
-   },
-   "best": {
-    "market": "DC",
-    "sel": "Home or draw",
-    "p": 0.8968,
-    "p_adj": 0.7429,
-    "confidence": {
-     "label": "High",
-     "tier": 0.734,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 5,
-    "away_n": 6
-   }
-  },
-  "1630683": {
-   "id": "1630683",
-   "nm": [
-    "Green Buffaloes",
-    "Mutondo Stars"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-10",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-10T13:00:00+00:00",
-   "model": {
-    "lh": 1.279,
-    "la": 1.237
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.3692,
-    "pD": 0.2817,
-    "pA": 0.3491,
-    "pO15": 0.7225,
-    "pU15": 0.2775,
-    "pO25": 0.4605,
-    "pU25": 0.5395,
-    "pO35": 0.246,
-    "pU35": 0.754,
-    "pBttsY": 0.5188,
-    "pBttsN": 0.4812,
-    "pDC1X": 0.6509,
-    "pDC12": 0.7183,
-    "pDCX2": 0.6308
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.754,
-    "p_adj": 0.754,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 5,
-    "away_n": 4
-   }
-  },
-  "1630684": {
-   "id": "1630684",
-   "nm": [
-    "Power Dynamos",
-    "Kansanshi Dynamos"
-   ],
-   "lg": "superleague",
-   "kd": "2026-12-10",
-   "ln": "Super League",
-   "cn": "Zambia",
-   "ko": "2026-12-10T13:00:00+00:00",
-   "model": {
-    "lh": 0.638,
-    "la": 0.55
-   },
-   "baseline": {
-    "avg_goals": 2.55,
-    "avg_home": 1.47,
-    "avg_away": 1.08,
-    "n": 227
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.312,
-    "pD": 0.4321,
-    "pA": 0.256,
-    "pO15": 0.3387,
-    "pU15": 0.6613,
-    "pO25": 0.1181,
-    "pU25": 0.8819,
-    "pO35": 0.0328,
-    "pU35": 0.9672,
-    "pBttsY": 0.2051,
-    "pBttsN": 0.7949,
-    "pDC1X": 0.744,
-    "pDC12": 0.5679,
-    "pDCX2": 0.688
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Under 3.5",
-    "p": 0.9672,
-    "p_adj": 0.7807,
-    "confidence": {
-     "label": "High",
-     "tier": 0.77,
-     "validated_n": 139
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 227,
-    "home_n": 6,
-    "away_n": 6
-   }
-  },
   "1632564": {
    "id": "1632564",
    "nm": [
@@ -6218,10 +5896,10 @@
     "AS Kigali"
    ],
    "lg": "nationalsoccerleague",
-   "kd": "2026-12-10",
+   "kd": "2026-12-09",
    "ln": "National Soccer League",
    "cn": "Rwanda",
-   "ko": "2026-12-10T13:00:00+00:00",
+   "ko": "2026-12-09T13:00:00+00:00",
    "model": {
     "lh": 0.697,
     "la": 0.352
@@ -6281,10 +5959,10 @@
     "Musanze"
    ],
    "lg": "nationalsoccerleague",
-   "kd": "2026-12-10",
+   "kd": "2026-12-09",
    "ln": "National Soccer League",
    "cn": "Rwanda",
-   "ko": "2026-12-10T13:00:00+00:00",
+   "ko": "2026-12-09T13:00:00+00:00",
    "model": {
     "lh": 1.162,
     "la": 0.606
@@ -10208,10 +9886,10 @@
     "Reyady Abaseya"
    ],
    "lg": "premierleague",
-   "kd": "2026-12-09",
+   "kd": "2026-12-10",
    "ln": "Premier League",
    "cn": "Lebanon",
-   "ko": "2026-12-09T12:15:00+00:00",
+   "ko": "2026-12-10T11:30:00+00:00",
    "model": {
     "lh": 0.891,
     "la": 0.79
@@ -11167,6 +10845,69 @@
     "away_n": 1
    }
   },
+  "1645901": {
+   "id": "1645901",
+   "nm": [
+    "Aigle Royal de Moungo",
+    "Unisport Bafang"
+   ],
+   "lg": "eliteone",
+   "kd": "2026-12-10",
+   "ln": "Elite One",
+   "cn": "Cameroon",
+   "ko": "2026-12-10T14:30:00+00:00",
+   "model": {
+    "lh": 1.244,
+    "la": 1.307
+   },
+   "baseline": {
+    "avg_goals": 3.26,
+    "avg_home": 1.87,
+    "avg_away": 1.39,
+    "n": 23
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.3455,
+    "pD": 0.2794,
+    "pA": 0.3752,
+    "pO15": 0.7294,
+    "pU15": 0.2706,
+    "pO25": 0.4692,
+    "pU25": 0.5308,
+    "pO35": 0.2534,
+    "pU35": 0.7466,
+    "pBttsY": 0.5255,
+    "pBttsN": 0.4745,
+    "pDC1X": 0.6248,
+    "pDC12": 0.7206,
+    "pDCX2": 0.6545
+   },
+   "best": {
+    "market": "O/U",
+    "sel": "Over 1.5",
+    "p": 0.7294,
+    "p_adj": 0.7294,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.833,
+     "validated_n": 12
+    }
+   },
+   "rejected": null,
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 23,
+    "home_n": 3,
+    "away_n": 3
+   }
+  },
   "1646232": {
    "id": "1646232",
    "nm": [
@@ -11354,69 +11095,6 @@
     "lg_matches": 27,
     "home_n": 4,
     "away_n": 6
-   }
-  },
-  "1646647": {
-   "id": "1646647",
-   "nm": [
-    "Mohammedan",
-    "Samaleswari SC"
-   ],
-   "lg": "ileague",
-   "kd": "2026-12-09",
-   "ln": "I-League",
-   "cn": "India",
-   "ko": "2026-12-09T13:00:00+00:00",
-   "model": {
-    "lh": 1.215,
-    "la": 2.373
-   },
-   "baseline": {
-    "avg_goals": 3.22,
-    "avg_home": 1.41,
-    "avg_away": 1.81,
-    "n": 27
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.1783,
-    "pD": 0.195,
-    "pA": 0.6267,
-    "pO15": 0.8771,
-    "pU15": 0.1229,
-    "pO25": 0.6951,
-    "pU25": 0.3049,
-    "pO35": 0.4822,
-    "pU35": 0.5178,
-    "pBttsY": 0.6417,
-    "pBttsN": 0.3583,
-    "pDC1X": 0.3733,
-    "pDC12": 0.805,
-    "pDCX2": 0.8217
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8771,
-    "p_adj": 0.8771,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.95,
-     "validated_n": 20
-    }
-   },
-   "rejected": null,
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 27,
-    "home_n": 4,
-    "away_n": 4
    }
   },
   "1649282": {
@@ -12479,7 +12157,7 @@
    "kd": "2026-12-09",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-09T12:00:00+00:00",
+   "ko": "2026-12-09T13:15:00+00:00",
    "model": {
     "lh": 1.226,
     "la": 1.082
@@ -12535,7 +12213,7 @@
    "kd": "2026-12-10",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-10T13:00:00+00:00",
+   "ko": "2026-12-10T12:00:00+00:00",
    "model": {
     "lh": 0.969,
     "la": 1.697
@@ -12647,7 +12325,7 @@
    "kd": "2026-12-10",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-10T13:00:00+00:00",
+   "ko": "2026-12-10T12:00:00+00:00",
    "model": {
     "lh": 1.621,
     "la": 1.267
@@ -12710,7 +12388,7 @@
    "kd": "2026-12-10",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-10T13:00:00+00:00",
+   "ko": "2026-12-10T12:00:00+00:00",
    "model": {
     "lh": 1.396,
     "la": 1.902
@@ -13249,8 +12927,8 @@
   "1654175": {
    "id": "1654175",
    "nm": [
-    "Ternana",
-    "Real Aversa"
+    "Real Aversa",
+    "Ternana"
    ],
    "lg": "coppaitaliaseried",
    "kd": "2026-12-09",
@@ -13258,8 +12936,8 @@
    "cn": "Italy",
    "ko": "2026-12-09T13:30:00+00:00",
    "model": {
-    "lh": 1.015,
-    "la": 1.293
+    "lh": 1.616,
+    "la": 0.812
    },
    "baseline": {
     "avg_goals": 2.14,
@@ -13272,20 +12950,20 @@
     "new_league_a": true
    },
    "probs": {
-    "pH": 0.2852,
-    "pD": 0.2927,
-    "pA": 0.4221,
-    "pO15": 0.6774,
-    "pU15": 0.3226,
-    "pO25": 0.406,
-    "pU25": 0.594,
-    "pO35": 0.2022,
-    "pU35": 0.7978,
-    "pBttsY": 0.469,
-    "pBttsN": 0.531,
-    "pDC1X": 0.5779,
-    "pDC12": 0.7073,
-    "pDCX2": 0.7148
+    "pH": 0.559,
+    "pD": 0.2595,
+    "pA": 0.1815,
+    "pO15": 0.7034,
+    "pU15": 0.2966,
+    "pO25": 0.4376,
+    "pU25": 0.5624,
+    "pO35": 0.2272,
+    "pU35": 0.7728,
+    "pBttsY": 0.4513,
+    "pBttsN": 0.5487,
+    "pDC1X": 0.8185,
+    "pDC12": 0.7405,
+    "pDCX2": 0.441
    },
    "best": null,
    "rejected": {
