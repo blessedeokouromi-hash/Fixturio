@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1626">
+<title>Screenshot to booking code | Fixturio</title>
+<meta name="description" content="Upload a screenshot of the matches you want. Fixturio reads the team names, finds today's real games, attaches our qualified predictions, and generates a booking code across 51 bookmakers.">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
+<script src="/auth.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transparent 65%),var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:4;background:var(--pitch);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:32px;height:32px;flex:none;border-radius:8px}
+.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.top>a{color:var(--hmu);text-decoration:none;font-weight:700}
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--pitch);border-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:11px 0;color:var(--hmu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:#fff;border-color:var(--amb)}
+.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);box-shadow:0 8px 24px var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.card h3::after{content:"";display:block;width:36px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
+.hub h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.hub .hsub{margin:6px 0 0;color:var(--mu);font-size:14px}
+.note{font-size:13px;color:var(--mu);margin:8px 0 0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+select{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
+.post{margin-top:14px;width:100%;padding:12px;background:linear-gradient(135deg,var(--amb),var(--bar));border-color:transparent;color:var(--ink);border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 4px 14px var(--shadow)}
+.post[disabled]{opacity:.55}
+.upl{display:block;width:100%;text-align:center;padding:18px 14px;border:1.5px dashed var(--amb);border-radius:14px;background:var(--s2);color:var(--amb);font-weight:800;font-size:15px;cursor:pointer}
+.upl small{display:block;margin-top:4px;font-weight:600;color:var(--mu)}
+.upbtn{display:none}
+#prev{display:none;width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)}
+.stat{margin-top:12px;font-size:13.5px;color:var(--mu);font-weight:600}
+.bar{display:none;height:6px;border-radius:4px;background:var(--s2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .3s}
+.gm{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.gm:last-child{border-bottom:0}
+.gm .ck2{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--amb)}
+.gm .gt{flex:1;min-width:0}
+.gm b{font-size:14.5px;display:block;line-height:1.3}
+.gm small{color:var(--mu);font-size:12px;display:block;margin-top:2px}
+.gm .pk{margin-top:5px;font-size:13px;font-weight:700;color:var(--amb)}
+.gm .od{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mu)}
+.gm.nop .pk{color:var(--mu);font-weight:600}
+.gm.warn b{color:var(--mu)}
+.skip{font-size:12.5px;color:var(--mu);margin-top:10px}
+.bkout{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--s2)}
+.codecard{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px dashed var(--amb);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--s1)}
+.codecard b{font-size:24px;letter-spacing:.16em;font-weight:800;color:var(--amb);word-break:break-all}
+.cbtn{flex:none;border:1px solid var(--bar);background:var(--s1);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;color:var(--amb)}
+.bkfail{font-size:13px;color:var(--mu);margin:8px 0 0}
+.bkfail strong{color:var(--tx)}
+.bkfail .bad{color:var(--live)}
+.clr{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:none;font-size:12.5px;font-weight:700;color:var(--mu)}
+.fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
+.err{color:var(--live);font-size:13px;margin-top:8px}
+</style>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/fix.css">
+<link rel="canonical" href="https://fixturio.vercel.app/scan.html">
+<meta property="og:title" content="Screenshot to booking code | Fixturio">
+<meta property="og:description" content="Upload a screenshot of the matches you want. Fixturio finds today's real games, attaches qualified predictions and generates a booking code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/scan.html">
+<meta property="og:image" content="https://fixturio.vercel.app/logo.png">
+<meta name="twitter:card" content="summary">
+</head><body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio logo"><b>Fixturio</b></a><a href="/">All matches</a></header>
+<nav class="tabs"><a href="/">Home</a><a href="/live.html">Football</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a class="on" href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
+<div class="hub" style="margin:14px 16px 0">
+<h1>Screenshot to slip</h1>
+<p class="hsub">Upload a screenshot of the matches you want. We read the team names on your phone, find today's real games, and put our qualified predictions on them.</p>
+</div>
+<div class="card" id="c1">
+<label class="upl" for="file">Upload a screenshot<small>or take a photo of the matches. Nothing is uploaded; the reading happens on your phone.</small></label>
+<input class="upbtn" type="file" id="file" accept="image/*">
+<img id="prev" alt="Your screenshot preview">
+<div class="stat" id="stat"></div>
+<div class="bar" id="pbar"><i id="pfill"></i></div>
+</div>
+<div class="card" id="c2" style="display:none">
+<h3>Games we found</h3>
+<div id="glist"></div>
+<p class="skip" id="skipnote"></p>
+<button class="post" id="tostep2" style="display:none"></button>
+</div>
+<div class="card" id="c3" style="display:none">
+<h3>Your slip</h3>
+<p class="note" style="margin-top:0" id="slipn"></p>
+<div id="slist"></div>
+<label for="bksel">Bookmaker</label>
+<select id="bksel"><option value="">Choose a bookmaker</option></select>
+<button class="post" id="bkgo" type="button">Generate booking code (₦100)</button>
+<div id="bkres"></div>
+</div>
+<p class="fine">Predictions are estimates from real form and results data, never guarantees. Games we cannot identify in today's schedule are skipped, never guessed. 18+ only. Bet responsibly.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function att(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;");}
+function naira(k){try{return "₦"+(Math.round(k)/100).toLocaleString("en-NG");}catch(e){return "₦"+k;}}
+var ISDEMO=/[?&]demo=1/.test(location.search);
+/* ---------- data ---------- */
+var POOL=[], /* {id,home,away,league,kickoff,pred:{mkt,prob,odd}|null} */
+    LEGS=[], /* selected legs {key,match,mkt,prob,odd} */
+    BK=null;
+function isoDay(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function today(){var d=new Date();return isoDay(d.getTime()-d.getTimezoneOffset()*0);}
+function loadPool(){
+  var jobs=[
+    fetch("/daily.json?v="+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d)return [];
+      var today=isoDay(Date.now());
+      return (d.matches||[]).map(function(m){
+        var bm=bestBookable(m.markets||[]);
+        return {id:"d"+m.id,home:m.home,away:m.away,league:m.league,country:m.country,kickoff:m.kickoff,
+          pred:bm?{mkt:bm.market,prob:bm.prob,odd:bm.odd||null}:null};
+      });
+    }),
+    fetch("/api/matches?date=0",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d)return [];
+      var over={FT:1,AET:1,PEN:1,ABD:1,SUSP:1,PST:1,CANC:1,AWD:1,WO:1};
+      return (d.response||[]).map(function(m){
+        var st=m.fixture&&m.fixture.status&&m.fixture.status.short;
+        if(over[st])return null;
+        var L=(m.league&&m.league.name)||"",C=(m.league&&m.league.country)||"";
+        return {id:"f"+(m.fixture&&m.fixture.id),home:(m.teams&&m.teams.home&&m.teams.home.name)||"",away:(m.teams&&m.teams.away&&m.teams.away.name)||"",league:L,country:C,kickoff:(m.fixture&&m.fixture.date)||"",pred:null};
+      }).filter(Boolean);
+    })
+  ];
+  return Promise.all(jobs).then(function(rs){
+    var seen={};
+    POOL=[];
+    rs.forEach(function(list){list.forEach(function(g){
+      var k=norm(g.home)+"|"+norm(g.away);
+      if(!g.home||!g.away||seen[k]){ if(seen[k]&&!seen[k].pred&&g.pred){seen[k].pred=g.pred;} return;}
+      seen[k]=g;POOL.push(g);
+    });});
+  });
+}
+/* best qualified, bookable market: match result, double chance, over/under, BTTS */
+function bestBookable(mk){
+  var l=mk.filter(function(x){
+    if(x.skip)return false; var p=+x.prob; if(!(p>0.01&&p<0.999))return false;
+    if(/first half/i.test(x.market))return false;
+    if(/^over 0\.5|^under 0\.5/i.test(x.market))return false;
+    return /^(home win|away win|draw|double chance|over \d|under \d|both teams)/i.test(x.market);
+  });
+  l.sort(function(a,b){return b.prob-a.prob;});
+  return l[0]||null;
+}
+/* ---------- matching ---------- */
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();}
+var ABBR={"utd":"united","univ":"university","st":"saint","fc":"","cf":"","sc":"","afc":"","sk":"","if":"","ac":"", "calcio":"","club":"","as":"", "cd":"", "deportivo":""};
+function toks(s){return norm(s).split(" ").map(function(w){return ABBR.hasOwnProperty(w)?ABBR[w]:w;}).filter(Boolean);}
+function lev(a,b){
+  if(a===b)return 0; var m=a.length,n=b.length;
+  if(!m)return n; if(!n)return m;
+  var prev=new Array(n+1),cur=new Array(n+1),i,j;
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){cur[0]=i;
+    for(j=1;j<=n;j++){var c=a.charCodeAt(i-1)===b.charCodeAt(j-1)?0:1;
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c);}
+    var t=prev;prev=cur;cur=t;}
+  return prev[n];
+}
+function sim(a,b){
+  if(!a||!b)return 0; if(a===b)return 1;
+  var d=Math.abs(a.length-b.length); if(d>3)return 0;
+  var s=1-lev(a,b)/Math.max(a.length,b.length);
+  var pre=(a.length<=b.length)?(b.indexOf(a)===0):(a.indexOf(b)===0);
+  if(pre&&Math.min(a.length,b.length)>=4)s=Math.max(s,0.85+0.15*Math.min(a.length,b.length)/Math.max(a.length,b.length));
+  return s;
+}
+/* match one team name against OCR word list; returns {score,pos} or null */
+function teamHit(name,words){
+  var t=toks(name); if(!t.length)return null;
+  var tot=0,ok=0,pos=-1;
+  for(var i=0;i<t.length;i++){
+    var tk=t[i],best=0,bp=-1;
+    if(tk.length<4){for(var w=0;w<words.length;w++){if(words[w]===tk){best=1;bp=w;break;}}}
+    else{for(var w2=0;w2<words.length;w2++){
+      if(Math.abs(words[w2].length-tk.length)>3)continue;
+      var s=sim(tk,words[w2]); if(s>best){best=s;bp=w2;}
+    }}
+    if(best<0.55)return null;
+    tot+=best;ok++;if(bp>-1&&(pos<0||bp<pos))pos=bp;
+  }
+  var mean=tot/ok;
+  if(mean<0.78)return null;
+  return {score:mean,pos:pos};
+}
+/* find fixtures whose both teams appear near each other in the OCR words */
+function matchFixtures(words){
+  var out=[];
+  for(var f=0;f<POOL.length;f++){
+    var g=POOL[f];
+    var h=teamHit(g.home,words),a=teamHit(g.away,words);
+    if(h&&a&&Math.abs(h.pos-a.pos)<=14)out.push({g:g,conf:Math.min(h.score,a.score)});
+  }
+  out.sort(function(x,y){return y.conf-x.conf;});
+  return out;
+}
+/* ---------- OCR ---------- */
+function preprocess(file,cb){
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){
+    try{
+      var W=img.naturalWidth,H=img.naturalHeight;
+      var scale=W>1200?1200/W:1;
+      var cv=document.createElement("canvas");
+      cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+      var x=cv.getContext("2d");
+      x.drawImage(img,0,0,cv.width,cv.height);
+      var im=x.getImageData(0,0,cv.width,cv.height),px=im.data,n=px.length/4,sum=0;
+      for(var i=0;i<n;i++)sum+=(px[i*4]*0.299+px[i*4+1]*0.587+px[i*4+2]*0.114);
+      var mean=sum/n,inv=mean<110;
+      var mn=255,mx=0;
+      for(var i2=0;i2<n;i2++){var v=px[i2*4]*0.299+px[i2*4+1]*0.587+px[i2*4+2]*0.114;if(inv)v=255-v;if(v<mn)mn=v;if(v>mx)mx=v;}
+      var lo=mn+8,hi=mx-8,rng=(hi-lo)||1;
+      for(var i3=0;i3<n;i3++){
+        var g=px[i3*4]*0.299+px[i3*4+1]*0.587+px[i3*4+2]*0.114;if(inv)g=255-g;
+        g=Math.max(0,Math.min(255,Math.round((g-lo)*255/rng)));
+        px[i3*4]=px[i3*4+1]=px[i3*4+2]=g;px[i3*4+3]=255;
+      }
+      x.putImageData(im,0,0);
+      URL.revokeObjectURL(url);
+      cb(cv);
+    }catch(e){URL.revokeObjectURL(url);cb(null);}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);cb(null);};
+  img.src=url;
+}
+var tessReady=false;
+function loadTess(){
+  if(window.Tesseract){tessReady=true;return Promise.resolve();}
+  return new Promise(function(res,rej){
+    var s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload=function(){tessReady=true;res();};s.onerror=rej;
+    document.head.appendChild(s);
+  });
+}
+function ocr(canvas,onProg){
+  return loadTess().then(function(){
+    return Tesseract.recognize(canvas,"eng",{
+      workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",
+      corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5/",
+      langPath:"https://tessdata.projectnaptha.com/4.0.0",
+      logger:function(m){if(m&&m.status&&typeof m.progress==="number")onProg(m.status,m.progress);}
+    });
+  }).then(function(r){return r.data.text||"";});
+}
+/* ---------- flow ---------- */
+var MATCHED=[];
+function setStatus(t){$("stat").textContent=t||"";}
+function run(file){
+  $("c2").style.display="none";$("c3").style.display="none";
+  setStatus("Reading your screenshot…");
+  $("pbar").style.display="block";$("pfill").style.width="5%";
+  preprocess(file,function(cv){
+    if(!cv){setStatus("That image could not be read. Try a clearer screenshot.");return;}
+    ocr(cv,function(st,p){
+      if(st.indexOf("recognizing")>-1){$("pfill").style.width=Math.round(5+p*90)+"%";}
+      else if(p){$("pfill").style.width=Math.round(p*100)+"%";}
+    }).then(function(text){
+      $("pfill").style.width="100%";
+      if(!text||!text.trim()){setStatus("No text found in that image. Try a screenshot with the team names visible.");return;}
+      var words=norm(text).split(" ").filter(Boolean);
+      var hits=matchFixtures(words);
+      render(hits,words.length);
+    }).catch(function(e){
+      setStatus("The reading engine could not load (it needs internet the first time). Try again.");
+    });
+  });
+}
+function render(hits,nw){
+  MATCHED=[];LEGS=[];
+  var glist=$("glist");glist.innerHTML="";
+  var withPred=0,without=0;
+  hits.forEach(function(h){
+    var g=h.g;
+    var started=g.kickoff&&(new Date(g.kickoff).getTime()<Date.now());
+    var it={id:g.id,home:g.home,away:g.away,league:g.league,kickoff:g.kickoff,pred:g.pred,on:!!g.pred&&!started};
+    MATCHED.push(it);
+    if(g.pred)withPred++;else without++;
+    var d=document.createElement("div");d.className="gm"+(g.pred?"":" nop");
+    var when="";try{when=new Date(g.kickoff).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}catch(e){}
+    var lg=[g.league,g.country].filter(Boolean).join(" · ");
+    var pk="";
+    if(g.pred){
+      pk='<div class="pk">'+att(g.pred.mkt)+' · '+Math.round(g.pred.prob*100)+'%'+(g.pred.odd?' <span class="od">Odd '+att(g.pred.odd)+'</span>':"")+'</div>';
+    }else if(started){pk='<div class="pk">Already started or finished; not bookable.</div>';}
+    else{pk='<div class="pk">No qualified prediction for this game yet.</div>';}
+    d.innerHTML='<input type="checkbox" class="ck2" data-i="'+it.id+'"'+(it.on?" checked":"")+(!g.pred||started?" disabled":"")+'><div class="gt"><b>'+att(g.home)+' vs '+att(g.away)+'</b><small>'+att(lg)+(when?' · '+when:"")+'</small>'+pk+'</div>';
+    glist.appendChild(d);
+  });
+  glist.addEventListener("change",onTick);
+  $("skipnote").textContent=(withPred+" of "+MATCHED.length+" identified games carry a qualified prediction today. Games without one are shown but not bookable; matches we could not identify in today's schedule are never guessed.");
+  setStatus("");
+  $("pbar").style.display="none";
+  if(MATCHED.length){
+    $("c2").style.display="block";
+    if(!withPred){
+      $("tostep2").style.display="none";
+    }
+    syncLegs();c3show();
+  }else{
+    $("c2").style.display="block";
+    glist.innerHTML='<p class="note">No games from your screenshot were found in today\u2019s schedule. Clearer team names help; screenshots from betting apps or league tables work best.</p>';
+    $("skipnote").textContent="";
+  }
+}
+function onTick(e){
+  var id=e.target&&e.target.getAttribute&&e.target.getAttribute("data-i");if(!id)return;
+  var it=null;for(var i=0;i<MATCHED.length;i++)if(MATCHED[i].id===id)it=MATCHED[i];
+  if(it)it.on=e.target.checked;
+  syncLegs();c3show();
+}
+function syncLegs(){
+  LEGS=MATCHED.filter(function(x){return x.on&&x.pred;}).map(function(x){
+    return {key:x.id+"|"+x.pred.mkt,match:x.home+" vs "+x.away,mkt:x.pred.mkt,prob:x.pred.prob,odd:x.pred.odd};
+  });
+  var n=LEGS.length;
+  var btn=$("tostep2");
+  btn.style.display=n?"block":"none";
+  btn.textContent=n?("Continue with "+n+" game"+(n===1?"":"s")):"";
+  $("slipn").textContent=n?"":"Pick at least one game above.";
+  var sl=$("slist");
+  sl.innerHTML=LEGS.map(function(l){
+    return '<div class="gm"><div class="gt"><b>'+att(l.match)+'</b><small>'+att(l.mkt)+' · '+Math.round(l.prob*100)+'%'+(l.odd?' · odd '+att(l.odd):"")+'</small></div><button class="clr" type="button" data-rm="'+att(l.key)+'">Remove</button></div>';
+  }).join("");
+}
+function c3show(){if(LEGS.length)$("c3").style.display="block";}
+$("slist").addEventListener("click",function(e){
+  var k=e.target&&e.target.getAttribute&&e.target.getAttribute("data-rm");if(!k)return;
+  for(var i=0;i<MATCHED.length;i++)if(MATCHED[i].id+"|"+(MATCHED[i].pred&&MATCHED[i].pred.mkt)===k)MATCHED[i].on=false;
+  var cb=document.querySelector('.ck2[data-i="'+att(k.split("|")[0])+'"]');if(cb)cb.checked=false;
+  syncLegs();
+});
+$("tostep2").addEventListener("click",function(){
+  $("c3").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("file").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var pv=$("prev");pv.src=URL.createObjectURL(f);pv.style.display="block";
+  if(ISDEMO){demoRun();e.target.value="";return;}
+  run(f);e.target.value="";
+});
+/* ---------- booking (same flow as Top 10 slip) ---------- */
+function bkLoad(){
+  var s=$("bksel");
+  fetch("/api/mbc?action=bookies").then(function(r){return r.json();}).then(function(d){
+    BK=((d&&d.bookies)||[]).filter(function(b){return b.book!==false;});
+    BK.sort(function(a,b){return String(a.name).toLowerCase()<String(b.name).toLowerCase()?-1:1;});
+    var saved="";try{saved=localStorage.getItem("fx_bk")||"";}catch(e){}
+    s.innerHTML='<option value="">Choose a bookmaker</option>'+BK.map(function(b){return '<option value="'+att(b.key)+'">'+att(b.name)+'</option>';}).join("");
+    if(saved&&BK.some(function(b){return b.key===saved;}))s.value=saved;
+  }).catch(function(){s.innerHTML='<option value="">Bookmakers unavailable right now</option>';});
+}
+function bkName(key){var b=(BK||[]).filter(function(x){return x.key===key;})[0];return b?b.name:key;}
+function legToPick(it){
+  var parts=String(it.match||"").split(/\s+vs\.?\s+/i);
+  if(parts.length!==2)return null;
+  var h=parts[0].trim(),a2=parts[1].trim(),hl=h.toLowerCase(),al=a2.toLowerCase();
+  var p={home_team:h,away_team:a2};
+  var m=String(it.mkt||""),lo=m.toLowerCase(),mm;
+  if((mm=lo.match(/double chance (1x|12|x2)/))){p.market="Double chance";p.outcome=mm[1].toUpperCase();return p;}
+  if(lo==="home or draw"||lo===hl+" or draw"){p.market="Double chance";p.outcome="1X";return p;}
+  if(lo==="home or away"||lo===hl+" or "+al){p.market="Double chance";p.outcome="12";return p;}
+  if(lo==="draw or away"||lo===al+" or draw"){p.market="Double chance";p.outcome="2X";return p;}
+  if(/both teams not/.test(lo)){p.market="BTTS";p.outcome="No";return p;}
+  if(/both teams/.test(lo)){p.market="BTTS";p.outcome="Yes";return p;}
+  if((mm=lo.match(/^(over|under)\s+([0-9.]+)(\s*goals?|\s*pts)?$/))){p.market="Over/Under";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+  if(lo==="home win"||lo===hl+" win"){p.market="1X2";p.outcome="Home";return p;}
+  if(lo==="away win"||lo===al+" win"){p.market="1X2";p.outcome="Away";return p;}
+  if(lo==="draw"){p.market="1X2";p.outcome="Draw";return p;}
+  return null;
+}
+var bkGo=$("bkgo");
+bkGo.addEventListener("click",ticketBook);
+function ticketBook(){
+  var out=$("bkres"),s=$("bksel");
+  if(bkGo.getAttribute("data-stage")==="book"){doBook(s.value,out,bkGo);return;}
+  if(!LEGS.length){out.innerHTML='<p class="bkfail">Pick at least one game first.</p>';return;}
+  var bk=s.value;
+  if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+  try{localStorage.setItem("fx_bk",bk);}catch(e){}
+  var pairs=LEGS.map(function(it){return {it:it,p:legToPick(it)};});
+  var bad=pairs.filter(function(x){return !x.p;});
+  var chunk=pairs.filter(function(x){return x.p;});
+  if(!chunk.length){out.innerHTML='<p class="bkfail">None of these markets can go into a booking code yet.</p>';return;}
+  bkGo.disabled=true;bkGo.textContent="Getting real prices… (up to a minute)";
+  out.innerHTML='<p class="bkfail">Checking '+chunk.length+' leg'+(chunk.length===1?"":"s")+' against '+att(bkName(bk))+'…</p>';
+  fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resolve",bookmaker:bk,picks:chunk.map(function(x){return x.p;})})})
+   .then(function(r){return r.json();}).then(function(d){
+     var ERR=null;
+     if(!d||d.error)ERR=(d&&d.error)?d.error:"Could not reach the bet-code service. Try again in a moment.";
+     var ps=(d&&d.data&&d.data.picks)||[];
+     chunk.forEach(function(x,i){x.res=ps[i]||{};});
+     window.__bkPlan=(d&&d.data&&d.data.plan_id)||null;
+     finishResolve(chunk,bad,bk,out,ERR);
+   }).catch(function(){finishResolve(LEGS.map(function(it){return {it:it,res:{}};}),[],bk,out,"Could not reach the bet-code service. Try again in a moment.");});
+}
+function finishResolve(chunk,bad,bk,out,ERR){
+  var ok=chunk.filter(function(x){return x.res&&x.res.bookable===true&&x.res.confidence==="exact";});
+  var failed=chunk.filter(function(x){return x.res&&!(x.res.bookable===true&&x.res.confidence==="exact");});
+  window.__bkOk=ok;
+  var html="";
+  if(ERR)html+='<p class="bkfail">'+att(ERR)+'</p>';
+  else{
+    if(bad.length)html+='<p class="bkfail">'+bad.length+' pick'+(bad.length===1?" was":"s were")+' skipped (market type).</p>';
+    if(failed.length)html+='<p class="bkfail"><span class="bad">'+failed.length+' leg'+(failed.length===1?"":"s")+' could not be priced at '+att(bkName(bk))+':</span> '+att(failed.map(function(x){return x.it.match+" · "+x.it.mkt;}).join("; "))+'.</p>';
+    if(ok.length)html+='<p class="bkfail"><strong>'+ok.length+' leg'+(ok.length===1?"":"s")+' priced and ready.</strong></p>';
+  }
+  out.innerHTML=html||'<p class="bkfail">Nothing could be priced.</p>';
+  bkGo.disabled=false;
+  if(ok.length&&!ERR){bkGo.textContent="Book "+ok.length+" leg"+(ok.length===1?"":"s")+" (₦100)";bkGo.setAttribute("data-stage","book");}
+  else{bkGo.textContent="Generate booking code (₦100)";bkGo.setAttribute("data-stage","");}
+}
+function doBook(bk,out,go){
+  if(!bk){out.innerHTML='<p class="bkfail">Choose a bookmaker first.</p>';return;}
+  var ok=window.__bkOk||[];
+  if(!ok.length){out.innerHTML='<p class="bkfail">No priced legs to book. Generate prices first.</p>';return;}
+  var T=window.fxAuth;
+  if(!T||!T.ready){out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs ₦100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+  go.disabled=true;go.textContent="Checking your wallet…";
+  T.ready().then(function(){return T.token();}).then(function(t){
+    if(!t){go.disabled=false;go.textContent="Book "+ok.length+" legs (₦100)";out.innerHTML='<p class="bkfail">Sign in to generate a booking code. It costs ₦100 from your wallet. <a href="/auth.html" style="color:var(--amb);font-weight:700">Sign in</a></p>';return;}
+    return fetch("/api/pay?op=gate&kind=book&token="+encodeURIComponent(t)).then(function(r){return r.json().catch(function(){return {};});}).then(function(g){
+      if(g.error){go.disabled=false;go.textContent="Book "+ok.length+" legs (₦100)";out.innerHTML='<p class="bkfail">Could not check your wallet. Try again shortly.</p>';return;}
+      if((g.balance||0)<(g.price||10000)){go.disabled=false;go.textContent="Book "+ok.length+" legs (₦100)";out.innerHTML='<p class="bkfail">Your wallet needs '+naira(g.price||10000)+' to generate a booking code. Top up on the Wallet page.</p>';return;}
+      go.textContent="Generating your code…";
+      var body={action:"book",bookmaker:bk,token:t,strict:true,accept_odds_change:false};
+      if(window.__bkPlan)body.plan_id=window.__bkPlan;
+      else body.picks=ok.map(function(x){
+        var q={home_team:x.p.home_team,away_team:x.p.away_team,market:(x.res.market&&x.res.market.canonical)||x.p.market,outcome:(x.res.outcome&&x.res.outcome.canonical)||x.p.outcome};
+        if(x.p.line!=null)q.line=x.p.line;else if(x.res&&x.res.line!=null)q.line=x.res.line;
+        if(x.res&&x.res.event&&x.res.event.id)q.event_id=x.res.event.id;
+        return q;});
+      return fetch("/api/mbc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
+        var dd=(d&&d.data)||{};var code=String(dd.code||"");
+        go.disabled=false;go.textContent="Generate booking code (₦100)";go.setAttribute("data-stage","");
+        if(!code){out.innerHTML='<p class="bkfail">'+att((d&&d.error)?d.error:"Booking did not go through. Try again in a moment.")+'</p>';return;}
+        var tot=(dd.total_odds!=null?dd.total_odds:"");
+        out.innerHTML='<div class="bkout"><p class="bkfail">Booking code for '+att(bkName(bk))+':</p><div class="codecard"><b>'+att(code)+'</b><button class="cbtn" type="button" data-code="'+att(code)+'" onclick="bkCopyScan(this)">Copy</button></div><p class="bkfail">'+(tot!==""?"Total odds "+att(tot)+". ":"")+'Type this code into the '+att(bkName(bk))+' app to load the ticket.</p></div>';
+        window.__bkOk=[];
+        fetch("/api/pay?op=charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:t,amount:10000,kind:"book"})}).then(function(r){return r.json();}).then(function(c){
+          if(c&&c.balance!=null)out.innerHTML+='<p class="bkfail">'+(c.charged?"₦100 charged · ":"")+'wallet balance '+naira(c.balance)+'</p>';
+        }).catch(function(){});
+      });
+    });
+  }).catch(function(){go.disabled=false;go.textContent="Generate booking code (₦100)";out.innerHTML='<p class="bkfail">Something went wrong. Try again in a moment.</p>';});
+}
+window.bkCopyScan=function(btn){
+  var code=btn.getAttribute("data-code")||"";
+  function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy";},1800);}
+  function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();}catch(e){fallback();}
+};
+/* ---------- demo (verify mode; uses the live daily slate) ---------- */
+function demoRun(){
+  loadPool().then(function(){
+    var sample=POOL.filter(function(g){return g.pred;}).slice(0,3).map(function(g,i){
+      var h=g.home,a=g.away;
+      if(i===0&&h.length>5)h=h.slice(0,-1); /* mild OCR typo */
+      return (i?"":"TODAY\n")+h+" vs "+a+"\n"+(g.kickoff?g.kickoff.slice(11,16):"")+"\n";
+    }).join("\n");
+    var words=norm(sample).split(" ").filter(Boolean);
+    render(matchFixtures(words),words.length);
+  });
+}
+/* ---------- boot ---------- */
+if(ISDEMO){setStatus("Demo mode: matching a sample screenshot against today's live slate.");demoRun();}
+else loadPool();
+bkLoad();
+})();
+</script>
+</body></html>
