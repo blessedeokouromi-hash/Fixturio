@@ -1,0 +1,11 @@
+name: key-probe
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check API_FOOTBALL_KEY against api-sports /status
+        env:
+          K: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          curl -s -H "x-apisports-key: $K" "https://v3.football.api-sports.io/status" | python3 -c "import sys,json;d=json.load(sys.stdin);print('errors:',d.get('errors'));r=d.get('response') or {};print('account:',r.get('account'));s=r.get('subscription') or {};print('plan:',s.get('plan'),'end:',s.get('end'),'requests:',s.get('requests',{}))"
