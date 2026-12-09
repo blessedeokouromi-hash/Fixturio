@@ -5,6 +5,24 @@ const scanPredict = require("../lib/scan-predict");
 
 module.exports = async (req, res) => {
   if (req.method === "POST") return scanPredict(req, res);
+  res.setHeader("Cache-Control", "no-store");
+  // Temporary diagnostic: show exactly what the form provider returns for one
+  // team's last games, so the fresh-prediction refusal can be explained.
+  if (req.query.probe === "team" && req.query.tid) {
+    try {
+      const r = await fetch("https://v3.football.api-sports.io/fixtures?team=" + req.query.tid + "&last=10",
+        { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY } });
+      const d = await r.json();
+      const rows = (d && d.response) || [];
+      return res.status(200).json({
+        status: r.status,
+        remaining: r.headers.get("x-ratelimit-requests-remaining"),
+        errors: d && d.errors ? d.errors : null,
+        n: rows.length,
+        sample: rows.slice(0, 3).map(x => ({ id: x.fixture && x.fixture.id, d: x.fixture && x.fixture.date, s: x.fixture && x.fixture.status && x.fixture.status.short, gh: x.goals && x.goals.home, ga: x.goals && x.goals.away }))
+      });
+    } catch (e) { return res.status(200).json({ err: String(e) }); }
+  }
   res.setHeader("Cache-Control", "s-maxage=1800");
   try {
     const id = parseInt(req.query.fixture, 10);
