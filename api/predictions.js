@@ -10,8 +10,10 @@ module.exports = async (req, res) => {
   // team's last games, so the fresh-prediction refusal can be explained.
   if (req.query.probe === "team" && req.query.tid) {
     try {
-      const r = await fetch("https://v3.football.api-sports.io/fixtures?team=" + req.query.tid + "&last=10",
-        { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY } });
+      const kk = { headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY } };
+      const r = req.query.sport === "basketball"
+        ? await fetch("https://v1.basketball.api-sports.io/status", kk)
+        : await fetch("https://v3.football.api-sports.io/fixtures?team=" + req.query.tid + "&last=10", kk);
       const k = process.env.API_FOOTBALL_KEY || "";
       const d = await r.json();
       const rows = (d && d.response) || [];
