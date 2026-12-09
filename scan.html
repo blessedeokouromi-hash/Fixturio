@@ -323,7 +323,7 @@ function paint(){
     }catch(e){}
     var lg=[it.league,it.country].filter(Boolean).join(" · ");
     var note="";
-    if(it.pred&&it.pred.src==="quick")note='<small class="qn">Quick model · last '+att(it.pred.n||5)+' games · small sample</small>';
+    if(it.pred&&it.pred.src==="quick")note='<small class="qn">Form model · last '+att(it.pred.n||10)+' games · home/away splits · odds-blended</small>';
     var pk="";
     if(it.pred){
       pk='<div class="pk">'+att(it.pred.mkt)+' · '+Math.round(it.pred.prob*100)+'%'+(it.pred.odd?' <span class="od">Odd '+att(it.pred.odd)+'</span>':"")+'</div>';

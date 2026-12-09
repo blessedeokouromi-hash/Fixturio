@@ -1,18 +1,20 @@
 // On-demand predictions for the screenshot-to-slip flow. A visitor's upload
 // can name games that are not on today's prediction slate (tomorrow, the day
 // after, or an unslated match today). For those, this endpoint computes a
-// qualified quick prediction from each team's last five games plus the
-// fixture's bookmaker odds, then caches it so every later request costs
-// nothing. Real data only: a team with no recent games gets no prediction,
-// never an invented one.
+// qualified prediction from each team's last ten games with home/away splits
+// and recent-form weighting, blended with the fixture's bookmaker odds, then
+// caches everything so later requests cost nothing. Real data only: a team
+// with no recent games gets no prediction, never an invented one.
 const supa = require("../lib/supa");
 
 const API = "https://v3.football.api-sports.io";
 const CACHE_TTL_MS = 48 * 3600000;      // a cached prediction serves for 2 days
+const TEAM_TTL_MS = 24 * 3600000;       // team form refreshes daily at most
 const DAILY_CAP = 20;                    // uncached computations per UTC day, global
 const PER_REQUEST_CAP = 12;              // uncached computations per request
 const QUOTA_FLOOR = 8;                   // stop when the football API has this few calls left today
 const MAX_KEEP = 400;                    // cache entries kept in the settings row
+const MIN_GAMES = 3;                     // below this, no qualified prediction
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -30,32 +32,34 @@ module.exports = async (req, res) => {
   }
 
   // Cache and quota live in the settings row. Read, merge, write back.
-  let cfg = null, cache = {}, quota = null;
+  let cfg = null, cache = {}, teams = {}, quota = null;
   try {
     const r = await supa.sbSelect("admin_settings", { select: "config", id: "eq.1", limit: "1" });
     cfg = r.ok && Array.isArray(r.data) && r.data[0] ? (r.data[0].config || {}) : null;
   } catch (e) {}
   if (cfg && cfg.scan_predictions && typeof cfg.scan_predictions === "object") cache = cfg.scan_predictions;
+  if (cfg && cfg.scan_teams && typeof cfg.scan_teams === "object") teams = cfg.scan_teams;
   const today = new Date().toISOString().slice(0, 10);
   if (cfg && cfg.scan_q && cfg.scan_q.d === today) quota = cfg.scan_q; else quota = { d: today, used: 0 };
 
+  const now = Date.now();
   const out = [], need = [];
   for (const m of list) {
     if (!m || typeof m.id !== "number" || typeof m.hid !== "number" || typeof m.aid !== "number") continue;
     const c = cache[m.id];
-    if (c && Date.now() - new Date(c.t).getTime() < CACHE_TTL_MS && c.ko === (m.ko || c.ko)) {
+    if (c && now - new Date(c.t).getTime() < CACHE_TTL_MS && c.ko === (m.ko || c.ko)) {
       out.push({ id: m.id, ok: true, markets: c.mk, why: c.why, n: c.n, src: "quick", cached: true });
     } else need.push(m);
   }
 
   let usedHere = 0, quotaLeft = Math.max(0, DAILY_CAP - quota.used);
-  let die = false;
+  let die = false, dirtyTeams = false;
   for (const m of need) {
     if (usedHere >= PER_REQUEST_CAP || quotaLeft <= 0 || die) {
       out.push({ id: m.id, ok: false, reason: usedHere >= PER_REQUEST_CAP ? "Too many fresh games in one screenshot. Split the screenshot or try the top ones first." : "Fresh predictions are resting for today. Saved ones still load." });
       continue;
     }
-    const p = await predict(m);
+    const p = await predict(m, teams, () => { dirtyTeams = true; });
     usedHere++; quotaLeft--;
     if (p.stop) die = true;
     if (p.ok) {
@@ -67,9 +71,10 @@ module.exports = async (req, res) => {
     if (p.remaining != null && p.remaining < QUOTA_FLOOR) die = true;
   }
 
-  if (usedHere > 0 && cfg) {
-    cfg.scan_q = { d: today, used: quota.used + usedHere };
+  if ((usedHere > 0 || dirtyTeams) && cfg) {
+    if (usedHere > 0) cfg.scan_q = { d: today, used: quota.used + usedHere };
     cfg.scan_predictions = prune(cache, MAX_KEEP);
+    cfg.scan_teams = prune(teams, 600);
     try { await supa.sbRpc("save_admin_settings", { p_config: cfg }); } catch (e) {}
   }
   return res.status(200).json({ ok: true, results: out });
@@ -90,21 +95,44 @@ async function api(path) {
   return { d, remaining: parseInt(r.headers.get("x-ratelimit-requests-remaining"), 10) };
 }
 
-// Quick prediction: each team's last five games give scored and conceded
-// averages; a Poisson grid turns them into outcome probabilities; bookmaker
-// odds for the fixture, when they exist, blend in and may not move a result
-// chance more than 0.12 from what the odds imply (the site-wide rule).
-async function predict(m) {
+// Team form from the last ten games: weighted per-game scoring and conceding,
+// overall and split by venue (a team's home numbers only from its home games).
+// Recency-weighted (each game back counts 0.9 as much as the one before), and
+// every rate shrinks toward the overall rate, then toward the league-wide
+// prior, so a tiny sample cannot produce an extreme estimate.
+const PRIOR_GF = 1.35, PRIOR_GA = 1.25;
+function shrink(x, k, prior) {
+  if (k <= 0) return prior;
+  const w = k / (k + 3);
+  return w * x + (1 - w) * prior;
+}
+async function predict(m, teams, markTeamsDirty) {
   const out = { ok: false };
-  const home = await lastFive(m.hid);
+  const home = await teamForm(m.hid, teams, markTeamsDirty);
   out.remaining = home.remaining;
-  if (!home.n) { out.reason = "Not enough recent games for a qualified prediction."; return out; }
-  const away = await lastFive(m.aid);
+  if (home.n < MIN_GAMES) { out.reason = "Not enough recent games for a qualified prediction."; return out; }
+  const away = await teamForm(m.aid, teams, markTeamsDirty);
   out.remaining = away.remaining != null ? Math.min(out.remaining == null ? 99 : out.remaining, away.remaining) : out.remaining;
-  if (!away.n) { out.reason = "Not enough recent games for a qualified prediction."; return out; }
-  const hs = home.gf / home.n, hc = home.ga / home.n, as = away.gf / away.n, ac = away.ga / away.n;
-  const xh = Math.max(0.3, Math.min(3.5, ((hs + ac) / 2) * 1.08));
-  const xa = Math.max(0.3, Math.min(3.5, ((as + hc) / 2) * 0.92));
+  if (away.n < MIN_GAMES) { out.reason = "Not enough recent games for a qualified prediction."; return out; }
+
+  // Venue-aware rates, each shrunk: the team's venue rate first toward its
+  // own overall rate, then the blended rate toward the global prior.
+  function rate(side, venue) {
+    const v = venue === "home" ? side.hgf : side.agf;
+    const vk = venue === "home" ? side.hk : side.ak;
+    const ov = side.gf, k = side.n;
+    return shrink(shrink(v, vk, ov), k, venue === "home" ? PRIOR_GF : PRIOR_GA);
+  }
+  function drate(side, venue) {
+    const v = venue === "home" ? side.hga : side.aga;
+    const vk = venue === "home" ? side.hk : side.ak;
+    const ov = side.ga, k = side.n;
+    return shrink(shrink(v, vk, ov), k, venue === "home" ? PRIOR_GA : PRIOR_GA);
+  }
+  const atkH = rate(home, "home"), defA = drate(away, "away");
+  const atkA = rate(away, "away"), defH = drate(home, "home");
+  const xh = Math.max(0.25, Math.min(3.5, (atkH + defA) / 2));
+  const xa = Math.max(0.25, Math.min(3.5, (atkA + defH) / 2));
   const P = poisson(xh, xa);
   let mk = [
     { market: "Home win", prob: round2(P.h) }, { market: "Draw", prob: round2(P.d) }, { market: "Away win", prob: round2(P.a) },
@@ -132,25 +160,41 @@ async function predict(m) {
   }
   const n = Math.min(home.n, away.n);
   out.ok = true; out.markets = mk; out.n = n;
-  out.why = "Quick model: " + home.name + " scored " + hs.toFixed(1) + "/game over their last " + home.n + " (" + hc.toFixed(1) + " conceded), " + away.name + " scored " + as.toFixed(1) + "/game (" + ac.toFixed(1) + " conceded)" + (odds.ok ? "; blended with the current bookmaker odds" : "; no bookmaker odds found, model only") + ". Small sample, treat as an estimate.";
+  out.why = "Form model: " + home.name + " at home score " + atkH.toFixed(1) + ", concede " + defH.toFixed(1) + " per game (last " + home.n + ", recent games weighted); " + away.name + " away score " + atkA.toFixed(1) + ", concede " + defA.toFixed(1) + (odds.ok ? "; blended with current bookmaker odds" : "; no bookmaker odds found, model only") + ". Sample is small, treat as an estimate.";
   return out;
 }
 
-async function lastFive(id) {
+async function teamForm(id, teams, markDirty) {
+  const c = teams[id];
+  if (c && Date.now() - new Date(c.t).getTime() < TEAM_TTL_MS) return Object.assign({ remaining: null, cached: true }, c);
   try {
-    const { d, remaining } = await api("/fixtures?team=" + id + "&last=5");
+    const { d, remaining } = await api("/fixtures?team=" + id + "&last=10");
     const rows = (d && d.response) || [];
-    let gf = 0, ga = 0;
-    for (const r0 of rows) {
+    let gf = 0, ga = 0, wsum = 0;
+    let hgf = 0, hga = 0, hk = 0, agf = 0, aga = 0, ak = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const r0 = rows[i];
       if (!r0 || !r0.goals) continue;
       const isHome = r0.teams && r0.teams.home && r0.teams.home.id === id;
       if (!isHome && !(r0.teams && r0.teams.away && r0.teams.away.id === id)) continue;
-      gf += isHome ? r0.goals.home : r0.goals.away;
-      ga += isHome ? r0.goals.away : r0.goals.home;
+      const gfn = isHome ? r0.goals.home : r0.goals.away;
+      const gan = isHome ? r0.goals.away : r0.goals.home;
+      if (gfn == null) continue;
+      const w = Math.pow(0.9, i);
+      gf += w * gfn; ga += w * gan; wsum += w;
+      if (isHome) { hgf += gfn; hga += gan; hk++; } else { agf += gfn; aga += gan; ak++; }
     }
-    const name = rows.length && rows[0].teams && (rows[0].teams.home && rows[0].teams.home.id === id ? rows[0].teams.home.name : rows[0].teams.away.name) || "";
-    return { n: rows.length, gf: gf, ga: ga, name: name, remaining: remaining };
-  } catch (e) { return { n: 0, gf: 0, ga: 0, name: "", remaining: null }; }
+    const f = {
+      t: new Date().toISOString(),
+      n: wsum ? rows.filter(Boolean).length : 0,
+      gf: wsum ? gf / wsum : 0, ga: wsum ? ga / wsum : 0,
+      hgf: hk ? hgf / hk : 0, hga: hk ? hga / hk : 0, hk: hk,
+      agf: ak ? agf / ak : 0, aga: ak ? aga / ak : 0, ak: ak,
+      name: rows.length && rows[0].teams && (rows[0].teams.home && rows[0].teams.home.id === id ? rows[0].teams.home.name : rows[0].teams.away.name) || ""
+    };
+    teams[id] = f; markDirty();
+    return Object.assign({ remaining: remaining, cached: false }, f);
+  } catch (e) { return { t: new Date().toISOString(), n: 0, gf: 0, ga: 0, hgf: 0, hga: 0, hk: 0, agf: 0, aga: 0, ak: 0, name: "", remaining: null }; }
 }
 
 async function matchWinner(fid) {
