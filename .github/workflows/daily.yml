@@ -107,6 +107,14 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Basketball engine history
+        if: github.event.schedule != '23 6-22 * * *'
+        run: node scripts/basketball-history.js
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+      - name: Basketball engine predictions
+        if: github.event.schedule != '23 6-22 * * *'
+        run: node scripts/basketball-engine.js
       - name: Save results
         if: always()
         run: |
