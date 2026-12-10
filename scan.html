@@ -154,7 +154,14 @@ function loadPool(){
     });});
   });
 }
-/* best qualified, bookable market: match result, double chance, over/under, BTTS */
+/* best qualified, bookable market: match result, double chance, over/under, BTTS.
+   Ranked by the model's edge against the real price, not by percentage alone:
+   "no draw" tops every percentage list, so it used to become the pick for every
+   game. A pick needs a price worth backing (1.50+), a model edge over that price
+   (prob*odd above 1) and 55%+ confidence; failing that, the most confident pick
+   priced 1.50+; only when no market carries a usable price does the highest
+   percentage win. Probabilities and odds are used exactly as stored; nothing is
+   invented or adjusted here. */
 function bestBookable(mk){
   var l=mk.filter(function(x){
     if(x.skip)return false; var p=+x.prob; if(!(p>0.01&&p<0.999))return false;
@@ -162,8 +169,17 @@ function bestBookable(mk){
     if(/^over 0\.5|^under 0\.5/i.test(x.market))return false;
     return /^(home win|away win|draw|double chance|over \d|under \d|both teams)/i.test(x.market);
   });
+  if(!l.length)return null;
+  var cands=l.filter(function(x){return x.odd&&x.odd>=1.5;});
+  if(cands.length){
+    var ev=function(x){return x.prob*x.odd-1;};
+    var good=cands.filter(function(x){return x.prob>=0.55&&ev(x)>0;});
+    if(good.length)return good.sort(function(a,b){return ev(b)-ev(a);})[0];
+    var mid=cands.filter(function(x){return x.prob>=0.5;});
+    if(mid.length)return mid.sort(function(a,b){return b.prob-a.prob;})[0];
+  }
   l.sort(function(a,b){return b.prob-a.prob;});
-  return l[0]||null;
+  return l[0];
 }
 /* ---------- matching ---------- */
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();}

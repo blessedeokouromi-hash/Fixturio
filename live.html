@@ -204,7 +204,7 @@ body.slipshow .wrap{padding-bottom:200px}
   <div class="tools">
     <input id="q" type="search" placeholder="Search teams" autocomplete="off" oninput="render()">
     <select id="flg" onchange="render()"><option value="">All leagues</option></select>
-    <select id="fcn" onchange="render()"><option value="">All countries</option></select>
+    <select id="fcn" onchange="render()"><option value="">All countries</option></select><select id="fsort" onchange="setSort(this.value)"><option value="top">Top matches first</option><option value="time">Kick-off time</option><option value="az">League name A-Z</option></select>
   </div>
   <div id="app"><div class="sk"><div class="l s"></div><div class="l"></div><div class="l"></div></div><div class="sk"><div class="l s"></div><div class="l"></div></div></div>
   <section id="standsec">
@@ -223,11 +223,15 @@ const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
 const LABEL={NS:"Not started","1H":"First half",HT:"Half-time","2H":"Second half",ET:"Extra time",BT:"Break in extra time",P:"Penalties",LIVE:"In play",FT:"Full-time",AET:"After extra time",PEN:"On penalties",PST:"Postponed",CANC:"Cancelled",ABD:"Abandoned",SUSP:"Suspended"};
 const COVERED=[["Premier League","epl"],["English Premier League","epl"],["La Liga","laliga"],["Bundesliga","bundesliga"],["Serie A","serie_a"],["Ligue 1","ligue1"],["UEFA Champions League","cl"],["MLS","mls"]];
 let data=[],filter="all",timer=null,anyLive=false,loaded=false,failed="";
+let sortBy="top";try{sortBy=localStorage.getItem("fx_sort")||"top";}catch(e){}
+function setSort(v){sortBy=v;try{localStorage.setItem("fx_sort",v);}catch(e){}render();}
+try{const _fs=document.getElementById("fsort");if(_fs)_fs.value=sortBy;}catch(e){}
 const $q=$("q"),$lg=$("flg"),$cn=$("fcn");
 function lk(m){return (m.league&&m.league.name||"Other")+"|"+(m.league&&m.league.country||"");}
-  const LGPRIORITY=["uefa champions league","premier league","laliga","serie a","bundesliga","ligue 1","uefa europa league","uefa europa conference league","eredivisie","championship","primeira liga","super lig","saudi pro league","brasileirao serie a","liga profesional argentina","major league soccer","jupiler pro league","scottish premiership","copa del rey","coppa italia","dfb pokal","coupe de france","efl cup","fa cup","taca de portugal","wc qualification africa","wc qualification europe","wc qualification south america","african nations championship","international friendly"];
+  const LGPRIORITY=[["uefa champions league"],["uefa europa league"],["premier league","england"],["la liga","spain"],["laliga","spain"],["serie a","italy"],["bundesliga"],["ligue 1","france"],["uefa europa conference league"],["eredivisie","netherlands"],["primeira liga","portugal"],["championship","england"],["super lig","turkey"],["super lig","turkiye"],["jupiler pro league","belgium"],["belgian pro league","belgium"],["scottish premiership","scotland"],["saudi pro league","saudi arabia"],["brasileirao serie a","brazil"],["liga profesional argentina","argentina"],["major league soccer","usa"],["major league soccer","united states"],["copa del rey","spain"],["coppa italia","italy"],["dfb pokal","germany"],["coupe de france","france"],["fa cup","england"],["efl cup","england"],["taca de portugal","portugal"],["wc qualification africa"],["wc qualification europe"],["wc qualification south america"],["africa cup of nations"],["african nations championship"],["international friendly"],["international club friendlies"],["club friendly games"]];
 function lgnorm(g){const nm=String(g[0]).split("|")[0].toLowerCase();return nm.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function lgTier(g){const nm=lgnorm(g);const i=LGPRIORITY.indexOf(nm);return i<0?LGPRIORITY.length:i;}
+function lgcty(g){const c=String(g[0]).split("|")[1]||"";return c.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
+function lgTier(g){const nm=lgnorm(g),ct=lgcty(g);for(let i=0;i<LGPRIORITY.length;i++){const e=LGPRIORITY[i];if(nm===e[0]&&(!e[1]||ct===e[1]))return i;}return LGPRIORITY.length;}
 
 function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
 function dstr(){return new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});}
@@ -404,12 +408,16 @@ function render(){
   }
   const groups=new Map();
   rows.forEach(m=>{const k=lk(m);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m);});
+  const earliest=ls=>Math.min.apply(null,ls.map(m=>m.fixture.timestamp||9e9));
   const arr=[...groups.entries()].sort((x,y)=>{
+    if(sortBy==="az")return x[0].split("|")[0].localeCompare(y[0].split("|")[0]);
+    if(sortBy==="time")return earliest(x[1])-earliest(y[1]);
     const tx=lgTier(x),ty=lgTier(y);
     if(tx!==ty)return tx-ty;
     const lx=x[1].some(m=>cat(m.fixture.status.short)==="live"),ly=y[1].some(m=>cat(m.fixture.status.short)==="live");
     if(lx!==ly)return lx?-1:1;
-    return y[1].length-x[1].length;
+    if(x[1].length!==y[1].length)return y[1].length-x[1].length;
+    return earliest(x[1])-earliest(y[1]);
   });
   let html="";
   arr.forEach(([key,list])=>{
