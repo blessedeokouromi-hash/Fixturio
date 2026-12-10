@@ -815,10 +815,40 @@ function render(){
   slipRepaint();
 }
 
-function panel(rows,notes,pid){
+function upRows(p){
+  var q=p.probs||{}; if(!q||q.pH==null)return null;
+  function pc(x){return Math.round((+x||0)*100);}
+  return [
+    {g:"Match result",label:"Home win",p:pc(q.pH)},
+    {g:"Match result",label:"Draw",p:pc(q.pD)},
+    {g:"Match result",label:"Away win",p:pc(q.pA)},
+    {g:"Double chance",label:"Home or draw",p:pc(q.pDC1X)},
+    {g:"Double chance",label:"Home or away",p:pc(q.pDC12)},
+    {g:"Double chance",label:"Draw or away",p:pc(q.pDCX2)},
+    {g:"Goals",label:"Over 0.5",p:pc(q.pO05)},
+    {g:"Goals",label:"Under 0.5",p:pc(q.pU05)},
+    {g:"Goals",label:"Over 1.5",p:pc(q.pO15)},
+    {g:"Goals",label:"Under 1.5",p:pc(q.pU15)},
+    {g:"Goals",label:"Over 2.5",p:pc(q.pO25)},
+    {g:"Goals",label:"Under 2.5",p:pc(q.pU25)},
+    {g:"Goals",label:"Over 3.5",p:pc(q.pO35)},
+    {g:"Goals",label:"Under 3.5",p:pc(q.pU35)},
+    {g:"Goals",label:"Over 4.5",p:pc(q.pO45)},
+    {g:"Goals",label:"Under 4.5",p:pc(q.pU45)},
+    {g:"Both teams to score",label:"BTTS Yes",p:pc(q.pBttsY)},
+    {g:"Both teams to score",label:"BTTS No",p:pc(q.pBttsN)}
+  ];
+}
+function upNote(p){
+  var b=p.best,c=b&&(b.confidence||{});
+  if(!b){var rj=p.rejected||{};return "Universal engine: no qualified pick for this match"+(rj.detail?" ("+rj.detail+")":"")+". Probabilities below are model estimates.";}
+  var v=(c.validated_n!=null&&c.tier!=null)?" (validated hit rate "+Math.round(c.tier*100)+"% over "+c.validated_n+" backtested)":"";
+  return "Universal engine: "+b.sel+" at "+Math.round(b.p*100)+"%, "+(c.label||"")+" confidence"+v+". xG model: home "+(+((p.model||{}).lh)||0).toFixed(2)+" - away "+(+((p.model||{}).la)||0).toFixed(2)+" goals. Estimates, not guarantees.";
+}
+function panel(rows,notes,pid,bestSel){
   if(!rows.length)return '<p class="note">'+esc(notes)+'</p>';
   const top=(a,b)=>b.p>a.p?b:a;
-  const b1=rows.reduce(top);
+  const b1=bestSel?(rows.find(function(r){return r.label===bestSel;})||rows.reduce(top)):rows.reduce(top);
   const singles=rows.filter(r=>r.g!=="Double chance"&&r.label!=="Draw");
   const b2=singles.length?singles.reduce(top):null;
   let h='<div class="two"><div><small>Safest pick</small><b>'+esc(b1.label)+'</b><em>'+b1.p+'%</em></div>';
@@ -965,6 +995,8 @@ function tog(id){
   slipCtx[id].fin=_fd;if(_fd){slipCtx[id].gh=mm.goals.home;slipCtx[id].ga=mm.goals.away;var hts=mm.score&&mm.score.halftime;if(hts&&hts.home!=null&&hts.away!=null){slipCtx[id].hth=hts.home;slipCtx[id].hta=hts.away;}}
   const home=mm.teams.home.name,away=mm.teams.away.name;
   _ctx={id:id,home:home,away:away};
+  var upm=(window.UP&&typeof window.UP==="object")?window.UP[String(id)]:null;
+  if(upm){var ur=upRows(upm);if(ur){_rows=ur;slipCtx[id]=slipCtx[id]||{};slipCtx[id].rows=_rows;panels[id]=panel(ur,upNote(upm),id,upm.best?upm.best.sel:null);el.innerHTML=panels[id];return;}}
   if(info[id]){_rows=dailyRows(info[id],home,away).concat(pred[id]?fhRows(pred[id],home,away):[]);slipCtx[id].rows=_rows;panels[id]=panel(_rows,dailyNote(info[id],home,away),id);el.innerHTML=panels[id];return;}
   if(pred[id]){_rows=modelRows(pred[id],home,away);slipCtx[id].rows=_rows;panels[id]=panel(_rows,"Estimated from both teams’ results over the last 30 days. Estimates, not guarantees.",id);el.innerHTML=panels[id];return;}
   el.innerHTML='<p class="note">Loading predictions…</p>';
