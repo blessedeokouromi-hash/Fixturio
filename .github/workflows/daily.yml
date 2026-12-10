@@ -84,6 +84,12 @@ jobs:
       - name: Universal engine predictions
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/universal.js
+      - name: Collect match statistics (corners/cards groundwork)
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/stats-collect.js
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js
