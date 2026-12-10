@@ -406,6 +406,44 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     for (const r2 of (dj.m || [])) addMk(r2.id, r2.markets);
     for (const e of (dj.px || [])) addMk(e.id, e.markets);
   } catch (e) {}
+  // global team-history fallback: when a team has too few matches under one
+  // competition's slug (cup and group stages play few games per slug inside a
+  // 45-day window), estimate its attack/defence from every stored match it
+  // played in any competition. Real stored matches only, never invented.
+  // Identity-colliding slugs contribute only matches whose two teams sit in the
+  // same kept branch, and team names that appear under more than one branch are
+  // left out, so cross-country name collisions can never merge two real teams.
+  const nameBranch = {};
+  for (const slug in keptTeam) for (const t in keptTeam[slug]) (nameBranch[t] = nameBranch[t] || new Set()).add(keptTeam[slug][t]);
+  const ambiguousName = new Set();
+  for (const t in nameBranch) if (nameBranch[t].size > 1) ambiguousName.add(t);
+  const G = newState();
+  const gm = [];
+  for (const d of dates) for (const m of td.days[d]) {
+    if (m[3] == null || m[4] == null) continue;
+    if (colliding.has(norm(m[0]))) {
+      if (!stateKey(m[0], m[1], m[2])) continue;
+      const hN = norm(m[1]), aN = norm(m[2]);
+      if (ambiguousName.has(hN) || ambiguousName.has(aN)) continue;
+    }
+    gm.push([m[1], m[2], m[3], m[4]]);
+    addMatch(G, m[1], m[2], m[3], m[4]);
+  }
+  // relaxed-name aliases: providers rename teams over time ("1899 Hoffenheim"
+  // vs "Hoffenheim", "FC Schalke 04" vs "Schalke"), so the same matches are also
+  // indexed under a digits-stripped key, but only where that key cannot belong
+  // to two different teams.
+  const normV = s => norm(s).replace(/^[0-9]+/, "").replace(/[0-9]+$/, "");
+  const owners = {};
+  for (const k in G.T) { const v = normV(k); (owners[v] = owners[v] || new Set()).add(k); }
+  for (const [h, a, hs, as] of gm) {
+    const hk = norm(h), ak = norm(a);
+    if (hk === normV(hk) && ak === normV(ak)) continue;
+    const hv = normV(hk), av = normV(ak);
+    if ((owners[hv] && owners[hv].size > 1) || (owners[av] && owners[av].size > 1)) continue;
+    addMatch(G, hv, av, hs, as);
+  }
+
   // today's predictions
   const picks = {}, rejected = { league_too_small: 0, thin_team_history: 0, league_baseline_outlier: 0, identity_excluded: 0 };
   let withPick = 0, matched = 0;
@@ -420,7 +458,17 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     if (kd && kd < all.date) continue;
     if (keptTeam[lg] && !stKey) { rejected.identity_excluded++; continue; }
     if (!st || st.n < 5) { rejected.league_too_small++; continue; }
-    const lp = lambdas(st, norm(nm[0]), norm(nm[1]));
+    let lp = lambdas(st, norm(nm[0]), norm(nm[1])), lpSrc = "league";
+    if (!lp) {
+      const rg = ratings(G), thG = rg.R[norm(nm[0])] || rg.R[normV(nm[0])], taG = rg.R[norm(nm[1])] || rg.R[normV(nm[1])];
+      if (thG && taG && thG.n >= 3 && taG.n >= 3) {
+        lp = { lh: Math.min(4.5, Math.max(0.2, st.avgHome * thG.att * taG.def)),
+               la: Math.min(4.5, Math.max(0.2, st.avgAway * taG.att * thG.def)),
+               thN: thG.n, taN: taG.n, avgGoals: (st.hg + st.ag) / st.n,
+               avgHome: st.hg / st.n, avgAway: st.ag / st.n, src: "global" };
+        lpSrc = "global";
+      }
+    }
     if (!lp) { rejected.thin_team_history++; continue; }
     if (!(lp.avgGoals >= 1.2 && lp.avgGoals <= 6.5 && lp.avgHome >= 0.2 && lp.avgAway >= 0.2)) { rejected.league_baseline_outlier++; continue; }
     matched++;
@@ -480,7 +528,7 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     let rejectedM = null;
     const minTeamN = Math.min(lp.thN, lp.taN);
     if (st.n < 8) rejectedM = { reason: "league_too_small", detail: st.n + " matches on file for this league (need 8+)" };
-    else if (minTeamN < 3) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file in this league (need 3+)" };
+    else if (minTeamN < 3) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file " + (lpSrc === "global" ? "across all competitions (need 3+)" : "in this league (need 3+)") };
     let best = null, alts = [];
     if (!rejectedM) {
       const tierFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 && lv.acc != null ? lv.acc : ((valOverall[c.t] && valOverall[c.t].acc) || null); };
