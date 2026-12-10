@@ -135,7 +135,7 @@ function kLocal(iso){try{return new Date(iso).toLocaleString([],{weekday:"short"
 function render(d){
   var app=document.getElementById("app");
   if(!d||!d.matches||!d.matches.length){app.innerHTML='<p class="msg">Today&#39;s predictions are still building. They usually land early each morning WAT. Yesterday&#39;s graded results are already on the <a href="/">matches page</a>.</p>';return;}
-  if(d.generated)document.getElementById("upd").textContent="Built "+new Date(d.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  if(d.generated){var u=document.getElementById("upd");if(u)u.textContent="Built "+new Date(d.generated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
   var h='<div class="sec"><h2>Today&#39;s featured matches</h2><p class="sub">'+d.matches.length+' matches with model scores, built for '+esc(d.date||"")+'</p></div>';
   d.matches.forEach(function(m){
     var s="";
