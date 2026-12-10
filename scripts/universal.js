@@ -24,16 +24,37 @@ function matrix(lh, la) { const m = []; let tot = 0;
   for (let x = 0; x <= MAXG; x++) for (let y = 0; y <= MAXG; y++) m[x][y] /= tot; return m; }
 
 function probs(m) {
-  let h=0,d=0,a=0,b=0;
-  const tot = {};
+  // every market is derived from the same Dixon-Coles score matrix, so all
+  // published probabilities stay internally consistent (stage-1 wider markets)
+  let h=0,d=0,a=0,b=0,odd=0,eh1h=0,eh2h=0,eh1a=0,eh2a=0,hcs=0,acs=0,wtnh=0,wtna=0;
+  const tot = {}, hx = [], ay = [];
+  for (let x=0;x<=MAXG;x++) { hx.push(0); ay.push(0); }
   for (let x=0;x<=MAXG;x++) for (let y=0;y<=MAXG;y++) { const p=m[x][y];
     if (x>y) h+=p; else if (x===y) d+=p; else a+=p;
     if (x>0&&y>0) b+=p;
+    if ((x+y)%2===1) odd+=p;
+    hx[x]+=p; ay[y]+=p;
+    const df=x-y;
+    if (df>=2) eh1h+=p; if (df<=-2) eh1a+=p;
+    if (df>=3) eh2h+=p; if (df<=-3) eh2a+=p;
+    if (y===0) { hcs+=p; if (x>0) wtnh+=p; }
+    if (x===0) { acs+=p; if (y>0) wtna+=p; }
     const g=x+y; tot[g]=(tot[g]||0)+p; }
   const line = t => { let s=0; for (const g in tot) if (+g>t) s+=tot[g]; return s; };
-  const o15=line(1.5), o25=line(2.5), o35=line(3.5);
-  return { pH:h, pD:d, pA:a, pO15:o15, pU15:1-o15, pO25:o25, pU25:1-o25, pO35:o35, pU35:1-o35,
-    pBttsY:b, pBttsN:1-b, pDC1X:h+d, pDC12:h+a, pDCX2:d+a };
+  const hline = t => { let s=0; for (let x=0;x<=MAXG;x++) if (x>t) s+=hx[x]; return s; };
+  const aline = t => { let s=0; for (let y=0;y<=MAXG;y++) if (y>t) s+=ay[y]; return s; };
+  const o05=line(0.5), o15=line(1.5), o25=line(2.5), o35=line(3.5), o45=line(4.5);
+  const ho05=hline(0.5), ho15=hline(1.5), ao05=aline(0.5), ao15=aline(1.5);
+  const pDNBH = (h+a) > 0 ? h/(h+a) : 0.5;
+  return { pH:h, pD:d, pA:a,
+    pO05:o05, pU05:1-o05, pO15:o15, pU15:1-o15, pO25:o25, pU25:1-o25, pO35:o35, pU35:1-o35, pO45:o45, pU45:1-o45,
+    pBttsY:b, pBttsN:1-b, pDC1X:h+d, pDC12:h+a, pDCX2:d+a,
+    pOdd:odd, pEven:1-odd,
+    pHTO05:ho05, pHTU05:1-ho05, pHTO15:ho15, pHTU15:1-ho15,
+    pATO05:ao05, pATU05:1-ao05, pATO15:ao15, pATU15:1-ao15,
+    pDNBH:pDNBH, pDNBA:1-pDNBH,
+    pEH1H:eh1h, pEH2H:eh2h, pEH1A:eh1a, pEH2A:eh2a,
+    pHCS:hcs, pACS:acs, pWTNH:wtnh, pWTNA:wtna };
 }
 
 // state = per-league running tallies; fit() derives ratings from it
@@ -67,7 +88,12 @@ function lambdas(st, hN, aN) {
 }
 
 const MARKETS = ["1X2","O1.5","O2.5","U2.5","U3.5","BTTS"];
-const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.60, "U3.5": 0.60, "BTTS": 0.60 }; // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish
+const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 0.60, "O2.5": 0.60, "U2.5": 0.60, "U3.5": 0.60, "BTTS": 0.60,
+  "O3.5": 0.62, "U1.5": 0.62, "U4.5": 0.62, "O4.5": 0.62,
+  "HTO05": 0.72, "HTO15": 0.60, "HTU15": 0.62, "ATO05": 0.72, "ATO15": 0.60, "ATU15": 0.62,
+  "ODD": 0.55, "EVEN": 0.55, "DNBH": 0.62, "DNBA": 0.62,
+  "EH1H": 0.52, "EH1A": 0.52, "EH2H": 0.50, "EH2A": 0.50,
+  "HCS": 0.55, "ACS": 0.55, "WTNH": 0.55, "WTNA": 0.55 }; // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish; stage-1 wider markets each carry their own threshold
 
 (async () => {
   const td = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
@@ -148,6 +174,28 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     for (const [key, p, y] of [["DC1X", P.pDC1X, hs >= as], ["DC12", P.pDC12, hs !== as], ["DCX2", P.pDCX2, hs <= as]]) {
       for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
     }
+    // stage-1 wider markets: every score-derived market graded from the same matrix
+    const binW = [
+      ["O3.5", P.pO35, hs + as > 3.5], ["U1.5", P.pU15, hs + as < 1.5], ["U4.5", P.pU45, hs + as < 4.5], ["O4.5", P.pO45, hs + as > 4.5],
+      ["HTO05", P.pHTO05, hs > 0.5], ["HTO15", P.pHTO15, hs > 1.5], ["HTU15", P.pHTU15, hs < 1.5],
+      ["ATO05", P.pATO05, as > 0.5], ["ATO15", P.pATO15, as > 1.5], ["ATU15", P.pATU15, as < 1.5],
+      ["ODD", P.pOdd, (hs + as) % 2 === 1], ["EVEN", P.pEven, (hs + as) % 2 === 0],
+      ["EH1H", P.pEH1H, hs - as >= 2], ["EH1A", P.pEH1A, as - hs >= 2],
+      ["EH2H", P.pEH2H, hs - as >= 3], ["EH2A", P.pEH2A, as - hs >= 3],
+      ["HCS", P.pHCS, as === 0], ["ACS", P.pACS, hs === 0],
+      ["WTNH", P.pWTNH, hs > 0 && as === 0], ["WTNA", P.pWTNA, as > 0 && hs === 0]
+    ];
+    for (const [key, p, y] of binW) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+      bin(key, p, y ? 1 : 0);
+    }
+    // draw no bet: graded on non-draws only (a draw refunds the stake)
+    if (hs !== as) {
+      for (const [key, p, y] of [["DNBH", P.pDNBH, hs > as], ["DNBA", P.pDNBA, hs < as]]) {
+        for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+        bin(key, p, y ? 1 : 0);
+      }
+    }
   }
 
   // chronological walk-forward backtest, then the same pass leaves final state for prediction
@@ -203,13 +251,23 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       { m: "DC", sel: "Home or draw", p: P.pDC1X, t: "DC1X" }, { m: "DC", sel: "Home or away", p: P.pDC12, t: "DC12" }, { m: "DC", sel: "Draw or away", p: P.pDCX2, t: "DCX2" }, // stage: DC publishes now (validated 0.70 threshold, calibration-weighted like goal lines)
       { m: "O/U", sel: "Over 1.5", p: P.pO15, t: "O1.5" }, { m: "O/U", sel: "Over 2.5", p: P.pO25, t: "O2.5" },
       { m: "O/U", sel: "Under 2.5", p: P.pU25, t: "U2.5" }, { m: "O/U", sel: "Under 3.5", p: P.pU35, t: "U3.5" },
+      // stage-1 wider markets: same score matrix, threshold-gated, published as alternates (never the headline pick)
+      { m: "O/U", sel: "Over 3.5", p: P.pO35, t: "O3.5", w: 1 }, { m: "O/U", sel: "Under 1.5", p: P.pU15, t: "U1.5", w: 1 },
+      { m: "O/U", sel: "Under 4.5", p: P.pU45, t: "U4.5", w: 1 }, { m: "O/U", sel: "Over 4.5", p: P.pO45, t: "O4.5", w: 1 },
+      { m: "TT", sel: "Home over 0.5", p: P.pHTO05, t: "HTO05", w: 1 }, { m: "TT", sel: "Home over 1.5", p: P.pHTO15, t: "HTO15", w: 1 }, { m: "TT", sel: "Home under 1.5", p: P.pHTU15, t: "HTU15", w: 1 },
+      { m: "TT", sel: "Away over 0.5", p: P.pATO05, t: "ATO05", w: 1 }, { m: "TT", sel: "Away over 1.5", p: P.pATO15, t: "ATO15", w: 1 }, { m: "TT", sel: "Away under 1.5", p: P.pATU15, t: "ATU15", w: 1 },
+      { m: "OE", sel: "Odd goals", p: P.pOdd, t: "ODD", w: 1 }, { m: "OE", sel: "Even goals", p: P.pEven, t: "EVEN", w: 1 },
+      { m: "DNB", sel: "Home (no draw)", p: P.pDNBH, t: "DNBH", w: 1 }, { m: "DNB", sel: "Away (no draw)", p: P.pDNBA, t: "DNBA", w: 1 },
+      { m: "EH", sel: "Home -1", p: P.pEH1H, t: "EH1H", w: 1 }, { m: "EH", sel: "Away -1", p: P.pEH1A, t: "EH1A", w: 1 },
+      { m: "CS", sel: "Home clean sheet", p: P.pHCS, t: "HCS", w: 1 }, { m: "CS", sel: "Away clean sheet", p: P.pACS, t: "ACS", w: 1 },
+      { m: "CS", sel: "Home win to nil", p: P.pWTNH, t: "WTNH", w: 1 }, { m: "CS", sel: "Away win to nil", p: P.pWTNA, t: "WTNA", w: 1 }
       // BTTS withheld from publication for now (dry run: High tier 6 picks at 50%); it stays fully validated and graded
     ];
     let rejectedM = null;
     const minTeamN = Math.min(lp.thN, lp.taN);
     if (st.n < 8) rejectedM = { reason: "league_too_small", detail: st.n + " matches on file for this league (need 8+)" };
     else if (minTeamN < 3) rejectedM = { reason: "thin_team_history", detail: "a team has only " + minTeamN + " match(es) on file in this league (need 3+)" };
-    let best = null;
+    let best = null, alts = [];
     if (!rejectedM) {
       const tierFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 && lv.acc != null ? lv.acc : ((valOverall[c.t] && valOverall[c.t].acc) || null); };
       const vNFor = c => { const lv = (valByLeague[stKey] || {})[c.t]; return lv && lv.n >= 10 ? lv.n : ((valOverall[c.t] || {}).n || 0); };
@@ -217,17 +275,24 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       const newLeague = lp.thN < 5 || lp.taN < 5;
       // calibration weighting: pull a probability toward the market's own
       // validated hit rate, weighted by backtest sample size; never inflate
-      const ok = cands.map(c => { const tier = tierFor(c), vN = vNFor(c);
+      // headline pick stays on the core markets exactly as before; the wider
+      // stage-1 markets publish as qualifying alternates (alts) per fixture
+      const mx = cands.map(c => { const tier = tierFor(c), vN = vNFor(c);
         const pAdj = (tier != null && tier < c.p && vN > 0) ? c.p + (tier - c.p) * (vN / (vN + 8)) : c.p;
-        return Object.assign({}, c, { p_adj: pAdj, tier, vN }); })
-        .filter(c => c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj);
+        return Object.assign({}, c, { p_adj: pAdj, tier, vN }); });
+      const ok = mx.filter(c => !c.w && c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj);
+      alts = mx.filter(c => c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj).slice(0, 12);
+      const labelFor = c => {
+        const thin = minTeamN < 3 || c.vN < 8;
+        if (!thin && !newLeague && !res && !stale && c.p_adj >= 0.65 && c.tier >= 0.62) return "High";
+        if (c.p_adj >= 0.58 && c.tier >= 0.50) return "Medium";
+        return "Low";
+      };
+      alts.forEach(c => { c.label = labelFor(c); });
       if (ok.length) {
         const c = ok[0];
         const tier = c.tier, vN = c.vN;
-        let label = "Low";
-        const thin = minTeamN < 3 || vN < 8;
-        if (!thin && !newLeague && !res && !stale && c.p_adj >= 0.65 && tier >= 0.62) label = "High";
-        else if (c.p_adj >= 0.58 && tier >= 0.50) label = "Medium";
+        const label = labelFor(c);
         best = { market: c.m, sel: c.sel, p: +c.p.toFixed(4), p_adj: +c.p_adj.toFixed(4), confidence: { label, tier: tier == null ? null : +tier.toFixed(3), validated_n: vN } };
         const od = dailyOdds[fid], oddKey = SEL2ODD[norm(c.sel)];
         if (od && oddKey && od[oddKey] > 1) { best.odd = od[oddKey]; best.ev = +((c.p_adj * od[oddKey]) - 1).toFixed(3); }
@@ -236,16 +301,17 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     }
     picks[fid] = { id: fid, nm, lg: r.lg, kd, ln: meta.ln || "", cn: meta.cn || "", ko: meta.ko || kd, model: { lh: +lp.lh.toFixed(3), la: +lp.la.toFixed(3) }, baseline: { avg_goals: +lp.avgGoals.toFixed(2), avg_home: +lp.avgHome.toFixed(2), avg_away: +lp.avgAway.toFixed(2), n: st.n }, team_flags: { new_league_h: lp.thN < 5, new_league_a: lp.taN < 5 },
       probs: probs4, best, rejected: rejectedM,
+      alts: alts.map(c => ({ m: c.m, sel: c.sel, p: +c.p.toFixed(4), p_adj: +c.p_adj.toFixed(4), t: c.t, label: c.label, tier: c.tier == null ? null : +c.tier.toFixed(3), vN: c.vN })),
       reserve: { h: isReserve(norm(nm[0])), a: isReserve(norm(nm[1])) },
       sample: { lg_matches: st.n, home_n: lp.thN, away_n: lp.taN } };
   }
   const valOut = { generated: new Date().toISOString(), store_days: storeDays, store_last: storeLast,
-    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches",
+    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake)",
     overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), branches: branchCount, matches_excluded: identityExcluded },
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
     model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
-    markets: ["1X2", "DC 1X/12/X2", "Over/Under 1.5/2.5/3.5", "BTTS Yes/No"],
+    markets: ["1X2", "DC 1X/12/X2", "Over/Under 0.5-4.5", "Team totals home/away 0.5/1.5", "BTTS Yes/No", "Odd/Even", "Draw no bet", "European handicap -1/-2", "Clean sheet", "Win to nil"],
     freshness: { store_days: storeDays, store_last: storeLast, stale_days: staleDays, generated: new Date().toISOString() },
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
     counts: { fixtures_matched: matched, with_pick: withPick, rejected: rejected }, picks }, null, 1));

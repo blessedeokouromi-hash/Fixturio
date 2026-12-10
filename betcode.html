@@ -447,6 +447,10 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
         else if(mo==="Away team over 0.5 goals") push("Away over 0.5","Away Total","Over","0.5",od,pc);
         else if(mo==="Away team over 1.5 goals") push("Away over 1.5","Away Total","Over","1.5",od,pc);
         else if(mo==="Away team under 1.5 goals") push("Away under 1.5","Away Total","Under","1.5",od,pc);
+        else if(mo==="Handicap home -1.5") push("Home -1.5","Asian Handicap","Home","-1.5",od,pc);
+        else if(mo==="Handicap away -1.5") push("Away -1.5","Asian Handicap","Away","-1.5",od,pc);
+        else if(mo==="First half over 0.5") push("1H Over 0.5","First Half Total","Over","0.5",od,pc);
+        else if(mo==="First half under 0.5") push("1H Under 0.5","First Half Total","Under","0.5",od,pc);
         else if(mo==="First half home") push("1H Home","First Half 1X2","Home",null,od,pc);
         else if(mo==="First half draw") push("1H Draw","First Half 1X2","Draw",null,od,pc);
         else if(mo==="First half away") push("1H Away","First Half 1X2","Away",null,od,pc);
@@ -555,7 +559,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   /* Universal engine output: one qualified, backtest-calibrated market per
      match. The AI picker draws its legs from here, never the base model. */
   var BEP=null;
-  var BMKE={"Home win":{market:"1X2",outcome:"Home",mk:"Home win"},"Draw":{market:"1X2",outcome:"Draw",mk:"Draw"},"Away win":{market:"1X2",outcome:"Away",mk:"Away win"},"Home or draw":{market:"Double chance",outcome:"1X",mk:"Double chance 1X (home or draw)"},"Home or away":{market:"Double chance",outcome:"12",mk:"Double chance 12 (home or away)"},"Draw or away":{market:"Double chance",outcome:"X2",mk:"Double chance X2 (away or draw)"},"Over 1.5":{market:"Over/Under",outcome:"Over",line:"1.5",mk:"Over 1.5 goals"},"Over 2.5":{market:"Over/Under",outcome:"Over",line:"2.5",mk:"Over 2.5 goals"},"Under 2.5":{market:"Over/Under",outcome:"Under",line:"2.5",mk:"Under 2.5 goals"},"Under 3.5":{market:"Over/Under",outcome:"Under",line:"3.5",mk:"Under 3.5 goals"},"BTTS Yes":{market:"BTTS",outcome:"Yes",mk:"Both teams to score"},"BTTS No":{market:"BTTS",outcome:"No",mk:"Both teams not to score"}};
+  var BMKE={"Home win":{market:"1X2",outcome:"Home",mk:"Home win"},"Draw":{market:"1X2",outcome:"Draw",mk:"Draw"},"Away win":{market:"1X2",outcome:"Away",mk:"Away win"},"Home or draw":{market:"Double chance",outcome:"1X",mk:"Double chance 1X (home or draw)"},"Home or away":{market:"Double chance",outcome:"12",mk:"Double chance 12 (home or away)"},"Draw or away":{market:"Double chance",outcome:"X2",mk:"Double chance X2 (away or draw)"},"Over 1.5":{market:"Over/Under",outcome:"Over",line:"1.5",mk:"Over 1.5 goals"},"Over 2.5":{market:"Over/Under",outcome:"Over",line:"2.5",mk:"Over 2.5 goals"},"Under 2.5":{market:"Over/Under",outcome:"Under",line:"2.5",mk:"Under 2.5 goals"},"Under 3.5":{market:"Over/Under",outcome:"Under",line:"3.5",mk:"Under 3.5 goals"},"BTTS Yes":{market:"BTTS",outcome:"Yes",mk:"Both teams to score"},"BTTS No":{market:"BTTS",outcome:"No",mk:"Both teams not to score"},"Over 3.5":{market:"Over/Under",outcome:"Over",line:"3.5",mk:"Over 3.5 goals"},"Under 1.5":{market:"Over/Under",outcome:"Under",line:"1.5",mk:"Under 1.5 goals"},"Under 4.5":{market:"Over/Under",outcome:"Under",line:"4.5",mk:"Under 4.5 goals"},"Over 4.5":{market:"Over/Under",outcome:"Over",line:"4.5",mk:"Over 4.5 goals"},"Home over 0.5":{market:"Home Total",outcome:"Over",line:"0.5",mk:"Home team over 0.5 goals"},"Home over 1.5":{market:"Home Total",outcome:"Over",line:"1.5",mk:"Home team over 1.5 goals"},"Home under 1.5":{market:"Home Total",outcome:"Under",line:"1.5",mk:"Home team under 1.5 goals"},"Away over 0.5":{market:"Away Total",outcome:"Over",line:"0.5",mk:"Away team over 0.5 goals"},"Away over 1.5":{market:"Away Total",outcome:"Over",line:"1.5",mk:"Away team over 1.5 goals"},"Away under 1.5":{market:"Away Total",outcome:"Under",line:"1.5",mk:"Away team under 1.5 goals"},"Odd goals":{market:"Odd/Even",outcome:"Odd",mk:"Odd goals"},"Even goals":{market:"Odd/Even",outcome:"Even",mk:"Even goals"},"Home (no draw)":{market:"Draw No Bet",outcome:"Home",mk:"Draw no bet"},"Away (no draw)":{market:"Draw No Bet",outcome:"Away",mk:"Draw no bet"},"Home -1":{market:"European Handicap",outcome:"Home",line:"-1",mk:""},"Away -1":{market:"European Handicap",outcome:"Away",line:"-1",mk:""},"Home clean sheet":{market:"Home Clean Sheet",outcome:"Yes",mk:""},"Away clean sheet":{market:"Away Clean Sheet",outcome:"Yes",mk:""},"Home win to nil":{market:"Home Win To Nil",outcome:"Home",mk:""},"Away win to nil":{market:"Away Win To Nil",outcome:"Away",mk:""}};
   fetch("/data/universal-preds.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(u){ BEP=(u&&u.picks)||{}; }).catch(function(){});
   $("aimk").addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest(".mchip"):null; if(!b) return;
@@ -572,6 +576,8 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
   function aiFam(m){
     if(m==="Home Total"||m==="Away Total") return "totgoal";
     if(m.indexOf("First Half")===0) return "firsthalf";
+    if(m==="Home Clean Sheet"||m==="Away Clean Sheet") return "cleansheet";
+    if(m==="Home Win To Nil"||m==="Away Win To Nil") return "wintonil";
     return m;
   }
   /* AI builder only draws from recognised professional competitions (name+country pairs),
@@ -597,28 +603,40 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
     if(dm.dataQ==="ok") return true;
     return r.q==="ok";
   }
+  /* Near-trivial lines never enter the AI pool: Over/Under 4.5 sits around
+     85% in almost every game, so it would crowd the ticket with 1.05-odds legs. */
+  var ABLK={"U4.5":1,"O4.5":1};
   function aiCands(r){
-    /* One qualified leg per game, straight from the Universal engine: the
-       market its 5,522-match backtest validates, at the calibrated chance.
-       The old base model no longer feeds this picker. Bookmaker price leads;
-       without one the line carries no price and the total odds use an honest
-       estimate off the calibrated chance. */
+    /* Qualified legs straight from the Universal engine, up to three market
+       families per game: the headline pick first, then its validated wider-market
+       alternates (team totals, draw no bet, handicaps, clean sheets, win to nil).
+       Every leg carries the market's own backtest-validated rate. Bookmaker price
+       leads; without one the line carries no price and the total odds use an
+       honest estimate off the calibrated chance. */
     var c=[];
     var rec=BEP&&BEP[String(r.id)];
-    if(!rec||!rec.best||rec.rejected) return c;
-    var M=BMKE[rec.best.sel];
-    if(!M) return c;
-    var p=(rec.best.p_adj!=null?rec.best.p_adj:rec.best.p)*100;
-    if(!(p>=50)) return c;
-    if($("aihc")&&$("aihc").checked&&(!rec.best.confidence||rec.best.confidence.label!=="High")) return c;
-    var od=null;
-    if(r.dm&&Array.isArray(r.dm.markets)){
-      r.dm.markets.forEach(function(mk){ if(mk.skip) return; if(mk.market===M.mk&&mk.odd!=null&&mk.odd>1.12) od=mk.odd; });
+    if(!rec||rec.rejected) return c;
+    var pool=[];
+    if(rec.best) pool.push({sel:rec.best.sel,p:(rec.best.p_adj!=null?rec.best.p_adj:rec.best.p),lab:(rec.best.confidence||{}).label});
+    (rec.alts||[]).forEach(function(a){ if(!ABLK[a.t]) pool.push({sel:a.sel,p:(a.p_adj!=null?a.p_adj:a.p),lab:a.label}); });
+    var seenF={},seenS={};
+    for(var i=0;i<pool.length&&c.length<3;i++){
+      var it=pool[i];
+      if(seenS[it.sel]) continue; seenS[it.sel]=1;
+      var M=BMKE[it.sel]; if(!M) continue;
+      var f=aiFam(M.market); if(seenF[f]) continue; seenF[f]=1;
+      var p=it.p*100;
+      if(!(p>=50)) continue;
+      if($("aihc")&&$("aihc").checked&&it.lab!=="High") continue;
+      var od=null;
+      if(r.dm&&Array.isArray(r.dm.markets)){
+        r.dm.markets.forEach(function(mk){ if(mk.skip) return; if(mk.market===M.mk&&mk.odd!=null&&mk.odd>1.12) od=mk.odd; });
+      }
+      if(od!=null){ if(p<100/Number(od)-8) continue; }
+      else { if(!(p>=65)) continue; }
+      var ln=r.home+" vs "+r.away+" | "+M.market+" | "+M.outcome+(M.line?" | "+M.line:"")+(od!=null?" | "+od:"");
+      c.push({ln:ln, market:M.market, prob:p, odd:od});
     }
-    if(od!=null){ if(p<100/Number(od)-8) return c; }
-    else { if(!(p>=65)) return c; }
-    var ln=r.home+" vs "+r.away+" | "+M.market+" | "+M.outcome+(M.line?" | "+M.line:"")+(od!=null?" | "+od:"");
-    c.push({ln:ln, market:M.market, prob:p, odd:od});
     return c;
   }
   function aiScore(c,r){
