@@ -61,6 +61,32 @@ function get(path) {
       const arr = Object.values(votes).sort((x, y) => y.votes - x.votes);
       out[c.id][s] = rows === 0 ? "NO_STORE_ROWS_ON_PROBE_DATES" : (arr.length ? arr.slice(0, 4) : "UNMATCHED_IN_DAILY_FIXTURES");
     }
+    /* Fallback binding by the feed's own league name + country, for registry
+       comps the rolling store never captured (no stored rows to vote from).
+       Only league-name ids are collected, not team names, so the vote counts
+       how often the feed lists that league, never which clubs play. */
+    if (rows === 0) {
+      const want = norm(c.name);
+      const wantCo = norm(c.country);
+      const votes2 = {};
+      let seen = 0;
+      for (const date of DATES) {
+        const idx = feed[date];
+        if (!idx) continue;
+        for (const key of Object.keys(idx)) {
+          for (const h of idx[key]) {
+            const hn = norm(h.name), hc = norm(h.country);
+            if (hn !== want || (wantCo && hc && hc !== wantCo)) continue;
+            seen++;
+            const k = h.id + " " + h.name;
+            const v = votes2[k] || (votes2[k] = { id: h.id, name: h.name, country: h.country, votes: 0 });
+            v.votes++;
+          }
+        }
+      }
+      const arr2 = Object.values(votes2).sort((x, y) => y.votes - x.votes);
+      if (seen > 0) out[c.id]["_feed_league_name"] = { fixtures_seen: seen, candidates: arr2.slice(0, 4) };
+    }
   }
   console.log("RESULT_JSON " + JSON.stringify(out));
 })();
