@@ -9,7 +9,8 @@
 // Writes data/universal-preds.json (keyed by fixture id), data/universal-validation.json,
 // appends data/universal-audit.json. Usage: node scripts/universal.js
 const fs = require("fs");
-const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+const normV = s => norm(s).replace(/^[0-9]+/, "").replace(/[0-9]+$/, "");
 const RHO = -0.05, MAXG = 10;
 
 const isReserve = n => /^jong/.test(n) || /ii$/.test(n) || /u(19|20|21|22|23)$/.test(n) || /reserves?$/.test(n);
@@ -233,6 +234,16 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     const kH = co[norm(h)], kA = co[norm(a)];
     return kH && kH === kA ? kH : null;
   };
+  // provider renames shift over time ("FC Schalke 04" vs stored "FC Schalke"),
+  // so a fixture whose exact name sits in no kept branch gets one second chance:
+  // the same branch lookup under a digits-stripped key, never for reserve teams
+  const stateKeyV = (slug, h, a) => {
+    const co = keptTeam[slug];
+    if (!co) return null;
+    const res = t => { const n = norm(t); if (co[n]) return co[n]; const v = normV(t); return v !== n && !isReserve(n) ? (co[v] || null) : null; };
+    const kH = res(h), kA = res(a);
+    return kH && kH === kA ? kH : null;
+  };
   const valByLeague = {}, valOverall = {};
   const valRows = []; // per-pick validation rows (threshold evidence, spec Phase 2) // per market: {n, hits, brier, ll, cal:[bins]}
   const mk = key => valOverall[key] || (valOverall[key] = { n: 0, hits: 0, brier: 0, ll: 0 });
@@ -433,7 +444,6 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   // vs "Hoffenheim", "FC Schalke 04" vs "Schalke"), so the same matches are also
   // indexed under a digits-stripped key, but only where that key cannot belong
   // to two different teams.
-  const normV = s => norm(s).replace(/^[0-9]+/, "").replace(/[0-9]+$/, "");
   const owners = {};
   for (const k in G.T) { const v = normV(k); (owners[v] = owners[v] || new Set()).add(k); }
   for (const [h, a, hs, as] of gm) {
@@ -451,7 +461,8 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     const r = all.m[fid], nm = r.nm || [];
     if (nm.length !== 2) continue;
     const lg = norm(r.lg || "");
-    const stKey = stateKey(lg, nm[0], nm[1]);
+    let stKey = stateKey(lg, nm[0], nm[1]);
+    if (!stKey && keptTeam[lg]) stKey = stateKeyV(lg, nm[0], nm[1]);
     const st = stKey ? L[stKey] : null;
     const kd = r.kd || "";
     const meta = m0[fid] || slugMap[lg] || {};
