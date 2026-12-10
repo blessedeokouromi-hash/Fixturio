@@ -554,7 +554,7 @@ const hasP=id=>!!pred[id]||!!info[id];
 const tr=id=>TOPL.indexOf(id);
 const tm=d=>new Date(d).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const dateStr=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
-const img=u=>u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="\this.onerror=null;this.src=\'/crest.png\'">':"";
+const img=u=>u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'/crest.png\'">':"";
 
 function stat(m){
   const f=m.fixture,s=f.status.short;
