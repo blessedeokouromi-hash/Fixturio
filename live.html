@@ -561,6 +561,26 @@ function legToPick(it){
  if(/both teams not/.test(lo)||lo==="btts no"){p.market="BTTS";p.outcome="No";return p;}
  if(/both teams/.test(lo)||lo==="btts yes"){p.market="BTTS";p.outcome="Yes";return p;}
  if((mm=lo.match(/^(over|under)\s+([0-9.]+)(\s*goals?|\s*pts)?$/))){p.market="Over/Under";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if((mm=lo.match(/^2h (over|under) ([0-9.]+)/))){p.market="Second Half Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if((mm=lo.match(/^1h (over|under) ([0-9.]+)/))){p.market="First Half Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if(/^2h (home or draw|home or away|draw or away)/.test(lo)){p.market="Second Half Double Chance";p.outcome=lo.indexOf("home or draw")>-1?"1X":(lo.indexOf("home or away")>-1?"12":"2X");return p;}
+ if(/^1h (home or draw|home or away|draw or away)/.test(lo)){p.market="First Half Double Chance";p.outcome=lo.indexOf("home or draw")>-1?"1X":(lo.indexOf("home or away")>-1?"12":"2X");return p;}
+ if(/^2h home( win)?$/.test(lo)){p.market="Second Half 1X2";p.outcome="Home";return p;}
+ if(/^2h away( win)?$/.test(lo)){p.market="Second Half 1X2";p.outcome="Away";return p;}
+ if(lo==="2h draw"){p.market="Second Half 1X2";p.outcome="Draw";return p;}
+ if(/^1h home( win)?$/.test(lo)){p.market="First Half 1X2";p.outcome="Home";return p;}
+ if(/^1h away( win)?$/.test(lo)){p.market="First Half 1X2";p.outcome="Away";return p;}
+ if(lo==="1h draw"){p.market="First Half 1X2";p.outcome="Draw";return p;}
+ if(/^2h home \(no draw\)$/.test(lo)){p.market="Second Half Draw No Bet";p.outcome="Home";return p;}
+ if((mm=lo.match(/^home (over|under) ([0-9.]+)/))){p.market="Home Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if((mm=lo.match(/^away (over|under) ([0-9.]+)/))){p.market="Away Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
+ if(lo==="home (no draw)"){p.market="Draw No Bet";p.outcome="Home";return p;}
+ if(lo==="away (no draw)"){p.market="Draw No Bet";p.outcome="Away";return p;}
+ if(lo==="home clean sheet"){p.market="Home Clean Sheet";p.outcome="Yes";return p;}
+ if(lo==="away clean sheet"){p.market="Away Clean Sheet";p.outcome="Yes";return p;}
+ if((mm=lo.match(/^(home|away) -([0-9.]+)$/))){p.market="European Handicap";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line="-"+mm[2];return p;}
+ if(lo==="home win to nil"){p.market="Home Win To Nil";p.outcome="Home";return p;}
+ if(lo==="away win to nil"){p.market="Away Win To Nil";p.outcome="Away";return p;}
  if(/1st half/.test(lo)){
   if((mm=lo.match(/1st half (over|under)\s+([0-9.]+)/))){p.market="First Half Total";p.outcome=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);p.line=mm[2];return p;}
   if(/draw/.test(lo)){p.market="First Half 1X2";p.outcome="Draw";return p;}
@@ -584,7 +604,7 @@ function ticketBook(){
  var pairs=slipItems.map(function(it){return {it:it,p:legToPick(it)};});
  var bad=pairs.filter(function(x){return !x.p;});
  var chunk=pairs.filter(function(x){return x.p;});
- if(!chunk.length){out.innerHTML='<p class="bkfail">None of these markets can go into a booking code yet. Bookable markets: match result, double chance, over/under, BTTS and first-half markets.</p>';return;}
+ if(!chunk.length){out.innerHTML='<p class="bkfail">None of these markets can go into a booking code yet. Bookable markets: match result, double chance, over/under, BTTS, first-half and second-half markets, team totals, draw no bet, clean sheet, win to nil and handicap markets.</p>';return;}
  go.disabled=true;go.textContent="Getting real prices\u2026 (up to a minute)";
  out.innerHTML='<p class="bkfail">Checking '+chunk.length+' leg'+(chunk.length===1?"":"s")+' against '+att(bkName(bk))+'\u2026</p>';
  var ERR=null;
