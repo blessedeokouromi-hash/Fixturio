@@ -1,634 +1,648 @@
 {
-  "generated": "2026-12-03T18:54:17.525368+00:00",
-  "source": "teamdata.json rolling store, 43 days 2026-10-21..2026-12-02, 11,193 matches, kickoff slug space (league-name slugs, not unique competition ids)",
-  "method": "competitions identified inside shared slug buckets by club membership; seed club lists classified by hand, provisional pending provider-roster reconciliation (api-sports /leagues + BigBalls league names once the key is active); stats computed only over matches where both clubs are in the seed list",
-  "competitions": [
-    {
-      "id": "eng-championship",
-      "name": "EFL Championship",
-      "country": "England",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "championship"
-      ],
-      "collision": "also holds Scottish Championship + NI Championship + stray cup ties",
-      "seed_clubs": [
-        "birmingham",
-        "blackburn",
-        "bolton",
-        "bristolcity",
-        "burnley",
-        "cardiff",
-        "charlton",
-        "derby",
-        "middlesbrough",
-        "millwall",
-        "norwich",
-        "portsmouth",
-        "preston",
-        "qpr",
-        "sheffieldutd",
-        "southampton",
-        "stokecity",
-        "swansea",
-        "watford",
-        "westbrom",
-        "westham",
-        "wolves",
-        "wrexham"
-      ],
-      "store": {
-        "matches_in_seed": 39,
-        "avg_goals": 2.41,
-        "home_win_pct": 43.6,
-        "seed_club_count": 23
-      },
-      "providers": {
-        "apisports_league_id": [
-          180,
-          407,
-          40
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "eng-league-one",
-      "name": "EFL League One",
-      "country": "England",
-      "tier": 3,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "leagueone"
-      ],
-      "collision": "also holds Scottish League One + Chinese League One | stage-2 fix: removed Cove Rangers (Scottish), added Bromley",
-      "seed_clubs": [
-        "afcwimbledon",
-        "barnsley",
-        "blackpool",
-        "bradford",
-        "burtonalbion",
-        "cambridgeunited",
-        "doncaster",
-        "huddersfield",
-        "leicester",
-        "leytonorient",
-        "luton",
-        "mansfieldtown",
-        "miltonkeynesdons",
-        "nottscounty",
-        "oxfordunited",
-        "peterborough",
-        "plymouth",
-        "reading",
-        "sheffieldwednesday",
-        "stevenage",
-        "stockportcounty",
-        "wigan",
-        "wycombe",
-        "bromley"
-      ],
-      "store": {
-        "matches_in_seed": 39,
-        "avg_goals": 2.56,
-        "home_win_pct": 25.6,
-        "seed_club_count": 24
-      },
-      "providers": {
-        "apisports_league_id": [
-          183,
-          41
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
-        "kickoff_league_id": {
-          "id": "lg_1efa53538c56ecca",
-          "name": "League One",
-          "votes": 12,
-          "verified_at": "2026-12-04",
-          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
-        }
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "eng-league-two",
-      "name": "EFL League Two",
-      "country": "England",
-      "tier": 4,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "leaguetwo"
-      ],
-      "collision": "also holds Scottish League Two + Chinese lower tiers",
-      "seed_clubs": [
-        "accringtonst",
-        "barnet",
-        "bristolrovers",
-        "cheltenham",
-        "chesterfield",
-        "colchester",
-        "crawleytown",
-        "crewe",
-        "exetercity",
-        "fleetwoodtown",
-        "gillingham",
-        "grimsby",
-        "newportcounty",
-        "northampton",
-        "oldham",
-        "portvale",
-        "rochdale",
-        "rotherham",
-        "salfordcity",
-        "shrewsbury",
-        "swindontown",
-        "tranmere",
-        "walsall",
-        "york"
-      ],
-      "store": {
-        "matches_in_seed": 40,
-        "avg_goals": 2.77,
-        "home_win_pct": 40.0,
-        "seed_club_count": 24
-      },
-      "providers": {
-        "apisports_league_id": [
-          184,
-          42
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
-        "kickoff_league_id": {
-          "id": "lg_f9745fb3f12da295",
-          "name": "League Two",
-          "votes": 11,
-          "verified_at": "2026-12-04",
-          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
-        }
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "sco-championship",
-      "name": "Scottish Championship",
-      "country": "Scotland",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "championship"
-      ],
-      "collision": "shares the English Championship bucket; split by club membership",
-      "seed_clubs": [
-        "arbroath",
-        "ayrutd",
-        "dunfermline",
-        "invernessct",
-        "livingston",
-        "partick",
-        "queenspark",
-        "raithrovers",
-        "stenhousemuir"
-      ],
-      "store": {
-        "matches_in_seed": 6,
-        "avg_goals": 2.33,
-        "home_win_pct": 50.0,
-        "seed_club_count": 9
-      },
-      "providers": {
-        "apisports_league_id": [
-          180,
-          407,
-          40
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
-        "kickoff_league_id": {
-          "id": "lg_d404f6b48e132516",
-          "name": "Championship",
-          "votes": 1,
-          "verified_at": "2026-12-04",
-          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
-          "note": "single vote; both clubs are Scottish Championship seeds, so the id is Scotland’s Championship"
-        }
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "sco-league-one",
-      "name": "Scottish League One",
-      "country": "Scotland",
-      "tier": 3,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "leagueone"
-      ],
-      "collision": "shares the English League One bucket | stage-2 fix: added Cove Rangers (moved from eng-league-one)",
-      "seed_clubs": [
-        "airdrieunited",
-        "alloaathletic",
-        "coverangers",
-        "eastfife",
-        "eastkilbride",
-        "hamiltonacademical",
-        "montrose",
-        "peterhead",
-        "queenofthesouth",
-        "rosscounty"
-      ],
-      "store": {
-        "matches_in_seed": 5,
-        "avg_goals": 2.8,
-        "home_win_pct": 20.0,
-        "seed_club_count": 9
-      },
-      "providers": {
-        "apisports_league_id": [
-          183,
-          41
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "sco-league-two",
-      "name": "Scottish League Two",
-      "country": "Scotland",
-      "tier": 4,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "leaguetwo"
-      ],
-      "collision": "shares the English League Two bucket",
-      "seed_clubs": [
-        "annanathletic",
-        "clyde",
-        "edinburghcity",
-        "elgincity",
-        "forfarathletic",
-        "keltyhearts",
-        "stirlingalbion",
-        "stranraer"
-      ],
-      "store": {
-        "matches_in_seed": 4,
-        "avg_goals": 3.25,
-        "home_win_pct": 50.0,
-        "seed_club_count": 8
-      },
-      "providers": {
-        "apisports_league_id": [
-          184,
-          42
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "fra-ligue-2",
-      "name": "Ligue 2",
-      "country": "France",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "ligue"
-      ],
-      "collision": "found inside the giant mixed 'ligue' bucket (French L1/L2 and more, 236 clubs)",
-      "seed_clubs": [
-        "annecy",
-        "bastia",
-        "clermontfoot",
-        "dunkerque",
-        "estactroyes",
-        "grenoble",
-        "guingamp",
-        "laval",
-        "lorient",
-        "montpellier",
-        "pau"
-      ],
-      "store": {
-        "matches_in_seed": 2,
-        "avg_goals": 3.5,
-        "home_win_pct": 100.0,
-        "seed_club_count": 11
-      },
-      "providers": {
-        "apisports_league_id": null,
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "fra-national",
-      "name": "Championnat National",
-      "country": "France",
-      "tier": 3,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "championnatnational"
-      ],
-      "collision": "slug holds Benin Ligue 1 only; French National not in store",
-      "seed_clubs": [],
-      "store": {
-        "matches_in_seed": 0,
-        "avg_goals": null,
-        "home_win_pct": null,
-        "seed_club_count": 0
-      },
-      "providers": {
-        "apisports_league_id": [
-          415
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "not_in_store"
-    },
-    {
-      "id": "ger-bundesliga-2",
-      "name": "2. Bundesliga",
-      "country": "Germany",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "bundesliga"
-      ],
-      "collision": "bucket mixes German Bundesliga + 2. Bundesliga + Austrian Bundesliga",
-      "seed_clubs": [
-        "arminiabielefeld",
-        "dynamodresden",
-        "eintrachtbraunschweig",
-        "fckaiserslautern",
-        "fcmagdeburg",
-        "fcschalke",
-        "hamburgersv",
-        "karlsruhersc",
-        "scpaderborn",
-        "spvgggreutherfurth",
-        "svelversberg",
-        "vflosnabruck"
-      ],
-      "store": {
-        "matches_in_seed": 6,
-        "avg_goals": 3.17,
-        "home_win_pct": 33.3,
-        "seed_club_count": 12
-      },
-      "providers": {
-        "apisports_league_id": [
-          218,
-          78
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "ger-3-liga",
-      "name": "3. Liga",
-      "country": "Germany",
-      "tier": 3,
-      "season": "2026/27",
-      "kickoff_slugs": [],
-      "collision": "no distinct slug observed; not confirmed in store",
-      "seed_clubs": [],
-      "store": {
-        "matches_in_seed": 0,
-        "avg_goals": null,
-        "home_win_pct": null,
-        "seed_club_count": 0
-      },
-      "providers": {
-        "apisports_league_id": null,
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build)."
-      },
-      "status": "not_in_store"
-    },
-    {
-      "id": "it-serie-b",
-      "name": "Serie B",
-      "country": "Italy",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "serieb"
-      ],
-      "collision": "also holds Brazilian Serie B clubs",
-      "seed_clubs": [
-        "arezzo",
-        "ascoli",
-        "avellino",
-        "benevento",
-        "carrarese",
-        "catanzaro",
-        "cesena",
-        "cremonese",
-        "empoli",
-        "juvestabia",
-        "mantova",
-        "modena",
-        "padova",
-        "palermo",
-        "pisa",
-        "sampdoria",
-        "sudtirol",
-        "vicenzavirtus",
-        "virtusentella"
-      ],
-      "store": {
-        "matches_in_seed": 34,
-        "avg_goals": 2.74,
-        "home_win_pct": 55.9,
-        "seed_club_count": 19
-      },
-      "providers": {
-        "apisports_league_id": [
-          136
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
-        "kickoff_league_id": {
-          "id": "lg_668c479f203c01d2",
-          "name": "Serie B",
-          "votes": 1,
-          "verified_at": "2026-12-04",
-          "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
-          "note": "single vote; name matches exactly"
-        }
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "it-serie-c",
-      "name": "Serie C (gironi A/B/C)",
-      "country": "Italy",
-      "tier": 3,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "seriecgironea",
-        "seriecgironeb",
-        "seriecgironec"
-      ],
-      "collision": "clean: all three girone buckets verified all-Italian",
-      "seed_clubs": [
-        "albinoleffe",
-        "alcione",
-        "arzignanovalchiampo",
-        "atalantaii",
-        "athleticcarpi",
-        "audacecerignola",
-        "azpicerno",
-        "bari",
-        "barletta",
-        "campobassofc",
-        "casarano",
-        "casertana",
-        "catania",
-        "cavese",
-        "cittadella",
-        "cosenza",
-        "crotone",
-        "desenzanocalvina",
-        "dolomitibellunesi",
-        "foggia",
-        "folgorecaratese",
-        "forli",
-        "gianaerminio",
-        "giugliano",
-        "grosseto",
-        "gubbio",
-        "guidoniamontecelio",
-        "interu",
-        "juventusu",
-        "latina",
-        "lecco",
-        "livorno",
-        "lumezzane",
-        "novara",
-        "ospitaletto",
-        "ostiamare",
-        "pergolettese",
-        "perugia",
-        "pescara",
-        "pianese",
-        "pineto",
-        "potenza",
-        "provercelli",
-        "ravenna",
-        "reggiana",
-        "renate",
-        "salernitana",
-        "sambenedettese",
-        "savoia",
-        "scafatese",
-        "sorrento",
-        "spezia",
-        "ssmonopoli",
-        "teamaltamura",
-        "torres",
-        "trento",
-        "treviso",
-        "unionbrescia",
-        "vado",
-        "vispesaro"
-      ],
-      "store": {
-        "matches_in_seed": 76,
-        "avg_goals": 2.7,
-        "home_win_pct": 43.4,
-        "seed_club_count": 60
-      },
-      "providers": {
-        "apisports_league_id": [
-          138,
-          942,
-          943
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
-        "kickoff_league_ids": {
-          "seriecgironeb": {
-            "id": "lg_e902324284ebe96e",
-            "name": "Serie C - Girone B",
-            "votes": 2,
-            "verified_at": "2026-12-04",
-            "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
-          }
-        }
-      },
-      "status": "in_store"
-    },
-    {
-      "id": "nl-eerste-divisie",
-      "name": "Eerste Divisie",
-      "country": "Netherlands",
-      "tier": 2,
-      "season": "2026/27",
-      "kickoff_slugs": [
-        "eerstedivisie"
-      ],
-      "collision": "also holds Suriname SVB clubs | stage-2 fix: added FC OSS",
-      "seed_clubs": [
-        "almerecityfc",
-        "degraafschap",
-        "denbosch",
-        "dordrecht",
-        "emmen",
-        "fceindhoven",
-        "fcoss",
-        "fcvolendam",
-        "helmondsport",
-        "heracles",
-        "jongajax",
-        "jongaz",
-        "jongpsvu",
-        "jongutrecht",
-        "mvv",
-        "nacbreda",
-        "roda",
-        "vitesse",
-        "vvvvenlo",
-        "waalwijk"
-      ],
-      "store": {
-        "matches_in_seed": 21,
-        "avg_goals": 3.86,
-        "home_win_pct": 61.9,
-        "seed_club_count": 19
-      },
-      "providers": {
-        "apisports_league_id": [
-          568,
-          89
-        ],
-        "bigballs_league": null,
-        "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
-        "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
-      },
-      "status": "in_store"
+ "generated": "2026-12-03T18:54:17.525368+00:00",
+ "source": "teamdata.json rolling store, 43 days 2026-10-21..2026-12-02, 11,193 matches, kickoff slug space (league-name slugs, not unique competition ids)",
+ "method": "competitions identified inside shared slug buckets by club membership; seed club lists classified by hand, provisional pending provider-roster reconciliation (api-sports /leagues + BigBalls league names once the key is active); stats computed only over matches where both clubs are in the seed list",
+ "competitions": [
+  {
+   "id": "eng-championship",
+   "name": "EFL Championship",
+   "country": "England",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "championship"
+   ],
+   "collision": "also holds Scottish Championship + NI Championship + stray cup ties",
+   "seed_clubs": [
+    "birmingham",
+    "blackburn",
+    "bolton",
+    "bristolcity",
+    "burnley",
+    "cardiff",
+    "charlton",
+    "derby",
+    "middlesbrough",
+    "millwall",
+    "norwich",
+    "portsmouth",
+    "preston",
+    "qpr",
+    "sheffieldutd",
+    "southampton",
+    "stokecity",
+    "swansea",
+    "watford",
+    "westbrom",
+    "westham",
+    "wolves",
+    "wrexham"
+   ],
+   "store": {
+    "matches_in_seed": 39,
+    "avg_goals": 2.41,
+    "home_win_pct": 43.6,
+    "seed_club_count": 23
+   },
+   "providers": {
+    "apisports_league_id": [
+     180,
+     407,
+     40
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "eng-league-one",
+   "name": "EFL League One",
+   "country": "England",
+   "tier": 3,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "leagueone"
+   ],
+   "collision": "also holds Scottish League One + Chinese League One | stage-2 fix: removed Cove Rangers (Scottish), added Bromley",
+   "seed_clubs": [
+    "afcwimbledon",
+    "barnsley",
+    "blackpool",
+    "bradford",
+    "burtonalbion",
+    "cambridgeunited",
+    "doncaster",
+    "huddersfield",
+    "leicester",
+    "leytonorient",
+    "luton",
+    "mansfieldtown",
+    "miltonkeynesdons",
+    "nottscounty",
+    "oxfordunited",
+    "peterborough",
+    "plymouth",
+    "reading",
+    "sheffieldwednesday",
+    "stevenage",
+    "stockportcounty",
+    "wigan",
+    "wycombe",
+    "bromley"
+   ],
+   "store": {
+    "matches_in_seed": 39,
+    "avg_goals": 2.56,
+    "home_win_pct": 25.6,
+    "seed_club_count": 24
+   },
+   "providers": {
+    "apisports_league_id": [
+     183,
+     41
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+    "kickoff_league_id": {
+     "id": "lg_1efa53538c56ecca",
+     "name": "League One",
+     "votes": 12,
+     "verified_at": "2026-12-04",
+     "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
     }
-  ]
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "eng-league-two",
+   "name": "EFL League Two",
+   "country": "England",
+   "tier": 4,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "leaguetwo"
+   ],
+   "collision": "also holds Scottish League Two + Chinese lower tiers",
+   "seed_clubs": [
+    "accringtonst",
+    "barnet",
+    "bristolrovers",
+    "cheltenham",
+    "chesterfield",
+    "colchester",
+    "crawleytown",
+    "crewe",
+    "exetercity",
+    "fleetwoodtown",
+    "gillingham",
+    "grimsby",
+    "newportcounty",
+    "northampton",
+    "oldham",
+    "portvale",
+    "rochdale",
+    "rotherham",
+    "salfordcity",
+    "shrewsbury",
+    "swindontown",
+    "tranmere",
+    "walsall",
+    "york"
+   ],
+   "store": {
+    "matches_in_seed": 40,
+    "avg_goals": 2.77,
+    "home_win_pct": 40.0,
+    "seed_club_count": 24
+   },
+   "providers": {
+    "apisports_league_id": [
+     184,
+     42
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+    "kickoff_league_id": {
+     "id": "lg_f9745fb3f12da295",
+     "name": "League Two",
+     "votes": 11,
+     "verified_at": "2026-12-04",
+     "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
+    }
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "sco-championship",
+   "name": "Scottish Championship",
+   "country": "Scotland",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "championship"
+   ],
+   "collision": "shares the English Championship bucket; split by club membership",
+   "seed_clubs": [
+    "arbroath",
+    "ayrutd",
+    "dunfermline",
+    "invernessct",
+    "livingston",
+    "partick",
+    "queenspark",
+    "raithrovers",
+    "stenhousemuir"
+   ],
+   "store": {
+    "matches_in_seed": 6,
+    "avg_goals": 2.33,
+    "home_win_pct": 50.0,
+    "seed_club_count": 9
+   },
+   "providers": {
+    "apisports_league_id": [
+     180,
+     407,
+     40
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+    "kickoff_league_id": {
+     "id": "lg_d404f6b48e132516",
+     "name": "Championship",
+     "votes": 1,
+     "verified_at": "2026-12-04",
+     "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
+     "note": "single vote; both clubs are Scottish Championship seeds, so the id is Scotland’s Championship"
+    }
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "sco-league-one",
+   "name": "Scottish League One",
+   "country": "Scotland",
+   "tier": 3,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "leagueone"
+   ],
+   "collision": "shares the English League One bucket | stage-2 fix: added Cove Rangers (moved from eng-league-one)",
+   "seed_clubs": [
+    "airdrieunited",
+    "alloaathletic",
+    "coverangers",
+    "eastfife",
+    "eastkilbride",
+    "hamiltonacademical",
+    "montrose",
+    "peterhead",
+    "queenofthesouth",
+    "rosscounty"
+   ],
+   "store": {
+    "matches_in_seed": 5,
+    "avg_goals": 2.8,
+    "home_win_pct": 20.0,
+    "seed_club_count": 9
+   },
+   "providers": {
+    "apisports_league_id": [
+     183,
+     41
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "sco-league-two",
+   "name": "Scottish League Two",
+   "country": "Scotland",
+   "tier": 4,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "leaguetwo"
+   ],
+   "collision": "shares the English League Two bucket",
+   "seed_clubs": [
+    "annanathletic",
+    "clyde",
+    "edinburghcity",
+    "elgincity",
+    "forfarathletic",
+    "keltyhearts",
+    "stirlingalbion",
+    "stranraer"
+   ],
+   "store": {
+    "matches_in_seed": 4,
+    "avg_goals": 3.25,
+    "home_win_pct": 50.0,
+    "seed_club_count": 8
+   },
+   "providers": {
+    "apisports_league_id": [
+     184,
+     42
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "fra-ligue-2",
+   "name": "Ligue 2",
+   "country": "France",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "ligue"
+   ],
+   "collision": "found inside the giant mixed 'ligue' bucket (French L1/L2 and more, 236 clubs)",
+   "seed_clubs": [
+    "annecy",
+    "bastia",
+    "clermontfoot",
+    "dunkerque",
+    "estactroyes",
+    "grenoble",
+    "guingamp",
+    "laval",
+    "lorient",
+    "montpellier",
+    "pau"
+   ],
+   "store": {
+    "matches_in_seed": 2,
+    "avg_goals": 3.5,
+    "home_win_pct": 100.0,
+    "seed_club_count": 11
+   },
+   "providers": {
+    "apisports_league_id": null,
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "kickoff_league_id": {
+     "id": "lg_06475232e66118ba",
+     "name": "Ligue 2",
+     "votes": 2,
+     "verified_at": "2026-12-10",
+     "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-10, run 48482234302)"
+    }
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "fra-national",
+   "name": "Championnat National",
+   "country": "France",
+   "tier": 3,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "championnatnational"
+   ],
+   "collision": "slug holds Benin Ligue 1 only; French National not in store",
+   "seed_clubs": [],
+   "store": {
+    "matches_in_seed": 0,
+    "avg_goals": null,
+    "home_win_pct": null,
+    "seed_club_count": 0
+   },
+   "providers": {
+    "apisports_league_id": [
+     415
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "not_in_store"
+  },
+  {
+   "id": "ger-bundesliga-2",
+   "name": "2. Bundesliga",
+   "country": "Germany",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "bundesliga"
+   ],
+   "collision": "bucket mixes German Bundesliga + 2. Bundesliga + Austrian Bundesliga",
+   "seed_clubs": [
+    "arminiabielefeld",
+    "dynamodresden",
+    "eintrachtbraunschweig",
+    "fckaiserslautern",
+    "fcmagdeburg",
+    "fcschalke",
+    "hamburgersv",
+    "karlsruhersc",
+    "scpaderborn",
+    "spvgggreutherfurth",
+    "svelversberg",
+    "vflosnabruck"
+   ],
+   "store": {
+    "matches_in_seed": 6,
+    "avg_goals": 3.17,
+    "home_win_pct": 33.3,
+    "seed_club_count": 12
+   },
+   "providers": {
+    "apisports_league_id": [
+     218,
+     78
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "ger-3-liga",
+   "name": "3. Liga",
+   "country": "Germany",
+   "tier": 3,
+   "season": "2026/27",
+   "kickoff_slugs": [],
+   "collision": "no distinct slug observed; not confirmed in store",
+   "seed_clubs": [],
+   "store": {
+    "matches_in_seed": 0,
+    "avg_goals": null,
+    "home_win_pct": null,
+    "seed_club_count": 0
+   },
+   "providers": {
+    "apisports_league_id": null,
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "kickoff_league_id": {
+     "id": "lg_c7b4d614c8733dac",
+     "name": "3. Liga",
+     "votes": 1,
+     "verified_at": "2026-12-10",
+     "method": "feed league-name+country vote (no stored rows to vote from; 2026-12-10, run 48482234302); single observation, confirm when the store captures it"
+    }
+   },
+   "status": "not_in_store"
+  },
+  {
+   "id": "it-serie-b",
+   "name": "Serie B",
+   "country": "Italy",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "serieb"
+   ],
+   "collision": "also holds Brazilian Serie B clubs",
+   "seed_clubs": [
+    "arezzo",
+    "ascoli",
+    "avellino",
+    "benevento",
+    "carrarese",
+    "catanzaro",
+    "cesena",
+    "cremonese",
+    "empoli",
+    "juvestabia",
+    "mantova",
+    "modena",
+    "padova",
+    "palermo",
+    "pisa",
+    "sampdoria",
+    "sudtirol",
+    "vicenzavirtus",
+    "virtusentella"
+   ],
+   "store": {
+    "matches_in_seed": 34,
+    "avg_goals": 2.74,
+    "home_win_pct": 55.9,
+    "seed_club_count": 19
+   },
+   "providers": {
+    "apisports_league_id": [
+     136
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+    "kickoff_league_id": {
+     "id": "lg_668c479f203c01d2",
+     "name": "Serie B",
+     "votes": 1,
+     "verified_at": "2026-12-04",
+     "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)",
+     "note": "single vote; name matches exactly"
+    }
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "it-serie-c",
+   "name": "Serie C (gironi A/B/C)",
+   "country": "Italy",
+   "tier": 3,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "seriecgironea",
+    "seriecgironeb",
+    "seriecgironec"
+   ],
+   "collision": "clean: all three girone buckets verified all-Italian",
+   "seed_clubs": [
+    "albinoleffe",
+    "alcione",
+    "arzignanovalchiampo",
+    "atalantaii",
+    "athleticcarpi",
+    "audacecerignola",
+    "azpicerno",
+    "bari",
+    "barletta",
+    "campobassofc",
+    "casarano",
+    "casertana",
+    "catania",
+    "cavese",
+    "cittadella",
+    "cosenza",
+    "crotone",
+    "desenzanocalvina",
+    "dolomitibellunesi",
+    "foggia",
+    "folgorecaratese",
+    "forli",
+    "gianaerminio",
+    "giugliano",
+    "grosseto",
+    "gubbio",
+    "guidoniamontecelio",
+    "interu",
+    "juventusu",
+    "latina",
+    "lecco",
+    "livorno",
+    "lumezzane",
+    "novara",
+    "ospitaletto",
+    "ostiamare",
+    "pergolettese",
+    "perugia",
+    "pescara",
+    "pianese",
+    "pineto",
+    "potenza",
+    "provercelli",
+    "ravenna",
+    "reggiana",
+    "renate",
+    "salernitana",
+    "sambenedettese",
+    "savoia",
+    "scafatese",
+    "sorrento",
+    "spezia",
+    "ssmonopoli",
+    "teamaltamura",
+    "torres",
+    "trento",
+    "treviso",
+    "unionbrescia",
+    "vado",
+    "vispesaro"
+   ],
+   "store": {
+    "matches_in_seed": 76,
+    "avg_goals": 2.7,
+    "home_win_pct": 43.4,
+    "seed_club_count": 60
+   },
+   "providers": {
+    "apisports_league_id": [
+     138,
+     942,
+     943
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)",
+    "kickoff_league_ids": {
+     "seriecgironeb": {
+      "id": "lg_e902324284ebe96e",
+      "name": "Serie C - Girone B",
+      "votes": 2,
+      "verified_at": "2026-12-04",
+      "method": "team-pair vote vs kickoff v2 feed, seed-filtered (2026-12-04, run 47268961726)"
+     }
+    }
+   },
+   "status": "in_store"
+  },
+  {
+   "id": "nl-eerste-divisie",
+   "name": "Eerste Divisie",
+   "country": "Netherlands",
+   "tier": 2,
+   "season": "2026/27",
+   "kickoff_slugs": [
+    "eerstedivisie"
+   ],
+   "collision": "also holds Suriname SVB clubs | stage-2 fix: added FC OSS",
+   "seed_clubs": [
+    "almerecityfc",
+    "degraafschap",
+    "denbosch",
+    "dordrecht",
+    "emmen",
+    "fceindhoven",
+    "fcoss",
+    "fcvolendam",
+    "helmondsport",
+    "heracles",
+    "jongajax",
+    "jongaz",
+    "jongpsvu",
+    "jongutrecht",
+    "mvv",
+    "nacbreda",
+    "roda",
+    "vitesse",
+    "vvvvenlo",
+    "waalwijk"
+   ],
+   "store": {
+    "matches_in_seed": 21,
+    "avg_goals": 3.86,
+    "home_win_pct": 61.9,
+    "seed_club_count": 19
+   },
+   "providers": {
+    "apisports_league_id": [
+     568,
+     89
+    ],
+    "bigballs_league": null,
+    "note": "Slug-to-competition binding structurally verified 2026-12-04 by the universal engine's component split: for every colliding slug only the largest connected team component keeps the state; 394 cross-competition matches excluded from league states and 107 of 2026-12-04's fixtures rejected as identity mismatches. Numeric kickoff/bigballs league ids still pending provider-key access (secrets live only in the build).",
+    "verified_from": "api-sports daily fixture files d-1/d0/d1, 2026-12-04; name-normalized binding, collision slugs carry multiple ids (component split in universal.js resolves them)"
+   },
+   "status": "in_store"
+  }
+ ]
 }
