@@ -728,9 +728,9 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
   if(alts.length){
     g+='<div class="h">More validated markets</div>'+alts.map(function(a){
       var q=a.p_adj!=null?a.p_adj:a.p;
-      return '<div class="k">'+esc(a.sel)+'<small style="display:block;color:var(--mu);font-weight:500;font-size:11px">'+esc(a.label)+' confidence'+(a.tier!=null?', validated '+Math.round(a.tier*100)+'% over '+(a.vN||0)+' backtested':'')+'</small></div>'
+      return '<div class="k">'+esc(a.sel)+'<small style="display:block;color:var(--mu);font-weight:500;font-size:11px">'+esc(a.label)+' confidence'+(a.tier!=null?', validated '+Math.round(a.tier*100)+'% over '+(a.vN||0)+' backtested':'')+' \u00B7 AI</small></div>'
         +'<div class="ub"><i style="width:'+Math.round(q*100)+'%"></i></div>'
-        +'<div class="v">'+Math.round(q*100)+'%</div><small style="color:var(--mu);text-align:center">AI</small>';
+        +'<div class="v">'+Math.round(q*100)+'%</div><button class="tadd" data-k="'+esc(a.sel)+'" data-p="'+Math.round(q*100)+'" aria-label="Add '+esc(a.sel)+' to slip" onclick="tAdd(this)">+</button>';
     }).join('');
   }
   var head="";
