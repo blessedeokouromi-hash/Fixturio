@@ -65,7 +65,8 @@ function get(path) {
        comps the rolling store never captured (no stored rows to vote from).
        Only league-name ids are collected, not team names, so the vote counts
        how often the feed lists that league, never which clubs play. */
-    if (rows === 0) {
+    const noRows = Object.values(out[c.id]).every((v) => v === "NO_STORE_ROWS_ON_PROBE_DATES");
+    if (noRows) {
       const want = norm(c.name);
       const wantCo = norm(c.country);
       const votes2 = {};
