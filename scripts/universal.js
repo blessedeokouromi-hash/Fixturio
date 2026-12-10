@@ -26,7 +26,7 @@ function matrix(lh, la) { const m = []; let tot = 0;
 function probs(m) {
   // every market is derived from the same Dixon-Coles score matrix, so all
   // published probabilities stay internally consistent (stage-1 wider markets)
-  let h=0,d=0,a=0,b=0,odd=0,eh1h=0,eh2h=0,eh1a=0,eh2a=0,hcs=0,acs=0,wtnh=0,wtna=0;
+  let h=0,d=0,a=0,b=0,odd=0,eh1h=0,eh2h=0,eh1a=0,eh2a=0,hcs=0,acs=0,wtnh=0,wtna=0,xbh=0,xbd=0,xba=0,xnh=0,xnd=0,xna=0;
   const tot = {}, hx = [], ay = [];
   for (let x=0;x<=MAXG;x++) { hx.push(0); ay.push(0); }
   for (let x=0;x<=MAXG;x++) for (let y=0;y<=MAXG;y++) { const p=m[x][y];
@@ -39,7 +39,9 @@ function probs(m) {
     if (df>=3) eh2h+=p; if (df<=-3) eh2a+=p;
     if (y===0) { hcs+=p; if (x>0) wtnh+=p; }
     if (x===0) { acs+=p; if (y>0) wtna+=p; }
-    const g=x+y; tot[g]=(tot[g]||0)+p; }
+    const g=x+y; tot[g]=(tot[g]||0)+p;
+    if (x>0&&y>0) { if (x>y) xbh+=p; else if (x===y) xbd+=p; else xba+=p; }
+    else { if (x>y) xnh+=p; else if (x===y) xnd+=p; else xna+=p; } }
   const line = t => { let s=0; for (const g in tot) if (+g>t) s+=tot[g]; return s; };
   const hline = t => { let s=0; for (let x=0;x<=MAXG;x++) if (x>t) s+=hx[x]; return s; };
   const aline = t => { let s=0; for (let y=0;y<=MAXG;y++) if (y>t) s+=ay[y]; return s; };
@@ -54,7 +56,13 @@ function probs(m) {
     pATO05:ao05, pATU05:1-ao05, pATO15:ao15, pATU15:1-ao15,
     pDNBH:pDNBH, pDNBA:1-pDNBH,
     pEH1H:eh1h, pEH2H:eh2h, pEH1A:eh1a, pEH2A:eh2a,
-    pHCS:hcs, pACS:acs, pWTNH:wtnh, pWTNA:wtna };
+    pHCS:hcs, pACS:acs, pWTNH:wtnh, pWTNA:wtna,
+    pXBH:xbh, pXBD:xbd, pXBA:xba, pXNH:xnh, pXND:xnd, pXNA:xna,
+    pEG0:tot[0]||0, pEG1:tot[1]||0, pEG2:tot[2]||0, pEG3:tot[3]||0, pEG4:tot[4]||0,
+    pHEG0:hx[0], pHEG1:hx[1], pHEG2:hx[2], pHEG3:hx[3],
+    pAEG0:ay[0], pAEG1:ay[1], pAEG2:ay[2], pAEG3:ay[3],
+    pMG12:(tot[1]||0)+(tot[2]||0), pMG23:(tot[2]||0)+(tot[3]||0), pMG34:(tot[3]||0)+(tot[4]||0), pMG45:(tot[4]||0)+(tot[5]||0),
+    pHMG12:hx[1]+hx[2], pHMG23:hx[2]+hx[3], pAMG12:ay[1]+ay[2], pAMG23:ay[2]+ay[3] };
 }
 
 // First-half matrix: the same Poisson model at half-time goal scale.
@@ -72,7 +80,44 @@ function probs1(cells) {
     if (c.i + c.j >= 1) o05 += c.p;
     if (c.i + c.j >= 2) o15 += c.p;
   }
-  return { p1H: h, p1D: d, p1A: a, p1O05: o05, p1U05: 1 - o05, p1O15: o15, p1U15: 1 - o15, p1DC1X: h + d, p1DC12: h + a, p1DCX2: d + a };
+  const dnb1 = (h + a) > 0 ? h / (h + a) : 0.5;
+  return { p1H: h, p1D: d, p1A: a, p1O05: o05, p1U05: 1 - o05, p1O15: o15, p1U15: 1 - o15, p1DC1X: h + d, p1DC12: h + a, p1DCX2: d + a, p1DNBH: dnb1, p1DNBA: 1 - dnb1 };
+}
+
+// Second-half grid aggregates: same shape as probs1 plus totals 2.5, team
+// totals, draw no bet and BTTS, all from one half's Poisson grid.
+function probsH(cells) {
+  let h=0,d=0,a=0,o05=0,o15=0,o25=0,hto=0,ato=0,bt=0;
+  for (const c of cells) {
+    if (c.i>c.j) h+=c.p; else if (c.i===c.j) d+=c.p; else a+=c.p;
+    if (c.i+c.j>=1) o05+=c.p; if (c.i+c.j>=2) o15+=c.p; if (c.i+c.j>=3) o25+=c.p;
+    if (c.i>=1) hto+=c.p; if (c.j>=1) ato+=c.p;
+    if (c.i>0&&c.j>0) bt+=c.p;
+  }
+  const dnb=(h+a)>0?h/(h+a):0.5;
+  return { p2H:h, p2D:d, p2A:a, p2DC1X:h+d, p2DC12:h+a, p2DCX2:d+a,
+    p2O05:o05, p2U05:1-o05, p2O15:o15, p2U15:1-o15, p2O25:o25, p2U25:1-o25,
+    p2HTO05:hto, p2ATO05:ato, p2DNBH:dnb, p2DNBA:1-dnb, p2Btts:bt };
+}
+// Halves-combination markets from the two half grids (independent halves,
+// each Poisson): win either/both halves, highest scoring half for the match
+// and for each team, BTTS per half.
+function jointH(cells1, cells2) {
+  let p1H=0,p1A=0,p2H=0,p2A=0,p1B=0,p2B=0;
+  const t1=[],t2=[]; for(let i=0;i<13;i++){t1.push(0);t2.push(0);}
+  for (const c of cells1) { t1[c.i+c.j]+=c.p; if(c.i>c.j)p1H+=c.p; if(c.i<c.j)p1A+=c.p; if(c.i>0&&c.j>0)p1B+=c.p; }
+  for (const c of cells2) { t2[c.i+c.j]+=c.p; if(c.i>c.j)p2H+=c.p; if(c.i<c.j)p2A+=c.p; if(c.i>0&&c.j>0)p2B+=c.p; }
+  let sh1=0, sh2=0;
+  for (let g1=0;g1<13;g1++) { if(!t1[g1]) continue; let s=0; for (let g2=0;g2<g1;g2++) s+=t2[g2]; sh1+=t1[g1]*s; }
+  for (let g2=0;g2<13;g2++) { if(!t2[g2]) continue; let s=0; for (let g1=0;g1<g2;g1++) s+=t1[g1]; sh2+=t2[g2]*s; }
+  let hh1=0,hh2=0,ah1=0,ah2=0;
+  for (const c of cells1) for (const c2 of cells2) {
+    if (c.i>c2.i) hh1+=c.p*c2.p; else if (c.i<c2.i) hh2+=c.p*c2.p;
+    if (c.j>c2.j) ah1+=c.p*c2.p; else if (c.j<c2.j) ah2+=c.p*c2.p;
+  }
+  return { weh_h:1-(1-p1H)*(1-p2H), weh_a:1-(1-p1A)*(1-p2A),
+    wbh_h:p1H*p2H, wbh_a:p1A*p2A,
+    hsh1:sh1, hsh2:sh2, hhsh1:hh1, hhsh2:hh2, ahsh1:ah1, ahsh2:ah2, p1B:p1B, p2B:p2B };
 }
 
 // state = per-league running tallies; fit() derives ratings from it
@@ -113,7 +158,14 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   "EH1H": 0.52, "EH1A": 0.52, "EH2H": 0.50, "EH2A": 0.50,
   "HCS": 0.55, "ACS": 0.55, "WTNH": 0.55, "WTNA": 0.55,
   "FH1X2": 0.55, "FHO05": 0.72, "FHU05": 0.72, "FHO15": 0.60, "FHU15": 0.62,
-  "FHDC1X": 0.72, "FHDC12": 0.70, "FHDCX2": 0.72 }; // FH* = first-half markets, staged // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish; stage-1 wider markets each carry their own threshold
+  "FHDC1X": 0.72, "FHDC12": 0.70, "FHDCX2": 0.72, // FH* = first-half markets, staged // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish; stage-1 wider markets each carry their own threshold
+  // stage-3 second-half + halves-combo markets (SH*, WEH, WBH, HSH/HHS/AHS, FBTS/SBTS)
+  "SH1X2": 0.55, "SHDC1X": 0.72, "SHDC12": 0.70, "SHDCX2": 0.72,
+  "SHO05": 0.72, "SHU05": 0.72, "SHO15": 0.60, "SHU15": 0.62, "SHO25": 0.60, "SHU25": 0.60,
+  "SHHTO05": 0.72, "SHATO05": 0.72, "SHDNBH": 0.62, "SHDNBA": 0.62, "FHDNBH": 0.62, "FHDNBA": 0.62,
+  "WEH": 0.70, "WBH": 0.40, "HSH": 0.62, "HHS": 0.62, "AHS": 0.62, "FBTS": 0.60, "SBTS": 0.60,
+  // stage-4 full-time combo markets from the same score matrix
+  "XBTTS": 0.62, "XNO": 0.62, "EG": 0.62, "HEG": 0.62, "AEG": 0.62, "MG": 0.62, "HMG": 0.62, "AMG": 0.62 };
 
 (async () => {
   const td = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
@@ -225,6 +277,23 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
       bin(key, p, y ? 1 : 0);
     }
+    // stage-4 full-time combo markets from the same score matrix: 1X2 & BTTS,
+    // exact goals, multigoals (validated like every other market)
+    const binC = [
+      ["XBTTS", P.pXBH, hs > as && hs > 0 && as > 0], ["XBTTS", P.pXBD, hs === as && hs > 0 && as > 0], ["XBTTS", P.pXBA, hs < as && hs > 0 && as > 0],
+      ["XNO", P.pXNH, hs > as && !(hs > 0 && as > 0)], ["XNO", P.pXND, hs === as && !(hs > 0 && as > 0)], ["XNO", P.pXNA, hs < as && !(hs > 0 && as > 0)],
+      ["EG", P.pEG0, hs + as === 0], ["EG", P.pEG1, hs + as === 1], ["EG", P.pEG2, hs + as === 2], ["EG", P.pEG3, hs + as === 3], ["EG", P.pEG4, hs + as === 4],
+      ["HEG", P.pHEG0, hs === 0], ["HEG", P.pHEG1, hs === 1], ["HEG", P.pHEG2, hs === 2], ["HEG", P.pHEG3, hs === 3],
+      ["AEG", P.pAEG0, as === 0], ["AEG", P.pAEG1, as === 1], ["AEG", P.pAEG2, as === 2], ["AEG", P.pAEG3, as === 3],
+      ["MG", P.pMG12, hs + as >= 1 && hs + as <= 2], ["MG", P.pMG23, hs + as >= 2 && hs + as <= 3],
+      ["MG", P.pMG34, hs + as >= 3 && hs + as <= 4], ["MG", P.pMG45, hs + as >= 4 && hs + as <= 5],
+      ["HMG", P.pHMG12, hs >= 1 && hs <= 2], ["HMG", P.pHMG23, hs >= 2 && hs <= 3],
+      ["AMG", P.pAMG12, as >= 1 && as <= 2], ["AMG", P.pAMG23, as >= 2 && as <= 3]
+    ];
+    for (const [key, p, y] of binC) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+      bin(key, p, y ? 1 : 0);
+    }
     // draw no bet: graded on non-draws only (a draw refunds the stake)
     if (hs !== as) {
       for (const [key, p, y] of [["DNBH", P.pDNBH, hs > as], ["DNBA", P.pDNBA, hs < as]]) {
@@ -234,8 +303,10 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     }
   }
 
-  // first-half markets: graded only on stored matches with real half-time scores
-  function gradeHT(slug, P1, hhs, has, d) {
+  // first-half + second-half + halves-combo markets: graded only on stored
+  // matches with real half-time scores; second-half goals = full-time minus
+  // half-time, so every graded row is a real observed split
+  function gradeHT(slug, P1, P2, J, hhs, has, hs, as, d) {
     if (P1) for (const r of [["FH1X2","1H Home",P1.p1H,hhs>has],["FH1X2","1H Draw",P1.p1D,hhs===has],["FH1X2","1H Away",P1.p1A,hhs<has],["FHDC1X","1H 1X",P1.p1DC1X,hhs>=has],["FHDC12","1H 12",P1.p1DC12,hhs!==has],["FHDCX2","1H 2X",P1.p1DCX2,hhs<=has]]) if (valRows.length < 40000) valRows.push({d:d,m:r[0],s:r[1],p:+r[2].toFixed(3),y:r[3]?1:0});
     const s1 = mk("FH1X2"), l1 = lmk(slug, "FH1X2");
     for (const s of [s1, l1]) {
@@ -252,6 +323,48 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     for (const [key, p, y] of [["FHDC1X", P1.p1DC1X, hhs >= has], ["FHDC12", P1.p1DC12, hhs !== has], ["FHDCX2", P1.p1DCX2, hhs <= has]]) {
       for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
     }
+    const s2h = hs - hhs, s2a = as - has;
+    const s2 = mk("SH1X2"), l2 = lmk(slug, "SH1X2");
+    for (const s of [s2, l2]) {
+      s.n++;
+      const y = { H: s2h > s2a ? 1 : 0, D: s2h === s2a ? 1 : 0, A: s2h < s2a ? 1 : 0 };
+      const b = Math.pow(P2.p2H - y.H, 2) + Math.pow(P2.p2D - y.D, 2) + Math.pow(P2.p2A - y.A, 2);
+      s.brier += b; s.ll += -Math.log(Math.max(y.H ? P2.p2H : y.D ? P2.p2D : P2.p2A, 1e-12));
+      if ((y.H && P2.p2H >= P2.p2A) || (y.A && P2.p2A > P2.p2H) || (y.D && P2.p2D > P2.p2H && P2.p2D >= P2.p2A)) s.hits++;
+    }
+    const bin2 = [
+      ["SHDC1X", P2.p2DC1X, s2h >= s2a], ["SHDC12", P2.p2DC12, s2h !== s2a], ["SHDCX2", P2.p2DCX2, s2h <= s2a],
+      ["SHO05", P2.p2O05, s2h + s2a > 0.5], ["SHU05", P2.p2U05, s2h + s2a < 0.5],
+      ["SHO15", P2.p2O15, s2h + s2a > 1.5], ["SHU15", P2.p2U15, s2h + s2a < 1.5],
+      ["SHO25", P2.p2O25, s2h + s2a > 2.5], ["SHU25", P2.p2U25, s2h + s2a < 2.5],
+      ["SHHTO05", P2.p2HTO05, s2h > 0.5], ["SHATO05", P2.p2ATO05, s2a > 0.5],
+      ["WEH", J.weh_h, (hhs > has) || (s2h > s2a)], ["WBH", J.wbh_h, (hhs > has) && (s2h > s2a)],
+      ["FBTS", J.p1B, hhs > 0 && has > 0], ["SBTS", J.p2B, s2h > 0 && s2a > 0]
+    ];
+    for (const [key, p, y] of bin2) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+      bin(key, p, y ? 1 : 0);
+    }
+    // away side of the halves-combo pair, graded symmetrically
+    for (const [key, p, y] of [["WEH", J.weh_a, (hhs < has) || (s2h < s2a)], ["WBH", J.wbh_a, (hhs < has) && (s2h < s2a)]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+    if (s2h !== s2a) for (const [key, p, y] of [["SHDNBH", P2.p2DNBH, s2h > s2a], ["SHDNBA", P2.p2DNBA, s2h < s2a]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+    if (hhs !== has) for (const [key, p, y] of [["FHDNBH", P1.p1DNBH, hhs > has], ["FHDNBA", P1.p1DNBA, hhs < has]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+    // highest scoring half: graded only on halves that actually differ
+    if (hhs + has !== s2h + s2a) for (const [key, p, y] of [["HSH", J.hsh1, hhs + has > s2h + s2a], ["HSH", J.hsh2, s2h + s2a > hhs + has]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+    if (hhs !== s2h) for (const [key, p, y] of [["HHS", J.hhsh1, hhs > s2h], ["HHS", J.hhsh2, s2h > hhs]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+    if (has !== s2a) for (const [key, p, y] of [["AHS", J.ahsh1, has > s2a], ["AHS", J.ahsh2, s2a > has]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
   }
 
   // chronological walk-forward backtest, then the same pass leaves final state for prediction
@@ -266,8 +379,13 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       if (st.n >= 5) {
         const lp = lambdas(st, norm(m[1]), norm(m[2]));
         if (lp) {
-          grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4], d);
-          if (m[5] != null && m[6] != null) { const sh = shareFor(key); gradeHT(key, probs1(matrix1(lp.lh * sh, lp.la * sh)), m[5], m[6], d); }
+          const Pf = probs(matrix(lp.lh, lp.la));
+          grade(key, Pf, m[3], m[4], d);
+          if (m[5] != null && m[6] != null) {
+            const sh = shareFor(key);
+            const c1 = matrix1(lp.lh * sh, lp.la * sh), c2 = matrix1(lp.lh * (1 - sh), lp.la * (1 - sh));
+            gradeHT(key, probs1(c1), probsH(c2), jointH(c1, c2), m[5], m[6], m[3], m[4], d);
+          }
         }
       }
     }
@@ -308,7 +426,8 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     matched++;
     const P = probs(matrix(lp.lh, lp.la));
     const sh1 = shareFor(stKey);
-    const P1 = probs1(matrix1(lp.lh * sh1, lp.la * sh1));
+    const c1 = matrix1(lp.lh * sh1, lp.la * sh1), c2 = matrix1(lp.lh * (1 - sh1), lp.la * (1 - sh1));
+    const P1 = probs1(c1), P2 = probsH(c2), J = jointH(c1, c2);
     const probs4 = {};
     for (const k in P) probs4[k] = +P[k].toFixed(4);
     const cands = [
@@ -330,7 +449,32 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       { m: "1H", sel: "1H Home", p: P1.p1H, t: "FH1X2", w: 1 }, { m: "1H", sel: "1H Draw", p: P1.p1D, t: "FH1X2", w: 1 }, { m: "1H", sel: "1H Away", p: P1.p1A, t: "FH1X2", w: 1 },
       { m: "1H", sel: "1H Over 0.5", p: P1.p1O05, t: "FHO05", w: 1 }, { m: "1H", sel: "1H Under 0.5", p: P1.p1U05, t: "FHU05", w: 1 },
       { m: "1H", sel: "1H Over 1.5", p: P1.p1O15, t: "FHO15", w: 1 }, { m: "1H", sel: "1H Under 1.5", p: P1.p1U15, t: "FHU15", w: 1 },
-      { m: "1H", sel: "1H Home or draw", p: P1.p1DC1X, t: "FHDC1X", w: 1 }, { m: "1H", sel: "1H Home or away", p: P1.p1DC12, t: "FHDC12", w: 1 }, { m: "1H", sel: "1H Draw or away", p: P1.p1DCX2, t: "FHDCX2", w: 1 }
+      { m: "1H", sel: "1H Home or draw", p: P1.p1DC1X, t: "FHDC1X", w: 1 }, { m: "1H", sel: "1H Home or away", p: P1.p1DC12, t: "FHDC12", w: 1 }, { m: "1H", sel: "1H Draw or away", p: P1.p1DCX2, t: "FHDCX2", w: 1 },
+      { m: "1H", sel: "1H Home (no draw)", p: P1.p1DNBH, t: "FHDNBH", w: 1 }, { m: "1H", sel: "1H Away (no draw)", p: P1.p1DNBA, t: "FHDNBA", w: 1 },
+      // stage-3 second-half + halves-combo markets: same halves model, gated on the same global half-time sample
+      { m: "2H", sel: "2H Home", p: P2.p2H, t: "SH1X2", w: 1 }, { m: "2H", sel: "2H Draw", p: P2.p2D, t: "SH1X2", w: 1 }, { m: "2H", sel: "2H Away", p: P2.p2A, t: "SH1X2", w: 1 },
+      { m: "2H", sel: "2H Home or draw", p: P2.p2DC1X, t: "SHDC1X", w: 1 }, { m: "2H", sel: "2H Home or away", p: P2.p2DC12, t: "SHDC12", w: 1 }, { m: "2H", sel: "2H Draw or away", p: P2.p2DCX2, t: "SHDCX2", w: 1 },
+      { m: "2H", sel: "2H Over 0.5", p: P2.p2O05, t: "SHO05", w: 1 }, { m: "2H", sel: "2H Under 0.5", p: P2.p2U05, t: "SHU05", w: 1 },
+      { m: "2H", sel: "2H Over 1.5", p: P2.p2O15, t: "SHO15", w: 1 }, { m: "2H", sel: "2H Under 1.5", p: P2.p2U15, t: "SHU15", w: 1 },
+      { m: "2H", sel: "2H Over 2.5", p: P2.p2O25, t: "SHO25", w: 1 }, { m: "2H", sel: "2H Under 2.5", p: P2.p2U25, t: "SHU25", w: 1 },
+      { m: "2H", sel: "2H Home over 0.5", p: P2.p2HTO05, t: "SHHTO05", w: 1 }, { m: "2H", sel: "2H Away over 0.5", p: P2.p2ATO05, t: "SHATO05", w: 1 },
+      { m: "2H", sel: "2H Home (no draw)", p: P2.p2DNBH, t: "SHDNBH", w: 1 }, { m: "2H", sel: "2H Away (no draw)", p: P2.p2DNBA, t: "SHDNBA", w: 1 },
+      { m: "HC", sel: "Home win either half", p: J.weh_h, t: "WEH", w: 1 }, { m: "HC", sel: "Away win either half", p: J.weh_a, t: "WEH", w: 1 },
+      { m: "HC", sel: "Home win both halves", p: J.wbh_h, t: "WBH", w: 1 }, { m: "HC", sel: "Away win both halves", p: J.wbh_a, t: "WBH", w: 1 },
+      { m: "HC", sel: "1st half most goals", p: J.hsh1, t: "HSH", w: 1 }, { m: "HC", sel: "2nd half most goals", p: J.hsh2, t: "HSH", w: 1 },
+      { m: "HC", sel: "Home 1st half most goals", p: J.hhsh1, t: "HHS", w: 1 }, { m: "HC", sel: "Home 2nd half most goals", p: J.hhsh2, t: "HHS", w: 1 },
+      { m: "HC", sel: "Away 1st half most goals", p: J.ahsh1, t: "AHS", w: 1 }, { m: "HC", sel: "Away 2nd half most goals", p: J.ahsh2, t: "AHS", w: 1 },
+      { m: "1H", sel: "1H BTTS Yes", p: J.p1B, t: "FBTS", w: 1 }, { m: "2H", sel: "2H BTTS Yes", p: J.p2B, t: "SBTS", w: 1 },
+      // stage-4 full-time combo markets from the same score matrix (alts only)
+      { m: "XB", sel: "Home & BTTS Yes", p: P.pXBH, t: "XBTTS", w: 1 }, { m: "XB", sel: "Draw & BTTS Yes", p: P.pXBD, t: "XBTTS", w: 1 }, { m: "XB", sel: "Away & BTTS Yes", p: P.pXBA, t: "XBTTS", w: 1 },
+      { m: "XB", sel: "Home & BTTS No", p: P.pXNH, t: "XNO", w: 1 }, { m: "XB", sel: "Draw & BTTS No", p: P.pXND, t: "XNO", w: 1 }, { m: "XB", sel: "Away & BTTS No", p: P.pXNA, t: "XNO", w: 1 },
+      { m: "EG", sel: "Exactly 1 goal", p: P.pEG1, t: "EG", w: 1 }, { m: "EG", sel: "Exactly 2 goals", p: P.pEG2, t: "EG", w: 1 }, { m: "EG", sel: "Exactly 3 goals", p: P.pEG3, t: "EG", w: 1 },
+      { m: "EG", sel: "Home exactly 1 goal", p: P.pHEG1, t: "HEG", w: 1 }, { m: "EG", sel: "Home exactly 2 goals", p: P.pHEG2, t: "HEG", w: 1 },
+      { m: "EG", sel: "Away exactly 1 goal", p: P.pAEG1, t: "AEG", w: 1 }, { m: "EG", sel: "Away exactly 2 goals", p: P.pAEG2, t: "AEG", w: 1 },
+      { m: "MG", sel: "Total goals 1-2", p: P.pMG12, t: "MG", w: 1 }, { m: "MG", sel: "Total goals 2-3", p: P.pMG23, t: "MG", w: 1 },
+      { m: "MG", sel: "Total goals 3-4", p: P.pMG34, t: "MG", w: 1 }, { m: "MG", sel: "Total goals 4-5", p: P.pMG45, t: "MG", w: 1 },
+      { m: "MG", sel: "Home goals 1-2", p: P.pHMG12, t: "HMG", w: 1 }, { m: "MG", sel: "Home goals 2-3", p: P.pHMG23, t: "HMG", w: 1 },
+      { m: "MG", sel: "Away goals 1-2", p: P.pAMG12, t: "AMG", w: 1 }, { m: "MG", sel: "Away goals 2-3", p: P.pAMG23, t: "AMG", w: 1 }
       // BTTS withheld from publication for now (dry run: High tier 6 picks at 50%); it stays fully validated and graded
     ];
     let rejectedM = null;
@@ -351,8 +495,11 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
         const pAdj = (tier != null && tier < c.p && vN > 0) ? c.p + (tier - c.p) * (vN / (vN + 8)) : c.p;
         return Object.assign({}, c, { p_adj: pAdj, tier, vN }); });
       const htGate = ((valOverall["FH1X2"] || { n: 0 }).n) >= 200;
+      const HTKEYS = { "FH1X2":1,"FHO05":1,"FHU05":1,"FHO15":1,"FHU15":1,"FHDC1X":1,"FHDC12":1,"FHDCX2":1,"FHDNBH":1,"FHDNBA":1,
+        "SH1X2":1,"SHDC1X":1,"SHDC12":1,"SHDCX2":1,"SHO05":1,"SHU05":1,"SHO15":1,"SHU15":1,"SHO25":1,"SHU25":1,
+        "SHHTO05":1,"SHATO05":1,"SHDNBH":1,"SHDNBA":1,"WEH":1,"WBH":1,"HSH":1,"HHS":1,"AHS":1,"FBTS":1,"SBTS":1 };
       const ok = mx.filter(c => !c.w && c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj);
-      alts = mx.filter(c => c.p_adj >= THRESH[c.t] && (c.m !== "1H" || htGate)).sort((x, y) => y.p_adj - x.p_adj).slice(0, 12);
+      alts = mx.filter(c => c.p_adj >= THRESH[c.t] && (!HTKEYS[c.t] || htGate)).sort((x, y) => y.p_adj - x.p_adj).slice(0, 12);
       const labelFor = c => {
         const thin = minTeamN < 3 || c.vN < 8;
         if (!thin && !newLeague && !res && !stale && c.p_adj >= 0.65 && c.tier >= 0.62) return "High";
@@ -377,12 +524,12 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       sample: { lg_matches: st.n, home_n: lp.thN, away_n: lp.taN } };
   }
   const valOut = { generated: new Date().toISOString(), store_days: storeDays, store_last: storeLast,
-    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake); first-half markets graded only on stored matches with real half-time scores, first-half goal share fitted walk-forward per league",
+    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake); first-half and second-half markets and halves combos graded only on stored matches with real half-time scores (second-half goals = full-time minus half-time), first-half goal share fitted walk-forward per league; exact-goal, multigoal and 1X2/BTTS combo markets graded from the same score matrix on every graded match",
     overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), branches: branchCount, matches_excluded: identityExcluded },
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
     model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
-    markets: ["1X2", "DC 1X/12/X2", "Over/Under 0.5-4.5", "Team totals home/away 0.5/1.5", "BTTS Yes/No", "Odd/Even", "Draw no bet", "European handicap -1/-2", "Clean sheet", "Win to nil", "First half 1X2/DC/over-under 0.5-1.5"],
+    markets: ["1X2", "DC 1X/12/X2", "Over/Under 0.5-4.5", "Team totals home/away 0.5/1.5", "BTTS Yes/No", "Odd/Even", "Draw no bet", "European handicap -1/-2", "Clean sheet", "Win to nil", "First half 1X2/DC/over-under 0.5-1.5/DNB", "Second half 1X2/DC/over-under 0.5-2.5/DNB/team totals", "Halves combos (win either/both halves, highest scoring half, BTTS per half)", "1X2 & BTTS combos", "Exact goals", "Multigoals"],
     freshness: { store_days: storeDays, store_last: storeLast, stale_days: staleDays, generated: new Date().toISOString() },
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
     counts: { fixtures_matched: matched, with_pick: withPick, rejected: rejected }, picks }, null, 1));
@@ -395,5 +542,7 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   const o = valOverall;
   console.log(`universal: store ${storeDays}d/${storeLast}, matched ${matched}, with_pick ${withPick}, rejected ${JSON.stringify(rejected)}`);
   console.log(`first-half: 1X2 n ${o["FH1X2"] ? o["FH1X2"].n : 0} acc ${o["FH1X2"] ? o["FH1X2"].acc : "n/a"} brier ${o["FH1X2"] ? o["FH1X2"].brier : "n/a"} | O05 ${o["FHO05"] && o["FHO05"].n ? o["FHO05"].acc + "/" + o["FHO05"].brier : "n/a"} | U15 ${o["FHU15"] && o["FHU15"].n ? o["FHU15"].acc + "/" + o["FHU15"].brier : "n/a"} | DC1X ${o["FHDC1X"] && o["FHDC1X"].n ? o["FHDC1X"].acc + "/" + o["FHDC1X"].brier : "n/a"}`);
+  console.log(`halves-2: SH1X2 n ${o["SH1X2"] ? o["SH1X2"].n : 0} acc ${o["SH1X2"] && o["SH1X2"].acc != null ? o["SH1X2"].acc : "n/a"} | SHO05 ${o["SHO05"] && o["SHO05"].n ? o["SHO05"].acc + "/" + o["SHO05"].brier : "n/a"} | WEH ${o["WEH"] && o["WEH"].n ? o["WEH"].acc : "n/a"} | HSH ${o["HSH"] && o["HSH"].n ? o["HSH"].acc : "n/a"} | SBTS ${o["SBTS"] && o["SBTS"].n ? o["SBTS"].acc : "n/a"}`);
+  console.log(`combos: XBTTS n ${o["XBTTS"] ? o["XBTTS"].n : 0} acc ${o["XBTTS"] && o["XBTTS"].acc != null ? o["XBTTS"].acc : "n/a"} | EG2 ${o["EG"] && o["EG"].n ? o["EG"].acc : "n/a"} | MG23 ${o["MG"] && o["MG"].n ? o["MG"].acc : "n/a"} | HEG1 ${o["HEG"] && o["HEG"].n ? o["HEG"].acc : "n/a"}`);
   console.log(`validation: 1X2 acc ${o["1X2"].acc} brier ${o["1X2"].brier} ll ${o["1X2"].ll} | O2.5 ${o["O2.5"].acc}/${o["O2.5"].brier}/${o["O2.5"].ll} | BTTS ${o["BTTS"].acc}/${o["BTTS"].brier}/${o["BTTS"].ll} | DC1X ${o["DC1X"].acc}/${o["DC1X"].brier}/${o["DC1X"].ll}`);
 })();
