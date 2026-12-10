@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T05:17:06.911Z",
+ "generated": "2026-12-10T05:28:03.839Z",
  "date": "2026-12-10",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -12,13 +12,14 @@
   "Draw no bet",
   "European handicap -1/-2",
   "Clean sheet",
-  "Win to nil"
+  "Win to nil",
+  "First half 1X2/DC/over-under 0.5-1.5"
  ],
  "freshness": {
   "store_days": 45,
   "store_last": "2026-12-09",
   "stale_days": 1,
-  "generated": "2026-12-10T05:17:06.911Z"
+  "generated": "2026-12-10T05:28:03.839Z"
  },
  "validation_summary": {
   "n": 7091,
@@ -208,6 +209,54 @@
     "acc": 0.601,
     "brier": 0.2406,
     "ll": 0.6793
+   },
+   "FH1X2": {
+    "n": 241,
+    "acc": 0.548,
+    "brier": 0.6761,
+    "ll": 1.1166
+   },
+   "FHO05": {
+    "n": 241,
+    "acc": 0.747,
+    "brier": 0.1916,
+    "ll": 0.5726
+   },
+   "FHU05": {
+    "n": 241,
+    "acc": 0.747,
+    "brier": 0.1916,
+    "ll": 0.5726
+   },
+   "FHO15": {
+    "n": 241,
+    "acc": 0.585,
+    "brier": 0.2441,
+    "ll": 0.6827
+   },
+   "FHU15": {
+    "n": 241,
+    "acc": 0.585,
+    "brier": 0.2441,
+    "ll": 0.6827
+   },
+   "FHDC1X": {
+    "n": 241,
+    "acc": 0.763,
+    "brier": 0.1905,
+    "ll": 0.5728
+   },
+   "FHDC12": {
+    "n": 241,
+    "acc": 0.589,
+    "brier": 0.2439,
+    "ll": 0.681
+   },
+   "FHDCX2": {
+    "n": 241,
+    "acc": 0.635,
+    "brier": 0.2416,
+    "ll": 0.681
    }
   },
   "bands": {
@@ -1428,7 +1477,119 @@
      "rate": 0.652,
      "avg_p": 0.93
     }
-   }
+   },
+   "FH1X2": {},
+   "FHO05": {
+    "5": {
+     "n": 15,
+     "rate": 0.6,
+     "avg_p": 0.571
+    },
+    "6": {
+     "n": 83,
+     "rate": 0.723,
+     "avg_p": 0.657
+    },
+    "7": {
+     "n": 110,
+     "rate": 0.782,
+     "avg_p": 0.748
+    },
+    "8": {
+     "n": 33,
+     "rate": 0.758,
+     "avg_p": 0.845
+    }
+   },
+   "FHU05": {
+    "1": {
+     "n": 33,
+     "rate": 0.242,
+     "avg_p": 0.155
+    },
+    "2": {
+     "n": 110,
+     "rate": 0.218,
+     "avg_p": 0.252
+    },
+    "3": {
+     "n": 83,
+     "rate": 0.277,
+     "avg_p": 0.343
+    },
+    "4": {
+     "n": 15,
+     "rate": 0.4,
+     "avg_p": 0.429
+    }
+   },
+   "FHO15": {
+    "1": {
+     "n": 2,
+     "rate": 0,
+     "avg_p": 0.167
+    },
+    "2": {
+     "n": 65,
+     "rate": 0.385,
+     "avg_p": 0.263
+    },
+    "3": {
+     "n": 87,
+     "rate": 0.356,
+     "avg_p": 0.35
+    },
+    "4": {
+     "n": 59,
+     "rate": 0.458,
+     "avg_p": 0.442
+    },
+    "5": {
+     "n": 18,
+     "rate": 0.389,
+     "avg_p": 0.543
+    },
+    "6": {
+     "n": 10,
+     "rate": 0.4,
+     "avg_p": 0.622
+    }
+   },
+   "FHU15": {
+    "3": {
+     "n": 10,
+     "rate": 0.6,
+     "avg_p": 0.378
+    },
+    "4": {
+     "n": 18,
+     "rate": 0.611,
+     "avg_p": 0.457
+    },
+    "5": {
+     "n": 59,
+     "rate": 0.542,
+     "avg_p": 0.558
+    },
+    "6": {
+     "n": 87,
+     "rate": 0.644,
+     "avg_p": 0.65
+    },
+    "7": {
+     "n": 65,
+     "rate": 0.615,
+     "avg_p": 0.737
+    },
+    "8": {
+     "n": 2,
+     "rate": 1,
+     "avg_p": 0.833
+    }
+   },
+   "FHDC1X": {},
+   "FHDC12": {},
+   "FHDCX2": {}
   }
  },
  "counts": {
@@ -1529,6 +1690,16 @@
      "label": "Medium",
      "tier": 0.827,
      "vN": 52
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8271,
+     "p_adj": 0.8271,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.875,
+     "vN": 16
     },
     {
      "m": "DC",
@@ -1690,6 +1861,26 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7367,
+     "p_adj": 0.7367,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7365,
+     "p_adj": 0.7365,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.789,
@@ -1839,6 +2030,16 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.838,
+     "p_adj": 0.7654,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.8522,
@@ -1847,6 +2048,16 @@
      "label": "Medium",
      "tier": 0.714,
      "vN": 21
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7736,
+     "p_adj": 0.7479,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -2109,6 +2320,16 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8688,
+     "p_adj": 0.7664,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.9006,
@@ -2117,6 +2338,16 @@
      "label": "Medium",
      "tier": 0.714,
      "vN": 21
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8207,
+     "p_adj": 0.7494,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -2308,6 +2539,16 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7387,
+     "p_adj": 0.7387,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.7855,
@@ -2445,6 +2686,16 @@
      "label": "Medium",
      "tier": 0.905,
      "vN": 21
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7915,
+     "p_adj": 0.7484,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -2665,6 +2916,16 @@
      "label": "Medium",
      "tier": 0.81,
      "vN": 21
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7792,
+     "p_adj": 0.7635,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -2978,6 +3239,16 @@
      "vN": 17
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8218,
+     "p_adj": 0.7649,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7399,
@@ -3177,6 +3448,16 @@
    },
    "rejected": null,
    "alts": [
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7702,
+     "p_adj": 0.7632,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
     {
      "m": "TT",
      "sel": "Home over 0.5",
@@ -3476,6 +3757,16 @@
      "vN": 24
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.773,
+     "p_adj": 0.7633,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7434,
@@ -3603,6 +3894,26 @@
      "label": "Medium",
      "tier": 0.792,
      "vN": 24
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8613,
+     "p_adj": 0.7662,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8138,
+     "p_adj": 0.7491,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -3784,6 +4095,16 @@
      "vN": 24
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7542,
+     "p_adj": 0.7472,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 2.5",
      "p": 0.644,
@@ -3913,6 +4234,16 @@
      "vN": 24
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7695,
+     "p_adj": 0.7632,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7564,
@@ -3921,6 +4252,16 @@
      "label": "Medium",
      "tier": 0.792,
      "vN": 24
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7219,
+     "p_adj": 0.7219,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -4020,6 +4361,16 @@
      "label": "Medium",
      "tier": 0.929,
      "vN": 14
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7678,
+     "p_adj": 0.7632,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -4252,6 +4603,16 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8088,
+     "p_adj": 0.7645,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 1.5",
      "p": 0.8269,
@@ -4260,6 +4621,16 @@
      "label": "Medium",
      "tier": 0.714,
      "vN": 21
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7361,
+     "p_adj": 0.7361,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -4391,6 +4762,16 @@
      "vN": 21
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.739,
+     "p_adj": 0.739,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 1.5",
      "p": 0.6399,
@@ -4498,6 +4879,16 @@
      "label": "High",
      "tier": 0.852,
      "vN": 108
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8213,
+     "p_adj": 0.7649,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -4750,6 +5141,26 @@
      "vN": 10
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8288,
+     "p_adj": 0.7651,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8363,
+     "p_adj": 0.7499,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away over 0.5",
      "p": 0.7406,
@@ -4970,6 +5381,16 @@
      "vN": 51
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7375,
+     "p_adj": 0.7375,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.738,
+     "vN": 42
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.8098,
@@ -4978,6 +5399,16 @@
      "label": "High",
      "tier": 0.725,
      "vN": 51
+    },
+    {
+     "m": "1H",
+     "sel": "1H Under 1.5",
+     "p": 0.762,
+     "p_adj": 0.7015,
+     "t": "FHU15",
+     "label": "High",
+     "tier": 0.69,
+     "vN": 42
     },
     {
      "m": "TT",
@@ -5117,6 +5548,26 @@
      "label": "Medium",
      "tier": 0.808,
      "vN": 26
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7411,
+     "p_adj": 0.7239,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.714,
+     "vN": 14
+    },
+    {
+     "m": "1H",
+     "sel": "1H Under 1.5",
+     "p": 0.7501,
+     "p_adj": 0.6819,
+     "t": "FHU15",
+     "label": "Medium",
+     "tier": 0.643,
+     "vN": 14
     },
     {
      "m": "TT",
@@ -5278,6 +5729,16 @@
      "vN": 22
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8654,
+     "p_adj": 0.7663,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.8064,
@@ -5286,6 +5747,16 @@
      "label": "Medium",
      "tier": 0.727,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7233,
+     "p_adj": 0.7233,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -5415,6 +5886,16 @@
      "label": "Medium",
      "tier": 0.818,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7949,
+     "p_adj": 0.764,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -5564,6 +6045,16 @@
      "label": "Medium",
      "tier": 0.818,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8145,
+     "p_adj": 0.7647,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -5864,6 +6355,16 @@
      "vN": 153
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.786,
+     "p_adj": 0.7637,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 1.5",
      "p": 0.7591,
@@ -6043,6 +6544,16 @@
      "vN": 153
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8192,
+     "p_adj": 0.7493,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away over 1.5",
      "p": 0.6543,
@@ -6182,6 +6693,16 @@
      "vN": 153
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8367,
+     "p_adj": 0.7654,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.7593,
@@ -6190,6 +6711,16 @@
      "label": "Medium",
      "tier": 0.765,
      "vN": 153
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7543,
+     "p_adj": 0.7472,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -6309,6 +6840,16 @@
      "label": "Medium",
      "tier": 0.805,
      "vN": 41
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7399,
+     "p_adj": 0.7399,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.929,
+     "vN": 14
     },
     {
      "m": "TT",
@@ -7011,6 +7552,16 @@
      "vN": 13
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7995,
+     "p_adj": 0.7642,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.7825,
@@ -7444,6 +7995,16 @@
      "vN": 93
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.818,
+     "p_adj": 0.7648,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7356,
@@ -7621,6 +8182,16 @@
      "label": "Medium",
      "tier": 0.8,
      "vN": 10
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7336,
+     "p_adj": 0.7336,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -8339,6 +8910,16 @@
      "vN": 7091
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7495,
+     "p_adj": 0.7471,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.7318,
@@ -8678,6 +9259,16 @@
      "vN": 15
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8355,
+     "p_adj": 0.7653,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.7914,
@@ -8815,6 +9406,16 @@
      "label": "Medium",
      "tier": 0.802,
      "vN": 81
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7662,
+     "p_adj": 0.7631,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -9075,6 +9676,16 @@
      "vN": 81
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.862,
+     "p_adj": 0.7662,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.8209,
@@ -9224,6 +9835,16 @@
      "vN": 81
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8013,
+     "p_adj": 0.7642,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.8386,
@@ -9363,6 +9984,16 @@
      "vN": 81
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8035,
+     "p_adj": 0.7643,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.739,
@@ -9490,6 +10121,16 @@
      "label": "Medium",
      "tier": 0.802,
      "vN": 81
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.726,
+     "p_adj": 0.726,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -9740,6 +10381,16 @@
      "vN": 81
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7885,
+     "p_adj": 0.7638,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.8094,
@@ -9988,6 +10639,16 @@
      "vN": 81
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8239,
+     "p_adj": 0.765,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.7469,
@@ -10115,6 +10776,16 @@
      "label": "Medium",
      "tier": 0.969,
      "vN": 32
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7436,
+     "p_adj": 0.7436,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -10315,6 +10986,16 @@
      "label": "Medium",
      "tier": 0.778,
      "vN": 18
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7668,
+     "p_adj": 0.7631,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -10545,6 +11226,16 @@
      "label": "Medium",
      "tier": 0.908,
      "vN": 142
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8547,
+     "p_adj": 0.7659,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -10787,6 +11478,16 @@
      "vN": 15
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.776,
+     "p_adj": 0.7634,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home under 1.5",
      "p": 0.7305,
@@ -10904,6 +11605,16 @@
      "label": "Medium",
      "tier": 0.864,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8082,
+     "p_adj": 0.7645,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -11164,6 +11875,16 @@
      "label": "Medium",
      "tier": 0.909,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7595,
+     "p_adj": 0.7474,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -11596,6 +12317,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8639,
+     "p_adj": 0.7662,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.8747,
@@ -11755,6 +12486,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7416,
+     "p_adj": 0.7416,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away over 0.5",
      "p": 0.7228,
@@ -11902,6 +12643,16 @@
      "label": "Medium",
      "tier": 0.778,
      "vN": 194
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.745,
+     "p_adj": 0.745,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -12132,6 +12883,16 @@
      "label": "Medium",
      "tier": 0.692,
      "vN": 13
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.742,
+     "p_adj": 0.742,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -12390,6 +13151,16 @@
      "label": "Medium",
      "tier": 0.692,
      "vN": 13
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7423,
+     "p_adj": 0.7423,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -12754,6 +13525,16 @@
      "vN": 26
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7239,
+     "p_adj": 0.7239,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 1.5",
      "p": 0.7139,
@@ -12911,6 +13692,16 @@
      "label": "Medium",
      "tier": 0.808,
      "vN": 26
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7522,
+     "p_adj": 0.7472,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -13232,6 +14023,16 @@
      "label": "Medium",
      "tier": 0.769,
      "vN": 13
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8767,
+     "p_adj": 0.7667,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "CS",
@@ -13930,6 +14731,16 @@
      "vN": 12
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7396,
+     "p_adj": 0.7396,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.7373,
@@ -14067,6 +14878,26 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.821,
+     "p_adj": 0.7649,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7907,
+     "p_adj": 0.7484,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -14218,6 +15049,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8672,
+     "p_adj": 0.7663,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.759,
@@ -14226,6 +15067,16 @@
      "label": "Medium",
      "tier": 0.875,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7545,
+     "p_adj": 0.7472,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -14365,6 +15216,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8168,
+     "p_adj": 0.7647,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -14526,6 +15387,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7797,
+     "p_adj": 0.7481,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.711,
@@ -14655,6 +15526,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7648,
+     "p_adj": 0.7631,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7623,
@@ -14663,6 +15544,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7364,
+     "p_adj": 0.7364,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -14885,6 +15776,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.745,
+     "p_adj": 0.745,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7425,
@@ -15034,6 +15935,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7682,
+     "p_adj": 0.7477,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.7339,
@@ -15171,6 +16082,16 @@
      "label": "Medium",
      "tier": 0.792,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.753,
+     "p_adj": 0.7472,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -15300,6 +16221,26 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.835,
+     "p_adj": 0.7653,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7201,
+     "p_adj": 0.7201,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -15449,6 +16390,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7862,
+     "p_adj": 0.7637,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -15608,6 +16559,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7462,
+     "p_adj": 0.7462,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -15707,6 +16668,16 @@
      "label": "Medium",
      "tier": 0.875,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8059,
+     "p_adj": 0.7644,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -15876,6 +16847,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 48
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.9284,
+     "p_adj": 0.7683,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -16057,6 +17038,16 @@
      "vN": 153
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7804,
+     "p_adj": 0.7481,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.74,
@@ -16194,6 +17185,16 @@
      "label": "Medium",
      "tier": 0.941,
      "vN": 17
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7914,
+     "p_adj": 0.7639,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -16355,6 +17356,26 @@
      "vN": 40
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8185,
+     "p_adj": 0.7648,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7204,
+     "p_adj": 0.7204,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.812,
@@ -16502,6 +17523,16 @@
      "label": "Medium",
      "tier": 0.85,
      "vN": 40
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7495,
+     "p_adj": 0.7495,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -16762,6 +17793,26 @@
    "rejected": null,
    "alts": [
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8009,
+     "p_adj": 0.7642,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.797,
+     "p_adj": 0.7486,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away over 0.5",
      "p": 0.7375,
@@ -16921,6 +17972,16 @@
      "vN": 26
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7924,
+     "p_adj": 0.7639,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home under 1.5",
      "p": 0.8372,
@@ -17039,6 +18100,26 @@
    },
    "rejected": null,
    "alts": [
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8036,
+     "p_adj": 0.7643,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7818,
+     "p_adj": 0.7481,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
+    },
     {
      "m": "O/U",
      "sel": "Over 1.5",
@@ -17199,6 +18280,16 @@
      "vN": 26
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7939,
+     "p_adj": 0.764,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.7508,
@@ -17316,6 +18407,16 @@
      "label": "Medium",
      "tier": 0.808,
      "vN": 26
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7991,
+     "p_adj": 0.7642,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -17455,6 +18556,16 @@
      "label": "Medium",
      "tier": 0.769,
      "vN": 26
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8679,
+     "p_adj": 0.7664,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -17745,6 +18856,16 @@
      "vN": 40
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.745,
+     "p_adj": 0.745,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7329,
@@ -17882,6 +19003,16 @@
      "label": "Medium",
      "tier": 0.815,
      "vN": 27
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8725,
+     "p_adj": 0.7665,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -18023,6 +19154,16 @@
      "vN": 48
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8235,
+     "p_adj": 0.7649,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.877,
@@ -18150,6 +19291,16 @@
      "label": "Medium",
      "tier": 0.786,
      "vN": 42
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7962,
+     "p_adj": 0.7641,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -18607,6 +19758,16 @@
      "label": "Medium",
      "tier": 0.814,
      "vN": 7091
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7898,
+     "p_adj": 0.7639,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -19522,6 +20683,16 @@
      "vN": 101
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.735,
+     "p_adj": 0.735,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.8174,
@@ -19813,6 +20984,16 @@
      "vN": 101
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7282,
+     "p_adj": 0.7282,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DNB",
      "sel": "Away (no draw)",
      "p": 0.8375,
@@ -19942,6 +21123,16 @@
      "vN": 101
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8256,
+     "p_adj": 0.7495,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 2.5",
      "p": 0.78,
@@ -20069,6 +21260,26 @@
      "label": "Medium",
      "tier": 0.812,
      "vN": 101
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8611,
+     "p_adj": 0.7662,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.764,
+     "p_adj": 0.7475,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -20230,6 +21441,26 @@
      "vN": 101
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8822,
+     "p_adj": 0.7668,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7719,
+     "p_adj": 0.7478,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.7266,
@@ -20389,6 +21620,16 @@
      "vN": 101
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8118,
+     "p_adj": 0.7491,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DNB",
      "sel": "Away (no draw)",
      "p": 0.8266,
@@ -20526,6 +21767,16 @@
      "label": "Medium",
      "tier": 0.774,
      "vN": 53
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8179,
+     "p_adj": 0.7648,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -21185,6 +22436,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.861,
+     "p_adj": 0.7661,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.8078,
@@ -21354,6 +22615,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8232,
+     "p_adj": 0.7649,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.8107,
@@ -21511,6 +22782,26 @@
      "label": "High",
      "tier": 0.778,
      "vN": 194
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8984,
+     "p_adj": 0.7674,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7319,
+     "p_adj": 0.7319,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -21682,6 +22973,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7859,
+     "p_adj": 0.7637,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or draw",
      "p": 0.759,
@@ -21819,6 +23120,16 @@
      "label": "Medium",
      "tier": 0.887,
      "vN": 194
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8088,
+     "p_adj": 0.7645,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -21978,6 +23289,16 @@
      "label": "High",
      "tier": 0.887,
      "vN": 194
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7985,
+     "p_adj": 0.7641,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -22367,6 +23688,16 @@
    "rejected": null,
    "alts": [
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8302,
+     "p_adj": 0.8302,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.889,
+     "vN": 27
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.823,
@@ -22514,6 +23845,16 @@
      "label": "High",
      "tier": 0.737,
      "vN": 391
+    },
+    {
+     "m": "1H",
+     "sel": "1H Draw or away",
+     "p": 0.8163,
+     "p_adj": 0.7297,
+     "t": "FHDCX2",
+     "label": "High",
+     "tier": 0.704,
+     "vN": 27
     },
     {
      "m": "TT",
@@ -25406,6 +26747,16 @@
      "vN": 153
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.9046,
+     "p_adj": 0.7676,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.6876,
@@ -26567,6 +27918,16 @@
      "vN": 15
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8266,
+     "p_adj": 0.765,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.8163,
@@ -26837,6 +28198,16 @@
      "vN": 194
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7352,
+     "p_adj": 0.7352,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DNB",
      "sel": "Away (no draw)",
      "p": 0.8154,
@@ -27067,6 +28438,16 @@
      "vN": 42
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8455,
+     "p_adj": 0.7657,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home under 1.5",
      "p": 0.7428,
@@ -27226,6 +28607,16 @@
      "vN": 39
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8546,
+     "p_adj": 0.7659,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home under 1.5",
      "p": 0.7759,
@@ -27363,6 +28754,16 @@
      "label": "High",
      "tier": 0.795,
      "vN": 39
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.831,
+     "p_adj": 0.7652,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -27482,6 +28883,16 @@
      "label": "High",
      "tier": 0.795,
      "vN": 39
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8571,
+     "p_adj": 0.766,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -27611,6 +29022,16 @@
      "label": "High",
      "tier": 0.872,
      "vN": 39
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7402,
+     "p_adj": 0.7402,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -28738,6 +30159,16 @@
      "vN": 24
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7537,
+     "p_adj": 0.7537,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7631,
@@ -28746,6 +30177,16 @@
      "label": "Medium",
      "tier": 0.75,
      "vN": 24
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7441,
+     "p_adj": 0.7441,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -28885,6 +30326,16 @@
      "label": "Medium",
      "tier": 0.818,
      "vN": 11
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8599,
+     "p_adj": 0.7661,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -29183,6 +30634,16 @@
      "label": "Medium",
      "tier": 0.854,
      "vN": 391
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.773,
+     "p_adj": 0.773,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.889,
+     "vN": 27
     },
     {
      "m": "TT",
@@ -29533,6 +30994,16 @@
    },
    "rejected": null,
    "alts": [
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8017,
+     "p_adj": 0.8017,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.889,
+     "vN": 27
+    },
     {
      "m": "O/U",
      "sel": "Under 4.5",
@@ -29893,6 +31364,16 @@
      "vN": 7091
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8181,
+     "p_adj": 0.7648,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 3.5",
      "p": 0.851,
@@ -30040,6 +31521,16 @@
      "label": "Medium",
      "tier": 0.762,
      "vN": 42
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8092,
+     "p_adj": 0.7645,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -30262,6 +31753,16 @@
      "vN": 7091
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7329,
+     "p_adj": 0.7329,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away over 1.5",
      "p": 0.6542,
@@ -30460,6 +31961,16 @@
      "label": "Medium",
      "tier": 0.854,
      "vN": 391
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7445,
+     "p_adj": 0.7445,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.889,
+     "vN": 27
     },
     {
      "m": "O/U",
@@ -31158,6 +32669,16 @@
      "vN": 18
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7587,
+     "p_adj": 0.7587,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.745,
@@ -31315,6 +32836,16 @@
      "label": "Medium",
      "tier": 0.944,
      "vN": 18
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.751,
+     "p_adj": 0.7471,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -32132,6 +33663,16 @@
      "vN": 83
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7694,
+     "p_adj": 0.7632,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Over 1.5",
      "p": 0.7558,
@@ -32299,6 +33840,16 @@
      "label": "Medium",
      "tier": 0.771,
      "vN": 83
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7792,
+     "p_adj": 0.7635,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -32470,6 +34021,16 @@
      "vN": 22
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.9138,
+     "p_adj": 0.7678,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Home over 0.5",
      "p": 0.7961,
@@ -32617,6 +34178,16 @@
      "label": "High",
      "tier": 0.818,
      "vN": 22
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8083,
+     "p_adj": 0.7645,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -32788,6 +34359,26 @@
      "vN": 83
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8627,
+     "p_adj": 0.7662,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7316,
+     "p_adj": 0.7316,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.7883,
@@ -32945,6 +34536,26 @@
      "label": "High",
      "tier": 0.867,
      "vN": 30
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7974,
+     "p_adj": 0.7641,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.734,
+     "p_adj": 0.734,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -33197,6 +34808,16 @@
      "vN": 18
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7514,
+     "p_adj": 0.7514,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7367,
@@ -33356,6 +34977,16 @@
      "vN": 18
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.9017,
+     "p_adj": 0.7675,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.8588,
@@ -33374,6 +35005,16 @@
      "label": "Medium",
      "tier": 0.667,
      "vN": 18
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.732,
+     "p_adj": 0.732,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "DNB",
@@ -33525,6 +35166,16 @@
      "vN": 18
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7746,
+     "p_adj": 0.7634,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7534,
@@ -33674,6 +35325,16 @@
      "vN": 18
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7444,
+     "p_adj": 0.7444,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7269,
@@ -33801,6 +35462,16 @@
      "label": "Medium",
      "tier": 0.944,
      "vN": 18
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7944,
+     "p_adj": 0.764,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -33992,6 +35663,16 @@
      "vN": 13
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8663,
+     "p_adj": 0.7663,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7344,
@@ -34121,6 +35802,16 @@
      "vN": 142
     },
     {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7702,
+     "p_adj": 0.7632,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
+    },
+    {
      "m": "TT",
      "sel": "Away under 1.5",
      "p": 0.7717,
@@ -34238,6 +35929,16 @@
      "label": "Medium",
      "tier": 0.775,
      "vN": 142
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7309,
+     "p_adj": 0.7309,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -34367,6 +36068,16 @@
      "label": "Medium",
      "tier": 0.775,
      "vN": 142
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7406,
+     "p_adj": 0.7406,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "TT",
@@ -34579,6 +36290,16 @@
      "vN": 36
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7449,
+     "p_adj": 0.7449,
+     "t": "FHO05",
+     "label": "Medium",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DC",
      "sel": "Home or away",
      "p": 0.7723,
@@ -34716,6 +36437,16 @@
      "label": "Medium",
      "tier": 0.778,
      "vN": 36
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7284,
+     "p_adj": 0.7284,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.763,
+     "vN": 241
     },
     {
      "m": "DC",
@@ -35088,6 +36819,16 @@
      "label": "High",
      "tier": 0.76,
      "vN": 25
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7476,
+     "p_adj": 0.7476,
+     "t": "FHDC1X",
+     "label": "High",
+     "tier": 0.763,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -35705,6 +37446,16 @@
      "vN": 62
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.814,
+     "p_adj": 0.7492,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "DNB",
      "sel": "Away (no draw)",
      "p": 0.7262,
@@ -35872,6 +37623,16 @@
      "label": "High",
      "tier": 0.742,
      "vN": 62
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.8274,
+     "p_adj": 0.7496,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
     }
    ],
    "reserve": {
@@ -36599,6 +38360,16 @@
      "vN": 62
     },
     {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.774,
+     "p_adj": 0.7479,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
+    },
+    {
      "m": "O/U",
      "sel": "Under 4.5",
      "p": 0.7225,
@@ -36726,6 +38497,16 @@
      "label": "High",
      "tier": 0.742,
      "vN": 62
+    },
+    {
+     "m": "1H",
+     "sel": "1H Over 0.5",
+     "p": 0.7726,
+     "p_adj": 0.7478,
+     "t": "FHO05",
+     "label": "High",
+     "tier": 0.747,
+     "vN": 241
     },
     {
      "m": "O/U",
@@ -36895,6 +38676,16 @@
      "label": "Medium",
      "tier": 0.805,
      "vN": 41
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.7648,
+     "p_adj": 0.7648,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.929,
+     "vN": 14
     },
     {
      "m": "DC",

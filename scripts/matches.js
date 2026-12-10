@@ -33,7 +33,8 @@ async function api(path) {
         home: { id: m.teams.home.id, name: m.teams.home.name, logo: m.teams.home.logo },
         away: { id: m.teams.away.id, name: m.teams.away.name, logo: m.teams.away.logo }
       },
-      goals: m.goals
+      goals: m.goals,
+      score: m.score ? { fulltime: m.score.fulltime, halftime: m.score.halftime } : undefined
     }));
     fs.writeFileSync("data/d" + o + ".json", JSON.stringify({
       date, generated: new Date().toISOString(), response

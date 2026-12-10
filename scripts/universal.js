@@ -57,6 +57,24 @@ function probs(m) {
     pHCS:hcs, pACS:acs, pWTNH:wtnh, pWTNA:wtna };
 }
 
+// First-half matrix: the same Poisson model at half-time goal scale.
+function matrix1(lh, la) {
+  const cells = [];
+  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) cells.push({ i: i, j: j, p: pois(lh, i) * pois(la, j) });
+  const tot = cells.reduce((s, c) => s + c.p, 0);
+  cells.forEach(c => { c.p /= tot; });
+  return cells;
+}
+function probs1(cells) {
+  let h = 0, d = 0, a = 0, o05 = 0, o15 = 0;
+  for (const c of cells) {
+    if (c.i > c.j) h += c.p; else if (c.i === c.j) d += c.p; else a += c.p;
+    if (c.i + c.j >= 1) o05 += c.p;
+    if (c.i + c.j >= 2) o15 += c.p;
+  }
+  return { p1H: h, p1D: d, p1A: a, p1O05: o05, p1U05: 1 - o05, p1O15: o15, p1U15: 1 - o15, p1DC1X: h + d, p1DC12: h + a, p1DCX2: d + a };
+}
+
 // state = per-league running tallies; fit() derives ratings from it
 function newState() { return { n: 0, hg: 0, ag: 0, T: {} }; }
 function addMatch(st, h, a, hs, as) {
@@ -93,7 +111,9 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   "HTO05": 0.72, "HTO15": 0.60, "HTU15": 0.62, "ATO05": 0.72, "ATO15": 0.60, "ATU15": 0.62,
   "ODD": 0.55, "EVEN": 0.55, "DNBH": 0.62, "DNBA": 0.62,
   "EH1H": 0.52, "EH1A": 0.52, "EH2H": 0.50, "EH2A": 0.50,
-  "HCS": 0.55, "ACS": 0.55, "WTNH": 0.55, "WTNA": 0.55 }; // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish; stage-1 wider markets each carry their own threshold
+  "HCS": 0.55, "ACS": 0.55, "WTNH": 0.55, "WTNA": 0.55,
+  "FH1X2": 0.55, "FHO05": 0.72, "FHU05": 0.72, "FHO15": 0.60, "FHU15": 0.62,
+  "FHDC1X": 0.72, "FHDC12": 0.70, "FHDCX2": 0.72 }; // FH* = first-half markets, staged // DC keyed per selection: candidates carry DC1X/DC12/DCX2, the old "DC" key never matched so double chance could never publish; stage-1 wider markets each carry their own threshold
 
 (async () => {
   const td = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
@@ -102,6 +122,22 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   const storeDays = dates.length, storeLast = dates[dates.length - 1];
   const staleDays = Math.max(0, Math.round((new Date(all.date + "T00:00:00Z") - new Date(storeLast + "T00:00:00Z")) / 864e5));
   const stale = staleDays > 10;
+
+  // first-half goal share: HT goals as a fraction of FT goals, fitted only from
+  // stored matches that carry real half-time scores; shrunk toward the 45%
+  // football-wide prior and updated only with matches already graded, so the
+  // walk-forward stays honest
+  const HT_PRIOR = 0.45, HT_K = 150, HT_LG_K = 40;
+  const htAcc = {}; // state key -> { ht, ft }
+  let gHT = 0, gFT = 0;
+  const shareFor = slug => {
+    const l = htAcc[slug];
+    if (l && l.ft >= HT_LG_K) {
+      const g = (gHT + HT_PRIOR * HT_K) / (gFT + HT_K);
+      return Math.min(0.58, Math.max(0.30, (l.ht + g * HT_LG_K) / (l.ft + HT_LG_K)));
+    }
+    return Math.min(0.58, Math.max(0.30, (gHT + HT_PRIOR * HT_K) / (gFT + HT_K)));
+  };
 
   // per-league state
   const L = {};
@@ -198,6 +234,26 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     }
   }
 
+  // first-half markets: graded only on stored matches with real half-time scores
+  function gradeHT(slug, P1, hhs, has, d) {
+    if (P1) for (const r of [["FH1X2","1H Home",P1.p1H,hhs>has],["FH1X2","1H Draw",P1.p1D,hhs===has],["FH1X2","1H Away",P1.p1A,hhs<has],["FHDC1X","1H 1X",P1.p1DC1X,hhs>=has],["FHDC12","1H 12",P1.p1DC12,hhs!==has],["FHDCX2","1H 2X",P1.p1DCX2,hhs<=has]]) if (valRows.length < 40000) valRows.push({d:d,m:r[0],s:r[1],p:+r[2].toFixed(3),y:r[3]?1:0});
+    const s1 = mk("FH1X2"), l1 = lmk(slug, "FH1X2");
+    for (const s of [s1, l1]) {
+      s.n++;
+      const y = { H: hhs > has ? 1 : 0, D: hhs === has ? 1 : 0, A: hhs < has ? 1 : 0 };
+      const b = Math.pow(P1.p1H - y.H, 2) + Math.pow(P1.p1D - y.D, 2) + Math.pow(P1.p1A - y.A, 2);
+      s.brier += b; s.ll += -Math.log(Math.max(y.H ? P1.p1H : y.D ? P1.p1D : P1.p1A, 1e-12));
+      if ((y.H && P1.p1H >= P1.p1A) || (y.A && P1.p1A > P1.p1H) || (y.D && P1.p1D > P1.p1H && P1.p1D >= P1.p1A)) s.hits++;
+    }
+    for (const [key, p, y] of [["FHO05", P1.p1O05, hhs + has > 0.5], ["FHU05", P1.p1U05, hhs + has < 0.5], ["FHO15", P1.p1O15, hhs + has > 1.5], ["FHU15", P1.p1U15, hhs + has < 1.5]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+      bin(key, p, y ? 1 : 0);
+    }
+    for (const [key, p, y] of [["FHDC1X", P1.p1DC1X, hhs >= has], ["FHDC12", P1.p1DC12, hhs !== has], ["FHDCX2", P1.p1DCX2, hhs <= has]]) {
+      for (const s of [mk(key), lmk(slug, key)]) { s.n++; s.brier += Math.pow(p - (y ? 1 : 0), 2); s.ll += -(y ? Math.log(Math.max(p, 1e-12)) : Math.log(Math.max(1 - p, 1e-12))); if ((p >= 0.5) === y) s.hits++; }
+    }
+  }
+
   // chronological walk-forward backtest, then the same pass leaves final state for prediction
   for (const d of dates) {
     const todays = {};
@@ -207,9 +263,16 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       if (!key) continue;
       const st = L[key];
       if (st.n >= 5 && !todays[slug]) todays[slug] = true;
-      if (st.n >= 5) { const lp = lambdas(st, norm(m[1]), norm(m[2])); if (lp) grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4], d); }
+      if (st.n >= 5) {
+        const lp = lambdas(st, norm(m[1]), norm(m[2]));
+        if (lp) {
+          grade(key, probs(matrix(lp.lh, lp.la)), m[3], m[4], d);
+          if (m[5] != null && m[6] != null) { const sh = shareFor(key); gradeHT(key, probs1(matrix1(lp.lh * sh, lp.la * sh)), m[5], m[6], d); }
+        }
+      }
     }
     for (const m of td.days[d]) { const key = stateKey(m[0], m[1], m[2]); if (key) addMatch(L[key], m[1], m[2], m[3], m[4]); }
+    for (const m of td.days[d]) if (m[5] != null && m[6] != null) { const k2 = stateKey(m[0], m[1], m[2]); if (!k2) continue; const g = m[5] + m[6], f = m[3] + m[4]; gHT += g; gFT += f; const acc = htAcc[k2] || (htAcc[k2] = { ht: 0, ft: 0 }); acc.ht += g; acc.ft += f; }
   }
   for (const key in valOverall) { const s = valOverall[key]; s.acc = s.n ? +(s.hits / s.n).toFixed(3) : null; s.brier = s.n ? +(s.brier / s.n).toFixed(4) : null; s.ll = s.n ? +(s.ll / s.n).toFixed(4) : null; }
   const leagueCount = {};
@@ -244,6 +307,8 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
     if (!(lp.avgGoals >= 1.2 && lp.avgGoals <= 6.5 && lp.avgHome >= 0.2 && lp.avgAway >= 0.2)) { rejected.league_baseline_outlier++; continue; }
     matched++;
     const P = probs(matrix(lp.lh, lp.la));
+    const sh1 = shareFor(stKey);
+    const P1 = probs1(matrix1(lp.lh * sh1, lp.la * sh1));
     const probs4 = {};
     for (const k in P) probs4[k] = +P[k].toFixed(4);
     const cands = [
@@ -260,7 +325,12 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       { m: "DNB", sel: "Home (no draw)", p: P.pDNBH, t: "DNBH", w: 1 }, { m: "DNB", sel: "Away (no draw)", p: P.pDNBA, t: "DNBA", w: 1 },
       { m: "EH", sel: "Home -1", p: P.pEH1H, t: "EH1H", w: 1 }, { m: "EH", sel: "Away -1", p: P.pEH1A, t: "EH1A", w: 1 },
       { m: "CS", sel: "Home clean sheet", p: P.pHCS, t: "HCS", w: 1 }, { m: "CS", sel: "Away clean sheet", p: P.pACS, t: "ACS", w: 1 },
-      { m: "CS", sel: "Home win to nil", p: P.pWTNH, t: "WTNH", w: 1 }, { m: "CS", sel: "Away win to nil", p: P.pWTNA, t: "WTNA", w: 1 }
+      { m: "CS", sel: "Home win to nil", p: P.pWTNH, t: "WTNH", w: 1 }, { m: "CS", sel: "Away win to nil", p: P.pWTNA, t: "WTNA", w: 1 },
+      // stage-2 first-half markets: real half-time scores only, publish gated on a global half-time sample of 200+
+      { m: "1H", sel: "1H Home", p: P1.p1H, t: "FH1X2", w: 1 }, { m: "1H", sel: "1H Draw", p: P1.p1D, t: "FH1X2", w: 1 }, { m: "1H", sel: "1H Away", p: P1.p1A, t: "FH1X2", w: 1 },
+      { m: "1H", sel: "1H Over 0.5", p: P1.p1O05, t: "FHO05", w: 1 }, { m: "1H", sel: "1H Under 0.5", p: P1.p1U05, t: "FHU05", w: 1 },
+      { m: "1H", sel: "1H Over 1.5", p: P1.p1O15, t: "FHO15", w: 1 }, { m: "1H", sel: "1H Under 1.5", p: P1.p1U15, t: "FHU15", w: 1 },
+      { m: "1H", sel: "1H Home or draw", p: P1.p1DC1X, t: "FHDC1X", w: 1 }, { m: "1H", sel: "1H Home or away", p: P1.p1DC12, t: "FHDC12", w: 1 }, { m: "1H", sel: "1H Draw or away", p: P1.p1DCX2, t: "FHDCX2", w: 1 }
       // BTTS withheld from publication for now (dry run: High tier 6 picks at 50%); it stays fully validated and graded
     ];
     let rejectedM = null;
@@ -280,8 +350,9 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       const mx = cands.map(c => { const tier = tierFor(c), vN = vNFor(c);
         const pAdj = (tier != null && tier < c.p && vN > 0) ? c.p + (tier - c.p) * (vN / (vN + 8)) : c.p;
         return Object.assign({}, c, { p_adj: pAdj, tier, vN }); });
+      const htGate = ((valOverall["FH1X2"] || { n: 0 }).n) >= 200;
       const ok = mx.filter(c => !c.w && c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj);
-      alts = mx.filter(c => c.p_adj >= THRESH[c.t]).sort((x, y) => y.p_adj - x.p_adj).slice(0, 12);
+      alts = mx.filter(c => c.p_adj >= THRESH[c.t] && (c.m !== "1H" || htGate)).sort((x, y) => y.p_adj - x.p_adj).slice(0, 12);
       const labelFor = c => {
         const thin = minTeamN < 3 || c.vN < 8;
         if (!thin && !newLeague && !res && !stale && c.p_adj >= 0.65 && c.tier >= 0.62) return "High";
@@ -306,12 +377,12 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
       sample: { lg_matches: st.n, home_n: lp.thN, away_n: lp.taN } };
   }
   const valOut = { generated: new Date().toISOString(), store_days: storeDays, store_last: storeLast,
-    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake)",
+    method: "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake); first-half markets graded only on stored matches with real half-time scores, first-half goal share fitted walk-forward per league",
     overall: valOverall, calibration: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, v.cal || {}])), per_league_n: leagueCount, identity: { slugs_split: Object.keys(keptTeam).sort(), branches: branchCount, matches_excluded: identityExcluded },
     leagues_with_validation: Object.keys(valByLeague).length };
   fs.writeFileSync("data/universal-preds.json", JSON.stringify({ generated: new Date().toISOString(), date: all.date,
     model: "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
-    markets: ["1X2", "DC 1X/12/X2", "Over/Under 0.5-4.5", "Team totals home/away 0.5/1.5", "BTTS Yes/No", "Odd/Even", "Draw no bet", "European handicap -1/-2", "Clean sheet", "Win to nil"],
+    markets: ["1X2", "DC 1X/12/X2", "Over/Under 0.5-4.5", "Team totals home/away 0.5/1.5", "BTTS Yes/No", "Odd/Even", "Draw no bet", "European handicap -1/-2", "Clean sheet", "Win to nil", "First half 1X2/DC/over-under 0.5-1.5"],
     freshness: { store_days: storeDays, store_last: storeLast, stale_days: staleDays, generated: new Date().toISOString() },
     validation_summary: { n: valOverall["O2.5"].n, markets: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, { n: v.n, acc: v.acc, brier: v.brier, ll: v.ll }])), bands: Object.fromEntries(Object.entries(valOverall).map(([k, v]) => [k, Object.fromEntries(Object.entries(v.cal || {}).map(([b, c]) => [b, { n: c.n, rate: c.n ? +(c.sumy / c.n).toFixed(3) : null, avg_p: c.n ? +(c.sump / c.n).toFixed(3) : null }]))])) },
     counts: { fixtures_matched: matched, with_pick: withPick, rejected: rejected }, picks }, null, 1));
@@ -323,5 +394,6 @@ const THRESH = { "1X2": 0.55, "DC1X": 0.70, "DC12": 0.70, "DCX2": 0.70, "O1.5": 
   fs.writeFileSync("data/universal-audit.json", JSON.stringify(audit.slice(-60), null, 1));
   const o = valOverall;
   console.log(`universal: store ${storeDays}d/${storeLast}, matched ${matched}, with_pick ${withPick}, rejected ${JSON.stringify(rejected)}`);
+  console.log(`first-half: 1X2 n ${o["FH1X2"] ? o["FH1X2"].n : 0} acc ${o["FH1X2"] ? o["FH1X2"].acc : "n/a"} brier ${o["FH1X2"] ? o["FH1X2"].brier : "n/a"} | O05 ${o["FHO05"] && o["FHO05"].n ? o["FHO05"].acc + "/" + o["FHO05"].brier : "n/a"} | U15 ${o["FHU15"] && o["FHU15"].n ? o["FHU15"].acc + "/" + o["FHU15"].brier : "n/a"} | DC1X ${o["FHDC1X"] && o["FHDC1X"].n ? o["FHDC1X"].acc + "/" + o["FHDC1X"].brier : "n/a"}`);
   console.log(`validation: 1X2 acc ${o["1X2"].acc} brier ${o["1X2"].brier} ll ${o["1X2"].ll} | O2.5 ${o["O2.5"].acc}/${o["O2.5"].brier}/${o["O2.5"].ll} | BTTS ${o["BTTS"].acc}/${o["BTTS"].brier}/${o["BTTS"].ll} | DC1X ${o["DC1X"].acc}/${o["DC1X"].brier}/${o["DC1X"].ll}`);
 })();

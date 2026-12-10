@@ -65,7 +65,7 @@ function load() {
     const d = JSON.parse(fs.readFileSync("teamdata.json", "utf8"));
     if (d && d.days) {
       Object.keys(d.days).forEach(k => {
-        d.days[k] = d.days[k].map(r => [normName(r[0]), normName(r[1]), normName(r[2]), r[3], r[4]]);
+        d.days[k] = d.days[k].map(r => [normName(r[0]), normName(r[1]), normName(r[2]), r[3], r[4], r[5] == null ? null : r[5], r[6] == null ? null : r[6]]);
       });
       return d;
     }
