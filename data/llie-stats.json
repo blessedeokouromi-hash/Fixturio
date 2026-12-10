@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-09T09:07:11.180Z",
- "days_covered": 26,
+ "generated": "2026-12-10T00:28:40.027Z",
+ "days_covered": 27,
  "competitions": {
   "eng-championship": {
-   "matches": 58,
-   "avg_goals": 2.59,
-   "home_win_pct": 37.9,
+   "matches": 61,
+   "avg_goals": 2.56,
+   "home_win_pct": 37.7,
    "draw_pct": 32.8,
-   "btts_pct": 56.9,
+   "btts_pct": 55.7,
    "avg_home_goals": 1.36,
-   "avg_away_goals": 1.22,
+   "avg_away_goals": 1.2,
    "first": "2026-11-03",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "eng-league-one": {
    "matches": 41,
@@ -97,15 +97,15 @@
    "matches": 0
   },
   "it-serie-b": {
-   "matches": 48,
-   "avg_goals": 2.77,
-   "home_win_pct": 52.1,
+   "matches": 52,
+   "avg_goals": 2.81,
+   "home_win_pct": 51.9,
    "draw_pct": 25,
-   "btts_pct": 56.3,
+   "btts_pct": 57.7,
    "avg_home_goals": 1.77,
-   "avg_away_goals": 1,
+   "avg_away_goals": 1.04,
    "first": "2026-10-27",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "it-serie-c": {
    "matches": 106,

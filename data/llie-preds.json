@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09T09:07:11.264Z",
- "date": "2026-12-09",
+ "generated": "2026-12-10T00:28:40.113Z",
+ "date": "2026-12-10",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -8,97 +8,136 @@
   "Low": "below that, or either team has under 3 matches on file"
  },
  "validation_summary": {
-  "n": 230,
+  "n": 237,
   "markets": {
    "1X2": {
-    "n": 230,
-    "hits": 101,
-    "acc": 0.439
+    "n": 237,
+    "hits": 102,
+    "acc": 0.43
    },
    "O2.5": {
-    "n": 230,
-    "hits": 133,
+    "n": 237,
+    "hits": 137,
     "acc": 0.578
    },
    "BTTS": {
-    "n": 230,
-    "hits": 124,
-    "acc": 0.539
+    "n": 237,
+    "hits": 128,
+    "acc": 0.54
    }
   }
  },
  "counts": {
-  "fixtures_matched": 8,
-  "cup_excluded": 1,
-  "with_pick": 5
+  "fixtures_matched": 14,
+  "cup_excluded": 0,
+  "with_pick": 10
  },
  "picks": [
   {
-   "id": "1601647",
+   "id": "1551921",
    "nm": [
-    "Catanzaro",
-    "Virtus Entella"
+    "Jong Ajax",
+    "MVV"
    ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-09",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 2.135,
-    "la": 0.524
+    "lh": 3.12,
+    "la": 0.997
    },
    "probs": {
-    "pH": 0.7452,
-    "pD": 0.181,
-    "pA": 0.0738,
-    "pO25": 0.4965,
-    "pU25": 0.5035,
-    "pBttsY": 0.3638,
-    "pBttsN": 0.6362
+    "pH": 0.7882,
+    "pD": 0.1281,
+    "pA": 0.0837,
+    "pO25": 0.7785,
+    "pU25": 0.2215,
+    "pBttsY": 0.6057,
+    "pBttsN": 0.3943
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.7452,
+    "p": 0.7882,
     "confidence": {
-     "label": "Low",
-     "tier": 0.472,
-     "validated_n": 36
+     "label": "Medium",
+     "tier": 0.524,
+     "validated_n": 21
     }
    },
    "sample": {
-    "comp_matches": 48,
+    "comp_matches": 35,
     "home_matches": 5,
-    "away_matches": 4
+    "away_matches": 3
    }
   },
   {
-   "id": "1563319",
+   "id": "1551920",
    "nm": [
-    "Derby",
-    "Bristol City"
+    "Heracles",
+    "FC Volendam"
    ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-09",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 0.843,
-    "la": 1.248
+    "lh": 2.957,
+    "la": 0.926
    },
    "probs": {
-    "pH": 0.2442,
-    "pD": 0.305,
-    "pA": 0.4508,
-    "pO25": 0.348,
-    "pU25": 0.652,
-    "pBttsY": 0.4126,
-    "pBttsN": 0.5874
+    "pH": 0.7808,
+    "pD": 0.1352,
+    "pA": 0.084,
+    "pO25": 0.7442,
+    "pU25": 0.2558,
+    "pBttsY": 0.5752,
+    "pBttsN": 0.4248
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.7808,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.524,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 35,
+    "home_matches": 4,
+    "away_matches": 2
+   }
+  },
+  {
+   "id": "1551923",
+   "nm": [
+    "Jong Utrecht",
+    "Waalwijk"
+   ],
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.848,
+    "la": 1.864
+   },
+   "probs": {
+    "pH": 0.3849,
+    "pD": 0.2241,
+    "pA": 0.391,
+    "pO25": 0.7166,
+    "pU25": 0.2834,
+    "pBttsY": 0.716,
+    "pBttsN": 0.284
    },
    "pick": {
     "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.652,
+    "sel": "Over 2.5",
+    "p": 0.7166,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -106,9 +145,165 @@
     }
    },
    "sample": {
-    "comp_matches": 58,
+    "comp_matches": 35,
     "home_matches": 5,
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "1551918",
+   "nm": [
+    "De Graafschap",
+    "Dordrecht"
+   ],
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 2.522,
+    "la": 1.013
+   },
+   "probs": {
+    "pH": 0.6974,
+    "pD": 0.1746,
+    "pA": 0.1279,
+    "pO25": 0.6855,
+    "pU25": 0.3145,
+    "pBttsY": 0.5895,
+    "pBttsN": 0.4105
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.6974,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.524,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 35,
+    "home_matches": 4,
     "away_matches": 4
+   }
+  },
+  {
+   "id": "1609169",
+   "nm": [
+    "Salernitana",
+    "Audace Cerignola"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.288,
+    "la": 2.281
+   },
+   "probs": {
+    "pH": 0.2029,
+    "pD": 0.204,
+    "pA": 0.593,
+    "pO25": 0.6918,
+    "pU25": 0.3082,
+    "pBttsY": 0.6544,
+    "pBttsN": 0.3456
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.6918,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 106,
+    "home_matches": 4,
+    "away_matches": 4
+   }
+  },
+  {
+   "id": "1551926",
+   "nm": [
+    "Vitesse",
+    "Helmond Sport"
+   ],
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.175,
+    "la": 2.225
+   },
+   "probs": {
+    "pH": 0.1871,
+    "pD": 0.2059,
+    "pA": 0.607,
+    "pO25": 0.6602,
+    "pU25": 0.3398,
+    "pBttsY": 0.6208,
+    "pBttsN": 0.3792
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.6602,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 35,
+    "home_matches": 5,
+    "away_matches": 2
+   }
+  },
+  {
+   "id": "1551924",
+   "nm": [
+    "FC OSS",
+    "FC Eindhoven"
+   ],
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.196,
+    "la": 0.951
+   },
+   "probs": {
+    "pH": 0.409,
+    "pD": 0.306,
+    "pA": 0.2851,
+    "pO25": 0.363,
+    "pU25": 0.637,
+    "pBttsY": 0.4347,
+    "pBttsN": 0.5653
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.637,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 35,
+    "home_matches": 4,
+    "away_matches": 2
    }
   },
   {
@@ -151,183 +346,203 @@
    }
   },
   {
-   "id": "1601650",
+   "id": "1551917",
    "nm": [
-    "Palermo",
-    "Cremonese"
+    "Almere City FC",
+    "VVV Venlo"
    ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-09",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.906,
-    "la": 0.811
+    "lh": 1.591,
+    "la": 1.431
    },
    "probs": {
-    "pH": 0.6269,
-    "pD": 0.2254,
-    "pA": 0.1477,
-    "pO25": 0.5104,
-    "pU25": 0.4896,
-    "pBttsY": 0.4779,
-    "pBttsN": 0.5221
+    "pH": 0.4089,
+    "pD": 0.2523,
+    "pA": 0.3388,
+    "pO25": 0.5816,
+    "pU25": 0.4184,
+    "pBttsY": 0.6113,
+    "pBttsN": 0.3887
    },
    "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.6269,
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6113,
     "confidence": {
      "label": "Low",
-     "tier": 0.472,
-     "validated_n": 36
+     "tier": 0.429,
+     "validated_n": 21
     }
    },
    "sample": {
-    "comp_matches": 48,
+    "comp_matches": 35,
     "home_matches": 3,
-    "away_matches": 5
+    "away_matches": 3
    }
   },
   {
-   "id": "1601648",
+   "id": "1551922",
    "nm": [
-    "Empoli",
-    "Sudtirol"
+    "Jong AZ",
+    "NAC Breda"
    ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-09",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.334,
-    "la": 0.876
+    "lh": 1.227,
+    "la": 1.9
    },
    "probs": {
-    "pH": 0.4674,
-    "pD": 0.2934,
-    "pA": 0.2393,
-    "pO25": 0.38,
-    "pU25": 0.62,
-    "pBttsY": 0.4363,
-    "pBttsN": 0.5637
+    "pH": 0.2404,
+    "pD": 0.2338,
+    "pA": 0.5258,
+    "pO25": 0.6047,
+    "pU25": 0.3953,
+    "pBttsY": 0.6063,
+    "pBttsN": 0.3937
    },
    "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.62,
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6063,
     "confidence": {
      "label": "Low",
-     "tier": null,
-     "validated_n": 0
+     "tier": 0.429,
+     "validated_n": 21
     }
    },
    "sample": {
-    "comp_matches": 48,
+    "comp_matches": 35,
     "home_matches": 4,
-    "away_matches": 5
+    "away_matches": 4
    }
   },
   {
-   "id": "1563321",
+   "id": "1551925",
    "nm": [
-    "Preston",
-    "Portsmouth"
+    "Roda",
+    "Den Bosch"
    ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-09",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.456,
-    "la": 1.003
+    "lh": 1.613,
+    "la": 1.152
    },
    "probs": {
-    "pH": 0.4692,
-    "pD": 0.2766,
-    "pA": 0.2541,
-    "pO25": 0.4456,
-    "pU25": 0.5544,
-    "pBttsY": 0.4919,
-    "pBttsN": 0.5081
+    "pH": 0.475,
+    "pD": 0.2587,
+    "pA": 0.2664,
+    "pO25": 0.5223,
+    "pU25": 0.4777,
+    "pBttsY": 0.5536,
+    "pBttsN": 0.4464
    },
    "pick": null,
    "sample": {
-    "comp_matches": 58,
-    "home_matches": 5,
-    "away_matches": 5
+    "comp_matches": 35,
+    "home_matches": 3,
+    "away_matches": 3
    }
   },
   {
-   "id": "1563322",
+   "id": "1556911",
    "nm": [
-    "Southampton",
-    "Burnley"
+    "Arbroath",
+    "Partick"
    ],
    "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-09",
+   "comp": "sco-championship",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.42,
-    "la": 1.031
+    "lh": 1.003,
+    "la": 1.322
    },
    "probs": {
-    "pH": 0.4531,
-    "pD": 0.2795,
-    "pA": 0.2674,
-    "pO25": 0.4434,
-    "pU25": 0.5566,
-    "pBttsY": 0.494,
-    "pBttsN": 0.506
+    "pH": 0.2767,
+    "pD": 0.2903,
+    "pA": 0.4331,
+    "pO25": 0.4106,
+    "pU25": 0.5894,
+    "pBttsY": 0.4709,
+    "pBttsN": 0.5291
    },
    "pick": null,
    "sample": {
-    "comp_matches": 58,
-    "home_matches": 4,
-    "away_matches": 5
+    "comp_matches": 9,
+    "home_matches": 3,
+    "away_matches": 2
    }
   },
   {
-   "id": "1601643",
+   "id": "1563324",
    "nm": [
-    "Arezzo",
-    "Cesena"
+    "Bolton",
+    "Wrexham"
    ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-09",
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2026-12-11",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.221,
+    "la": 1.215
+   },
+   "probs": {
+    "pH": 0.3578,
+    "pD": 0.2872,
+    "pA": 0.355,
+    "pO25": 0.4396,
+    "pU25": 0.5604,
+    "pBttsY": 0.5023,
+    "pBttsN": 0.4977
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 61,
+    "home_matches": 6,
+    "away_matches": 4
+   }
+  },
+  {
+   "id": "1609165",
+   "nm": [
+    "Crotone",
+    "Scafatese"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2026-12-11",
    "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.061,
-    "la": 1.442
+    "la": 1.312
    },
    "probs": {
-    "pH": 0.2717,
-    "pD": 0.2764,
-    "pA": 0.4519,
-    "pO25": 0.457,
-    "pU25": 0.543,
-    "pBttsY": 0.5056,
-    "pBttsN": 0.4944
+    "pH": 0.2946,
+    "pD": 0.2887,
+    "pA": 0.4167,
+    "pO25": 0.423,
+    "pU25": 0.577,
+    "pBttsY": 0.4841,
+    "pBttsN": 0.5159
    },
    "pick": null,
    "sample": {
-    "comp_matches": 48,
+    "comp_matches": 106,
     "home_matches": 4,
     "away_matches": 4
    }
   }
  ],
- "cup_excluded": [
-  {
-   "id": "1652079",
-   "nm": [
-    "Plymouth",
-    "Peterborough"
-   ],
-   "comp": "eng-league-one",
-   "lg": "efltrophy"
-  }
- ]
+ "cup_excluded": []
 }

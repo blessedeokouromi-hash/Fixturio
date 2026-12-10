@@ -2429,9 +2429,57 @@
      2
     ]
    ]
+  },
+  "2026-12-09": {
+   "it-serie-b": [
+    [
+     "arezzo",
+     "cesena",
+     2,
+     1
+    ],
+    [
+     "catanzaro",
+     "virtusentella",
+     3,
+     1
+    ],
+    [
+     "empoli",
+     "sudtirol",
+     0,
+     2
+    ],
+    [
+     "palermo",
+     "cremonese",
+     2,
+     2
+    ]
+   ],
+   "eng-championship": [
+    [
+     "derby",
+     "bristolcity",
+     3,
+     0
+    ],
+    [
+     "preston",
+     "portsmouth",
+     0,
+     1
+    ],
+    [
+     "southampton",
+     "burnley",
+     1,
+     1
+    ]
+   ]
   }
  },
- "generated": "2026-12-09T09:07:11.185Z",
+ "generated": "2026-12-10T00:28:40.031Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
