@@ -45,9 +45,29 @@ function bkResult(st) {
   return "";
 }
 
+// The posts store the bookmaker's display name ("1xBet"); the slip reader
+// wants its key ("onexbet"). Map once per run from the public bookmaker list.
+let BKMAP = null;
+async function bookieKey(name) {
+  if (BKMAP === null) {
+    try {
+      const r = await fetch(SITE + "/api/mbc?action=bookies");
+      const j = await r.json();
+      const list = (j && (j.bookies || (j.data && j.data.bookies))) || [];
+      BKMAP = {};
+      list.forEach((b) => { if (b && b.name) BKMAP[String(b.name).toLowerCase()] = b.key; });
+    } catch (e) { BKMAP = {}; }
+  }
+  const n = String(name || "").toLowerCase();
+  return BKMAP[n] || n;
+}
+
 async function readSlip(code, bk) {
   try {
-    const r = await fetch(SITE + "/api/mbc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "view", code: code, bookmaker: bk || "" }) });
+    const hd = { "Content-Type": "application/json" };
+    const bot = String(process.env.SUPABASE_SERVICE_ROLE_KEY || "");
+    if (bot) hd["x-bot-key"] = bot;
+    const r = await fetch(SITE + "/api/mbc", { method: "POST", headers: hd, body: JSON.stringify({ action: "view", code: code, bookmaker: await bookieKey(bk) }) });
     const j = await r.json();
     if (!j || j.error) return null;
     const d = j.data || j;
