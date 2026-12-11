@@ -200,7 +200,7 @@ textarea{font-size:14px;min-height:96px;resize:vertical}
 var $=function(id){return document.getElementById(id);};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
 function naira(k){ return "\u20a6"+Math.round((k||0)/100).toLocaleString("en-NG"); }
-var BOOKIES=[], PLAN=null, BROWS=[], BLOADED=false, BPROM=null, BDAY={}, BFIX={}, RUNNING=false, PEND_BK=null;
+var BOOKIES=[], PLAN=null, BROWS=[], BLOADED=false, BPROM=null, BDAY={}, BFIX={}, RUNNING=false, PEND_BK=null, BLOADERR="", BLOADOK=false, BLOADSTATS="";
 try{ if(window.fxAuth){ window.fxAuth.ready().then(function(){return window.fxAuth.token();}).then(function(t){ if(t) window.__mbcTok=t; }).catch(function(){}); } }catch(e){}
 function post(action,payload,cb){
   var body=payload||{}; body.action=action;
@@ -239,7 +239,7 @@ function bLoad(){
     BFIX={}; ((fx&&fx.response)||[]).forEach(function(f){ if(f&&f.fixture&&f.fixture.id&&f.teams) BFIX[f.fixture.id]=f; });
     return fetch("/all.json?v="+Date.now()).then(function(r){ return r.json(); });
   }).then(function(a){
-    var pr=(a&&a.m)||{}; BLOADOK=true;
+    var pr=(a&&a.m)||{}; BLOADOK=true; BLOADSTATS="pr="+Object.keys(pr).length+" fx="+Object.keys(BFIX).length+" rows="+BROWS.length;
     BROWS=Object.keys(pr).map(function(id){
       var f=BFIX[id], p=pr[id];
       if(!f||!p) return null;
@@ -410,7 +410,7 @@ function go(t,done){
   var host=addBot();
   var s1=step(host,"Reading today's matches\u2026");
   bLoad().then(function(){
-    if(!BROWS.length){ s1.textContent="Could not load today's matches"+(BLOADERR?" (error: "+BLOADERR+")":" (loaded clean but no usable rows: loaded="+(BLOADOK?"yes":"no")+")")+". Check your connection and try again."; done(); return; }
+    if(!BROWS.length){ s1.textContent="Could not load today's matches ("+(BLOADERR?("error: "+BLOADERR):("loaded clean, "+BLOADSTATS))+"). Check your connection and try again."; done(); return; }
     s1.textContent="Reading today's matches \u2713 ("+BROWS.length+" games on the slate)";
     var legs=build(n,m.fams,m.banker);
     if(!legs.length){
@@ -453,7 +453,7 @@ function go(t,done){
       }
       done();
     });
-  }).catch(function(){ s1.textContent="Could not load today's matches. Check your connection and try again."; done(); });
+  }).catch(function(e){ s1.textContent="Could not load today's matches (script error: "+(e&&e.message||e)+"). Check your connection and try again."; done(); });
 }
 function renderSlip(host,resolved,bk){
   var tot=1, rows=[], noOdds=0;
