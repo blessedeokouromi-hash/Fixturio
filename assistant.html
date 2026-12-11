@@ -239,7 +239,7 @@ function bLoad(){
     BFIX={}; ((fx&&fx.response)||[]).forEach(function(f){ if(f&&f.fixture&&f.fixture.id&&f.teams) BFIX[f.fixture.id]=f; });
     return fetch("/all.json?v="+Date.now()).then(function(r){ return r.json(); });
   }).then(function(a){
-    var pr=(a&&a.m)||{};
+    var pr=(a&&a.m)||{}; BLOADOK=true;
     BROWS=Object.keys(pr).map(function(id){
       var f=BFIX[id], p=pr[id];
       if(!f||!p) return null;
@@ -248,7 +248,7 @@ function bLoad(){
       return {id:id,home:f.teams.home.name,away:f.teams.away.name,lg:(f.league&&f.league.name)||"",co:(f.league&&f.league.country)||"",t:f.fixture.date,p:p,dm:BDAY[id]};
     }).filter(Boolean);
     BROWS.sort(function(x,y){ return x.t<y.t?-1:1; });
-  }).catch(function(e){ try{ console.error("fx bLoad error: "+(e&&e.message||e)); }catch(_){ } BROWS=[]; });
+  }).catch(function(e){ try{ console.error("fx bLoad error: "+(e&&e.message||e)); }catch(_){ } BLOADERR=String(e&&e.message||e||"unknown"); BROWS=[]; });
   return BPROM;
 }
 /* ---- candidates: same safety rules as the AI ticket builder ---- */
@@ -410,7 +410,7 @@ function go(t,done){
   var host=addBot();
   var s1=step(host,"Reading today's matches\u2026");
   bLoad().then(function(){
-    if(!BROWS.length){ s1.textContent="Could not load today's matches. Check your connection and try again."; done(); return; }
+    if(!BROWS.length){ s1.textContent="Could not load today's matches"+(BLOADERR?" (error: "+BLOADERR+")":" (loaded clean but no usable rows: loaded="+(BLOADOK?"yes":"no")+")")+". Check your connection and try again."; done(); return; }
     s1.textContent="Reading today's matches \u2713 ("+BROWS.length+" games on the slate)";
     var legs=build(n,m.fams,m.banker);
     if(!legs.length){
