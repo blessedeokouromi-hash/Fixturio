@@ -108,6 +108,12 @@
      ever restored into a slot, ours steps aside. */
   function adSlots(){
     if(!cfg)return;
+    /* Pages that re-render their <main> (news, saved) wipe the native slot:
+       recreate it at the top of main when it disappears. */
+    if(!document.getElementById("ad-native")){
+      var ap=document.querySelector("main#app")||document.querySelector("main");
+      if(ap){var d0=document.createElement("div");d0.className="adslot";d0.id="ad-native";ap.insertBefore(d0,ap.firstChild);}
+    }
     var ad=document.querySelectorAll("#ad-banner,#ad-native");
     for(var j=0;j<ad.length;j++){
       var s2=ad[j],kids=s2.children,mine=false,foreign=false;
