@@ -287,12 +287,16 @@ function cands(r, relaxed){
       else if(mo==="First half over 1.5") add("First Half Total","Over","1.5",od,pc);
       else if(mo==="First half under 1.5") add("First Half Total","Under","1.5",od,pc);
     });
-  } else {
+  }
+  function has(fam){ return out.some(function(c){ return c.fam===fam; }); }
+  if(!has("1X2")){
     if(p.h!=null) add("1X2","Home",null,null,p.h);
     if(p.d!=null) add("1X2","Draw",null,null,p.d);
     if(p.a!=null) add("1X2","Away",null,null,p.a);
-    if(p.o!=null){ add("Over/Under","Over","2.5",null,p.o); add("Over/Under","Under","2.5",null,100-p.o); }
-    if(p.b!=null){ add("BTTS","Yes",null,null,p.b); add("BTTS","No",null,null,100-p.b); }
+  }
+  if(!has("Over/Under")&&p.o!=null){ add("Over/Under","Over","2.5",null,p.o); add("Over/Under","Under","2.5",null,100-p.o); }
+  if(!has("BTTS")&&p.b!=null){ add("BTTS","Yes",null,null,p.b); add("BTTS","No",null,null,100-p.b); }
+  if(!has("Double chance")){
     if(p.h!=null&&p.d!=null) add("Double chance","1X",null,null,p.h+p.d);
     if(p.h!=null&&p.a!=null) add("Double chance","12",null,null,p.h+p.a);
     if(p.d!=null&&p.a!=null) add("Double chance","X2",null,null,p.d+p.a);
