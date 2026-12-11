@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T00:28:01.535Z",
+ "generated": "2026-12-11T13:18:59.588Z",
  "date": "2026-12-11",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
@@ -549,7 +549,7 @@
    "lg": "championship",
    "comp": "sco-championship",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 0.955,
     "la": 0.944
@@ -2172,7 +2172,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.573,
     "la": 1.063
@@ -2562,7 +2562,7 @@
    "lg": "seriecgironea",
    "comp": "it-serie-c",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.503,
     "la": 0.812
