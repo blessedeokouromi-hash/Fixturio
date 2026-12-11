@@ -23,6 +23,12 @@
       if(pp&&pp.url){
         var m={};for(var k in d)m[k]=d[k];
         for(var k2 in pp)m[k2]=pp[k2];
+        /* Drop the default partner's branded wording unless this partner
+           overrides it, so Afropari/22Bet visitors never read 1xBet copy. */
+        var BR=["cta_top","cta_match","cta_slip","cta_banner","cta_inline",
+          "top_title","top_text","match_title","match_text",
+          "banner_title","banner_text","slip_text","bonus_text"];
+        for(var i3=0;i3<BR.length;i3++){if(pp[BR[i3]]===undefined)delete m[BR[i3]];}
         cfg=m;
       }
     }
@@ -32,7 +38,7 @@
     +".betbtn{display:block;width:100%;min-height:48px;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#F5B544,#E9A21C);color:#0B1220;font-weight:800;text-align:center;text-decoration:none;font-size:16px;line-height:1.3;box-shadow:0 4px 14px rgba(245,181,68,.35);transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:rgba(245,181,68,.25)}"
     +".betbtn:hover{filter:brightness(1.06)}.betbtn:active{transform:scale(.985)}"
     +".betfine{margin:7px 0 0;font-size:11px;color:#5b6b60;text-align:center}"
-    +".betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}"
+    +".fxad{width:100%;max-width:728px;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,var(--c1,#141B29),var(--c0,#0B1220));border:1px solid rgba(180,255,57,.22);box-shadow:0 6px 18px rgba(0,0,0,.35);box-sizing:border-box;text-align:left}.fxad-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu,#8fa0b8);border:1px solid rgba(143,160,184,.3);border-radius:999px;padding:2px 8px;margin:0 0 8px}.fxad-brand{display:block;font-size:21px;font-weight:800;color:var(--lime,#B4FF39)}.fxad-line{display:block;font-size:13px;color:var(--tx2,#AEBFDD);margin:4px 0 0;line-height:1.45}.fxad-bonus{display:block;font-size:13px;font-weight:700;font-style:normal;color:var(--lime,#B4FF39);margin:4px 0 0}.fxad-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B4FF39,#8FE01F);color:#0B1220;font-weight:800;font-size:15px;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(180,255,57,.25);transition:filter .12s ease}.fxad-btn:active{transform:scale(.985)}.fxad-btn:hover{filter:brightness(1.05)}.fxad-fine{margin:8px 0 0;font-size:10.5px;color:var(--mu,#5f6f86)}.betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}"
     +".betcard div{min-width:0}.betcard b{display:block;font-size:15px}.betcard small{display:block;font-size:12px;color:#cfe3d8;margin-top:2px}"
     +".betbtn-s{width:auto;min-height:44px;padding:11px 16px;font-size:14px;white-space:nowrap}"
     +".bettop{margin-top:2px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#101d30,#0E3529);border:1px solid rgba(233,190,90,.35)}"
@@ -84,8 +90,37 @@
     var b=brand();
     return link(cfg.cta_inline||("Back these picks on "+b))+fine();
   }
+  function houseAd(){
+    var b=brand();
+    var bonus=cfg.bonus_text?"<em class=\"fxad-bonus\">"+esc(cfg.bonus_text)+"</em>":"";
+    return '<section class="fxad" aria-label="Sponsored offer">'
+      +'<span class="fxad-tag">Sponsored</span>'
+      +'<b class="fxad-brand">'+b+'</b>'
+      +'<small class="fxad-line">'+esc(cfg.ad_text||("Back your picks on "+b+". Odds on every match we cover."))+'</small>'
+      +bonus
+      +'<a class="fxad-btn" href="'+esc(cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
+      +esc(cfg.cta_banner||("Place Your Bet on "+b))+'</a>'
+      +'<p class="fxad-fine">18+. T&amp;Cs apply. Opens the bookmaker in a new tab. Please gamble responsibly.</p>'
+      +'</section>';
+  }
+  /* The empty third-party ad slots (#ad-banner, #ad-native) now carry our own
+     affiliate advert for the visitor's picked partner. If an ad network zone is
+     ever restored into a slot, ours steps aside. */
+  function adSlots(){
+    if(!cfg)return;
+    var ad=document.querySelectorAll("#ad-banner,#ad-native");
+    for(var j=0;j<ad.length;j++){
+      var s2=ad[j],kids=s2.children,mine=false,foreign=false;
+      for(var q=0;q<kids.length;q++){
+        if(kids[q].classList&&kids[q].classList.contains("fxad"))mine=true;else foreign=true;
+      }
+      if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
+      else if(!mine&&!foreign){s2.innerHTML=houseAd();}
+    }
+  }
   function fill(){
     if(!cfg)return;
+    adSlots();
     var slots=document.querySelectorAll(".bet-cta:not([data-done])");
     for(var i=0;i<slots.length;i++){
       var s=slots[i];s.setAttribute("data-done","1");

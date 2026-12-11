@@ -15,19 +15,23 @@
   "match_text": "Like our read on this match? 1xBet has live prices on every market.",
   "slip_text": "Slip ready. Stake it where the odds are live.",
   "bonus_text": "",
-  "_docs": "Set enabled to true. url/brand/cta_* at the top level is the default partner. partners[] lists every approved affiliate; each entry needs url and brand (optional cta_* overrides). affiliate.js picks ONE partner per visitor (stored in localStorage fx_aff_pick) so every CTA on their visit matches one brand. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim.",
+  "_docs": "Set enabled to true. url/brand/cta_* at the top level is the default partner. partners[] lists every approved affiliate; each entry needs url and brand (optional cta_* overrides). affiliate.js picks ONE partner per visitor (stored in localStorage fx_aff_pick) so every CTA on their visit matches one brand. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim. ad_text/bonus_text per partner feed the house-ad advert shown in the app's ad slots (#ad-banner, #ad-native) when no third-party ad zone is active.",
   "partners": [
     {
       "brand": "1xBet",
-      "url": "https://refpa-65760.com/L?tag=d_6390619m_1599c_&site=6390619&ad=1599"
+      "url": "https://refpa-65760.com/L?tag=d_6390619m_1599c_&site=6390619&ad=1599",
+      "ad_text": "Back today's picks on 1xBet.",
+      "bonus_text": "Claim your 300,000 bonus"
     },
     {
       "brand": "Afropari",
-      "url": "https://aplink.digital/L?tag=d_6437905m_147572c_&site=6437905&ad=147572"
+      "url": "https://aplink.digital/L?tag=d_6437905m_147572c_&site=6437905&ad=147572",
+      "ad_text": "Back your picks on Afropari. Odds on every match we cover."
     },
     {
       "brand": "22Bet",
-      "url": "https://che.fluxbrox.com/redirect.aspx?pid=203780&bid=1756&lpid=1844"
+      "url": "https://che.fluxbrox.com/redirect.aspx?pid=203780&bid=1756&lpid=1844",
+      "ad_text": "Back your picks on 22Bet. Odds on every match we cover."
     }
   ]
 }
