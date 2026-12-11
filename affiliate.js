@@ -11,6 +11,21 @@
   fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!d.enabled||!d.url)return;
     cfg=d;
+    /* Multi-partner support: pick ONE partner per visitor and overlay its fields. */
+    if(d.partners&&d.partners.length){
+      var pi=-1;
+      try{pi=parseInt(localStorage.getItem("fx_aff_pick"),10);}catch(e){}
+      if(isNaN(pi)||pi<0||pi>=d.partners.length){
+        pi=Math.floor(Math.random()*d.partners.length);
+        try{localStorage.setItem("fx_aff_pick",String(pi));}catch(e2){}
+      }
+      var pp=d.partners[pi];
+      if(pp&&pp.url){
+        var m={};for(var k in d)m[k]=d[k];
+        for(var k2 in pp)m[k2]=pp[k2];
+        cfg=m;
+      }
+    }
     var st=document.createElement("style");
     st.textContent=
     ".bet-cta{margin:14px 0 4px}"

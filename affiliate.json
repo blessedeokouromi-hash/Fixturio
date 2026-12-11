@@ -15,5 +15,15 @@
   "match_text": "Like our read on this match? 1xBet has live prices on every market.",
   "slip_text": "Slip ready. Stake it where the odds are live.",
   "bonus_text": "",
-  "_docs": "Set enabled to true and paste your 1xPartners tracking link in url. CTAs then appear: under the Top 15 acca (Back Your Picks), under each match prediction (Place Your Bet on 1xBet), after a built slip on the Bet Builder, and the green banner card wherever data-banner is set. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim."
+  "_docs": "Set enabled to true. url/brand/cta_* at the top level is the default partner. partners[] lists every approved affiliate; each entry needs url and brand (optional cta_* overrides). affiliate.js picks ONE partner per visitor (stored in localStorage fx_aff_pick) so every CTA on their visit matches one brand. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim.",
+  "partners": [
+    {
+      "brand": "1xBet",
+      "url": "https://refpa-65760.com/L?tag=d_6390619m_1599c_&site=6390619&ad=1599"
+    },
+    {
+      "brand": "Afropari",
+      "url": "https://aplink.digital/L?tag=d_6437905m_147572c_&site=6437905&ad=147572"
+    }
+  ]
 }
