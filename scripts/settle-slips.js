@@ -69,7 +69,11 @@ async function readSlip(code, bk) {
     if (bot) hd["x-bot-key"] = bot;
     const r = await fetch(SITE + "/api/mbc", { method: "POST", headers: hd, body: JSON.stringify({ action: "view", code: code, bookmaker: await bookieKey(bk) }) });
     const j = await r.json();
-    if (!j || j.error) return null;
+    if (!j || j.error) {
+      const det = j.detail && j.detail.error && j.detail.error.code;
+      console.log("settle-slips: reader refused " + code + " (" + (j.left == null ? "" : j.left + " left; ") + (det || "no detail") + ")");
+      return null;
+    }
     const d = j.data || j;
     if (d && Array.isArray(d.selections) && d.selections.length) return d;
   } catch (e) {}
