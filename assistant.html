@@ -306,6 +306,7 @@ function pro(r){
   if(dm.dataQ==="ok") return true;
   return r.q==="ok";
 }
+function badLg(r){ return /reserve|youth|u1[4-9]\b|u2[0-3]\b|amateur|regional|district|tercera|primera b|primera c|primera d|segunda b|third league|fourth league|second amateur|friendly|women| cup\b|playoff|qualification/i.test(String(r.lg||"")); }
 function score(c,r){
   var s=c.prob;
   if(/U1[4-9]\b|U2[0-3]\b|Youth|Reserve|Friendly|Women|Diski|Primavera/i.test(r.lg)) s-=28;
@@ -321,39 +322,57 @@ function usedMem(){
 }
 function saveUsed(d){ try{ localStorage.setItem("fx:aiused",JSON.stringify({date:d.date,used:d.used.slice(-150)})); }catch(e){} }
 function build(n,fams,banker){
-  var pool=[];
-  BROWS.forEach(function(r){
-    if(!pro(r)) return;
-    cands(r).forEach(function(c){
-      if(fams&&fams.indexOf(c.fam)===-1) return;
-      if(banker&&c.prob<65) return;
-      pool.push({r:r,c:c});
+  /* Tier 1: fully-qualified games at the 65% bar. Tier 2, used only to fill the ask:
+     thin-history games at 55%+, scored 10 lower so qualified picks always outrank them,
+     and labelled lower confidence by the caller. Bankers stay tier 1. */
+  var legs=[], usedIds={}, lcCount=0;
+  for(var t=0;t<2&&legs.length<n;t++){
+    if(banker&&t>0) break;
+    var before=legs.length, pool=[];
+    BROWS.forEach(function(r){
+      if(usedIds[r.id]) return;
+      var dm=r.dm||{}, q=dm.dataQ||r.q||"";
+      if(t===0){ if(q!=="ok") return; }
+      else { if(q!=="thin") return; }
+      if(badLg(r)) return;
+      cands(r).forEach(function(c){
+        if(fams&&fams.indexOf(c.fam)===-1) return;
+        if(t===1&&c.prob<55) return;
+        if(banker&&c.prob<65) return;
+        pool.push({r:r,c:c});
+      });
     });
-  });
-  var mem=usedMem(), fresh=pool.filter(function(x){ return mem.used.indexOf(x.r.id)===-1; });
-  if(fresh.length>=n) pool=fresh; else mem.used=[];
-  pool.sort(function(a,b){ return score(b.c,b.r)-score(a.c,a.r); });
-  for(var i0=0;i0<pool.length;){
-    var j0=i0;
-    while(j0+1<pool.length&&score(pool[j0+1].c,pool[j0+1].r)===score(pool[i0].c,pool[i0].r)) j0++;
-    if(j0>i0){ var seg=shuffle(pool.slice(i0,j0+1)); for(var k0=0;k0<seg.length;k0++) pool[i0+k0]=seg[k0]; }
-    i0=j0+1;
-  }
-  var legs=[], famCap=1;
-  while(legs.length<n&&famCap<=3){
-    var perM={},perF={},perLg={},perCo={};
-    legs.forEach(function(x){ perM[x.r.id]=1; var f=x.c.fam; perF[f]=(perF[f]||0)+1; var lk=x.r.lg||"?"; perLg[lk]=(perLg[lk]||0)+1; var ck=x.r.co||"?"; perCo[ck]=(perCo[ck]||0)+1; });
-    for(var i=0;i<pool.length&&legs.length<n;i++){
-      var x=pool[i], f=x.c.fam, lk=x.r.lg||"?", ck=x.r.co||"?";
-      if(perM[x.r.id]) continue;
-      if((perF[f]||0)>=famCap) continue;
-      if((perLg[lk]||0)>=2) continue;
-      if((perCo[ck]||0)>=3) continue;
-      perM[x.r.id]=1; perF[f]=(perF[f]||0)+1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
-      legs.push(x);
+    if(pool.length){
+      var mem=usedMem(), fresh=pool.filter(function(x){ return mem.used.indexOf(x.r.id)===-1; });
+      if(fresh.length>=n-legs.length) pool=fresh; else mem.used=[];
+      pool.forEach(function(x){ x.s=score(x.c,x.r)+(t===1?-10:0); });
+      pool.sort(function(a,b){ return b.s-a.s; });
+      for(var i0=0;i0<pool.length;){
+        var j0=i0;
+        while(j0+1<pool.length&&pool[j0+1].s===pool[i0].s) j0++;
+        if(j0>i0){ var seg=shuffle(pool.slice(i0,j0+1)); for(var k0=0;k0<seg.length;k0++) pool[i0+k0]=seg[k0]; }
+        i0=j0+1;
+      }
+      var famCap=1;
+      while(legs.length<n&&famCap<=3){
+        var perM={},perF={},perLg={},perCo={};
+        legs.forEach(function(x){ perM[x.r.id]=1; var f=x.c.fam; perF[f]=(perF[f]||0)+1; var lk=x.r.lg||"?"; perLg[lk]=(perLg[lk]||0)+1; var ck=x.r.co||"?"; perCo[ck]=(perCo[ck]||0)+1; });
+        for(var i=0;i<pool.length&&legs.length<n;i++){
+          var x=pool[i], f=x.c.fam, lk=x.r.lg||"?", ck=x.r.co||"?";
+          if(perM[x.r.id]) continue;
+          if((perF[f]||0)>=famCap) continue;
+          if((perLg[lk]||0)>=2) continue;
+          if((perCo[ck]||0)>=3) continue;
+          perM[x.r.id]=1; perF[f]=(perF[f]||0)+1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
+          legs.push(x);
+        }
+        famCap++;
+      }
     }
-    famCap++;
+    for(var u=0;u<legs.length;u++) usedIds[legs[u].r.id]=1;
+    if(t===1) lcCount=legs.length-before;
   }
+  build.lcUsed=lcCount;
   return legs;
 }
 function pickObj(x){
@@ -394,8 +413,22 @@ function go(t,done){
     if(!BROWS.length){ s1.textContent="Could not load today's matches. Check your connection and try again."; done(); return; }
     s1.textContent="Reading today's matches \u2713 ("+BROWS.length+" games on the slate)";
     var legs=build(n,m.fams,m.banker);
-    if(!legs.length){ botSay("Nothing passed the safety bar right now. I only pick games the engine has real team history for (65%+ confidence), and pools are small on quiet days. Try again after the next build."); done(); return; }
-    var s2=step(host,"Picked "+legs.length+" safest game"+(legs.length>1?"s":"")+(legs.length<n?" (only that many passed the safety bar)":"")+". Checking real prices on "+bkName(bk)+"\u2026 this can take up to a minute when the service is busy.");
+    if(!legs.length){
+      var okq=0, thinq=0, fname=fams?fams.join("/")+" ":"";
+      BROWS.forEach(function(r){
+        if(badLg(r)) return; var dm=r.dm||{}, q=dm.dataQ||r.q||"";
+        cands(r).forEach(function(c){
+          if(fams&&fams.indexOf(c.fam)===-1) return;
+          if(q==="ok"&&c.prob>=65) okq++;
+          else if(q==="thin"&&c.prob>=55) thinq++;
+        });
+      });
+      botSay("I went through all "+BROWS.length+" games on today's slate. Only "+(okq+thinq)+" "+fname+"pick"+((okq+thinq)===1?"":"s")+" cleared the bar today ("+okq+" qualified at 65%+, "+thinq+" more at 55%+ on thinner history), and they don't stretch to "+n+" games without repeats. I won't pad a slip with weak calls. Try again after the next build, or ask for a different market.");
+      done(); return;
+    }
+    var lcq=build.lcUsed||0;
+    var s2=step(host,"Picked "+legs.length+" game"+(legs.length>1?"s":"")+(legs.length<n?" (only that many are worth picking today)":"")+(lcq?", "+lcq+" of them lower confidence":"")+". Checking real prices on "+bkName(bk)+"\u2026 this can take up to a minute when the service is busy.");
+    if(lcq) step(host,lcq+" of these come from games with thinner team history, so they are lower confidence (55%+). The other "+(legs.length-lcq)+" cleared the full safety bar.");
     PLAN=null;
     post("resolve",{bookmaker:bk,picks:legs.map(pickObj),strict:true,accept_odds_change:true},function(d){
       if(d.error){ s2.textContent=d.error; done(); return; }
