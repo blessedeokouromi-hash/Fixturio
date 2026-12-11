@@ -21,7 +21,9 @@
   var bar = document.createElement("nav");
   bar.className = "tabbar"; bar.setAttribute("aria-label","Main");
   var hit = false;
-  bar.innerHTML = tabs.map(function(t){
+  window.fxBack = function(){var same=false;try{same=!!document.referrer&&(new URL(document.referrer).hostname===location.hostname);}catch(e){}if(same&&history.length>1){history.back();}else{location.href="/";}};
+  var backBtn = home ? "" : '<button class="tbi" type="button" onclick="fxBack()" aria-label="Go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>Back</button>';
+  bar.innerHTML = backBtn + tabs.map(function(t){
     var on = t.href === here ? " on" : ""; if(on) hit = true;
     return '<a class="tbi'+on+'" href="'+t.href+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.icon+'</svg>'+t.label+'</a>';
   }).join("") + '<button class="tbi'+(hit?"":" on")+'" type="button" onclick="moreTgl()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>More</button>';

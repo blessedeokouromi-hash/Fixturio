@@ -1,12 +1,16 @@
-// Settles tracked community slips (data/slips.json) against real results.
-// The bot writes the slip's legs at post time; this job, running in the
-// daily build, grades every leg against the actual final scores and stores
-// the outcome back into the same file. One API request per leg date, shared
-// across slips. Never guesses: a leg whose match cannot be found on its
-// date stays unresolved and the slip stays pending until it can be settled.
-// Postponed, cancelled, suspended and abandoned matches grade as void, the
-// way bookmakers treat them.
+// Settles tracked slips (data/slips.json) against real results.
+// Two leg sources:
+//  - Bot slips record their legs at booking time with kickoff dates; this
+//    job grades them against the results feed's final scores (one request
+//    per leg date, shared across slips).
+//  - Community slips posted by members are read back from the bookmaker
+//    through Fixturio's own slip reader (the same free server-verified read
+//    used when the post was accepted) and settled from the bookmaker's own
+//    leg statuses, re-read each run until every leg is decided. A code the
+//    bookmaker no longer serves stays untracked. Nothing is guessed and no
+//    result is ever invented: an unsettled slip stays pending.
 const fs = require("fs");
+const SITE = (process.env.SLIPS_SITE || "https://fixturio.vercel.app").replace(/\/+$/, "");
 const KEY = process.env.API_FOOTBALL_KEY;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -15,7 +19,7 @@ function load(file, fallback) {
 }
 function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
-// The bot books 1X2 and double-chance legs only; grade them from (h, a).
+// Bot legs carry the bot's canonical market and outcome labels.
 function gradeLeg(leg, h, a) {
   const m = leg.m, o = leg.o;
   if (m === "1X2") {
@@ -33,14 +37,75 @@ function gradeLeg(leg, h, a) {
 const VOID = { PST: 1, CANC: 1, SUSP: 1, ABD: 1 };
 const FIN = { FT: 1, AET: 1, PEN: 1, AWD: 1 };
 
+function bkResult(st) {
+  st = String(st || "").toUpperCase();
+  if (/WON/.test(st)) return "won";
+  if (/LOST/.test(st)) return "lost";
+  if (/CUT|VOID|CANCEL|REFUND|RETURN/.test(st)) return "void";
+  return "";
+}
+
+async function readSlip(code, bk) {
+  try {
+    const r = await fetch(SITE + "/api/mbc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "view", code: code, bookmaker: bk || "" }) });
+    const j = await r.json();
+    if (!j || j.error) return null;
+    const d = j.data || j;
+    if (d && Array.isArray(d.selections) && d.selections.length) return d;
+  } catch (e) {}
+  return null;
+}
+
+function applyResult(s, legRes) {
+  let won = 0, lost = 0, voided = 0, pending = 0;
+  legRes.forEach((x) => { if (x.r === "won") won++; else if (x.r === "lost") lost++; else if (x.r === "void") voided++; else pending++; });
+  let status = "pending";
+  if (lost > 0) status = "lost";
+  else if (pending === 0) status = won > 0 ? "won" : "void";
+  const next = { status: status, legs: legRes, won: won, lost: lost, voided: voided, updated: new Date().toISOString() };
+  if (status !== "pending") next.settled_at = next.updated;
+  const prev = s.result || {};
+  if (prev.status !== status || JSON.stringify(prev.legs || []) !== JSON.stringify(legRes)) { s.result = next; return true; }
+  return false;
+}
+
 (async () => {
   const today = new Date().toISOString().slice(0, 10);
   const db = load("data/slips.json", null);
   if (!db || !Array.isArray(db.slips)) { console.log("settle-slips: no slips file"); return; }
-  const open = db.slips.filter((s) => s.legs && s.legs.length && (!s.result || s.result.status === "pending"));
-  if (!open.length) { console.log("settle-slips: nothing to settle"); return; }
+  const byCode = {};
+  db.slips.forEach((s) => { if (s && s.code) byCode[String(s.code).toUpperCase()] = s; });
+  let changed = 0;
+
+  // 1) Community backfill: slip posts not yet tracked get their legs read
+  //    back from the bookmaker, so every posted slip can carry a record.
+  let posts = null;
+  try {
+    const r = await fetch(SITE + "/api/community");
+    const j = await r.json();
+    posts = (j && (j.posts || (j.data && j.data.posts))) || null;
+  } catch (e) {}
+  if (Array.isArray(posts)) {
+    for (const p of posts) {
+      if (!p || (p.kind || "slip") !== "slip" || !p.code || !p.bk) continue;
+      const code = String(p.code).toUpperCase();
+      if (byCode[code]) { if (!byCode[code].uid && p.uid) { byCode[code].uid = p.uid; changed++; } continue; }
+      const d = await readSlip(p.code, p.bk);
+      if (!d) { console.log("settle-slips: " + code + " unreadable on " + p.bk + ", leaving untracked"); continue; }
+      const legs = d.selections.map((s) => ({ h: s.home || "", a: s.away || "", ml: s.market || "", sel: s.selection || "", od: s.odds ? String(s.odds) : "", d: "", src: "bookmaker" }));
+      const entry = { code: code, created: p.created || "", name: p.name || "Member", uid: p.uid || "", bk: p.bk || "", games: p.games || legs.length, odds: p.odds || d.total_odds || "", legs: legs, src: "community" };
+      db.slips.push(entry); byCode[code] = entry; changed++;
+      console.log("settle-slips: tracked community slip " + code + " (" + legs.length + " legs)");
+      await sleep(1500);
+    }
+  } else {
+    console.log("settle-slips: community feed unavailable this run");
+  }
+
+  // 2) Bot slips: grade dated legs against the results feed.
+  const dated = db.slips.filter((s) => s.legs && s.legs.length && s.legs.some((l) => l.d) && (!s.result || s.result.status === "pending"));
   const dates = new Set();
-  open.forEach((s) => s.legs.forEach((l) => { if ((l.d || "") && l.d < today) dates.add(l.d); }));
+  dated.forEach((s) => s.legs.forEach((l) => { if ((l.d || "") && l.d < today) dates.add(l.d); }));
   const fxByDate = {};
   for (const d of dates) {
     try {
@@ -54,49 +119,45 @@ const FIN = { FT: 1, AET: 1, PEN: 1, AWD: 1 };
     } catch (e) { console.log("settle-slips: fetch failed for " + d + ": " + (e && e.message || e)); }
     if (dates.size > 1) await sleep(8000);
   }
-  let touched = 0;
-  for (const s of open) {
+  for (const s of dated) {
     const legRes = [];
-    let won = 0, lost = 0, voided = 0, unknown = 0;
     for (const l of s.legs) {
-      if (!(l.d || "") || l.d >= today) { legRes.push({ r: "pending" }); continue; }
+      if (!(l.d || "") || l.d >= today || !fxByDate[l.d]) { legRes.push({ r: "pending" }); continue; }
       const pool = fxByDate[l.d];
-      if (!pool) { legRes.push({ r: "pending" }); continue; }
       const hn = norm(l.h), an = norm(l.a);
       let hit = null;
-      for (const m of pool) {
-        if (norm(m.teams.home.name) === hn && norm(m.teams.away.name) === an) { hit = m; break; }
-      }
+      for (const m of pool) { if (norm(m.teams.home.name) === hn && norm(m.teams.away.name) === an) { hit = m; break; } }
       if (!hit) for (const m of pool) {
         const fh = norm(m.teams.home.name), fa = norm(m.teams.away.name);
         if ((fh.indexOf(hn) >= 0 || hn.indexOf(fh) >= 0) && (fa.indexOf(an) >= 0 || an.indexOf(fa) >= 0)) { hit = m; break; }
       }
-      if (!hit) { legRes.push({ r: "pending" }); unknown++; continue; }
+      if (!hit) { legRes.push({ r: "pending" }); continue; }
       const st = hit.fixture.status.short;
-      if (VOID[st]) { legRes.push({ r: "void" }); voided++; continue; }
+      if (VOID[st]) { legRes.push({ r: "void" }); continue; }
       if (!FIN[st]) { legRes.push({ r: "pending" }); continue; }
       const h = hit.goals.home, a = hit.goals.away;
       if (h == null || a == null) { legRes.push({ r: "pending" }); continue; }
       const g = gradeLeg(l, h, a);
       if (g === null) { legRes.push({ r: "pending" }); continue; }
       legRes.push({ r: g ? "won" : "lost", score: h + "-" + a });
-      if (g) won++; else lost++;
     }
-    // An accumulator is lost as soon as one leg loses; a slip with an
-    // unresolved leg keeps pending until that leg can be settled.
-    let status = "pending";
-    if (lost > 0) status = "lost";
-    else if (unknown === 0 && won + voided === s.legs.length) status = won > 0 ? "won" : "void";
-    const next = { status, legs: legRes, won, lost, voided, updated: new Date().toISOString() };
-    if (status !== "pending") next.settled_at = next.updated;
-    const prev = s.result || {};
-    if (prev.status !== status || JSON.stringify(prev.legs || []) !== JSON.stringify(legRes)) {
-      s.result = next; touched++;
-    }
+    if (applyResult(s, legRes)) changed++;
   }
-  if (touched) {
-    db.updated = new Date().toISOString();
-    fs.writeFileSync("data/slips.json", JSON.stringify(db));
+
+  // 3) Community slips: settle from the bookmaker's own leg statuses.
+  const comm = db.slips.filter((s) => s.src === "community" && s.legs && s.legs.length && (!s.result || s.result.status === "pending"));
+  for (const s of comm) {
+    const d = await readSlip(s.code, s.bk);
+    if (!d) { console.log("settle-slips: " + s.code + " unreadable this run, keeping previous state"); continue; }
+    const legRes = s.legs.map((l, i) => {
+      const sel = d.selections[i] || {};
+      const r0 = bkResult(sel.status);
+      return r0 ? { r: r0, score: sel.score || "" } : { r: "pending" };
+    });
+    if (applyResult(s, legRes)) changed++;
+    await sleep(1500);
   }
-  console.log("settle-slips: " + touched + " slip(s) updated, " + open.length + " open");
+
+  if (changed) { db.updated = new Date().toISOString(); fs.writeFileSync("data/slips.json", JSON.stringify(db)); }
+  console.log("settle-slips: " + changed + " update(s), " + db.slips.length + " slip(s) tracked");
 })();

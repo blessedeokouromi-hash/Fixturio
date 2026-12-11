@@ -95,6 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <span class="tstat"><b id="s-posts">0</b><small>Posts</small></span>
 <span class="tstat"><b id="s-fans">0</b><small>Followers</small></span>
 <span class="tstat"><b id="s-likes">0</b><small>Likes</small></span>
+<span class="tstat" id="tw-tracked" style="display:none"><b id="s-tracked">–</b><small>Tracked</small></span>
 </p>
 <p class="pbio" id="pbio"></p>
 <p class="pjoin" id="pjoin"></p>
@@ -275,6 +276,15 @@ function render(){
   $("s-posts").textContent=posts.length;
   $("s-fans").textContent=fans.length;
   $("s-likes").textContent=likesGot;
+  try{fetch("/data/slips.json").then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!Array.isArray(j.slips))return;var w=0,l=0,v=0,n=0;
+    j.slips.forEach(function(s){if(!s||!s.result)return;var rs=s.result;
+      if(rs.status!=="won"&&rs.status!=="lost"&&rs.status!=="void")return;
+      var mine=(s.uid&&String(s.uid)===U)||(!s.uid&&s.name===name);if(!mine)return;
+      n++;if(rs.status==="won")w++;else if(rs.status==="lost")l++;else v++;});
+    if(!n)return;var tw=document.getElementById("tw-tracked");if(tw)tw.style.display="";
+    var sb=document.getElementById("s-tracked");if(sb)sb.textContent=w+"W-"+l+"L"+(v?"-"+v+"V":"");
+  }).catch(function(){});}catch(e){}
   const bd=[];
   if(posts.length)bd.push("Poster");
   if(posts.length>=10)bd.push("Prolific: 10+ posts");
@@ -356,5 +366,5 @@ $("t-slips").addEventListener("click",function(){setTab("slips");});
 </script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
-<script src="/tabbar.js?v=7" defer></script>
+<script src="/tabbar.js?v=8" defer></script>
 </body></html>

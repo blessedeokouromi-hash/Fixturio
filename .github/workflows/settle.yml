@@ -1,0 +1,27 @@
+name: Settle community slips
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Settle slips against real results
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          node scripts/settle-slips.js
+          git add data/slips.json
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Settle community slips"; fi
+          git pull --rebase origin main || true
+          git push
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}

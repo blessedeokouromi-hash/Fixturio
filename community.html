@@ -309,8 +309,33 @@ function stats(){
   $("st-comments").textContent=c;
 }
 try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
-window.SLIPS=null;window.SLIPREC="";
-try{fetch("/data/slips.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&Array.isArray(j.slips)){window.SLIPS={};var w=0,l=0;j.slips.forEach(function(s){if(!s||!s.code)return;window.SLIPS[String(s.code).toUpperCase()]=s;var rs=s.result||{};if(s.name==="Fixturio Bot"&&(rs.status==="won"||rs.status==="lost")){if(rs.status==="won")w++;else l++;}});if(w||l)window.SLIPREC=w+"W-"+l+"L tracked";if(typeof render==="function")render();}}).catch(function(){});}catch(e){}
+window.SLIPS=null;window.SLIPREC=null;
+try{fetch("/data/slips.json").then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(j&&Array.isArray(j.slips)){window.SLIPS={};var rec={};
+    j.slips.forEach(function(s){if(!s||!s.code)return;window.SLIPS[String(s.code).toUpperCase()]=s;
+      var rs=s.result||{};if(rs.status==="won"||rs.status==="lost"||rs.status==="void"){
+        var k=s.uid?("u:"+s.uid):("n:"+s.name);var t=rec[k]||(rec[k]={w:0,l:0,v:0,n:0,first:"",name:s.name,uid:s.uid||""});
+        if(rs.status==="won")t.w++;else if(rs.status==="lost")t.l++;else t.v++;t.n++;
+        if(s.created&&(!t.first||s.created<t.first))t.first=s.created;}});
+    window.SLIPREC=rec;if(typeof render==="function")render();slipBoard(0);}}).catch(function(){});}catch(e){}
+function slipBoard(n){
+  var host=document.querySelector("main");if(!host)return;
+  var lb=null;var h3s=host.querySelectorAll("h3");for(var i=0;i<h3s.length;i++){if(h3s[i].textContent==="Community leaderboard"){lb=h3s[i].closest?h3s[i].closest(".card"):null;break;}}
+  if(!lb&&n<8){setTimeout(function(){slipBoard(n+1);},900);return;}
+  var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var card=document.createElement("div");card.className="card";
+  var rows=Object.keys(window.SLIPREC||{}).map(function(k){var t=window.SLIPREC[k];var dec=t.w+t.l;
+    return {uid:t.uid,name:t.name,w:t.w,l:t.l,v:t.v,n:t.n,rate:dec?Math.round(100*t.w/dec):null,first:t.first};})
+    .sort(function(a,b){var ra=a.rate==null?-1:a.rate,rb=b.rate==null?-1:b.rate;return rb!==ra?rb-ra:b.n-a.n;});
+  var h="<h3>Tracked tipsters</h3><p class='note' style='margin-top:4px'>Real results only: house slips settle from the results feed, member slips from the bookmaker's own slip record. Win rate counts settled slips; voids are excluded.</p>";
+  if(!rows.length)h+="<p class='empty'>No settled slips yet.</p>";
+  else h+=rows.map(function(x){var sin="";if(x.first){var mm=parseInt(x.first.slice(5,7),10);if(mm>=1&&mm<=12)sin=" · since "+MO[mm-1]+" "+parseInt(x.first.slice(8,10),10);}
+    var nm=x.uid?"<a style=\"color:inherit;text-decoration:none;font-weight:700\" href=\"/profile.html?u="+encodeURIComponent(x.uid)+"\">"+esc(x.name)+"</a>":"<b>"+esc(x.name)+"</b>";
+    return "<div style=\"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)\">"+nm+"<span style='color:var(--mu)'>"+x.w+"W-"+x.l+"L"+(x.v?"-"+x.v+"V":"")+(x.rate==null?"":" · "+x.rate+"%")+" · "+x.n+" slip"+(x.n===1?"":"s")+sin+"</span></div>";}).join("");
+  card.innerHTML=h;
+  var old=document.getElementById("slipboard");if(old)old.remove();card.id="slipboard";
+  if(lb&&lb.parentNode)lb.parentNode.insertBefore(card,lb);else host.insertBefore(card,host.firstChild);
+}
 function postCard(p){
   const own=me&&me.id===p.uid;
   const likes=p.likes||[];const liked=me&&likes.indexOf(me.id)>=0;
@@ -339,7 +364,8 @@ function postCard(p){
       sc.style.cssText=st==="won"?"background:#14301c;color:#A3E635":st==="lost"?"background:#341414;color:#fca5a5":"background:#33290a;color:#fde047";
       sc.textContent=st==="won"?"\u2713 Won":st==="lost"?"\u2717 Lost":"\u23f3 Result pending";
       chips.appendChild(sc);
-      if(p.name==="Fixturio Bot"&&window.SLIPREC){var rc=document.createElement("span");rc.className="chip2";rc.textContent=window.SLIPREC;chips.appendChild(rc);}
+      var rec=window.SLIPREC?((p.uid&&window.SLIPREC["u:"+p.uid])||window.SLIPREC["n:"+p.name]):null;
+      if(rec&&(rec.w||rec.l)){var rc=document.createElement("span");rc.className="chip2";rc.textContent="Tracked "+rec.w+"W-"+rec.l+"L"+(rec.v?"-"+rec.v+"V":"");chips.appendChild(rc);}
       var raw=sl.legs||[];var legs=(res.legs&&res.legs.length===raw.length)?res.legs:null;
       if(raw.length){
         var tg=document.createElement("button");tg.className="chip2";tg.textContent="View legs ("+raw.length+")";tg.style.cssText="cursor:pointer;border:0";
@@ -610,5 +636,5 @@ if(window.fxAuth){
 </script>
 <script src="/affiliate.js" defer></script>
 <script src="/ads.js" defer></script>
-<script src="/tabbar.js?v=7" defer></script>
+<script src="/tabbar.js?v=8" defer></script>
 </body></html>
