@@ -253,12 +253,12 @@ function bLoad(){
 }
 /* ---- candidates: same safety rules as the AI ticket builder ---- */
 function famOf(m){ if(m==="Home Total"||m==="Away Total") return "totgoal"; if(m.indexOf("First Half")===0) return "firsthalf"; return m; }
-function cands(r){
+function cands(r, relaxed){
   var out=[], p=r.p||{};
   function add(market,outcome,line,odd,prob){
     if(prob==null) return; prob=Number(prob);
     if(prob<50) return;
-    if(odd!=null){ if(prob<100/Number(odd)-8) return; } else if(prob<65) return;
+    if(odd!=null){ if(prob<100/Number(odd)-8) return; } else if(prob<(relaxed?55:65)) return;
     out.push({market:market,outcome:outcome,line:line||null,prob:prob,odd:odd!=null?Number(odd):null,fam:famOf(market),home:r.home,away:r.away});
   }
   if(r.dm&&Array.isArray(r.dm.markets)){
@@ -335,7 +335,7 @@ function build(n,fams,banker){
       if(t===0){ if(q!=="ok") return; }
       else { if(q!=="thin") return; }
       if(badLg(r)) return;
-      cands(r).forEach(function(c){
+      cands(r,t===1?55:null).forEach(function(c){
         if(fams&&fams.indexOf(c.fam)===-1) return;
         if(t===1&&c.prob<55) return;
         if(banker&&c.prob<65) return;
@@ -417,7 +417,7 @@ function go(t,done){
       var okq=0, thinq=0, fname=m.fams?m.fams.join("/")+" ":"";
       BROWS.forEach(function(r){
         if(badLg(r)) return; var dm=r.dm||{}, q=dm.dataQ||r.q||"";
-        cands(r).forEach(function(c){
+        cands(r,55).forEach(function(c){
           if(m.fams&&m.fams.indexOf(c.fam)===-1) return;
           if(q==="ok"&&c.prob>=65) okq++;
           else if(q==="thin"&&c.prob>=55) thinq++;
