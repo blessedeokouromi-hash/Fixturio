@@ -414,11 +414,11 @@ function go(t,done){
     s1.textContent="Reading today's matches \u2713 ("+BROWS.length+" games on the slate)";
     var legs=build(n,m.fams,m.banker);
     if(!legs.length){
-      var okq=0, thinq=0, fname=fams?fams.join("/")+" ":"";
+      var okq=0, thinq=0, fname=m.fams?m.fams.join("/")+" ":"";
       BROWS.forEach(function(r){
         if(badLg(r)) return; var dm=r.dm||{}, q=dm.dataQ||r.q||"";
         cands(r).forEach(function(c){
-          if(fams&&fams.indexOf(c.fam)===-1) return;
+          if(m.fams&&m.fams.indexOf(c.fam)===-1) return;
           if(q==="ok"&&c.prob>=65) okq++;
           else if(q==="thin"&&c.prob>=55) thinq++;
         });
