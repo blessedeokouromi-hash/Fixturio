@@ -38,7 +38,7 @@
     +".betbtn{display:block;width:100%;min-height:48px;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#F5B544,#E9A21C);color:#0B1220;font-weight:800;text-align:center;text-decoration:none;font-size:16px;line-height:1.3;box-shadow:0 4px 14px rgba(245,181,68,.35);transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:rgba(245,181,68,.25)}"
     +".betbtn:hover{filter:brightness(1.06)}.betbtn:active{transform:scale(.985)}"
     +".betfine{margin:7px 0 0;font-size:11px;color:#5b6b60;text-align:center}"
-    +".fxad{width:100%;max-width:728px;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,var(--c1,#141B29),var(--c0,#0B1220));border:1px solid rgba(180,255,57,.22);box-shadow:0 6px 18px rgba(0,0,0,.35);box-sizing:border-box;text-align:left}.fxad-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu,#8fa0b8);border:1px solid rgba(143,160,184,.3);border-radius:999px;padding:2px 8px;margin:0 0 8px}.fxad-brand{display:block;font-size:21px;font-weight:800;color:var(--lime,#B4FF39)}.fxad-line{display:block;font-size:13px;color:var(--tx2,#AEBFDD);margin:4px 0 0;line-height:1.45}.fxad-bonus{display:block;font-size:13px;font-weight:700;font-style:normal;color:var(--lime,#B4FF39);margin:4px 0 0}.fxad-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B4FF39,#8FE01F);color:#0B1220;font-weight:800;font-size:15px;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(180,255,57,.25);transition:filter .12s ease}.fxad-btn:active{transform:scale(.985)}.fxad-btn:hover{filter:brightness(1.05)}.fxad-fine{margin:8px 0 0;font-size:10.5px;color:var(--mu,#5f6f86)}.betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}"
+    +".fxad{width:100%;max-width:728px;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,var(--c1,#141B29),var(--c0,#0B1220));border:1px solid rgba(180,255,57,.22);box-shadow:0 6px 18px rgba(0,0,0,.35);box-sizing:border-box;text-align:left}.fxad-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu,#8fa0b8);border:1px solid rgba(143,160,184,.3);border-radius:999px;padding:2px 8px;margin:0 0 8px}.fxad-brand{display:block;font-size:21px;font-weight:800;color:var(--lime,#B4FF39)}.fxad-line{display:block;font-size:13px;color:var(--tx2,#AEBFDD);margin:4px 0 0;line-height:1.45}.fxad-bonus{display:block;font-size:13px;font-weight:700;font-style:normal;color:var(--lime,#B4FF39);margin:4px 0 0}.fxad-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B4FF39,#8FE01F);color:#0B1220;font-weight:800;font-size:15px;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(180,255,57,.25);transition:filter .12s ease}.fxad-btn:active{transform:scale(.985)}.fxad-btn:hover{filter:brightness(1.05)}.fxad-fine{margin:8px 0 0;font-size:10.5px;color:var(--mu,#5f6f86)}.fxad-c{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;border-radius:12px;max-width:none}.fxad-c .fxad-tag{margin:0}.fxad-c .fxad-brand{font-size:15px}.fxad-c .fxad-line{flex:1 1 150px;margin:0;font-size:12px}.fxad-btn-s{min-height:38px;line-height:38px;padding:0 14px;font-size:13px;margin-top:0}.betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}"
     +".betcard div{min-width:0}.betcard b{display:block;font-size:15px}.betcard small{display:block;font-size:12px;color:#cfe3d8;margin-top:2px}"
     +".betbtn-s{width:auto;min-height:44px;padding:11px 16px;font-size:14px;white-space:nowrap}"
     +".bettop{margin-top:2px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#101d30,#0E3529);border:1px solid rgba(233,190,90,.35)}"
@@ -90,9 +90,17 @@
     var b=brand();
     return link(cfg.cta_inline||("Back these picks on "+b))+fine();
   }
-  function houseAd(){
+  function houseAd(c){
     var b=brand();
     var bonus=cfg.bonus_text?"<em class=\"fxad-bonus\">"+esc(cfg.bonus_text)+"</em>":"";
+    if(c){
+      return '<section class="fxad fxad-c" aria-label="Sponsored offer">'
+        +'<span class="fxad-tag">Sponsored</span>'
+        +'<b class="fxad-brand">'+b+'</b>'
+        +'<small class="fxad-line">'+esc(cfg.ad_text||("Back your picks on "+b+"."))+'</small>'
+        +'<a class="fxad-btn fxad-btn-s" href="'+esc(cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
+        +esc(cfg.cta_banner||("Place Your Bet on "+b))+'</a></section>';
+    }
     return '<section class="fxad" aria-label="Sponsored offer">'
       +'<span class="fxad-tag">Sponsored</span>'
       +'<b class="fxad-brand">'+b+'</b>'
@@ -122,6 +130,18 @@
       }
       if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
       else if(!mine&&!foreign){s2.innerHTML=houseAd();}
+    }
+    /* Under-league slots (one per 3 league groups on the homepage), capped like
+       the old network fill was. Document order keeps the top ones first. */
+    var cap=12,made=0;
+    var inf=document.querySelectorAll(".ad-infeed");
+    for(var f=0;f<inf.length&&made<cap;f++){
+      var s3=inf[f],k3=s3.children,mine3=false,for3=false;
+      for(var q2=0;q2<k3.length;q2++){
+        if(k3[q2].classList&&k3[q2].classList.contains("fxad"))mine3=true;else for3=true;
+      }
+      if(mine3)made++;
+      else if(!mine3&&!for3){s3.innerHTML=houseAd(true);made++;}
     }
   }
   function fill(){
