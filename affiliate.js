@@ -6,11 +6,20 @@
 //   data-cta="slip"    prominent CTA right after a built bet slip
 // Welcome-bonus wording appears ONLY if bonus_text is set in affiliate.json (verified offers).
 (function(){
-  var cfg=null;
+  var cfg=null,ALL=null;
+  var BR=["cta_top","cta_match","cta_slip","cta_banner","cta_inline",
+    "top_title","top_text","match_title","match_text",
+    "banner_title","banner_text","slip_text","bonus_text"];
+  function mrg(pp){
+    var m={};for(var k in ALL)m[k]=ALL[k];
+    for(var k2 in pp)m[k2]=pp[k2];
+    for(var i3=0;i3<BR.length;i3++){if(pp[BR[i3]]===undefined)delete m[BR[i3]];}
+    return m;
+  }
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!d.enabled||!d.url)return;
-    cfg=d;
+    cfg=d;ALL=d;
     /* Multi-partner support: pick ONE partner per visitor and overlay its fields. */
     if(d.partners&&d.partners.length){
       var pi=-1;
@@ -23,11 +32,7 @@
       if(pp&&pp.url){
         var m={};for(var k in d)m[k]=d[k];
         for(var k2 in pp)m[k2]=pp[k2];
-        /* Drop the default partner's branded wording unless this partner
-           overrides it, so Afropari/22Bet visitors never read 1xBet copy. */
-        var BR=["cta_top","cta_match","cta_slip","cta_banner","cta_inline",
-          "top_title","top_text","match_title","match_text",
-          "banner_title","banner_text","slip_text","bonus_text"];
+        
         for(var i3=0;i3<BR.length;i3++){if(pp[BR[i3]]===undefined)delete m[BR[i3]];}
         cfg=m;
       }
@@ -90,24 +95,25 @@
     var b=brand();
     return link(cfg.cta_inline||("Back these picks on "+b))+fine();
   }
-  function houseAd(c){
-    var b=brand();
-    var bonus=cfg.bonus_text?"<em class=\"fxad-bonus\">"+esc(cfg.bonus_text)+"</em>":"";
+  function houseAd(c,pc){
+    pc=pc||cfg;
+    var b=esc(pc.brand||cfg.brand||"1xBet");
+    var bonus=pc.bonus_text?"<em class=\"fxad-bonus\">"+esc(pc.bonus_text)+"</em>":"";
     if(c){
       return '<section class="fxad fxad-c" aria-label="Sponsored offer">'
         +'<span class="fxad-tag">Sponsored</span>'
         +'<b class="fxad-brand">'+b+'</b>'
-        +'<small class="fxad-line">'+esc(cfg.ad_text||("Back your picks on "+b+"."))+'</small>'
-        +'<a class="fxad-btn fxad-btn-s" href="'+esc(cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
-        +esc(cfg.cta_banner||("Place Your Bet on "+b))+'</a></section>';
+        +'<small class="fxad-line">'+esc(pc.ad_text||("Back your picks on "+b+"."))+'</small>'
+        +'<a class="fxad-btn fxad-btn-s" href="'+esc(pc.url||cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
+        +esc(pc.cta_banner||("Place Your Bet on "+b))+'</a></section>';
     }
     return '<section class="fxad" aria-label="Sponsored offer">'
       +'<span class="fxad-tag">Sponsored</span>'
       +'<b class="fxad-brand">'+b+'</b>'
-      +'<small class="fxad-line">'+esc(cfg.ad_text||("Back your picks on "+b+". Odds on every match we cover."))+'</small>'
+      +'<small class="fxad-line">'+esc(pc.ad_text||("Back your picks on "+b+". Odds on every match we cover."))+'</small>'
       +bonus
-      +'<a class="fxad-btn" href="'+esc(cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
-      +esc(cfg.cta_banner||("Place Your Bet on "+b))+'</a>'
+      +'<a class="fxad-btn" href="'+esc(pc.url||cfg.url)+'" target="_blank" rel="nofollow sponsored noopener" aria-label="Place your bet on '+b+'">'
+      +esc(pc.cta_banner||("Place Your Bet on "+b))+'</a>'
       +'<p class="fxad-fine">18+. T&amp;Cs apply. Opens the bookmaker in a new tab. Please gamble responsibly.</p>'
       +'</section>';
   }
@@ -129,7 +135,11 @@
         if(kids[q].classList&&kids[q].classList.contains("fxad"))mine=true;else foreign=true;
       }
       if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
-      else if(!mine&&!foreign){s2.innerHTML=houseAd();}
+      else if(!mine&&!foreign){
+        var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+        if(parts){s2.innerHTML="";for(var t=0;t<parts.length;t++)s2.innerHTML+=houseAd(false,mrg(parts[t]));}
+        else s2.innerHTML=houseAd(false,cfg);
+      }
     }
     /* Under-league slots (one per 3 league groups on the homepage), capped like
        the old network fill was. Document order keeps the top ones first. */
@@ -141,7 +151,11 @@
         if(k3[q2].classList&&k3[q2].classList.contains("fxad"))mine3=true;else for3=true;
       }
       if(mine3)made++;
-      else if(!mine3&&!for3){s3.innerHTML=houseAd(true);made++;}
+      else if(!mine3&&!for3){
+        var parts2=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+        s3.innerHTML=houseAd(true,parts2?mrg(parts2[made%parts2.length]):null);
+        made++;
+      }
     }
   }
   function fill(){
