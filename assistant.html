@@ -364,7 +364,7 @@ function build(n,fams,banker){
         for(var i=0;i<pool.length&&legs.length<n;i++){
           var x=pool[i], f=x.c.fam, lk=x.r.lg||"?", ck=x.r.co||"?";
           if(perM[x.r.id]) continue;
-          if((perF[f]||0)>=famCap) continue;
+          if(!fams&&(perF[f]||0)>=famCap) continue;
           if((perLg[lk]||0)>=2) continue;
           if((perCo[ck]||0)>=3) continue;
           perM[x.r.id]=1; perF[f]=(perF[f]||0)+1; perLg[lk]=(perLg[lk]||0)+1; perCo[ck]=(perCo[ck]||0)+1;
@@ -419,21 +419,16 @@ function go(t,done){
     var legs=build(n,m.fams,m.banker);
     if(!legs.length){
       var okq=0, thinq=0, fname=m.fams?m.fams.join("/")+" ":"";
-      var qn={}, totC=0, famC=0;
       BROWS.forEach(function(r){
         var dm=r.dm||{}, q=dm.dataQ||r.q||"";
-        qn[q]=(qn[q]||0)+1;
         if(badLg(r)) return;
         cands(r,55).forEach(function(c){
-          totC++;
           if(m.fams&&m.fams.indexOf(c.fam)===-1) return;
-          famC++;
           if(q==="ok"&&c.prob>=65) okq++;
           else if(q==="thin"&&c.prob>=55) thinq++;
         });
       });
-      var qsum=(qn.ok||0)+(qn.thin||0)+(qn["very-thin"]||0);
-      botSay("I went through all "+BROWS.length+" games on today's slate. Only "+(okq+thinq)+" "+fname+"pick"+((okq+thinq)===1?"":"s")+" cleared the bar today ("+okq+" qualified at 65%+, "+thinq+" more at 55%+ on thinner history), and they don't stretch to "+n+" games without repeats. I won't pad a slip with weak calls. Try again after the next build, or ask for a different market. [debug: slate q ok="+(qn.ok||0)+" thin="+(qn.thin||0)+" very-thin="+(qn["very-thin"]||0)+" other="+(BROWS.length-qsum)+"; candidates≥55 total="+totC+", market-matched="+famC+"]");
+      botSay("I went through all "+BROWS.length+" games on today's slate. Only "+(okq+thinq)+" "+fname+"pick"+((okq+thinq)===1?"":"s")+" cleared the bar today ("+okq+" qualified at 65%+, "+thinq+" more at 55%+ on thinner history), and they don't stretch to "+n+" games without repeats. I won't pad a slip with weak calls. Try again after the next build, or ask for a different market.");
       done(); return;
     }
     var lcq=build.lcUsed||0;
