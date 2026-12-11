@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T12:37:43.411Z",
+ "generated": "2026-12-11T00:28:01.474Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
@@ -23,22 +23,22 @@
    }
   },
   "eng-league-one": {
-   "n": 26,
+   "n": 27,
    "markets": {
     "1X2": {
-     "n": 26,
-     "hits": 11,
-     "acc": 0.423
+     "n": 27,
+     "hits": 12,
+     "acc": 0.444
     },
     "O2.5": {
-     "n": 26,
-     "hits": 19,
-     "acc": 0.731
+     "n": 27,
+     "hits": 20,
+     "acc": 0.741
     },
     "BTTS": {
-     "n": 26,
-     "hits": 16,
-     "acc": 0.615
+     "n": 27,
+     "hits": 17,
+     "acc": 0.63
     }
    }
   },
@@ -264,22 +264,22 @@
   }
  },
  "overall": {
-  "n": 237,
+  "n": 238,
   "markets": {
    "1X2": {
-    "n": 237,
-    "hits": 102,
-    "acc": 0.43
+    "n": 238,
+    "hits": 103,
+    "acc": 0.433
    },
    "O2.5": {
-    "n": 237,
-    "hits": 137,
-    "acc": 0.578
+    "n": 238,
+    "hits": 138,
+    "acc": 0.58
    },
    "BTTS": {
-    "n": 237,
-    "hits": 128,
-    "acc": 0.54
+    "n": 238,
+    "hits": 129,
+    "acc": 0.542
    }
   }
  }
