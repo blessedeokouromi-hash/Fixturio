@@ -328,7 +328,7 @@ Promise.all([fetch("/data/universal-preds.json").then(function(r){return r.ok?r.
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
 <script>try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}</script>
 <script src="/share-image.js" defer></script>
-<script src="/tabbar.js?v=8" defer></script>
+<script src="/tabbar.js?v=9" defer></script>
 <script src="/ads.js" defer></script>
 </body>
 </html>

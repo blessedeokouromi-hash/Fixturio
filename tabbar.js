@@ -36,6 +36,28 @@
     if(!a||!window.fxAuth||!fxAuth.user)return;
     if(fxAuth.user()){a.textContent="Sign out";a.setAttribute("href","#");a.onclick=function(e){e.preventDefault();fxAuth.signOut().then(function(){location.reload();});};}
   }
+  /* Scroll memory: going Back lands you where you were. The page does reload
+     fresh (its lists come from live data), so the scroll spot is saved as you
+     read and restored once the content has rendered. */
+  (function(){
+    var key="fx_scroll:"+location.pathname+location.search;
+    var nav=null;try{nav=performance.getEntriesByType("navigation")[0];}catch(e){}
+    var isBack=nav?nav.type==="back_forward":(performance.navigation&&performance.navigation.type===2);
+    try{history.scrollRestoration="manual";}catch(e){}
+    var saved=0;try{saved=parseInt(sessionStorage.getItem(key)||"0",10)||0;}catch(e){}
+    var t=0,restoring=false;
+    if(isBack&&saved>0){
+      restoring=true;var tries=0;
+      (function rs(){
+        tries++;
+        if((document.documentElement.scrollHeight||0)>saved+60||tries>45){window.scrollTo(0,saved);restoring=false;}
+        else{setTimeout(rs,110);}
+      })();
+    }else if(!isBack){try{sessionStorage.removeItem(key);}catch(e){}}
+    window.addEventListener("scroll",function(){
+      if(restoring||t)return;t=setTimeout(function(){t=0;try{sessionStorage.setItem(key,String(Math.max(0,window.scrollY||0)));}catch(e){}},250);
+    },{passive:true});
+  })();
   (function fxMoreAuth(n){
     if(!window.fxAuth||!fxAuth.on){if(n>0)setTimeout(function(){fxMoreAuth(n-1);},600);return;}
     try{fxAuth.on(function(){fxMenuAuth();});}catch(e){}
