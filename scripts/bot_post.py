@@ -110,7 +110,7 @@ for m in d.get("matches") or []:
     b = best_market(m)
     if b:
         cands.append({"prob": b[0], "home_team": m.get("home"), "away_team": m.get("away"),
-                      "market": b[1], "outcome": b[2]})
+                      "market": b[1], "outcome": b[2], "date": str(m.get("kickoff") or "")[:10]})
 cands.sort(key=lambda c: -c["prob"])
 print("bot: %d candidate matches" % len(cands))
 if not cands: sys.exit(0)
@@ -159,6 +159,49 @@ def wire(res, pool):
                         "prob": best[1] if best else 0.0})
     return out
 
+def canon_mkt(v):
+    v = str(v or "").lower()
+    if "1x2" in v or "winner" in v: return "1X2"
+    if "double" in v: return "Double chance"
+    return str(v or "")
+
+def canon_out(v):
+    v = str(v or "").lower()
+    if v in ("home", "draw", "away"): return v.capitalize()
+    return str(v or "")
+
+def save_slip(code, games, tot, legrows):
+    # Slip legs live in the repo (data/slips.json), not Supabase: the daily
+    # build grades them against real results and the community page reads
+    # the file straight off the static deployment. No fabricated data.
+    path = "data/slips.json"
+    try: db = json.load(open(path))
+    except Exception: db = {}
+    slips = db.get("slips") if isinstance(db, dict) and isinstance(db.get("slips"), list) else []
+    slips = [x for x in slips if x.get("code") != code]
+    slips.append({"code": code, "created": utcnow().isoformat(), "name": BOT_NAME,
+                  "odds": round(tot, 2), "games": games, "bk": "1xBet", "legs": legrows})
+    db["updated"] = utcnow().isoformat(); db["slips"] = slips[-200:]
+    json.dump(db, open(path, "w"))
+    print("bot: saved %d legs for %s" % (len(legrows), code))
+
+def leg_meta(leg, cands, bps):
+    # date from our own candidate list, per-leg odds from the booking response
+    h = str(leg["pick"]["home_team"] or ""); hl = h.lower()
+    date = ""
+    for c in cands:
+        n = str(c.get("home_team") or "").lower()
+        if n and (n in hl or hl in n):
+            date = c.get("date") or ""; break
+    od = None
+    for p in bps or []:
+        bh = str(((p.get("event") or {}).get("home")) or "").lower()
+        if bh and (bh in hl or hl in bh):
+            try: od = float((p.get("outcome") or {}).get("odds"))
+            except Exception: od = None
+            break
+    return date, od
+
 # 3) resolve candidates in chunks (free), keep exact bookable legs
 legs, seen = [], set()
 for i in range(0, len(cands), CHUNK):
@@ -205,5 +248,18 @@ except Exception:
         except Exception: pass
 games = len(bps)
 print("bot: booked %s (%d legs, odds %.2f)" % (code, games, tot))
+
+try:
+    legrows = []
+    for lg in final:
+        date, od = leg_meta(lg, cands, bps)
+        row = {"h": lg["pick"]["home_team"], "a": lg["pick"]["away_team"],
+               "m": canon_mkt(lg["pick"]["market"]), "o": canon_out(lg["pick"]["outcome"]),
+               "pr": round(float(lg.get("prob") or 0), 3), "d": date}
+        if od: row["od"] = od
+        legrows.append(row)
+    save_slip(code, games, tot, legrows)
+except Exception as e:
+    print("bot: slip save failed:", str(e)[:160])
 
 insert_post(code, games, tot)

@@ -39,6 +39,12 @@ jobs:
         run: node scripts/results.js
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Settle community slips
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/settle-slips.js
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - name: Build standings and news
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true

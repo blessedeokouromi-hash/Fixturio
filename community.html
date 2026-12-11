@@ -309,6 +309,8 @@ function stats(){
   $("st-comments").textContent=c;
 }
 try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.url)window.AFFURL=j.url;}).catch(function(){});}catch(e){}
+window.SLIPS=null;window.SLIPREC="";
+try{fetch("/data/slips.json").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&Array.isArray(j.slips)){window.SLIPS={};var w=0,l=0;j.slips.forEach(function(s){if(!s||!s.code)return;window.SLIPS[String(s.code).toUpperCase()]=s;var rs=s.result||{};if(s.name==="Fixturio Bot"&&(rs.status==="won"||rs.status==="lost")){if(rs.status==="won")w++;else l++;}});if(w||l)window.SLIPREC=w+"W-"+l+"L tracked";if(typeof render==="function")render();}}).catch(function(){});}catch(e){}
 function postCard(p){
   const own=me&&me.id===p.uid;
   const likes=p.likes||[];const liked=me&&likes.indexOf(me.id)>=0;
@@ -330,6 +332,29 @@ function postCard(p){
     const chips=document.createElement("div");chips.className="chips";
     chips.innerHTML=(p.name==="Fixturio Bot"?'<span class="chip2 odds">Fixturio Bot</span>':"")+'<span class="chip2 odds">Odds '+esc(p.odds)+'</span><span class="chip2">'+p.games+" game"+(p.games===1?"":"s")+"</span>"+(p.bk?'<span class="chip2">'+esc(p.bk)+"</span>":"")+(p.ver?'<span class="chip2 odds">&#10003; Verified</span>':"")+(p.note?'<span class="chip2 note">'+esc(p.note)+"</span>":"");
     div.appendChild(chips);
+    var sl=window.SLIPS&&window.SLIPS[String(p.code||"").toUpperCase()];
+    if(sl){
+      var res=sl.result||{};var st=res.status||"pending";
+      var sc=document.createElement("span");sc.className="chip2";
+      sc.style.cssText=st==="won"?"background:#14301c;color:#A3E635":st==="lost"?"background:#341414;color:#fca5a5":"background:#33290a;color:#fde047";
+      sc.textContent=st==="won"?"\u2713 Won":st==="lost"?"\u2717 Lost":"\u23f3 Result pending";
+      chips.appendChild(sc);
+      if(p.name==="Fixturio Bot"&&window.SLIPREC){var rc=document.createElement("span");rc.className="chip2";rc.textContent=window.SLIPREC;chips.appendChild(rc);}
+      var raw=sl.legs||[];var legs=(res.legs&&res.legs.length===raw.length)?res.legs:null;
+      if(raw.length){
+        var tg=document.createElement("button");tg.className="chip2";tg.textContent="View legs ("+raw.length+")";tg.style.cssText="cursor:pointer;border:0";
+        var lgx=document.createElement("div");lgx.style.cssText="display:none;margin-top:8px;font-size:12.5px;line-height:2;color:var(--mu)";
+        for(var i=0;i<raw.length;i++){
+          var x=raw[i],lr=(legs&&legs[i]&&legs[i].r)||"",scr=(legs&&legs[i]&&legs[i].score)||"";
+          var mark=lr==="won"?"\u2713":lr==="lost"?"\u2717":lr==="void"?"\u2013":"\u00b7";
+          var mc=lr==="won"?"#A3E635":lr==="lost"?"#fca5a5":"var(--mu)";
+          var lbl=x.m==="Double chance"?("Double chance "+x.o):(x.o==="Home"?"Home win":x.o==="Draw"?"Draw":"Away win");
+          lgx.innerHTML+="<div><span style=\"color:"+mc+"\">"+mark+"</span> "+esc(x.h)+" v "+esc(x.a)+" \u00b7 "+esc(lbl)+(x.od?" \u00b7 @"+x.od:"")+(scr?" \u00b7 "+scr:"")+"</div>";
+        }
+        tg.onclick=function(){lgx.style.display=lgx.style.display==="none"?"block":"none";};
+        chips.appendChild(tg);div.appendChild(lgx);
+      }
+    }
     if(p.name==="Fixturio Bot"&&window.AFFURL){var ab=document.createElement("a");ab.href=window.AFFURL;ab.target="_blank";ab.rel="noopener";ab.textContent="Take This Slip to 1xBet";ab.style.cssText="display:inline-block;margin-top:10px;padding:11px 16px;border-radius:10px;font-weight:800;font-size:14px;color:#0E1218;background:linear-gradient(135deg,#A3E635,#65A30D);text-decoration:none";div.appendChild(ab);}
   }
   if(p.mj){const mc=document.createElement("div");mc.className="chips";mc.innerHTML='<span class="chip2">'+esc((p.mj.lg?p.mj.lg+" \u00b7 ":"")+(p.mj.h||"")+" v "+(p.mj.a||"")+(p.mj.ht?" \u00b7 "+p.mj.ht:""))+"</span>";div.appendChild(mc);}

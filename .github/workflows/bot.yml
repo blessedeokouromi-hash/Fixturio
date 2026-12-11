@@ -42,3 +42,11 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Save slip legs for result tracking
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/slips.json
+          if git diff --cached --quiet; then echo "No slip changes"; else git commit -m "Bot slip legs"; fi
+          git pull --rebase origin main || true
+          git push
