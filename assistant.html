@@ -248,7 +248,7 @@ function bLoad(){
       return {id:id,home:f.teams.home.name,away:f.teams.away.name,lg:(f.league&&f.league.name)||"",co:(f.league&&f.league.country)||"",t:f.fixture.date,p:p,dm:BDAY[id]};
     }).filter(Boolean);
     BROWS.sort(function(x,y){ return x.t<y.t?-1:1; });
-  }).catch(function(){ BROWS=[]; });
+  }).catch(function(e){ try{ console.error("fx bLoad error: "+(e&&e.message||e)); }catch(_){ } BROWS=[]; });
   return BPROM;
 }
 /* ---- candidates: same safety rules as the AI ticket builder ---- */
