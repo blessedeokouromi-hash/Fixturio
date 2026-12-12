@@ -136,7 +136,7 @@
       for(var q=0;q<kids.length;q++){
         if(kids[q].classList&&kids[q].classList.contains("fxad"))mine++;else foreign=true;
       }
-      if(mine===1&&!foreign)ad[j].innerHTML=houseAd(false,curPc());
+      if(mine===1&&!foreign){var comp2=ad[j].classList.contains("fxl-slot");ad[j].innerHTML=houseAd(comp2,curPc());}
     }
   }
   /* Football page: compact Sponsored card under the league groups, like the
@@ -178,8 +178,10 @@
         if(kids[q].classList&&kids[q].classList.contains("fxad"))mine=true;else foreign=true;
       }
       if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
-      else if(!mine&&!foreign){s2.innerHTML=houseAd(false,curPc());}
-      else if(mine>1&&!foreign){s2.innerHTML=houseAd(false,curPc());}
+      else{
+        var comp=s2.classList.contains("fxl-slot");
+        if(!mine||mine>1)s2.innerHTML=houseAd(comp,curPc());
+      }
     }
     /* Under-league slots (one per 3 league groups on the homepage), capped like
        the old network fill was. Document order keeps the top ones first. */
