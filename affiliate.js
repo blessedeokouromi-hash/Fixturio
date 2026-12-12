@@ -158,7 +158,7 @@
       var nx=secs[i].nextElementSibling;
       if(nx&&nx.classList&&nx.classList.contains("fxl")){made++;continue;}
       var d=document.createElement("div");d.className="adslot fxl";
-      d.innerHTML=houseAd(true,parts?mrg(parts[(made+i)%parts.length]):null);
+      d.innerHTML=houseAd(true,parts?mrg(parts[made%parts.length]):null);
       secs[i].parentNode.insertBefore(d,secs[i].nextSibling);
       made++;
     }
