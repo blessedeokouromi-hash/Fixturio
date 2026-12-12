@@ -43,7 +43,7 @@
     +".betbtn{display:block;width:100%;min-height:48px;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#F5B544,#E9A21C);color:#0B1220;font-weight:800;text-align:center;text-decoration:none;font-size:16px;line-height:1.3;box-shadow:0 4px 14px rgba(245,181,68,.35);transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:rgba(245,181,68,.25)}"
     +".betbtn:hover{filter:brightness(1.06)}.betbtn:active{transform:scale(.985)}"
     +".betfine{margin:7px 0 0;font-size:11px;color:#5b6b60;text-align:center}"
-    +".fxad{width:100%;max-width:728px;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,var(--c1,#141B29),var(--c0,#0B1220));border:1px solid rgba(180,255,57,.22);box-shadow:0 6px 18px rgba(0,0,0,.35);box-sizing:border-box;text-align:left}.fxad-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu,#8fa0b8);border:1px solid rgba(143,160,184,.3);border-radius:999px;padding:2px 8px;margin:0 0 8px}.fxad-brand{display:block;font-size:21px;font-weight:800;color:var(--lime,#B4FF39)}.fxad-line{display:block;font-size:13px;color:var(--tx2,#AEBFDD);margin:4px 0 0;line-height:1.45}.fxad-bonus{display:block;font-size:13px;font-weight:700;font-style:normal;color:var(--lime,#B4FF39);margin:4px 0 0}.fxad-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B4FF39,#8FE01F);color:#0B1220;font-weight:800;font-size:15px;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(180,255,57,.25);transition:filter .12s ease}.fxad-btn:active{transform:scale(.985)}.fxad-btn:hover{filter:brightness(1.05)}.fxad-fine{margin:8px 0 0;font-size:10.5px;color:var(--mu,#5f6f86)}.fxad-c{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;border-radius:12px;max-width:none}.fxad-c .fxad-tag{margin:0}.fxad-c .fxad-brand{font-size:15px}.fxad-c .fxad-line{flex:1 1 150px;margin:0;font-size:12px}.fxad-btn-s{min-height:38px;line-height:38px;padding:0 14px;font-size:13px;margin-top:0}.betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}.fxad-btn{white-space:nowrap}@media(max-width:760px){#ad-banner,#ad-native{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}#ad-banner::-webkit-scrollbar,#ad-native::-webkit-scrollbar{display:none}#ad-banner .fxad,#ad-native .fxad{flex:0 0 86%;width:auto;max-width:86%;scroll-snap-align:center;margin:4px 6px 10px}.fxad .fxad-brand{font-size:19px}.fxad-btn{font-size:14px}}"
+    +".fxad{width:100%;max-width:728px;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,var(--c1,#141B29),var(--c0,#0B1220));border:1px solid rgba(180,255,57,.22);box-shadow:0 6px 18px rgba(0,0,0,.35);box-sizing:border-box;text-align:left}.fxad-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu,#8fa0b8);border:1px solid rgba(143,160,184,.3);border-radius:999px;padding:2px 8px;margin:0 0 8px}.fxad-brand{display:block;font-size:21px;font-weight:800;color:var(--lime,#B4FF39)}.fxad-line{display:block;font-size:13px;color:var(--tx2,#AEBFDD);margin:4px 0 0;line-height:1.45}.fxad-bonus{display:block;font-size:13px;font-weight:700;font-style:normal;color:var(--lime,#B4FF39);margin:4px 0 0}.fxad-btn{display:inline-block;min-height:46px;line-height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B4FF39,#8FE01F);color:#0B1220;font-weight:800;font-size:15px;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(180,255,57,.25);transition:filter .12s ease}.fxad-btn:active{transform:scale(.985)}.fxad-btn:hover{filter:brightness(1.05)}.fxad-fine{margin:8px 0 0;font-size:10.5px;color:var(--mu,#5f6f86)}.fxad-c{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;border-radius:12px;max-width:none}.fxad-c .fxad-tag{margin:0}.fxad-c .fxad-brand{font-size:15px}.fxad-c .fxad-line{flex:1 1 150px;margin:0;font-size:12px}.fxad-btn-s{min-height:38px;line-height:38px;padding:0 14px;font-size:13px;margin-top:0}.betcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0E4A34,#17694A);color:#fff;box-shadow:0 6px 18px rgba(14,74,52,.25)}.fxad-btn{white-space:nowrap}@media(max-width:760px){.fxad{margin:2px 0 8px;padding:12px 14px}.fxad .fxad-brand{font-size:19px}.fxad-btn{font-size:14px}}"
     +".betcard div{min-width:0}.betcard b{display:block;font-size:15px}.betcard small{display:block;font-size:12px;color:#cfe3d8;margin-top:2px}"
     +".betbtn-s{width:auto;min-height:44px;padding:11px 16px;font-size:14px;white-space:nowrap}"
     +".bettop{margin-top:2px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#101d30,#0E3529);border:1px solid rgba(233,190,90,.35)}"
@@ -120,6 +120,49 @@
   /* The empty third-party ad slots (#ad-banner, #ad-native) now carry our own
      affiliate advert for the visitor's picked partner. If an ad network zone is
      ever restored into a slot, ours steps aside. */
+  var ROTI=0,TICK=0;
+  function curPc(){
+    var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+    return parts?mrg(parts[ROTI%parts.length]):cfg;
+  }
+  /* Auto-rotate the top slot's brand every ~6s, like a real ad network slot. */
+  function rotate(){
+    var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+    if(!parts)return;
+    ROTI=(ROTI+1)%parts.length;
+    var ad=document.querySelectorAll("#ad-banner,#ad-native");
+    for(var j=0;j<ad.length;j++){
+      var kids=ad[j].children,mine=0,foreign=false;
+      for(var q=0;q<kids.length;q++){
+        if(kids[q].classList&&kids[q].classList.contains("fxad"))mine++;else foreign=true;
+      }
+      if(mine===1&&!foreign)ad[j].innerHTML=houseAd(false,curPc());
+    }
+  }
+  /* Football page: compact Sponsored card under the league groups, like the
+     homepage. One per 8 league sections, capped at 6. */
+  function syncLive(){
+    if(!/live\.html$/.test(location.pathname))return;
+    var app=document.getElementById("app");
+    if(!app)return;
+    var oldm=app.querySelectorAll(".fxl");
+    for(var r=0;r<oldm.length;r++){
+      var pv=oldm[r].previousElementSibling;
+      if(!pv||!pv.classList||!pv.classList.contains("lsec"))oldm[r].remove();
+    }
+    var secs=app.querySelectorAll(".lsec");
+    if(secs.length<6)return;
+    var cap=6,made=0;
+    var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+    for(var i=7;i<secs.length&&made<cap;i+=8){
+      var nx=secs[i].nextElementSibling;
+      if(nx&&nx.classList&&nx.classList.contains("fxl")){made++;continue;}
+      var d=document.createElement("div");d.className="adslot fxl";
+      d.innerHTML=houseAd(true,parts?mrg(parts[(made+i)%parts.length]):null);
+      secs[i].parentNode.insertBefore(d,secs[i].nextSibling);
+      made++;
+    }
+  }
   function adSlots(){
     if(!cfg)return;
     /* Pages that re-render their <main> (news, saved) wipe the native slot:
@@ -135,11 +178,8 @@
         if(kids[q].classList&&kids[q].classList.contains("fxad"))mine=true;else foreign=true;
       }
       if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
-      else if(!mine&&!foreign){
-        var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
-        if(parts){s2.innerHTML="";for(var t=0;t<parts.length;t++)s2.innerHTML+=houseAd(false,mrg(parts[t]));}
-        else s2.innerHTML=houseAd(false,cfg);
-      }
+      else if(!mine&&!foreign){s2.innerHTML=houseAd(false,curPc());}
+      else if(mine>1&&!foreign){s2.innerHTML=houseAd(false,curPc());}
     }
     /* Under-league slots (one per 3 league groups on the homepage), capped like
        the old network fill was. Document order keeps the top ones first. */
@@ -156,10 +196,12 @@
         s3.innerHTML=houseAd(true,parts2?mrg(parts2[made%parts2.length]):null);
         made++;
       }
-    }
+    }    syncLive();
   }
   function fill(){
     if(!cfg)return;
+    TICK++;
+    if(TICK%5===0)rotate();
     adSlots();
     var slots=document.querySelectorAll(".bet-cta:not([data-done])");
     for(var i=0;i<slots.length;i++){
