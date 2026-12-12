@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T00:27:40.471Z",
+ "generated": "2026-12-12T13:25:44.331Z",
  "store_days": 45,
  "store_last": "2026-12-11",
  "method": "chronological walk-forward: each match graded with ratings fitted only on earlier matches of its league; leagues need 5+ prior matches; draw no bet graded on non-draws only (a draw refunds the stake); first-half and second-half markets and halves combos graded only on stored matches with real half-time scores (second-half goals = full-time minus half-time), first-half goal share fitted walk-forward per league; exact-goal, multigoal and 1X2/BTTS combo markets graded from the same score matrix on every graded match",

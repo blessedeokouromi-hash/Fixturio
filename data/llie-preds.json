@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T00:27:38.823Z",
+ "generated": "2026-12-12T13:25:42.937Z",
  "date": "2026-12-12",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
@@ -28,9 +28,9 @@
   }
  },
  "counts": {
-  "fixtures_matched": 76,
+  "fixtures_matched": 75,
   "cup_excluded": 0,
-  "with_pick": 54
+  "with_pick": 53
  },
  "picks": [
   {
@@ -900,7 +900,7 @@
    "lg": "seriecgironeb",
    "comp": "it-serie-c",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.059,
     "la": 0.905
@@ -967,45 +967,6 @@
     "comp_matches": 42,
     "home_matches": 3,
     "away_matches": 3
-   }
-  },
-  {
-   "id": "1557833",
-   "nm": [
-    "Stranraer",
-    "Forfar Athletic"
-   ],
-   "lg": "leaguetwo",
-   "comp": "sco-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.384,
-    "la": 1.007
-   },
-   "probs": {
-    "pH": 0.6748,
-    "pD": 0.1862,
-    "pA": 0.139,
-    "pO25": 0.6586,
-    "pU25": 0.3414,
-    "pBttsY": 0.5803,
-    "pBttsN": 0.4197
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.6748,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.451,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 7,
-    "home_matches": 1,
-    "away_matches": 2
    }
   },
   {
@@ -1719,7 +1680,7 @@
    "lg": "seriecgironec",
    "comp": "it-serie-c",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.861,
     "la": 1.325
@@ -2070,7 +2031,7 @@
    "lg": "leaguetwo",
    "comp": "eng-league-two",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.7,
     "la": 0.887
@@ -2268,7 +2229,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2026-12-12",
-   "st": "1-1, 1-0, 0-1",
+   "st": "1-1, 1-0, 2-1",
    "model": {
     "lh": 1.172,
     "la": 1.189
@@ -2748,7 +2709,7 @@
    "lg": "seriecgironeb",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.391,
     "la": 1.095

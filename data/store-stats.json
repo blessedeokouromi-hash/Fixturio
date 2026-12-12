@@ -473,5 +473,43 @@
   "poss_h": 48,
   "poss_a": 52,
   "t": "2026-12-11T00:30:19.934Z"
+ },
+ "1654200": {
+  "date": "2026-12-11T22:30:00+00:00",
+  "league": "Primera División / Bolivia",
+  "home": "Aurora",
+  "away": "Blooming",
+  "corners_h": 6,
+  "corners_a": 2,
+  "yellow_h": 2,
+  "yellow_a": 1,
+  "red_h": 0,
+  "red_a": 1,
+  "shots_h": 25,
+  "shots_a": 9,
+  "shots_on_h": 9,
+  "shots_on_a": 4,
+  "poss_h": 62,
+  "poss_a": 38,
+  "t": "2026-12-12T13:27:46.691Z"
+ },
+ "1654580": {
+  "date": "2026-12-11T02:00:00+00:00",
+  "league": "Liga MX / Mexico",
+  "home": "Cruz Azul",
+  "away": "Guadalajara Chivas",
+  "corners_h": 8,
+  "corners_a": 2,
+  "yellow_h": 1,
+  "yellow_a": 4,
+  "red_h": 0,
+  "red_a": 1,
+  "shots_h": 21,
+  "shots_a": 6,
+  "shots_on_h": 8,
+  "shots_on_a": 3,
+  "poss_h": 61,
+  "poss_a": 39,
+  "t": "2026-12-12T13:28:08.190Z"
  }
 }

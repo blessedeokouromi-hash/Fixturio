@@ -2605,7 +2605,7 @@
    ]
   }
  },
- "generated": "2026-12-12T00:27:38.717Z",
+ "generated": "2026-12-12T13:25:42.850Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
