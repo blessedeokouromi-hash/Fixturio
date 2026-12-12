@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-11T13:18:59.528Z",
+ "generated": "2026-12-12T00:27:38.764Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
-   "n": 45,
+   "n": 46,
    "markets": {
     "1X2": {
-     "n": 45,
-     "hits": 19,
-     "acc": 0.422
+     "n": 46,
+     "hits": 20,
+     "acc": 0.435
     },
     "O2.5": {
-     "n": 45,
-     "hits": 25,
-     "acc": 0.556
+     "n": 46,
+     "hits": 26,
+     "acc": 0.565
     },
     "BTTS": {
-     "n": 45,
+     "n": 46,
      "hits": 26,
-     "acc": 0.578
+     "acc": 0.565
     }
    }
   },
@@ -63,22 +63,22 @@
    }
   },
   "sco-championship": {
-   "n": 4,
+   "n": 5,
    "markets": {
     "1X2": {
-     "n": 4,
-     "hits": 2,
-     "acc": 0.5
+     "n": 5,
+     "hits": 3,
+     "acc": 0.6
     },
     "O2.5": {
-     "n": 4,
+     "n": 5,
      "hits": 3,
-     "acc": 0.75
+     "acc": 0.6
     },
     "BTTS": {
-     "n": 4,
+     "n": 5,
      "hits": 3,
-     "acc": 0.75
+     "acc": 0.6
     }
    }
   },
@@ -163,22 +163,22 @@
    }
   },
   "ger-bundesliga-2": {
-   "n": 3,
+   "n": 4,
    "markets": {
     "1X2": {
-     "n": 3,
+     "n": 4,
      "hits": 1,
-     "acc": 0.333
+     "acc": 0.25
     },
     "O2.5": {
-     "n": 3,
+     "n": 4,
      "hits": 2,
-     "acc": 0.667
+     "acc": 0.5
     },
     "BTTS": {
-     "n": 3,
+     "n": 4,
      "hits": 1,
-     "acc": 0.333
+     "acc": 0.25
     }
    }
   },
@@ -223,62 +223,62 @@
    }
   },
   "it-serie-c": {
-   "n": 66,
+   "n": 68,
    "markets": {
     "1X2": {
-     "n": 66,
-     "hits": 30,
-     "acc": 0.455
+     "n": 68,
+     "hits": 31,
+     "acc": 0.456
     },
     "O2.5": {
-     "n": 66,
+     "n": 68,
      "hits": 35,
-     "acc": 0.53
+     "acc": 0.515
     },
     "BTTS": {
-     "n": 66,
-     "hits": 30,
-     "acc": 0.455
+     "n": 68,
+     "hits": 32,
+     "acc": 0.471
     }
    }
   },
   "nl-eerste-divisie": {
-   "n": 21,
+   "n": 31,
    "markets": {
     "1X2": {
-     "n": 21,
-     "hits": 11,
-     "acc": 0.524
+     "n": 31,
+     "hits": 19,
+     "acc": 0.613
     },
     "O2.5": {
-     "n": 21,
-     "hits": 13,
-     "acc": 0.619
+     "n": 31,
+     "hits": 22,
+     "acc": 0.71
     },
     "BTTS": {
-     "n": 21,
-     "hits": 9,
-     "acc": 0.429
+     "n": 31,
+     "hits": 15,
+     "acc": 0.484
     }
    }
   }
  },
  "overall": {
-  "n": 238,
+  "n": 253,
   "markets": {
    "1X2": {
-    "n": 238,
-    "hits": 103,
-    "acc": 0.433
+    "n": 253,
+    "hits": 114,
+    "acc": 0.451
    },
    "O2.5": {
-    "n": 238,
-    "hits": 138,
-    "acc": 0.58
+    "n": 253,
+    "hits": 148,
+    "acc": 0.585
    },
    "BTTS": {
-    "n": 238,
-    "hits": 129,
+    "n": 253,
+    "hits": 137,
     "acc": 0.542
    }
   }
