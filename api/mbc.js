@@ -300,9 +300,9 @@ async function autoResolve(body, first, base) {
     if (p.status !== "ambiguous") return;
     const req = orig[p.index] || {};
     const ok = (p.candidates || []).filter(function (c) {
-      const tight = teamMatch(c.home, req.home_team) && teamMatch(c.away, req.away_team);
-      const loose = tokPrefix(c.home, req.home_team) && tokPrefix(c.away, req.away_team);
-      return tight || loose;
+      const okH = teamMatch(c.home, req.home_team) || tokPrefix(c.home, req.home_team);
+      const okA = teamMatch(c.away, req.away_team) || tokPrefix(c.away, req.away_team);
+      return okH && okA;
     }).map(function (c) { return c.event_id; }).slice(0, 3);
     if (ok.length) cands[p.index] = ok;
   });
