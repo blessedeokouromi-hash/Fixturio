@@ -72,3 +72,17 @@ everything and reload once. */
     }).catch(function () {});
   } catch (e) {}
 })();
+
+/* Dead image fallback: any <img> that fails to load (a YouTube thumb for a
+   pulled live stream, an avatar, a badge) swaps to a quiet placeholder
+   instead of the browser's broken-image icon. Capture phase so it sees
+   every image on the page, including ones added later by scripts. */
+(function () {
+  var PH = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="#101B29"/><text x="50%" y="54%" font-size="52" text-anchor="middle" dominant-baseline="middle">\u26BD</text></svg>');
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || t.dataset.fxPh) return;
+    t.dataset.fxPh = "1";
+    t.src = PH;
+  }, true);
+})();
