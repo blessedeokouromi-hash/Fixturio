@@ -296,16 +296,19 @@ async function preSearch(body) {
 async function autoResolve(body, first, base) {
   const orig = Array.isArray(base) && base.length ? base : (Array.isArray(body.picks) ? body.picks : []);
   const cands = {}; // pick index -> candidate event_ids that match both teams
+  const dbgF = [];
   first.picks.forEach(function (p) {
     if (p.status !== "ambiguous") return;
     const req = orig[p.index] || {};
     const ok = (p.candidates || []).filter(function (c) {
-      const okH = teamMatch(c.home, req.home_team) || tokPrefix(c.home, req.home_team);
-      const okA = teamMatch(c.away, req.away_team) || tokPrefix(c.away, req.away_team);
-      return okH && okA;
+      const tH = teamMatch(c.home, req.home_team), pH = tokPrefix(c.home, req.home_team);
+      const tA = teamMatch(c.away, req.away_team), pA = tokPrefix(c.away, req.away_team);
+      dbgF.push({ cH: c.home, cA: c.away, rH: req.home_team, rA: req.away_team, tH: tH, pH: pH, tA: tA, pA: pA, idx: p.index });
+      return (tH || pH) && (tA || pA);
     }).map(function (c) { return c.event_id; }).slice(0, 3);
     if (ok.length) cands[p.index] = ok;
   });
+  first.__auto.filter = dbgF;
   const idxs = Object.keys(cands);
   const amb0 = first.picks.filter(function (pp) { return pp.status === "ambiguous"; })[0] || {};
   first.__auto = { cands: idxs.length, req0: String((orig[0] || {}).home_team) + " vs " + String((orig[0] || {}).away_team), req0market: String((orig[0] || {}).market) + "|" + String((orig[0] || {}).key), ambCands: JSON.stringify((amb0.candidates || []).slice(0, 1)), ambStatus: amb0.status, nPicks: first.picks.length };
