@@ -84,7 +84,9 @@ function fiso(s){var x=new Date(s);if(!s||isNaN(x))return esc(s||"");var M=["Jan
 function marketRow(k,v){var sel=v.pick?" class=sel":"";return "<tr"+sel+"><td>"+k+"</td><td class=pct>"+pct(v.p_over)+"</td><td>"+(v.pick?v.pick.toUpperCase():"-")+"</td><td>"+pct(v.p_pick)+"</td></tr>"}
 function aggTable(a){var ks=Object.keys(a||{});if(!ks.length)return '<div class="empty">Nothing graded in this view yet.</div>';
 var h='<table><tr><th>Market</th><th>Hit</th><th>n</th></tr>';ks.forEach(function(k){h+="<tr><td>"+k+"</td><td class=pct>"+pct(a[k].hit)+"</td><td>"+a[k].n+"</td></tr>"});return h+"</table>"}
-fetch("/data/corner_model_performance.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(perf){
+function fj(u){var c=new AbortController();var t=setTimeout(function(){c.abort()},9000);return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+function fjr(u,n){n=n||0;return fj(u).catch(function(e){if(n<2){return new Promise(function(res){setTimeout(function(){res(fjr(u,n+1))},2000)})}throw e})}
+fjr("/data/corner_model_performance.json").then(function(perf){
 var ok=perf&&perf.flag&&perf.flag.public===true;
 if(!ok){flagbar.textContent="Corner Kick AI is currently disabled by its feature flag.";return}
 document.getElementById("flagbar").textContent="Independent engine corner-ai-v1 · separate records and tracking";
@@ -94,7 +96,7 @@ document.getElementById("live").innerHTML=perf.live&&perf.live.graded?aggTable(p
 var bt=perf.backtest;
 document.getElementById("backtest").innerHTML=bt&&bt.lines?'<span class="btlabel">BACKTEST, NOT LIVE PERFORMANCE</span><table><tr><th>Market</th><th>Hit</th><th>n</th></tr>'+Object.keys(bt.lines).map(function(k){return "<tr><td>"+k.split("|").join(" \u00b7 ")+"</td><td class=pct>"+pct(bt.lines[k].hit)+"</td><td>"+bt.lines[k].n+"</td></tr>"}).join("")+"</table><p class=note>"+(bt.method||"")+". Period: "+bt.period+", "+bt.predictions+" predictions. Source: historical football-data.co.uk data.</p>":'<div class="empty">Backtest record not available yet.</div>';
 // predictions
-fetch("/data/corner_predictions.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(pr){
+fjr("/data/corner_predictions.json").then(function(pr){
 var dates=Object.keys(pr.records||{}).sort();var latest=dates[dates.length-1];
 var list=(pr.records&&pr.records[latest])||[];
 var leagues={};list.forEach(function(p){leagues[p.league]=(leagues[p.league]||0)+1});
@@ -117,6 +119,6 @@ return '<div class="card"><div class="mh"><b>'+esc(p.home)+" v "+esc(p.away)+'</
 box.addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;cur=c.dataset.lg;box.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===c)});render()});
 if(!list.length){document.getElementById("preds").innerHTML='<div class="empty">No corner predictions recorded for '+latest+" yet. Predictions are recorded before kickoff in the nightly build; fixtures without enough corner history are left out.</div>"}else{render()}
 }).catch(function(){document.getElementById("preds").innerHTML='<div class="empty">Corner prediction data is not available right now. The existing Fixturio predictions are unaffected.</div>'});
-}).catch(function(){document.getElementById("flagbar").textContent="Corner Kick AI data is not available right now. The existing Fixturio predictions are unaffected."});
+}).catch(function(){document.getElementById("flagbar").innerHTML="Corner Kick AI data is not available right now. The existing Fixturio predictions are unaffected. <a href='' onclick='location.reload();return false' style='color:var(--lime);text-decoration:underline'>Retry</a>"});
 </script>
 </body></html>
