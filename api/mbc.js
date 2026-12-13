@@ -147,7 +147,13 @@ const MBC_KEY = {
   "away clean sheet": "football:full:goals:clean_sheet:away",
   "european handicap": "football:full:goals:handicap_3way:any",
   "home win to nil": "football:full:goals:win_to_nil:home",
-  "away win to nil": "football:full:goals:win_to_nil:away"
+  "away win to nil": "football:full:goals:win_to_nil:away",
+  // Corners: resolved exact+bookable on 1xBet and SportyBet (live check Dec 13,
+  // over 9.5 @1.70 onexbet / @1.85 sportybet on Arsenal v Bournemouth).
+  "corners total": "football:full:corners:total:any",
+  "total corners": "football:full:corners:total:any",
+  "over/under corners": "football:full:corners:total:any",
+  "corners over/under": "football:full:corners:total:any"
 };
 function canonPick(p) {
   const q = Object.assign({}, p);
@@ -159,6 +165,16 @@ function canonPick(p) {
   if (mm) { q.market = mm[1] === "home" ? "Home Total" : "Away Total"; q.outcome = mm[2] === "over" ? "Over" : "Under"; q.line = q.line || mm[3]; return canonPick(q); }
   mm = m.match(/^over\/under$/);
   if (mm && /^[0-9.]+$/.test(o) && !("line" in q)) { q.outcome = "Over"; q.line = o; return canonPick(q); }
+  // Corners: "Over/Under Corners" with the line in the outcome, and the
+  // sentence form "Over 9.5 corners".
+  mm = m.match(/^(?:over\/under|total) corners?$/);
+  if (mm) {
+    q.market = "Corners Total";
+    if (/^[0-9.]+$/.test(o) && !("line" in q)) { q.outcome = "Over"; q.line = o; return canonPick(q); }
+    return canonPick(q);
+  }
+  mm = m.match(/^(over|under) ([0-9.]+) corners?$/);
+  if (mm) { q.market = "Corners Total"; q.outcome = mm[1]; q.line = q.line || mm[2]; return canonPick(q); }
   if (/^double chance/.test(m)) {
     q.market = "Double Chance";
     const blob = m + " " + o;

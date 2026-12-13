@@ -52,6 +52,13 @@ def pick_of(leg):
     base = {"home_team": home, "away_team": away}
     if k in MK:
         base["market"], base["outcome"] = MK[k]; return base
+    mv = re.match(r"^(over|under) ([0-9.]+) corners?$", k)
+    if mv:
+        # Corner legs map to Corners Total (football:full:corners:total:any,
+        # resolved exact+bookable on 1xBet and SportyBet, live check Dec 13);
+        # they must be caught before the generic over/under goals branch.
+        base["market"], base["outcome"], base["line"] = "Corners Total", mv.group(1).capitalize(), mv.group(2)
+        return base
     mv = re.match(r"^(over|under) ([0-9.]+)", k)
     if mv:
         base["market"], base["outcome"], base["line"] = "Over/Under", mv.group(1).capitalize(), mv.group(2)
