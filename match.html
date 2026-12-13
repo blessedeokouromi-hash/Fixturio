@@ -296,15 +296,39 @@ function render(){
   html+='<div class="pane hidden" id="pn-st"><div class="card" id="stcard"><h3>Statistics</h3><p class="note">Loading…</p></div></div>';
   html+='<div class="pane hidden" id="pn-lu"><div class="card" id="lucard"><h3>Line-ups</h3><p class="note">Loading…</p></div></div>';
   html+='<div class="pane hidden" id="pn-h2h">'+(h2hHtml||'<div class="card"><h3>Head to head</h3><p class="note">No previous meetings between these teams in our stored results.</p></div>')+formHtml+'</div>';
-  html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today’s daily build.</p></div>')+'</div>';
+  html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today’s daily build.</p></div>')+'<div class="card hidden" id="cornersCard"></div></div>';
   html+='<div class="pane hidden" id="pn-vid"><div class="card" id="vidcard"><h3>Highlights &amp; videos</h3><p class="note">Loading&hellip;</p></div></div>';
   $("app").innerHTML=html;hlEmbed();uRender();
-  loadVote();loadStand();loadOdds();
+  loadVote();loadStand();loadOdds();loadCorners();
   mtRestore();updateDetailPanes();
   if(isLiveNow)loadDetail();
   let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}
   if(s.includes(+mid)){const b=$("sv");b.classList.add("on");b.textContent="★ Saved";}
   if(info)renderInfo();
+}
+function loadCorners(){
+  var el=$("cornersCard");if(!el)return;
+  fetch("/data/corners.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.matches){return;}
+    var c=d.matches[String(midNum||mid)];
+    if(!c)return;
+    var rows="";
+    Object.keys(c.lines).forEach(function(ln){
+      var x=c.lines[ln];
+      var p=x.pick==="over"?x.p_over:+(100-x.p_over).toFixed(1);
+      var side=(x.pick==="over"?"Over ":"Under ")+ln;
+      var tag=x.edge>=12?' <b style="color:#A3E635;font-size:10px;letter-spacing:.4px">MODEL PICK</b>':"";
+      rows+='<div class="mrow"><span class="nm">'+esc(side)+tag+'</span><span class="pv">'+p+'%</span><div class="tr"><i style="width:'+p+'%"></i></div></div>';
+    });
+    var a=d.accuracy||{},acc="";
+    if(a&&a.lines){
+      var parts=Object.keys(a.lines).map(function(k){var v=a.lines[k];return v.hit_edge!=null?("O/U "+k+" "+v.hit_edge+"%"):"";}).filter(Boolean);
+      acc="Backtest on "+(a.n||0).toLocaleString()+" predictions, seasons 2023/24 to 2025/26. When the model leans: "+parts.join(", ")+". ";
+    }
+    el.innerHTML='<h3>Corners</h3><small style="color:var(--mu)">Expected total corners: about '+c.lam+'</small>'+rows
+      +'<p class="note">'+esc(acc)+"Estimates, not guarantees. Pre-match only: corners are not re-predicted once the game starts.</p>";
+    el.classList.remove("hidden");
+  }).catch(function(){});
 }
 const VKEY="fixturio:vote:"+(midNum||mid);
 let vCnt={h:0,d:0,a:0},vTot=0,myVote=null;
