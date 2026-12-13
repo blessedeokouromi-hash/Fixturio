@@ -116,6 +116,8 @@ jobs:
         run: python3 scripts/corners-predict.py
       - name: "Corner Kick AI: rebuild stats and record predictions"
         continue-on-error: true
+        env:
+          CORNER_WIDE: "1"
         run: python3 scripts/corners-stats.py && python3 scripts/corners-ckai.py
       - name: "Corner Kick AI: grade results"
         continue-on-error: true
