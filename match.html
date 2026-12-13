@@ -226,10 +226,10 @@ function hlEmbed(){
     if(!hit)return;
     const box=document.createElement("div");
     box.className="card";
-    box.innerHTML='<h3>Highlights</h3><div class="ytemb"><iframe id="yts" src="https://www.youtube.com/embed/'+hit.id+'" allowfullscreen loading="lazy" title="Match highlights"></iframe></div><p class="note"><a href="https://www.youtube.com/watch?v='+hit.id+'" target="_blank" rel="noopener">Watch on YouTube</a></p>';
+    box.innerHTML='<h3>Highlights</h3><div class="ytemb">'+(hit.blocked?'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><b style="font-size:16px;color:#fff">This clip can\'t play here</b><span style="font-size:13px;color:#9aa4b2;max-width:280px;line-height:1.5">The rights holder blocked this video from playing on other sites.</span><a style="background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;text-decoration:none" href="'+'https://www.youtube.com/watch?v='+hit.id+'" target="_blank" rel="noopener">Watch on YouTube</a></div>':'<iframe id="yts" src="https://www.youtube.com/embed/'+hit.id+'" allowfullscreen loading="lazy" title="Match highlights"></iframe>')+'</div><p class="note"><a href="https://www.youtube.com/watch?v='+hit.id+'" target="_blank" rel="noopener">Watch on YouTube</a></p>';
     const hero=document.querySelector(".hero");
     if(hero&&!document.querySelector(".ytemb"))hero.parentNode.insertBefore(box,hero.nextSibling);
-    if(window.fxYTGuard)fxYTGuard(document.getElementById("yts"),"https://www.youtube.com/watch?v="+hit.id);
+    if(!hit.blocked&&window.fxYTGuard)fxYTGuard(document.getElementById("yts"),"https://www.youtube.com/watch?v="+hit.id);
   }).catch(function(){});
 }
 function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
@@ -696,9 +696,15 @@ function vplay(id){
   const v=(window.__vidCache||[]).find(x=>x.id===id);
   const box=document.getElementById("vplayer");
   if(!v||!box)return;
-  box.innerHTML='<div class="vbox"><div class="vp16"><div class="vspin"></div><iframe id="ytv" src="'+esc(v.embed)+'" title="Match highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no" onload="var s=this.parentElement.querySelector(\'.vspin\');if(s)s.remove()"></iframe></div>'+
-    '<p class="note">Video not playing? Some clips are region-restricted or embed-blocked by the rights holder. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open it at the provider</a>.</p></div>';
-  if(window.fxYTGuard)fxYTGuard(document.getElementById("ytv"),v.embed);
+  var vb;
+  if(v.blocked){
+    vb='<div class="vp16"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><b style="font-size:16px;color:#fff">This clip can\'t play here</b><span style="font-size:13px;color:#9aa4b2;max-width:280px;line-height:1.5">The rights holder blocked this video from playing on other sites.</span><a style="background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;text-decoration:none" href="'+esc(String(v.embed).replace("/embed/","/watch?v="))+'" target="_blank" rel="noopener">Watch on YouTube</a></div></div>';
+  }else{
+    vb='<div class="vp16"><div class="vspin"></div><iframe id="ytv" src="'+esc(v.embed)+'" title="Match highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no" onload="var s=this.parentElement.querySelector(\'.vspin\');if(s)s.remove()"></iframe></div>'+
+      '<p class="note">Video not playing? Some clips are region-restricted or embed-blocked by the rights holder. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open it at the provider</a>.</p>';
+  }
+  box.innerHTML='<div class="vbox">'+vb+'</div>';
+  if(!v.blocked&&window.fxYTGuard)fxYTGuard(document.getElementById("ytv"),v.embed);
   try{
     const u=(window.fxAuth&&fxAuth.enabled()&&fxAuth.user())?fxAuth.user().id:"";
     fetch("/api/track?op=video&vid="+encodeURIComponent(v.id)+"&act=play"+(u?"&u="+encodeURIComponent(u):""),{mode:"no-cors"}).catch(()=>{});

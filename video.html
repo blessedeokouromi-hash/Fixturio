@@ -134,12 +134,23 @@ function apply(list){
 function mount(v){
   PLAYING=v;
   const favd=lsGet(LS_F,[]).includes(v.id);
-  $("pl").innerHTML='<div class="playerbox"><div class="pframe" id="pf"><div class="spin"></div>'+
-    '<iframe id="pif" src="'+esc(v.embed)+'" title="Football highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe></div>'+
+  var pfIn, pfLink;
+  if(v.blocked){
+    pfLink=esc(String(v.embed).replace("/embed/","/watch?v="));
+    pfIn='<div class="pframe-in">'+'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><b style="font-size:17px;color:#fff">This clip can\'t play here</b><span style="font-size:13px;color:#9aa4b2;max-width:300px;line-height:1.5">The rights holder blocked this video from playing on other sites.</span><a style="background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;text-decoration:none" href="'+pfLink+'" target="_blank" rel="noopener">Watch on YouTube</a></div>';
+  }else{
+    pfLink=esc(v.embed);
+    pfIn='<div class="spin"></div><iframe id="pif" src="'+esc(v.embed)+'" title="Football highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>';
+  }
+  $("pl").innerHTML='<div class="playerbox"><div class="pframe" id="pf">'+pfIn+'</div>'+
     '<div class="pmeta"><div style="min-width:0;flex:1"><b>'+esc(v.title)+'</b><small>'+esc(v.competition)+(v.date?" · "+day(v.ts):"")+'</small></div>'+
     '<button class="fav'+(favd?" on":"")+'" id="fv" title="Save to favourites">★</button>'+
-    '<a class="fav" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(v.embed)+'" target="_blank" rel="noopener" title="Open at the provider">↗</a></div></div>'+
-    '<p class="perr">Video not playing? Some clips are region-restricted or embed-blocked by the rights holder. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener">Open it at the provider</a>.</p>';
+    '<a class="fav" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+pfLink+'" target="_blank" rel="noopener" title="Open at the provider">↗</a></div></div>'+
+    (v.blocked?'':'<p class="perr">Video not playing? Some clips are region-restricted or embed-blocked by the rights holder. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener">Open it at the provider</a>.</p>');
+  const f=$("pif");
+  if(f)f.addEventListener("load",()=>{const s=document.querySelector("#pf .spin");if(s)s.remove();});
+  setTimeout(()=>{const s=document.querySelector("#pf .spin");if(s&&$("pl").innerHTML.indexOf("pif")>=0)s.remove();},6000);
+  if(f&&window.fxYTGuard)fxYTGuard(f,v.embed);
   const f=$("pif");
   f.addEventListener("load",()=>{const s=document.querySelector("#pf .spin");if(s)s.remove();});
   setTimeout(()=>{const s=document.querySelector("#pf .spin");if(s&&$("pl").innerHTML.indexOf("pif")>=0)s.remove();},6000);

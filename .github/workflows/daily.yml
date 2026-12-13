@@ -67,6 +67,9 @@ jobs:
           node scripts/youtube.js
         env:
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+      - name: Flag embed-blocked clips
+        continue-on-error: true
+        run: node scripts/yt-embed-check.js
       - name: Backfill half-time scores
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true
