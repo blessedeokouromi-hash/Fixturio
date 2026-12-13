@@ -71,6 +71,26 @@ function teamMatch(a, b) {
   return S.every(function (t) { return L.indexOf(t) !== -1; });
 }
 
+// Abbreviation tolerance for candidate events only: "Man Utd" matches
+// "Manchester United" when every short-side token prefix-maps to a distinct
+// long-side token ("Man City" never matches Manchester United). The resolve
+// call still validates the market on the pinned event, so a wrong pin fails
+// visibly instead of silently.
+function tokPrefix(a, b) {
+  a = normTeam(a); b = normTeam(b);
+  if (!a || !b || a === b) return false;
+  const A = a.split(" "), B = b.split(" ");
+  const S = A.length <= B.length ? A : B, L = A.length <= B.length ? B : A;
+  if (S.length < 2 || L.length < 2 || S.length >= L.length) return false;
+  const used = {};
+  return S.every(function (t) {
+    for (let i = 0; i < L.length; i++) {
+      if (!used[i] && L[i].indexOf(t) === 0) { used[i] = 1; return true; }
+    }
+    return false;
+  });
+}
+
 async function mbcResolveOnce(payload) {
   const r = await fetch(BASE + "/resolve", { method: "POST", headers: headers(), body: JSON.stringify({
     bookmaker: String(payload.bookmaker || "sportybet").toLowerCase(),
@@ -280,7 +300,9 @@ async function autoResolve(body, first, base) {
     if (p.status !== "ambiguous") return;
     const req = orig[p.index] || {};
     const ok = (p.candidates || []).filter(function (c) {
-      return teamMatch(c.home, req.home_team) && teamMatch(c.away, req.away_team);
+      const tight = teamMatch(c.home, req.home_team) && teamMatch(c.away, req.away_team);
+      const loose = tokPrefix(c.home, req.home_team) && tokPrefix(c.away, req.away_team);
+      return tight || loose;
     }).map(function (c) { return c.event_id; }).slice(0, 3);
     if (ok.length) cands[p.index] = ok;
   });
