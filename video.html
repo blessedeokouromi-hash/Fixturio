@@ -151,10 +151,6 @@ function mount(v){
   if(f)f.addEventListener("load",()=>{const s=document.querySelector("#pf .spin");if(s)s.remove();});
   setTimeout(()=>{const s=document.querySelector("#pf .spin");if(s&&$("pl").innerHTML.indexOf("pif")>=0)s.remove();},6000);
   if(f&&window.fxYTGuard)fxYTGuard(f,v.embed);
-  const f=$("pif");
-  f.addEventListener("load",()=>{const s=document.querySelector("#pf .spin");if(s)s.remove();});
-  setTimeout(()=>{const s=document.querySelector("#pf .spin");if(s&&$("pl").innerHTML.indexOf("pif")>=0)s.remove();},6000);
-  if(window.fxYTGuard)fxYTGuard($("pif"),v.embed);
   $("fv").onclick=()=>toggleFav(v);
   watch(v);track(v,"play");
   $("pl").scrollIntoView({behavior:"smooth",block:"start"});
