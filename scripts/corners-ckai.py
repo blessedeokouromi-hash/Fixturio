@@ -12,6 +12,7 @@ Independent of the Universal Prediction Engine: separate scripts, records and
 build step; no shared calculation.
 """
 import json
+import os
 import sys
 from datetime import datetime, timezone
 
@@ -41,9 +42,37 @@ def main():
     daily = json.load(open("daily.json", encoding="utf-8"))
     now = datetime.now(timezone.utc)
     today = daily.get("date") or now.strftime("%Y-%m-%d")
+    # CORNER_WIDE=1: predict every pre-kickoff match in the 21 covered leagues,
+    # not just the featured slate. The full day's fixture list is already in
+    # data/d0.json (fetched once by the daily build), so this costs no extra
+    # API calls. Missing data stays honest: teams outside the corner history
+    # are skipped and counted, never invented.
+    wide = os.environ.get("CORNER_WIDE") == "1"
+    pool = None
+    if wide:
+        try:
+            d0 = json.load(open("data/d0.json", encoding="utf-8"))
+            if d0.get("date") == today:
+                pool = []
+                for f in d0.get("response", []):
+                    fx = f.get("fixture") or {}
+                    tm = f.get("teams") or {}
+                    lg = f.get("league") or {}
+                    if not tm.get("home") or not tm.get("away"):
+                        continue
+                    pool.append({"id": fx.get("id"), "home": (tm.get("home") or {}).get("name"),
+                                 "away": (tm.get("away") or {}).get("name"),
+                                 "league": lg.get("name"), "country": lg.get("country"),
+                                 "kickoff": fx.get("date")})
+                print(f"corner-ai: wide pool {len(pool)} fixtures for {today} from d0.json")
+        except Exception as e:
+            print("corner-ai: wide pool unavailable, using featured slate: " + str(e))
+            pool = None
+    if not pool:
+        pool = daily.get("matches", [])
     preds = []
     fixtures = []
-    for m in daily.get("matches", []):
+    for m in pool:
         cty = (m.get("country") or "").strip().lower()
         lgn = norm(m.get("league") or "")
         div = LEAGUE_MAP.get((cty, lgn))
@@ -56,8 +85,9 @@ def main():
                  "league": m.get("league"), "country": m.get("country"),
                  "kickoff": m.get("kickoff"), "tracked": False}
         if not div:
-            entry["reason"] = "league not covered by the corner history"
-            fixtures.append(entry)
+            if not wide:  # wide mode: skip the hundreds of uncovered leagues, keep the record lean
+                entry["reason"] = "league not covered by the corner history"
+                fixtures.append(entry)
             continue
         hn = find_team(st, m.get("home"), div, st)
         an = find_team(st, m.get("away"), div, st)
@@ -85,6 +115,14 @@ def main():
               "recorded_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), **p}
         preds.append(p2)
         fixtures.append(entry)
+
+    if os.environ.get("CORNER_DRYRUN") == "1":
+        print(f"corner-ai dry run: {len(preds)} predictions for {today}, "
+              f"{sum(1 for f in fixtures if f['tracked'])} tracked")
+        for x in preds[:3]:
+            print("  sample:", x.get("home"), "v", x.get("away"), "|", x.get("model_pick"),
+                  "| conf", x.get("confidence"))
+        return
 
     fx = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": today,
           "count": len(fixtures), "tracked": sum(1 for f in fixtures if f["tracked"]),

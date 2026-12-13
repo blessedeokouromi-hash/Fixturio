@@ -94,6 +94,12 @@ jobs:
       - name: Universal engine predictions
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/universal.js
+      - name: Build today's picks
+        if: github.event.schedule != '23 6-22 * * *'
+        run: node scripts/daily.js
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
       - name: Collect match statistics (corners/cards groundwork)
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true
@@ -108,23 +114,17 @@ jobs:
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true
         run: python3 scripts/corners-predict.py
-      - name: Corner Kick AI: rebuild stats and record predictions
+      - name: "Corner Kick AI: rebuild stats and record predictions"
         continue-on-error: true
         run: python3 scripts/corners-stats.py && python3 scripts/corners-ckai.py
-      - name: Corner Kick AI: grade results
+      - name: "Corner Kick AI: grade results"
         continue-on-error: true
         run: python3 scripts/corners-grade.py
-      - name: Corner Kick AI: Sportmonks provider sync (dormant without token)
+      - name: "Corner Kick AI: Sportmonks provider sync (dormant without token)"
         continue-on-error: true
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: python3 scripts/corners-sportmonks.py
-      - name: Build today's picks
-        if: github.event.schedule != '23 6-22 * * *'
-        run: node scripts/daily.js
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
       - name: Build basketball picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/basketball.js

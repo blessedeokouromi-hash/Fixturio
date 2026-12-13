@@ -35,7 +35,17 @@ function pick(stats, names) {
     for (const d of days) for (const r of td.days[d]) { engineTeams.add(String(r[1]).toLowerCase()); engineTeams.add(String(r[2]).toLowerCase()); }
   } catch (e) {}
   const isEngine = (f) => engineTeams.size && engineTeams.has(String((f.teams && f.teams.home && f.teams.home.name) || "").toLowerCase()) && engineTeams.has(String((f.teams && f.teams.away && f.teams.away.name) || "").toLowerCase());
-  rows.sort((a, b) => (isEngine(b) ? 1 : 0) - (isEngine(a) ? 1 : 0));
+  // Corner Kick AI predictions still awaiting their actual results are graded
+  // from this store, so bank those matches before anything else.
+  let pending = new Set();
+  try {
+    const cp = JSON.parse(fs.readFileSync("data/corner_predictions.json", "utf8"));
+    const recs = (cp && cp.records) || {};
+    const yd = (resp.date || new Date(Date.now() - 86400000).toISOString()).slice(0, 10);
+    for (const r of recs[yd] || []) if (r && r.id) pending.add(String(r.id));
+  } catch (e) {}
+  const isPend = (f) => pending.size && pending.has(String(f.fixture.id));
+  rows.sort((a, b) => (isPend(b) ? 2 : isEngine(b) ? 1 : 0) - (isPend(a) ? 2 : isEngine(a) ? 1 : 0));
   let calls = 0, got = 0;
   for (const f of rows) {
     if (calls >= CAP) { console.log("call cap " + CAP + " reached"); break; }
