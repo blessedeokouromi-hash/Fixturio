@@ -146,7 +146,7 @@ body.hasdock .wrap{padding-bottom:96px}
   .lg{padding:12px 18px}
   .m{padding-left:20px}
 }
-</style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
+.chipc{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(163,230,53,.12);color:#A3E635;font-size:11px;font-weight:700;border:1px solid rgba(163,230,53,.35)}</style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/fix.css">
 <link rel="canonical" href="https://fixturio.vercel.app/picks.html">
 <meta property="og:title" content="Top 10 Football Predictions Today & Weekend Picks | Fixturio">
 <meta property="og:description" content="Today's best football predictions and weekend picks, ranked across every league worldwide: the 10 matches with the strongest predicted scores and win chances, free on Fixturio.">
@@ -251,14 +251,14 @@ function rowHTML(i){
   const pa=String(p.match||"").split(/\s+vs\.?\s+/i);
   (window.slipCtx=window.slipCtx||{})[p.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:p.league||"",cty:p.country||"",ko:p.kickoff||"",rows:[{label:p.market,p:p.probability,odd:null}]};
   var lgx=(window.flagName?window.flagName(p.country)+" ":"")+esc(p.league)+(p.country?" · "+esc(p.country):"")+" · "+tm(p.kickoff);
-  return '<a class="pk" href="/match.html?id='+p.fixture+'"><div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+'</div><div>'+chips(p)+'</div></div><div class="pr"><b>'+esc(p.probability)+'%</b></div><button class="mkadd" data-id="'+p.fixture+'" data-i="0" aria-label="Add '+esc(p.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+p.fixture+'\',0)">+</button></a>';
+  return '<a class="pk" href="/match.html?id='+p.fixture+'"><div><div class="mt">'+esc(p.match)+'</div>'+formRow(p.fixture)+'<div class="lgn">'+lgx+'</div><div class="mk">'+esc(p.market)+'</div><div>'+chips(p)+(cornChip(p.fixture))+'</div></div><div class="pr"><b>'+esc(p.probability)+'%</b></div><button class="mkadd" data-id="'+p.fixture+'" data-i="0" aria-label="Add '+esc(p.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+p.fixture+'\',0)">+</button></a>';
 }
 
 function draw(){
   if(!picks.length)return;
   const h=picks[0];
   {const pa=String(h.match||"").split(/\s+vs\.?\s+/i);(window.slipCtx=window.slipCtx||{})[h.fixture]={home:(pa[0]||"").trim(),away:(pa[1]||"").trim(),lg:h.league||"",cty:h.country||"",ko:h.kickoff||"",rows:[{label:h.market,p:h.probability,odd:null}]};}
-  $("hero").innerHTML='<article class="hero"><div><small>'+(h.banker?"Today\'s banker":"Pick of the day")+'</small><div class="mt">'+esc(h.match)+'</div><div class="lgn">'+(window.flagName?window.flagName(h.country)+" ":"")+esc(h.league)+(h.country?" · "+esc(h.country):"")+" · "+tm(h.kickoff)+'</div>'+formRow(h.fixture)+'<div class="mk">'+esc(h.market)+"</div><div>"+chips(h)+'<button class="mkadd" data-id="'+h.fixture+'" data-i="0" aria-label="Add '+esc(h.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+h.fixture+'\',0)">+</button></div></div><div>'+dial(h.probability,112)+"</div></article>";
+  $("hero").innerHTML='<article class="hero"><div><small>'+(h.banker?"Today\'s banker":"Pick of the day")+'</small><div class="mt">'+esc(h.match)+'</div><div class="lgn">'+(window.flagName?window.flagName(h.country)+" ":"")+esc(h.league)+(h.country?" · "+esc(h.country):"")+" · "+tm(h.kickoff)+'</div>'+formRow(h.fixture)+'<div class="mk">'+esc(h.market)+"</div><div>"+chips(h)+(cornChip(h.fixture))+'<button class="mkadd" data-id="'+h.fixture+'" data-i="0" aria-label="Add '+esc(h.market)+' to slip" onclick="event.preventDefault();event.stopPropagation();slipAdd(\''+h.fixture+'\',0)">+</button></div></div><div>'+dial(h.probability,112)+"</div></article>";
   $("tiers").innerHTML=TIERS.map(t=>{
     const idx=picks.map((p,i)=>i).filter(i=>i>0&&t.f(picks[i].probability));
     if(!idx.length)return "";
@@ -334,6 +334,18 @@ function pickLoad(attempt){
   });
 }
 try{const c0=JSON.parse(localStorage.getItem("fx_daily")||"null");if(c0&&c0.date===new Date().toISOString().slice(0,10)&&(c0.picks||[]).length)pickPaint(c0);}catch(e){}
+function cornChip(fid){
+  try{
+    var c=window.CORNERS&&window.CORNERS.matches&&window.CORNERS.matches[String(fid)];
+    if(!c||!c.strong)return"";
+    var best=null;
+    Object.keys(c.lines).forEach(function(ln){var x=c.lines[ln];if(!best||x.edge>best.x.edge)best={ln:ln,x:x};});
+    if(!best||best.x.edge<12)return"";
+    var p=best.x.pick==="over"?best.x.p_over:+(100-best.x.p_over).toFixed(1);
+    return '<span class="chipc">Corners: '+(best.x.pick==="over"?"Over ":"Under ")+best.ln+' \u00b7 '+p+'%</span>';
+  }catch(e){return"";}
+}
+fetch("/data/corners.json?v="+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){window.CORNERS=d;draw();}).catch(function(){});
 pickLoad(0);
 </script><script src="/auth.js"></script><div id="slipdock" role="button" tabindex="0" aria-label="Open your slip" onclick="slipOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2.5"/></svg><b id="slipcnt">0</b><small id="sliphint"></small><button type="button" onclick="event.stopPropagation();slipMake()">Make image</button></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><input id="slipname" type="text" maxlength="24" placeholder="Your name on the image (optional)" oninput="slipNameSave()"><div class="slact"><button class="clr" type="button" onclick="slipClear()">Clear all</button><button class="go" type="button" onclick="slipMake()">Make my image</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
