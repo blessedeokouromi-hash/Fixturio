@@ -307,6 +307,7 @@ async function autoResolve(body, first, base) {
     if (ok.length) cands[p.index] = ok;
   });
   const idxs = Object.keys(cands);
+  first.__auto = { cands: idxs.length, rounds: idxs.length ? Math.max.apply(null, idxs.map(function (i) { return cands[i].length; })) : 0 };
   if (!idxs.length) return first;
   const rounds = Math.max.apply(null, idxs.map(function (i) { return cands[i].length; }));
   const pinned = {}; // pick index -> winning event_id
@@ -333,7 +334,9 @@ async function autoResolve(body, first, base) {
     return q;
   });
   const fin = await mbcResolveOnce(Object.assign({}, body, { picks: picks }));
-  return fin || last;
+  const dbg = fin || last;
+  dbg.__auto = Object.assign({}, dbg.__auto, { pinned: Object.keys(pinned).length, fin: fin ? (fin.summary || {}) : null });
+  return dbg;
 }
 
 module.exports = async (req, res) => {
