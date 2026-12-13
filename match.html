@@ -322,7 +322,7 @@ function loadCorners(){
     });
     var a=d.accuracy||{},acc="";
     if(a&&a.lines){
-      var parts=Object.keys(a.lines).map(function(k){var v=a.lines[k];return v.hit_edge!=null?("O/U "+k+" "+v.hit_edge+"%"):"";}).filter(Boolean);
+      var parts=Object.keys(a.lines).filter(function(k){return k!=="7.5";}).map(function(k){var v=a.lines[k];return v.hit_edge!=null?("O/U "+k+" "+v.hit_edge+"%"):"";}).filter(Boolean);
       acc="Backtest on "+(a.n||0).toLocaleString()+" predictions, seasons 2023/24 to 2025/26. When the model leans: "+parts.join(", ")+". ";
     }
     el.innerHTML='<h3>Corners</h3><small style="color:var(--mu)">Expected total corners: about '+c.lam+'</small>'+rows
