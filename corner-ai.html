@@ -55,6 +55,7 @@ h2 small{display:block;font-weight:600;font-size:12px;color:var(--mu);margin-top
 .note{color:var(--mu);font-size:12px;margin:10px 0 0}
 .foot{margin-top:26px;color:var(--mu);font-size:12px}
 .hidden{display:none}
+@media(max-width:400px){.top{gap:8px;padding-left:12px;padding-right:12px}.top b{font-size:16px}.top b+b{font-size:13px}.mh b{font-size:15px}.mh .lg{display:block;width:100%}.mh .ko{width:100%;margin-left:0;text-align:right}.exp{gap:6px}.ex{min-width:88px;padding:8px 9px}th,td{padding:6px}}
 </style></head><body>
 <div class="top"><b>Fixturio</b><b style="font-size:14px;color:var(--lime)">Corner Kick AI</b><a href="/">All matches</a></div>
 <div class="wrap">
@@ -80,20 +81,26 @@ var WAT="Africa/Lagos";
 function ko(d){if(!d)return"";var x=new Date(d);if(isNaN(x))return d;return x.toLocaleString("en-GB",{timeZone:WAT,weekday:"short",hour:"2-digit",minute:"2-digit"}).replace(",","")}
 function pct(v){return v==null?"-":v+"%"}
 function confTag(c){return c==="high"?'<span class="tag hi">High confidence</span>':'<span class="tag md">Medium confidence</span>'}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function marketRow(k,v){var sel=v.pick?" class=sel":"";return "<tr"+sel+"><td>"+k+"</td><td class=pct>"+pct(v.p_over)+"</td><td>"+(v.pick?v.pick.toUpperCase():"-")+"</td><td>"+pct(v.p_pick)+"</td></tr>"}
 function aggTable(a){var ks=Object.keys(a||{});if(!ks.length)return '<div class="empty">Nothing graded in this view yet.</div>';
 var h='<table><tr><th>Market</th><th>Hit</th><th>n</th></tr>';ks.forEach(function(k){h+="<tr><td>"+k+"</td><td class=pct>"+pct(a[k].hit)+"</td><td>"+a[k].n+"</td></tr>"});return h+"</table>"}
 fetch("/data/corner_model_performance.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(perf){
 var ok=perf&&perf.flag&&perf.flag.public===true;
 if(!ok){flagbar.textContent="Corner Kick AI is currently disabled by its feature flag.";return}
-document.getElementById("flagbar").textContent="Independent engine corner-ai-v1 · separate records and tracking · provider: "+((perf.provider&&perf.provider.sportmonks&&perf.provider.sportmonks.status)||"offline");
+var smq=perf.provider&&perf.provider.sportmonks;
+document.getElementById("flagbar").textContent="Independent engine corner-ai-v1 · separate records and tracking · "+((smq&&smq.connected)?"Sportmonks connected":"provider offline");
 document.getElementById("content").classList.remove("hidden");
 // live + backtest + provider
 document.getElementById("live").innerHTML=perf.live&&perf.live.graded?aggTable(perf.live.by_market)+"<p class=note>Graded predictions: "+perf.live.graded+". By league and confidence below.</p>"+aggTable(perf.live.by_league)+"<p class=note>By confidence:</p>"+aggTable(perf.live.by_confidence):'<div class="empty">No graded live results yet. Predictions are graded after full time; this section fills as matches finish.</div>';
 var bt=perf.backtest;
-document.getElementById("backtest").innerHTML=bt&&bt.lines?'<span class="btlabel">BACKTEST, NOT LIVE PERFORMANCE</span><table><tr><th>Market</th><th>Hit</th><th>n</th></tr>'+Object.keys(bt.lines).map(function(k){return "<tr><td>"+k+"</td><td class=pct>"+pct(bt.lines[k].hit)+"</td><td>"+bt.lines[k].n+"</td></tr>"}).join("")+"</table><p class=note>"+(bt.method||"")+". Period: "+bt.period+", "+bt.predictions+" predictions.</p>":'<div class="empty">Backtest record not available yet.</div>';
+document.getElementById("backtest").innerHTML=bt&&bt.lines?'<span class="btlabel">BACKTEST, NOT LIVE PERFORMANCE</span><table><tr><th>Market</th><th>Hit</th><th>n</th></tr>'+Object.keys(bt.lines).map(function(k){return "<tr><td>"+k+"</td><td class=pct>"+pct(bt.lines[k].hit)+"</td><td>"+bt.lines[k].n+"</td></tr>"}).join("")+"</table><p class=note>"+(bt.method||"")+". Period: "+bt.period+", "+bt.predictions+" predictions. Source: historical football-data.co.uk data, separate from the Sportmonks provider record.</p>":'<div class="empty">Backtest record not available yet.</div>';
 var sm=perf.provider&&perf.provider.sportmonks;
-document.getElementById("provider").innerHTML='<div class="card"><div class="mh"><b>Sportmonks</b><span class="lg">'+((sm&&sm.status)||"unknown")+'</span></div><p class=note>'+((sm&&sm.note)||"")+'</p></div>';
+var vch=((sm&&sm.competitions_verified)||[]).map(function(v){return '<span class="tag pick">'+esc(v.name)+" · "+v.fixtures_with_corner_stats+" matches with stats</span>"}).join("");
+document.getElementById("provider").innerHTML='<div class="card"><div class="mh"><b>Sportmonks</b><span class="lg">'+((sm&&sm.status)||"unknown")+'</span></div>'
++(vch?'<div class="tagrow">'+vch+'</div>':'')
++((sm&&sm.fixtures_with_corner_stats!=null)?'<p class="note">Latest provider run: '+esc(sm.last_run||"")+' UTC · '+sm.fixtures_with_corner_stats+' finished matches with corner statistics.</p>':'')
++'<p class="note">'+((sm&&sm.source)||"Sportmonks is not connected yet. When it connects, its data is tracked as a separate provider record and never merged into the model\u2019s own historical dataset.")+'</p></div>';
 // predictions
 fetch("/data/corner_predictions.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(pr){
 var dates=Object.keys(pr.records||{}).sort();var latest=dates[dates.length-1];
@@ -102,7 +109,6 @@ var leagues={};list.forEach(function(p){leagues[p.league]=(leagues[p.league]||0)
 var chips='<span class="chip on" data-lg="">All leagues</span>'+Object.keys(leagues).sort().map(function(l){return '<span class="chip" data-lg="'+l+'">'+l+" ("+leagues[l]+")</span>"}).join("");
 var box=document.getElementById("lgchips");box.innerHTML=chips;
 var cur="";
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function render(){
 document.getElementById("preds").innerHTML=list.filter(function(p){return !cur||p.league===cur}).map(function(p){
 var tm=Object.keys(p.total_markets||{}).map(function(k){return marketRow(k,p.total_markets[k])}).join("");
