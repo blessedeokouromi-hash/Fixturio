@@ -39,7 +39,11 @@ import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+# Free-plan note: /leagues/search returns no rows on the free plan; the
+# resolver falls back to the plain /leagues list and confirms the country
+# via /countries/{id}.
 BASE = "https://api.sportmonks.com/v3/football"
+CORE = "https://api.sportmonks.com/v3/core"  # countries live outside the football section
 CACHE_FILE = "data/corner-sportmonks-cache.json"
 OUT_FILE = "data/corner_sportmonks.json"
 MOCK_FILE = "data/corner-sportmonks-mocktest.json"
@@ -65,14 +69,14 @@ class Client:
         except Exception:
             self.cache = {}
 
-    def get(self, path):
+    def get(self, path, base=None):
         entry = self.cache.get(path)
         if entry and time.time() - entry["ts"] < CACHE_TTL:
             self.hits += 1
             return entry["data"]
         if self.calls >= MAX_CALLS:
             raise RuntimeError("per-run request cap reached")
-        req = urllib.request.Request(BASE + path, headers={"Authorization": self.token})
+        req = urllib.request.Request((base or BASE) + path, headers={"Authorization": self.token})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.loads(r.read().decode())
         self.calls += 1
@@ -124,6 +128,14 @@ def side_name(fixture, pmap, loc):
     return None
 
 
+def is_finished(fx):
+    # The free plan leaves state_name null on fixture rows; state_id 5 is FT.
+    sn = fx.get("state_name")
+    if sn:
+        return sn in ("FT", "Finished", "AET", "APE")
+    return fx.get("state_id") == 5
+
+
 def corners_from_statistics(fixture, stats_rows):
     """Extract per-team full-match corner counts from a statistics response.
 
@@ -159,30 +171,67 @@ def corners_from_statistics(fixture, stats_rows):
     return corners, resolved, issues
 
 
+def _country_name(cl, cid, cache):
+    if cid in cache:
+        return cache[cid]
+    try:
+        res = cl.get(f"/countries/{cid}", base=CORE) or {}
+    except Exception:
+        res = {}
+    name = ((res.get("data") or {}).get("name") or "")
+    cache[cid] = name
+    return name
+
+
+def _pick(rows, country, pattern):
+    match, candidates = None, []
+    for lg in rows or []:
+        nm = lg.get("name", "")
+        if not re.search(pattern, nm, re.I):
+            continue
+        if re.search(r"play", nm, re.I):  # play-off cups are separate competitions
+            continue
+        candidates.append({"id": lg.get("id"), "name": nm})
+        if match is None:
+            match = {"id": lg["id"], "name": nm}
+    return match, candidates
+
+
 def resolve_leagues(cl):
     found = {}
     for country, pattern in TARGETS:
+        match, candidates = None, []
+        # 1) direct search (answered on paid plans)
         try:
             res = cl.get(f"/leagues/search/{country}?include=country") or {}
         except Exception as e:
-            found[country] = {"error": str(e)[:160]}
-            continue
-        match, candidates = None, []
-        for lg in res.get("data", []):
-            cname = ((lg.get("country") or {}).get("name") or "").lower()
-            if country.lower() not in cname:
-                continue
-            if not re.search(pattern, lg.get("name", ""), re.I):
-                continue
-            candidates.append({"id": lg.get("id"), "name": lg.get("name")})
-            if match is None:
-                match = {"id": lg["id"], "name": lg.get("name")}
+            res = {}
+            found.setdefault(country, {"error": str(e)[:160]})
+        match, candidates = _pick(res.get("data", []), country, pattern)
+        # 2) free-plan fallback: the search endpoint returns no rows there, so
+        #    scan the plain leagues list and confirm the country by its id
+        if not match:
+            try:
+                lst = cl.get("/leagues?per_page=100") or {}
+            except Exception as e:
+                lst = {}
+            ccache = {}
+            for lg in lst.get("data") or []:
+                nm = lg.get("name", "")
+                if not re.search(pattern, nm, re.I) or re.search(r"play", nm, re.I):
+                    continue
+                cname = _country_name(cl, lg.get("country_id"), ccache)
+                if country.lower() in cname.lower():
+                    candidates.append({"id": lg.get("id"), "name": nm})
+                    if match is None:
+                        match = {"id": lg["id"], "name": nm, "via": "leagues-list"}
         if match:
             match["candidates"] = candidates
             found[country] = match
         else:
             found[country] = {"error": f"no league matched country '{country}' "
-                                       f"and pattern '{pattern}' in the search response"}
+                                       f"and pattern '{pattern}' in the search or "
+                                       f"leagues-list response"}
     return found
 
 
@@ -195,7 +244,7 @@ def collect(cl, rec):
     supported_ids = {i["id"] for i in leagues.values() if isinstance(i.get("id"), int)}
     ident_seen, skipped, fetched = [], [], 0
     try:
-        res = cl.get(f"/fixtures/between/{frm}/{to}?include=participants") or {}
+        res = cl.get(f"/fixtures/between/{frm}/{to}?include=participants&per_page=100") or {}
     except Exception as e:
         rec["issues"] = [f"fixtures/between request failed: {str(e)[:160]}"]
         return
@@ -203,8 +252,9 @@ def collect(cl, rec):
         if fx.get("league_id") not in supported_ids:
             skipped.append({"id": fx.get("id"), "reason": "league outside the free-plan targets"})
             continue
-        if fx.get("state_name") not in ("FT", "Finished", "AET", "APE"):
-            skipped.append({"id": fx.get("id"), "reason": f"state {fx.get('state_name')}, not finished"})
+        if not is_finished(fx):
+            seen = fx.get("state_name") or fx.get("state_id") or "unknown"
+            skipped.append({"id": fx.get("id"), "reason": f"state {seen}, not finished"})
             continue
         if fetched >= MAX_FIXTURES_PER_RUN:
             skipped.append({"id": fx.get("id"), "reason": "per-run fixture cap"})
@@ -238,7 +288,7 @@ def collect(cl, rec):
 def write_record(rec, out, status_note=None):
     if status_note:
         rec["note"] = status_note
-    rec["competitions_verified"] = []  # filled only from real authenticated runs
+    rec.setdefault("competitions_verified", [])  # filled only from real authenticated runs
     rec["note_provider_separation"] = ("Sportmonks records stay separate from the football-data.co.uk "
                                        "dataset; predictions are not generated from provider data until "
                                        "its corner statistic is verified from real responses for the competition.")
@@ -267,6 +317,17 @@ def run(token=None, mock=False):
            "leagues": {}, "fixtures": []}
     collect(cl, rec)
     rec["usage"].update({"requests_this_run": cl.calls, "cache_hits": cl.hits})
+    if not mock:
+        verified = []
+        for country, lg in rec["leagues"].items():
+            if not isinstance(lg.get("id"), int):
+                continue
+            n = sum(1 for f in rec["fixtures"] if f.get("league_id") == lg["id"]
+                    and (f.get("stat_type") or {}).get("code") == "corners")
+            if n:
+                verified.append({"country": country, "league_id": lg["id"],
+                                 "name": lg["name"], "fixtures_with_corner_stats": n})
+        rec["competitions_verified"] = verified
     out = MOCK_FILE if mock else OUT_FILE
     write_record(rec, out)
     print(f"sportmonks [{status}]: {cl.calls} requests, {cl.hits} cache hits, "
@@ -281,19 +342,19 @@ class MockClient:
     CKAI_SM_TEST=1; its data never reaches the real provider record."""
     FIXTURES = {"data": [
         {"id": 9001, "league_id": 501, "name": "Celtic vs Rangers",
-         "starting_at": "2026-12-10 19:45:00", "state_name": "FT",
+         "starting_at": "2026-12-10 19:45:00", "state_id": 5, "state_name": "FT",
          "participants": [{"id": 1, "name": "Celtic", "location": "home"},
                           {"id": 2, "name": "Rangers", "location": "away"}]},
         {"id": 9002, "league_id": 501, "name": "Hearts vs Hibernian",
-         "starting_at": "2026-12-10 15:00:00", "state_name": "FT",
+         "starting_at": "2026-12-10 15:00:00", "state_id": 5, "state_name": "FT",
          "participants": [{"id": 3, "name": "Hearts", "location": "home"},
                           {"id": 4, "name": "Hibernian", "location": "away"}]},
         {"id": 9003, "league_id": 999, "name": "Arsenal vs Chelsea",
-         "starting_at": "2026-12-10 17:30:00", "state_name": "FT",
+         "starting_at": "2026-12-10 17:30:00", "state_id": 5, "state_name": "FT",
          "participants": [{"id": 9, "name": "Arsenal", "location": "home"},
                           {"id": 10, "name": "Chelsea", "location": "away"}]},
         {"id": 9004, "league_id": 501, "name": "Aberdeen vs Dundee United",
-         "starting_at": "2026-12-12 15:00:00", "state_name": "NS",
+         "starting_at": "2026-12-12 15:00:00", "state_id": 1, "state_name": "NS",
          "participants": [{"id": 5, "name": "Aberdeen", "location": "home"},
                           {"id": 6, "name": "Dundee United", "location": "away"}]},
     ]}
@@ -327,7 +388,7 @@ class MockClient:
         self.calls = 0
         self.hits = 0
 
-    def get(self, path):
+    def get(self, path, base=None):
         self.calls += 1
         if path.startswith("/leagues/search/Scotland"):
             return {"data": [
@@ -382,6 +443,44 @@ def test_parse():
     assert c == {} and any("section '1ST_HALF'" in x for x in i), (c, i)
 
 
+class SearchDeadClient:
+    """Free-plan shape: /leagues/search returns no rows; /leagues list works."""
+
+    def __init__(self):
+        self.calls = []
+
+    def get(self, path, base=None):
+        self.calls.append(path)
+        if path.startswith("/leagues/search/"):
+            return {"data": []}
+        if path.startswith("/leagues?"):
+            return {"data": [
+                {"id": 501, "name": "Premiership", "country_id": 1161},
+                {"id": 513, "name": "Premiership Play-Offs", "country_id": 1161},
+                {"id": 271, "name": "Superliga", "country_id": 320},
+                {"id": 1659, "name": "Superliga Play-offs", "country_id": 320},
+                {"id": 8, "name": "Bundesliga", "country_id": 4}]}
+        if path.startswith("/countries/1161"):
+            return {"data": {"id": 1161, "name": "Scotland"}}
+        if path.startswith("/countries/320"):
+            return {"data": {"id": 320, "name": "Denmark"}}
+        if path.startswith("/countries/"):
+            return {"data": {"id": 4, "name": "Germany"}}
+        return {"data": []}
+
+
+def test_resolve_fallback():
+    cl = SearchDeadClient()
+    found = resolve_leagues(cl)
+    assert found["Scotland"]["id"] == 501, found
+    assert found["Scotland"]["via"] == "leagues-list", found
+    assert found["Denmark"]["id"] == 271, found
+    # play-off competitions and other countries must not be picked
+    assert all(c["id"] in (501, 271) for c in
+               found["Scotland"]["candidates"] + found["Denmark"]["candidates"]), found
+    assert not any("/countries/4" in c for c in cl.calls), cl.calls
+
+
 def test_pipeline():
     cl = MockClient()
     rec = {"generated": now_iso(), "status": "self-test",
@@ -413,8 +512,10 @@ if __name__ == "__main__":
         import json as _j
         m = _j.load(open(MOCK_FILE, encoding="utf-8"))
         test_pipeline()
+        test_resolve_fallback()
         print("pipeline integration test: PASS (league resolution, home/away extraction, "
-              "missing statistics, unsupported league, unfinished fixture)")
+              "missing statistics, unsupported league, unfinished fixture, "
+              "free-plan leagues-list fallback)")
         _j.dump({"tests": ["parse unit tests PASS", "pipeline integration test PASS"],
                  "record": m}, open(MOCK_FILE, "w", encoding="utf-8"), indent=1)
     else:

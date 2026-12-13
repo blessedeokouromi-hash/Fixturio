@@ -1,14 +1,256 @@
 {
- "generated": "2026-12-13T19:50:32Z",
- "status": "dormant",
- "leagues": {},
- "fixtures": [],
+ "generated": "2026-12-13T20:11:05Z",
+ "status": "active",
  "usage": {
   "requests_this_run": 0,
-  "cache_hits": 0,
+  "cache_hits": 13,
   "cap": 20
  },
- "note": "Dormant: no SPORTMONKS_API_TOKEN secret is set. Corner Kick AI and the whole site run normally without it. When a free token is saved, this adapter fetches Danish Superliga and Scottish Premiership data within the free plan's limits; no competition is treated as verified until a real authenticated response confirms its corner statistic.",
- "competitions_verified": [],
+ "leagues": {
+  "Scotland": {
+   "id": 501,
+   "name": "Premiership",
+   "via": "leagues-list",
+   "candidates": [
+    {
+     "id": 501,
+     "name": "Premiership"
+    }
+   ]
+  },
+  "Denmark": {
+   "id": 271,
+   "name": "Superliga",
+   "via": "leagues-list",
+   "candidates": [
+    {
+     "id": 271,
+     "name": "Superliga"
+    }
+   ]
+  }
+ },
+ "fixtures": [
+  {
+   "id": 19713827,
+   "date": "2026-12-07",
+   "home": "Viborg FF",
+   "away": "S\u00f8nderjyske Fodbold",
+   "corners_home": 6.0,
+   "corners_away": 5.0,
+   "league_id": 271,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722724,
+   "date": "2026-12-07",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "corners_home": 6.0,
+   "corners_away": 6.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722717,
+   "date": "2026-12-12",
+   "home": "Kilmarnock",
+   "away": "Dundee",
+   "corners_home": 3.0,
+   "corners_away": 2.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722719,
+   "date": "2026-12-12",
+   "home": "Falkirk",
+   "away": "Aberdeen",
+   "corners_home": 4.0,
+   "corners_away": 6.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722720,
+   "date": "2026-12-12",
+   "home": "Dundee United",
+   "away": "St. Mirren",
+   "corners_home": 8.0,
+   "corners_away": 6.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722718,
+   "date": "2026-12-13",
+   "home": "Hearts",
+   "away": "Motherwell",
+   "corners_home": 6.0,
+   "corners_away": 8.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  }
+ ],
+ "stat_types_resolved": [
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  }
+ ],
+ "skipped_fixtures": [
+  {
+   "id": 19735084,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735081,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735083,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735088,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735089,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722056,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722057,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722059,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722055,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735085,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722054,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722062,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722063,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735086,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722061,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735087,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19735082,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722060,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722058,
+   "reason": "league outside the free-plan targets"
+  }
+ ],
+ "competitions_verified": [
+  {
+   "country": "Scotland",
+   "league_id": 501,
+   "name": "Premiership",
+   "fixtures_with_corner_stats": 5
+  },
+  {
+   "country": "Denmark",
+   "league_id": 271,
+   "name": "Superliga",
+   "fixtures_with_corner_stats": 1
+  }
+ ],
  "note_provider_separation": "Sportmonks records stay separate from the football-data.co.uk dataset; predictions are not generated from provider data until its corner statistic is verified from real responses for the competition."
 }
