@@ -92,7 +92,7 @@ def main():
     by_league = {k: {"n": v[1], "hit": round(v[0] / v[1] * 100, 2)} for k, v in agg_l.items() if v[1]}
     by_conf = {k: {"n": v[1], "hit": round(v[0] / v[1] * 100, 2)} for k, v in agg_c.items() if v[1]}
 
-    out = {"generated": now, "model": "corner-ai-v1",
+    out = {"generated": now, "model": "corner-ai-v1", "flag": {"public": True},
            "live": {"graded": len(results), "new_this_run": graded_now,
                     "overall": by_market.get("all", None),
                     "by_market": by_market, "by_league": by_league,

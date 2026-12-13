@@ -114,6 +114,11 @@ jobs:
       - name: Corner Kick AI: grade results
         continue-on-error: true
         run: python3 scripts/corners-grade.py
+      - name: Corner Kick AI: Sportmonks provider sync (dormant without token)
+        continue-on-error: true
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python3 scripts/corners-sportmonks.py
       - name: Build today's picks
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/daily.js
