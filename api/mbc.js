@@ -81,7 +81,7 @@ function tokPrefix(a, b) {
   if (!a || !b || a === b) return false;
   const A = a.split(" "), B = b.split(" ");
   const S = A.length <= B.length ? A : B, L = A.length <= B.length ? B : A;
-  if (S.length < 2 || L.length < 2 || S.length >= L.length) return false;
+  if (S.length < 2 || L.length < 2) return false;
   const used = {};
   return S.every(function (t) {
     for (let i = 0; i < L.length; i++) {
