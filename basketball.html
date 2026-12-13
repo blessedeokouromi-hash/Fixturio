@@ -138,6 +138,7 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
 body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 .mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;flex:none;cursor:pointer}
 .mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 #slipsheet{position:fixed;inset:0;z-index:120;display:none}
 #slipsheet.open{display:block}
 #slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
@@ -491,8 +492,8 @@ function slipAdd(id,i){var c=slipCtx[id]||(window.slipCtx||slipCtx)[id];if(!c||!
 function slipList(){var h=slipItems.length?slipItems.map(function(x,i){return '<div class="sli"><div class="si1"><b>'+esc(x.match)+'</b><small>'+esc(x.mkt)+' \u00B7 '+x.p+'%'+(x.odd?" \u00B7 odd "+x.odd:"")+'</small></div><button class="sx" aria-label="Remove from slip" onclick="slipDel('+i+')">\u2715</button></div>';}).join(""):'<p class="note">Your slip is empty. Tap a match, then tap + next to a market to add it.</p>';$("sliprows").innerHTML=h;}
 function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipList();slipRepaint();bkReset();}
 function slipClear(){slipItems=[];slipSave();slipDock();slipList();slipRepaint();bkReset();}
-function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
-function slipClose(){$("slipsheet").classList.remove("open");}
+function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");document.body.classList.add("fxs-open");}
+function slipClose(){$("slipsheet").classList.remove("open");document.body.classList.remove("fxs-open");}
 var BK=null;
 function bkReset(){var go=$("bkgo");if(go){go.textContent="Generate booking code (\u20a6100)";go.setAttribute("data-stage","");}window.__bbOk=[];window.__bbPlan=null;}
 function bkLoad(){

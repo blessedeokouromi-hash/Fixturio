@@ -85,20 +85,43 @@ async function mbcResolveOnce(payload) {
   return r.ok && j && Array.isArray(j.picks) ? j : null;
 }
 
-// The picker writes "Double chance" and "BTTS"; MBC's canonical market
-// names are "Double Chance" and "Both Teams To Score". Normalize before
-// anything is sent upstream, typed picks included.
+// The service is on v2: every pick needs a selection key (its canonical
+// market key, e.g. "football:full:goals:result_3way:any") or the structured
+// sport/period/stat/kind fields, plus an outcome. The picker writes our site
+// names ("BTTS", "Over/Under", "Second Half Total"); map them before anything
+// is sent upstream, typed picks included.
+const MBC_KEY = {
+  "1x2": "football:full:goals:result_3way:any",
+  "over/under": "football:full:goals:total:any",
+  "btts": "football:full:goals:btts:any",
+  "both teams to score": "football:full:goals:btts:any",
+  "first half total": "football:h1:goals:total:any",
+  "second half total": "football:h2:goals:total:any",
+  "first half 1x2": "football:h1:goals:result_3way:any",
+  "second half 1x2": "football:h2:goals:result_3way:any",
+  "first half double chance": "football:h1:goals:double_chance:any",
+  "second half double chance": "football:h2:goals:double_chance:any",
+  "home total": "football:full:goals:team_total:home",
+  "away total": "football:full:goals:team_total:away",
+  "draw no bet": "football:full:goals:draw_no_bet:any",
+  "first half draw no bet": "football:h1:goals:draw_no_bet:any",
+  "second half draw no bet": "football:h2:goals:draw_no_bet:any",
+  "home clean sheet": "football:full:goals:clean_sheet:home",
+  "away clean sheet": "football:full:goals:clean_sheet:away",
+  "european handicap": "football:full:goals:handicap_3way:any",
+  "home win to nil": "football:full:goals:win_to_nil:home",
+  "away win to nil": "football:full:goals:win_to_nil:away"
+};
 function canonPick(p) {
   const q = Object.assign({}, p);
   const m = String(q.market || "").trim().toLowerCase();
   const o = String(q.outcome || "").trim();
   // Our site writes totals in sentence form ("Home team over 0.5 goals")
-  // and double chance as "X2"; the service's canonical names are
-  // "Home Total"/"Over/Under" and "1X/12/2X". Map both before sending.
+  // and double chance as "X2"; normalize before mapping to keys.
   let mm = m.match(/^(home|away) team (over|under) ([0-9.]+) goals?$/);
-  if (mm) { q.market = mm[1] === "home" ? "Home Total" : "Away Total"; q.outcome = mm[2] === "over" ? "Over" : "Under"; q.line = q.line || mm[3]; return q; }
+  if (mm) { q.market = mm[1] === "home" ? "Home Total" : "Away Total"; q.outcome = mm[2] === "over" ? "Over" : "Under"; q.line = q.line || mm[3]; return canonPick(q); }
   mm = m.match(/^over\/under$/);
-  if (mm && /^[0-9.]+$/.test(o) && !("line" in q)) { q.outcome = "Over"; q.line = o; return q; }
+  if (mm && /^[0-9.]+$/.test(o) && !("line" in q)) { q.outcome = "Over"; q.line = o; return canonPick(q); }
   if (/^double chance/.test(m)) {
     q.market = "Double Chance";
     const blob = m + " " + o;
@@ -111,10 +134,16 @@ function canonPick(p) {
     else if (/home or away|no draw/.test(blob)) q.outcome = "12";
   }
   else if (m === "btts" || m === "both teams to score") {
-    q.market = "Both Teams To Score";
+    q.market = "BTTS";
     if (/^y/i.test(o)) q.outcome = "Yes";
     else if (/^n/i.test(o)) q.outcome = "No";
   }
+  // Selection key + service-cased outcome for the v2 resolve schema.
+  const mk = MBC_KEY[String(q.market || "").trim().toLowerCase()];
+  if (mk) q.key = mk;
+  const oc = String(q.outcome || "").trim();
+  if (/^(1X|12|X2|2X)$/i.test(oc)) q.outcome = oc.toUpperCase().replace(/^X2$/, "2X");
+  else q.outcome = oc.toLowerCase();
   return q;
 }
 function canonPicks(list) { return (Array.isArray(list) ? list : []).map(canonPick); }
@@ -154,8 +183,12 @@ async function preSearch(body) {
     const ok = events.filter(function (ev) {
       if (!teamMatch(ev.home, p.home_team) || !teamMatch(ev.away, p.away_team)) return false;
       const ms = Array.isArray(ev.markets) ? ev.markets : [];
+      const pk = String(p.key || "").toLowerCase();
+      const pm = String(p.market || "").toLowerCase();
       return ms.some(function (m) {
-        if (String(m.canonical_market || "").toLowerCase() !== String(p.market || "").toLowerCase()) return false;
+        const mk = String(m.key || m.canonical_market || "").toLowerCase();
+        if (pk) { if (mk !== pk) return false; }
+        else if (String(m.canonical_market || "").toLowerCase() !== pm) return false;
         if (p.line != null && m.line && String(p.line) !== String(m.line)) return false;
         return true;
       });

@@ -126,6 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #slipdock small,#slipdock button{display:none}
 @media(min-width:768px){#slipdock{bottom:16px}}
 body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
+body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 #slipsheet{position:fixed;inset:0;z-index:120;display:none}
 #slipsheet.open{display:block}
 #slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
@@ -774,8 +775,8 @@ function slipDel(i){slipItems.splice(i,1);slipSave();slipDock();slipRepaint();sl
 function slipClear(){slipItems=[];slipSave();slipDock();slipRepaint();slipList();bkReset();}
 function slipMake(){if(!slipItems.length){msg("Your slip is empty. Tap + next to a market to add it.");return;}if(!window.shareSlip){msg("Share image is still loading. Tap again.");return;}slipClose();window.shareSlip(slipItems.slice(),"My picks on Fixturio");}
 function slipNameSave(){var i=$("slipname");if(!i)return;try{localStorage.setItem("fx_name",(i.value||"").replace(/[\r\n\t]+/g," ").trim().slice(0,24));}catch(e){}}
-function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");}
-function slipClose(){$("slipsheet").classList.remove("open");}
+function slipOpen(){slipList();if(!BK)bkLoad();$("slipsheet").classList.add("open");document.body.classList.add("fxs-open");}
+function slipClose(){$("slipsheet").classList.remove("open");document.body.classList.remove("fxs-open");}
 
 var BK=null;
 function naira(k){try{return "\u20a6"+(Math.round(k)/100).toLocaleString("en-NG");}catch(e){return "\u20a6"+k;}}
