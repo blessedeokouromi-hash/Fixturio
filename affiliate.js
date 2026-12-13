@@ -172,6 +172,7 @@
       if(ap){var d0=document.createElement("div");d0.className="adslot";d0.id="ad-native";ap.insertBefore(d0,ap.firstChild);}
     }
     var ad=document.querySelectorAll("#ad-banner,#ad-native");
+    var lastTop=null;
     for(var j=0;j<ad.length;j++){
       var s2=ad[j],kids=s2.children,mine=false,foreign=false;
       for(var q=0;q<kids.length;q++){
@@ -180,6 +181,17 @@
       if(mine&&foreign){var mm=s2.querySelectorAll(".fxad");for(var w=0;w<mm.length;w++)mm[w].remove();}
       else{
         var comp=s2.classList.contains("fxl-slot");
+        /* One sponsored card per screenful: when a slot sits under 700px below
+           the card already shown, leave it empty rather than stacking two
+           identical adverts back to back on short pages (community, wallet,
+           builder, the match-not-found page). Re-evaluated each cycle, so a
+           slot that later moves down the page fills normally. */
+        var top=s2.getBoundingClientRect().top+window.pageYOffset;
+        if(lastTop!==null&&Math.abs(top-lastTop)<700){
+          if(s2.firstElementChild)s2.innerHTML="";
+          continue;
+        }
+        lastTop=top;
         if(!mine||mine>1)s2.innerHTML=houseAd(comp,curPc());
       }
     }
