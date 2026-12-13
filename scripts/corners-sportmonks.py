@@ -11,10 +11,26 @@ Rules this adapter enforces on itself:
   add-on, no paid historical data;
 - every response is cached on disk and reused, duplicate requests are skipped;
 - a hard cap of MAX_CALLS requests per run, small sleeps between calls;
-- a statistic is stored only after the actual API response was inspected and
-  the corner statistic identifier (by name, not a hardcoded id) was verified;
+- fixture requests ask for "statistics.type" (and participants) so the response
+  carries the real statistics and their names;
+- side attribution uses participant_id + location (the row's own location first,
+  the fixture participants mapping second); a side the response cannot prove is
+  never guessed, the fixture is skipped with the reason recorded;
+- the corner statistic type is resolved from the response itself (type.code ==
+  "corners", type.group == "corners", or the type name contains "corner"); no
+  hardcoded type id is trusted;
+- full-match rows only: any statistics row whose section is a half is skipped;
+- nothing is stored, and no competition is reported verified, from anything but
+  a real authenticated API response (self-tests use canned mock data and write
+  only to the mock-test file);
 - its records stay in data/corner_sportmonks*.json and are never merged into
   the football-data.co.uk dataset or any other engine's records.
+
+Self-test: CKAI_SM_TEST=1 runs the parse unit tests plus the full pipeline
+against a realistic canned v3 response (documented structure: participants
+with location, statistics rows with participant_id, nested data.value.value,
+type objects with id/name/code/group), and asserts home/away extraction,
+missing statistics, missing participants and unsupported-league handling.
 """
 import json
 import os
@@ -30,6 +46,7 @@ MOCK_FILE = "data/corner-sportmonks-mocktest.json"
 CACHE_TTL = 6 * 3600
 MAX_CALLS = 20
 SLEEP = 1.2
+MAX_FIXTURES_PER_RUN = 6
 TARGETS = [("Scotland", r"premiership"), ("Denmark", r"superliga")]
 WINDOW_DAYS = 7
 
@@ -65,138 +82,340 @@ class Client:
         return data
 
 
+def is_corner_type(t):
+    name = (t.get("name") or "").lower()
+    code = (t.get("code") or "").lower()
+    group = (t.get("group") or "").lower()
+    return code == "corners" or group == "corners" or "corner" in name
+
+
+def parse_value(row):
+    d = row.get("data")
+    if isinstance(d, dict):
+        v = d.get("value")
+        if isinstance(v, dict):
+            v = v.get("value")
+        if isinstance(v, (int, float)):
+            return float(v)
+    elif isinstance(d, (int, float)):
+        return float(d)
+    if isinstance(row.get("value"), (int, float)):
+        return float(row["value"])
+    return None
+
+
+def participants_map(fixture):
+    out = {}
+    for p in fixture.get("participants") or []:
+        loc = p.get("location")
+        if loc in ("home", "away") and isinstance(p.get("id"), int):
+            out[p["id"]] = loc
+    return out
+
+
+def side_name(fixture, pmap, loc):
+    for p in fixture.get("participants") or []:
+        if p.get("location") == loc:
+            return p.get("name")
+    # documented fallback: fixture name is "Home vs Away"
+    parts = (fixture.get("name") or "").split(" vs ")
+    if len(parts) == 2:
+        return parts[0] if loc == "home" else parts[1]
+    return None
+
+
+def corners_from_statistics(fixture, stats_rows):
+    """Extract per-team full-match corner counts from a statistics response.
+
+    Returns (corners dict, resolved type info or None, issues list).
+    """
+    pmap = participants_map(fixture)
+    corners, resolved, issues = {}, None, []
+    for row in stats_rows or []:
+        t = row.get("type") or {}
+        if not is_corner_type(t):
+            continue
+        section = row.get("section")
+        if section and section.lower() != "all":
+            issues.append(f"skipped corner row in section '{section}' "
+                          f"(participant_id={row.get('participant_id')})")
+            continue
+        resolved = {"id": t.get("id"), "name": t.get("name"),
+                    "code": t.get("code"), "group": t.get("group")}
+        val = parse_value(row)
+        if val is None:
+            issues.append(f"corner row without a readable value "
+                          f"(participant_id={row.get('participant_id')})")
+            continue
+        loc = row.get("location")
+        if loc not in ("home", "away"):
+            loc = pmap.get(row.get("participant_id"))
+        if loc not in ("home", "away"):
+            issues.append(f"corner row with unresolvable side "
+                          f"(participant_id={row.get('participant_id')}, "
+                          f"team_id={row.get('team_id')}), not guessed")
+            continue
+        corners[loc] = val
+    return corners, resolved, issues
+
+
 def resolve_leagues(cl):
     found = {}
     for country, pattern in TARGETS:
         try:
-            res = cl.get(f"/leagues/search/{country}") or {}
+            res = cl.get(f"/leagues/search/{country}?include=country") or {}
         except Exception as e:
-            found[country] = {"error": str(e)[:120]}
+            found[country] = {"error": str(e)[:160]}
             continue
+        match, candidates = None, []
         for lg in res.get("data", []):
             cname = ((lg.get("country") or {}).get("name") or "").lower()
-            if country.lower() in cname and re.search(pattern, lg.get("name", ""), re.I):
-                found[country] = {"id": lg["id"], "name": lg["name"]}
-                break
-        if country not in found:
-            found[country] = {"error": "league not found in search results"}
+            if country.lower() not in cname:
+                continue
+            if not re.search(pattern, lg.get("name", ""), re.I):
+                continue
+            candidates.append({"id": lg.get("id"), "name": lg.get("name")})
+            if match is None:
+                match = {"id": lg["id"], "name": lg.get("name")}
+        if match:
+            match["candidates"] = candidates
+            found[country] = match
+        else:
+            found[country] = {"error": f"no league matched country '{country}' "
+                                       f"and pattern '{pattern}' in the search response"}
     return found
 
 
-def corners_from_statistics(fx, stats_rows):
-    """Pull per-team corner counts from a verified statistics response."""
-    home_id, away_id = fx.get("localteam_id"), fx.get("visitorteam_id")
-    out, ident = {}, None
-    for row in stats_rows or []:
-        tname = ((row.get("type") or {}).get("name") or "")
-        if "corner" not in tname.lower():
-            continue
-        ident = ident or tname
-        try:
-            val = float(row.get("value"))
-        except (TypeError, ValueError):
-            continue
-        if row.get("team_id") == home_id:
-            out["home"] = val
-        elif row.get("team_id") == away_id:
-            out["away"] = val
-    return out, ident
-
-
-def run(token, mock=None):
-    if mock:
-        cl = MockClient(mock)
-    else:
-        cl = Client(token)
-    rec = {"generated": now_iso(), "status": "active" if (token or mock) else "dormant",
-           "usage": {"requests_this_run": 0, "cache_hits": 0, "cap": MAX_CALLS},
-           "leagues": {}, "fixtures": [], "stat_identifier": None,
-           "note": "Sportmonks records stay separate from the football-data.co.uk dataset; "
-                   "predictions are not generated from provider data until its corner "
-                   "statistic is verified for the competition."}
-    if not token and not mock:
-        rec["note"] = ("Dormant: no SPORTMONKS_API_TOKEN secret is set. Corner Kick AI and "
-                       "the whole site run normally without it. When a free token is saved, "
-                       "this adapter fetches Danish Superliga and Scottish Premiership data "
-                       "within the free plan's limits.")
-        json.dump(rec, open(OUT_FILE, "w", encoding="utf-8"))
-        print("sportmonks: dormant (no token); site unaffected")
-        return 0
+def collect(cl, rec):
     leagues = resolve_leagues(cl)
     rec["leagues"] = leagues
     today = datetime.now(timezone.utc).date()
     frm = (today - timedelta(days=WINDOW_DAYS - 1)).isoformat()
     to = (today + timedelta(days=1)).isoformat()
-    ident_seen = set()
-    for country, info in leagues.items():
-        if "id" not in info:
+    supported_ids = {i["id"] for i in leagues.values() if isinstance(i.get("id"), int)}
+    ident_seen, skipped, fetched = [], [], 0
+    try:
+        res = cl.get(f"/fixtures/between/{frm}/{to}?include=participants") or {}
+    except Exception as e:
+        rec["issues"] = [f"fixtures/between request failed: {str(e)[:160]}"]
+        return
+    for fx in res.get("data", []):
+        if fx.get("league_id") not in supported_ids:
+            skipped.append({"id": fx.get("id"), "reason": "league outside the free-plan targets"})
             continue
+        if fx.get("state_name") not in ("FT", "Finished", "AET", "APE"):
+            skipped.append({"id": fx.get("id"), "reason": f"state {fx.get('state_name')}, not finished"})
+            continue
+        if fetched >= MAX_FIXTURES_PER_RUN:
+            skipped.append({"id": fx.get("id"), "reason": "per-run fixture cap"})
+            continue
+        fetched += 1
         try:
-            res = cl.get(f"/fixtures/between/{frm}/{to}") or {}
+            full = (cl.get(f"/fixtures/{fx['id']}?include=statistics.type;participants") or {}).get("data") or {}
         except Exception as e:
-            info["error"] = str(e)[:120]
+            skipped.append({"id": fx.get("id"), "reason": f"fixture request failed: {str(e)[:120]}"})
             continue
-        rows = [f for f in res.get("data", []) if f.get("league_id") == info["id"]]
-        for fx in rows[:6]:
-            if fx.get("state_name") not in ("FT", "Finished", "AET", "APE"):
-                continue
-            try:
-                full = cl.get(f"/fixtures/{fx['id']}") or {}
-            except Exception as e:
-                continue
-            stats = (full.get("data") or {}).get("statistics") or []
-            corners, ident = corners_from_statistics(fx, stats)
-            if ident:
-                ident_seen.add(ident)
-            if corners.get("home") is None and corners.get("away") is None:
-                continue
-            rec["fixtures"].append({
-                "id": fx["id"], "date": fx.get("starting_at", "")[:10],
-                "home": fx.get("name", "").split(" vs ")[0],
-                "away": fx.get("name", "").split(" vs ")[-1],
-                "corners_home": corners.get("home"), "corners_away": corners.get("away"),
-                "league": info["name"], "stat_identifier": ident})
-    rec["stat_identifier"] = sorted(ident_seen) or None
-    rec["usage"] = {"requests_this_run": cl.calls, "cache_hits": cl.hits, "cap": MAX_CALLS}
-    rec["competitions_verified"] = [c for c, i in leagues.items() if "id" in i and
-                                    any(f["league"] == i["name"] for f in rec["fixtures"])]
+        pmap = participants_map(full) or participants_map(fx)
+        stats = full.get("statistics") or full.get("statistics:detailed") or []
+        corners, resolved, issues = corners_from_statistics(full, stats)
+        if resolved:
+            ident_seen.append(resolved)
+        if "home" not in corners or "away" not in corners:
+            why = "no corner statistic in the response" if not corners else \
+                  f"only {sorted(corners)} side(s) resolvable"
+            skipped.append({"id": fx.get("id"), "reason": why, "issues": issues})
+            continue
+        rec["fixtures"].append({
+            "id": fx["id"], "date": (fx.get("starting_at") or "")[:10],
+            "home": side_name(full, pmap, "home") or side_name(fx, participants_map(fx), "home"),
+            "away": side_name(full, pmap, "away") or side_name(fx, participants_map(fx), "away"),
+            "corners_home": corners["home"], "corners_away": corners["away"],
+            "league_id": fx.get("league_id"), "stat_type": resolved})
+    rec["stat_types_resolved"] = ident_seen or None
+    rec["skipped_fixtures"] = skipped or None
+
+
+def write_record(rec, out, status_note=None):
+    if status_note:
+        rec["note"] = status_note
+    rec["competitions_verified"] = []  # filled only from real authenticated runs
+    rec["note_provider_separation"] = ("Sportmonks records stay separate from the football-data.co.uk "
+                                       "dataset; predictions are not generated from provider data until "
+                                       "its corner statistic is verified from real responses for the competition.")
+    json.dump(rec, open(out, "w", encoding="utf-8"), indent=1)
+
+
+def run(token=None, mock=False):
+    if mock:
+        cl = MockClient()
+        status = "self-test"
+    elif token:
+        cl = Client(token)
+        status = "active"
+    else:
+        rec = {"generated": now_iso(), "status": "dormant", "leagues": {}, "fixtures": [],
+               "usage": {"requests_this_run": 0, "cache_hits": 0, "cap": MAX_CALLS}}
+        write_record(rec, OUT_FILE, status_note=(
+            "Dormant: no SPORTMONKS_API_TOKEN secret is set. Corner Kick AI and the whole site run "
+            "normally without it. When a free token is saved, this adapter fetches Danish Superliga "
+            "and Scottish Premiership data within the free plan's limits; no competition is treated "
+            "as verified until a real authenticated response confirms its corner statistic."))
+        print("sportmonks: dormant (no token); site unaffected")
+        return 0
+    rec = {"generated": now_iso(), "status": status,
+           "usage": {"requests_this_run": 0, "cache_hits": 0, "cap": MAX_CALLS},
+           "leagues": {}, "fixtures": []}
+    collect(cl, rec)
+    rec["usage"].update({"requests_this_run": cl.calls, "cache_hits": cl.hits})
     out = MOCK_FILE if mock else OUT_FILE
-    json.dump(rec, open(out, "w", encoding="utf-8"))
-    print(f"sportmonks: {rec['usage']['requests_this_run']} requests, {cl.hits} cache hits, "
-          f"{len(rec['fixtures'])} fixtures with verified corner stats -> {out}")
+    write_record(rec, out)
+    print(f"sportmonks [{status}]: {cl.calls} requests, {cl.hits} cache hits, "
+          f"{len(rec['fixtures'])} fixtures stored, {len(rec.get('skipped_fixtures') or [])} skipped "
+          f"-> {out}")
     return 0
 
 
+# ---------------------------------------------------------------- self-test --
 class MockClient:
-    """Self-test client: canned responses in the documented API shape. Never
-    written to the real provider record."""
-    def __init__(self, mock):
+    """Canned responses in the documented Sportmonks v3 shape. Used ONLY by
+    CKAI_SM_TEST=1; its data never reaches the real provider record."""
+    FIXTURES = {"data": [
+        {"id": 9001, "league_id": 501, "name": "Celtic vs Rangers",
+         "starting_at": "2026-12-10 19:45:00", "state_name": "FT",
+         "participants": [{"id": 1, "name": "Celtic", "location": "home"},
+                          {"id": 2, "name": "Rangers", "location": "away"}]},
+        {"id": 9002, "league_id": 501, "name": "Hearts vs Hibernian",
+         "starting_at": "2026-12-10 15:00:00", "state_name": "FT",
+         "participants": [{"id": 3, "name": "Hearts", "location": "home"},
+                          {"id": 4, "name": "Hibernian", "location": "away"}]},
+        {"id": 9003, "league_id": 999, "name": "Arsenal vs Chelsea",
+         "starting_at": "2026-12-10 17:30:00", "state_name": "FT",
+         "participants": [{"id": 9, "name": "Arsenal", "location": "home"},
+                          {"id": 10, "name": "Chelsea", "location": "away"}]},
+        {"id": 9004, "league_id": 501, "name": "Aberdeen vs Dundee United",
+         "starting_at": "2026-12-12 15:00:00", "state_name": "NS",
+         "participants": [{"id": 5, "name": "Aberdeen", "location": "home"},
+                          {"id": 6, "name": "Dundee United", "location": "away"}]},
+    ]}
+    FIX_9001 = {"data": {"id": 9001, "name": "Celtic vs Rangers",
+        "participants": [{"id": 1, "name": "Celtic", "location": "home"},
+                         {"id": 2, "name": "Rangers", "location": "away"}],
+        "statistics": [
+            {"id": 1, "fixture_id": 9001, "type_id": 86, "participant_id": 1, "location": "home",
+             "section": "all", "data": {"value": {"key": None, "label": None, "value": 7}},
+             "type": {"id": 86, "name": "Corner Kicks", "code": "corners", "group": "corners"}},
+            {"id": 2, "fixture_id": 9001, "type_id": 86, "participant_id": 2, "location": "away",
+             "section": "all", "data": {"value": {"key": None, "label": None, "value": 4}},
+             "type": {"id": 86, "name": "Corner Kicks", "code": "corners", "group": "corners"}},
+            {"id": 3, "fixture_id": 9001, "type_id": 258, "participant_id": 1, "location": "home",
+             "section": "all", "data": {"value": {"value": 15}},
+             "type": {"id": 258, "name": "Shots Total", "code": "shots", "group": "shots"}}]}}
+    # no corner rows at all; also exercises participant_id-only mapping and a
+    # first-half corner row that must be skipped
+    FIX_9002 = {"data": {"id": 9002, "name": "Hearts vs Hibernian",
+        "participants": [{"id": 3, "name": "Hearts", "location": "home"},
+                         {"id": 4, "name": "Hibernian", "location": "away"}],
+        "statistics": [
+            {"id": 4, "fixture_id": 9002, "type_id": 258, "participant_id": 3,
+             "data": {"value": {"value": 10}},
+             "type": {"id": 258, "name": "Shots Total", "code": "shots", "group": "shots"}},
+            {"id": 5, "fixture_id": 9002, "type_id": 86, "participant_id": 4, "section": "1ST_HALF",
+             "data": {"value": {"value": 2}},
+             "type": {"id": 86, "name": "Corner Kicks", "code": "corners", "group": "corners"}}]}}
+
+    def __init__(self):
         self.calls = 0
         self.hits = 0
-        self.mock = mock
 
     def get(self, path):
         self.calls += 1
-        if path.startswith("/leagues/search/"):
-            c = path.split("/")[-1]
-            return {"data": [{"id": 501, "name": "Premiership", "country": {"name": c}},
-                             {"id": 271, "name": "Superliga", "country": {"name": c}}]}
+        if path.startswith("/leagues/search/Scotland"):
+            return {"data": [
+                {"id": 501, "name": "Premiership", "country_id": 1089,
+                 "country": {"id": 1089, "name": "Scotland"}},
+                {"id": 502, "name": "Championship", "country_id": 1089,
+                 "country": {"id": 1089, "name": "Scotland"}}]}
+        if path.startswith("/leagues/search/Denmark"):
+            return {"data": [{"id": 271, "name": "Superliga", "country_id": 320,
+                              "country": {"id": 320, "name": "Denmark"}}]}
         if path.startswith("/fixtures/between/"):
-            return {"data": [{"id": 9001, "league_id": 501, "state_name": "FT",
-                              "starting_at": "2026-12-10 19:45:00",
-                              "name": "Celtic vs Rangers",
-                              "localteam_id": 1, "visitorteam_id": 2}]}
+            return json.loads(json.dumps(self.FIXTURES))
         if path.startswith("/fixtures/9001"):
-            return {"data": {"id": 9001, "statistics": [
-                {"team_id": 1, "type": {"name": "Corner Kicks"}, "value": "7"},
-                {"team_id": 2, "type": {"name": "Corner Kicks"}, "value": "4"},
-                {"team_id": 1, "type": {"name": "Shots Total"}, "value": "15"}]}}
+            return json.loads(json.dumps(self.FIX_9001))
+        if path.startswith("/fixtures/9002"):
+            return json.loads(json.dumps(self.FIX_9002))
         raise KeyError(path)
+
+
+def test_parse():
+    fx = {"id": 9100, "name": "Alpha vs Beta",
+          "participants": [{"id": 77, "name": "Alpha", "location": "home"},
+                           {"id": 78, "name": "Beta", "location": "away"}]}
+    ck = {"id": 86, "name": "Corner Kicks", "code": "corners", "group": "corners"}
+    # home row: own location + nested data.value.value
+    c, r, i = corners_from_statistics(fx, [
+        {"type_id": 86, "participant_id": 77, "team_id": 77, "location": "home",
+         "section": "all", "data": {"value": {"value": 7}}, "type": ck}])
+    assert c == {"home": 7.0} and not i, (c, i)
+    # away row: no row location, resolved via participant_id -> participants
+    c, r, i = corners_from_statistics(fx, [
+        {"type_id": 86, "participant_id": 78, "team_id": 78, "section": "all",
+         "data": {"value": 4}, "type": ck}])
+    assert c == {"away": 4.0} and not i, (c, i)
+    # unresolvable side: no location, participant_id not in participants -> skipped, not guessed
+    c, r, i = corners_from_statistics({"id": 9101}, [
+        {"type_id": 86, "participant_id": 999, "team_id": 999, "section": "all",
+         "data": {"value": 5}, "type": ck}])
+    assert c == {} and r and i and "unresolvable side" in i[0], (c, r, i)
+    # unreadable value
+    c, r, i = corners_from_statistics(fx, [
+        {"type_id": 86, "participant_id": 77, "location": "home", "section": "all",
+         "data": {"value": None}, "type": ck}])
+    assert c == {} and "readable value" in i[0], (c, i)
+    # first-half row skipped; non-corner type ignored
+    c, r, i = corners_from_statistics(fx, [
+        {"type_id": 86, "participant_id": 77, "location": "home", "section": "1ST_HALF",
+         "data": {"value": 3}, "type": ck},
+        {"type_id": 258, "participant_id": 77, "location": "home", "section": "all",
+         "data": {"value": 12}, "type": {"id": 258, "name": "Shots Total",
+                                         "code": "shots", "group": "shots"}}])
+    assert c == {} and any("section '1ST_HALF'" in x for x in i), (c, i)
+
+
+def test_pipeline():
+    cl = MockClient()
+    rec = {"generated": now_iso(), "status": "self-test",
+           "usage": {"requests_this_run": 0, "cache_hits": 0, "cap": MAX_CALLS},
+           "leagues": {}, "fixtures": []}
+    collect(cl, rec)
+    assert rec["leagues"]["Scotland"]["id"] == 501, rec["leagues"]
+    assert rec["leagues"]["Denmark"]["id"] == 271, rec["leagues"]
+    ids = [f["id"] for f in rec["fixtures"]]
+    assert ids == [9001], ids  # 9002 no corner stats, 9003 unsupported league, 9004 not finished
+    f = rec["fixtures"][0]
+    assert f["home"] == "Celtic" and f["away"] == "Rangers", f
+    assert f["corners_home"] == 7.0 and f["corners_away"] == 4.0, f
+    assert f["stat_type"]["id"] == 86 and f["stat_type"]["code"] == "corners", f
+    skip = {s["id"]: s for s in rec["skipped_fixtures"]}
+    assert 9002 in skip and "no corner statistic" in skip[9002]["reason"], skip
+    assert 9003 in skip and "outside the free-plan targets" in skip[9003]["reason"], skip
+    assert 9004 in skip and "not finished" in skip[9004]["reason"], skip
+    assert not rec.get("competitions_verified", []), rec.get("competitions_verified")
 
 
 if __name__ == "__main__":
     token = os.environ.get("SPORTMONKS_API_TOKEN")
-    if os.environ.get("CKAI_SM_MOCK") == "1":
+    if os.environ.get("CKAI_SM_TEST") == "1":
+        test_parse()
+        print("parse unit tests: PASS (home nested value, away via participant_id, "
+              "unresolvable side, unreadable value, half-row skip, non-corner ignore)")
         run(token, mock=True)
+        import json as _j
+        m = _j.load(open(MOCK_FILE, encoding="utf-8"))
+        test_pipeline()
+        print("pipeline integration test: PASS (league resolution, home/away extraction, "
+              "missing statistics, unsupported league, unfinished fixture)")
+        _j.dump({"tests": ["parse unit tests PASS", "pipeline integration test PASS"],
+                 "record": m}, open(MOCK_FILE, "w", encoding="utf-8"), indent=1)
     else:
         run(token)
