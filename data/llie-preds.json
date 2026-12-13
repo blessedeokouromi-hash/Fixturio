@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T13:25:42.937Z",
- "date": "2026-12-12",
+ "generated": "2026-12-13T00:27:40.704Z",
+ "date": "2026-12-13",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -8,29 +8,29 @@
   "Low": "below that, or either team has under 3 matches on file"
  },
  "validation_summary": {
-  "n": 253,
+  "n": 313,
   "markets": {
    "1X2": {
-    "n": 253,
-    "hits": 114,
-    "acc": 0.451
+    "n": 313,
+    "hits": 141,
+    "acc": 0.45
    },
    "O2.5": {
-    "n": 253,
-    "hits": 148,
-    "acc": 0.585
+    "n": 313,
+    "hits": 180,
+    "acc": 0.575
    },
    "BTTS": {
-    "n": 253,
-    "hits": 137,
-    "acc": 0.542
+    "n": 313,
+    "hits": 171,
+    "acc": 0.546
    }
   }
  },
  "counts": {
-  "fixtures_matched": 75,
+  "fixtures_matched": 20,
   "cup_excluded": 0,
-  "with_pick": 53
+  "with_pick": 15
  },
  "picks": [
   {
@@ -42,73 +42,34 @@
    "lg": "serieb",
    "comp": "it-serie-b",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 2.606,
-    "la": 0.471
+    "lh": 2.6,
+    "la": 0.477
    },
    "probs": {
-    "pH": 0.8277,
-    "pD": 0.1283,
-    "pA": 0.044,
-    "pO25": 0.5937,
-    "pU25": 0.4063,
-    "pBttsY": 0.3508,
-    "pBttsN": 0.6492
+    "pH": 0.8256,
+    "pD": 0.1294,
+    "pA": 0.045,
+    "pO25": 0.5939,
+    "pU25": 0.4061,
+    "pBttsY": 0.3543,
+    "pBttsN": 0.6457
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.8277,
+    "p": 0.8256,
     "confidence": {
      "label": "Low",
-     "tier": 0.45,
-     "validated_n": 40
+     "tier": 0.444,
+     "validated_n": 45
     }
    },
    "sample": {
-    "comp_matches": 52,
+    "comp_matches": 57,
     "home_matches": 5,
     "away_matches": 5
-   }
-  },
-  {
-   "id": "1564462",
-   "nm": [
-    "Stevenage",
-    "Stockport County"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.5,
-    "la": 0.926
-   },
-   "probs": {
-    "pH": 0.1859,
-    "pD": 0.3761,
-    "pA": 0.438,
-    "pO25": 0.173,
-    "pU25": 0.827,
-    "pBttsY": 0.2433,
-    "pBttsN": 0.7567
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.827,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 3
    }
   },
   {
@@ -120,24 +81,24 @@
    "lg": "seriecgironea",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 0.99,
-    "la": 0.484
+    "lh": 0.999,
+    "la": 0.472
    },
    "probs": {
-    "pH": 0.4652,
-    "pD": 0.3636,
-    "pA": 0.1712,
-    "pO25": 0.1847,
-    "pU25": 0.8153,
-    "pBttsY": 0.2467,
-    "pBttsN": 0.7533
+    "pH": 0.472,
+    "pD": 0.3623,
+    "pA": 0.1657,
+    "pO25": 0.1839,
+    "pU25": 0.8161,
+    "pBttsY": 0.2432,
+    "pBttsN": 0.7568
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.8153,
+    "p": 0.8161,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -145,47 +106,8 @@
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1608407",
-   "nm": [
-    "Novara",
-    "Union Brescia"
-   ],
-   "lg": "seriecgironea",
-   "comp": "it-serie-c",
-   "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.742,
-    "la": 0.821
-   },
-   "probs": {
-    "pH": 0.2918,
-    "pD": 0.3706,
-    "pA": 0.3376,
-    "pO25": 0.2073,
-    "pU25": 0.7927,
-    "pBttsY": 0.2999,
-    "pBttsN": 0.7001
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.7927,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 5,
     "away_matches": 3
    }
   },
@@ -200,61 +122,61 @@
    "kd": "2026-12-13",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 2.663,
-    "la": 0.701
+    "lh": 2.712,
+    "la": 0.686
    },
    "probs": {
-    "pH": 0.7864,
-    "pD": 0.1428,
-    "pA": 0.0708,
-    "pO25": 0.6532,
-    "pU25": 0.3468,
-    "pBttsY": 0.4719,
-    "pBttsN": 0.5281
+    "pH": 0.7961,
+    "pD": 0.1376,
+    "pA": 0.0663,
+    "pO25": 0.6599,
+    "pU25": 0.3401,
+    "pBttsY": 0.4667,
+    "pBttsN": 0.5333
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.7864,
+    "p": 0.7961,
     "confidence": {
      "label": "Low",
-     "tier": 0.456,
-     "validated_n": 68
+     "tier": 0.425,
+     "validated_n": 80
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
     "away_matches": 3
    }
   },
   {
-   "id": "1563909",
+   "id": "1608407",
    "nm": [
-    "Shrewsbury",
-    "Port Vale"
+    "Novara",
+    "Union Brescia"
    ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
+   "lg": "seriecgironea",
+   "comp": "it-serie-c",
+   "kd": "2026-12-13",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.196,
-    "la": 2.976
+    "lh": 0.749,
+    "la": 0.808
    },
    "probs": {
-    "pH": 0.1197,
-    "pD": 0.1489,
-    "pA": 0.7314,
-    "pO25": 0.786,
-    "pU25": 0.214,
-    "pBttsY": 0.6647,
-    "pBttsN": 0.3353
+    "pH": 0.2971,
+    "pD": 0.3717,
+    "pA": 0.3312,
+    "pO25": 0.2057,
+    "pU25": 0.7943,
+    "pBttsY": 0.2986,
+    "pBttsN": 0.7014
    },
    "pick": {
     "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.786,
+    "sel": "Under 2.5",
+    "p": 0.7943,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -262,9 +184,87 @@
     }
    },
    "sample": {
-    "comp_matches": 41,
+    "comp_matches": 120,
+    "home_matches": 5,
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "1608784",
+   "nm": [
+    "Latina",
+    "Livorno"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2026-12-14",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 2.344,
+    "la": 0.472
+   },
+   "probs": {
+    "pH": 0.7918,
+    "pD": 0.1534,
+    "pA": 0.0548,
+    "pO25": 0.5344,
+    "pU25": 0.4656,
+    "pBttsY": 0.3436,
+    "pBttsN": 0.6564
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.7918,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.425,
+     "validated_n": 80
+    }
+   },
+   "sample": {
+    "comp_matches": 120,
     "home_matches": 3,
-    "away_matches": 4
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "1551904",
+   "nm": [
+    "Emmen",
+    "Helmond Sport"
+   ],
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-14",
+   "st": "2-1, 1-1, 2-0",
+   "model": {
+    "lh": 2.182,
+    "la": 2.031
+   },
+   "probs": {
+    "pH": 0.4248,
+    "pD": 0.2073,
+    "pA": 0.3679,
+    "pO25": 0.7915,
+    "pU25": 0.2085,
+    "pBttsY": 0.7741,
+    "pBttsN": 0.2259
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.7915,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 45,
+    "home_matches": 3,
+    "away_matches": 3
    }
   },
   {
@@ -276,24 +276,24 @@
    "lg": "seriecgironec",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 2.913,
-    "la": 1.21
+    "lh": 2.969,
+    "la": 1.193
    },
    "probs": {
-    "pH": 0.7192,
-    "pD": 0.1541,
-    "pA": 0.1267,
-    "pO25": 0.7793,
-    "pU25": 0.2207,
-    "pBttsY": 0.6665,
-    "pBttsN": 0.3335
+    "pH": 0.7309,
+    "pD": 0.1493,
+    "pA": 0.1198,
+    "pO25": 0.7846,
+    "pU25": 0.2154,
+    "pBttsY": 0.6636,
+    "pBttsN": 0.3364
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Over 2.5",
-    "p": 0.7793,
+    "p": 0.7846,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -301,7 +301,7 @@
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
     "away_matches": 4
    }
@@ -315,32 +315,32 @@
    "lg": "seriecgironeb",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 2.685,
-    "la": 0.819
+    "lh": 2.735,
+    "la": 0.803
    },
    "probs": {
-    "pH": 0.7647,
-    "pD": 0.1494,
-    "pA": 0.0859,
-    "pO25": 0.6799,
-    "pU25": 0.3201,
-    "pBttsY": 0.5243,
-    "pBttsN": 0.4757
+    "pH": 0.7751,
+    "pD": 0.1442,
+    "pA": 0.0807,
+    "pO25": 0.6862,
+    "pU25": 0.3138,
+    "pBttsY": 0.5196,
+    "pBttsN": 0.4804
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.7647,
+    "p": 0.7751,
     "confidence": {
      "label": "Low",
-     "tier": 0.456,
-     "validated_n": 68
+     "tier": 0.425,
+     "validated_n": 80
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
     "away_matches": 3
    }
@@ -354,24 +354,24 @@
    "lg": "serieb",
    "comp": "it-serie-b",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 0.729,
-    "la": 0.987
+    "lh": 0.719,
+    "la": 1.008
    },
    "probs": {
-    "pH": 0.2545,
-    "pD": 0.3473,
-    "pA": 0.3982,
-    "pO25": 0.247,
-    "pU25": 0.753,
-    "pBttsY": 0.3311,
-    "pBttsN": 0.6689
+    "pH": 0.2476,
+    "pD": 0.3448,
+    "pA": 0.4076,
+    "pO25": 0.2501,
+    "pU25": 0.7499,
+    "pBttsY": 0.3322,
+    "pBttsN": 0.6678
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.753,
+    "p": 0.7499,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -379,282 +379,9 @@
     }
    },
    "sample": {
-    "comp_matches": 52,
+    "comp_matches": 57,
     "home_matches": 6,
     "away_matches": 5
-   }
-  },
-  {
-   "id": "1563901",
-   "nm": [
-    "Cheltenham",
-    "Crewe"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.765,
-    "la": 2.134
-   },
-   "probs": {
-    "pH": 0.3211,
-    "pD": 0.2144,
-    "pA": 0.4645,
-    "pO25": 0.7466,
-    "pU25": 0.2534,
-    "pBttsY": 0.7344,
-    "pBttsN": 0.2656
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7466,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1601658",
-   "nm": [
-    "Mantova",
-    "Benevento"
-   ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.553,
-    "la": 1.307
-   },
-   "probs": {
-    "pH": 0.6403,
-    "pD": 0.184,
-    "pA": 0.1757,
-    "pO25": 0.7408,
-    "pU25": 0.2592,
-    "pBttsY": 0.6762,
-    "pBttsN": 0.3238
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7408,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 6,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1564459",
-   "nm": [
-    "Notts County",
-    "Plymouth"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.884,
-    "la": 0.906
-   },
-   "probs": {
-    "pH": 0.3223,
-    "pD": 0.3433,
-    "pA": 0.3345,
-    "pO25": 0.2669,
-    "pU25": 0.7331,
-    "pBttsY": 0.3565,
-    "pBttsN": 0.6435
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.7331,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563334",
-   "nm": [
-    "Wolves",
-    "Millwall"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.249,
-    "la": 0.669
-   },
-   "probs": {
-    "pH": 0.7292,
-    "pD": 0.1797,
-    "pA": 0.0911,
-    "pO25": 0.5581,
-    "pU25": 0.4419,
-    "pBttsY": 0.4404,
-    "pBttsN": 0.5596
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.7292,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.435,
-     "validated_n": 46
-    }
-   },
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 4,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1557830",
-   "nm": [
-    "Clyde",
-    "Elgin City"
-   ],
-   "lg": "leaguetwo",
-   "comp": "sco-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.497,
-    "la": 1.268
-   },
-   "probs": {
-    "pH": 0.6384,
-    "pD": 0.187,
-    "pA": 0.1746,
-    "pO25": 0.7252,
-    "pU25": 0.2748,
-    "pBttsY": 0.663,
-    "pBttsN": 0.337
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7252,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 7,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1557092",
-   "nm": [
-    "Cove Rangers",
-    "Queen of the South"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.196,
-    "la": 1.549
-   },
-   "probs": {
-    "pH": 0.5205,
-    "pD": 0.2126,
-    "pA": 0.2669,
-    "pO25": 0.722,
-    "pU25": 0.278,
-    "pBttsY": 0.7039,
-    "pBttsN": 0.2961
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.722,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1601654",
-   "nm": [
-    "Cesena",
-    "Palermo"
-   ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.163,
-    "la": 1.499
-   },
-   "probs": {
-    "pH": 0.5239,
-    "pD": 0.2147,
-    "pA": 0.2613,
-    "pO25": 0.7081,
-    "pU25": 0.2919,
-    "pBttsY": 0.6915,
-    "pBttsN": 0.3085
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7081,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 5,
-    "away_matches": 4
    }
   },
   {
@@ -666,336 +393,24 @@
    "lg": "seriecgironea",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.79,
-    "la": 1.095
-   },
-   "probs": {
-    "pH": 0.2549,
-    "pD": 0.3275,
-    "pA": 0.4176,
-    "pO25": 0.2924,
-    "pU25": 0.7076,
-    "pBttsY": 0.3702,
-    "pBttsN": 0.6298
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.7076,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1609166",
-   "nm": [
-    "Foggia",
-    "Team Altamura"
-   ],
-   "lg": "seriecgironec",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.694,
-    "la": 2.129
-   },
-   "probs": {
-    "pH": 0.1042,
-    "pD": 0.1943,
-    "pA": 0.7015,
-    "pO25": 0.536,
-    "pU25": 0.464,
-    "pBttsY": 0.4453,
-    "pBttsN": 0.5547
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Away win",
-    "p": 0.7015,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.456,
-     "validated_n": 68
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 5,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1556912",
-   "nm": [
-    "Ayr Utd",
-    "Livingston"
-   ],
-   "lg": "championship",
-   "comp": "sco-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.592,
-    "la": 1.96
-   },
-   "probs": {
-    "pH": 0.0979,
-    "pD": 0.2073,
-    "pA": 0.6948,
-    "pO25": 0.4692,
-    "pU25": 0.5308,
-    "pBttsY": 0.3881,
-    "pBttsN": 0.6119
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Away win",
-    "p": 0.6948,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.6,
-     "validated_n": 5
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1563905",
-   "nm": [
-    "Fleetwood Town",
-    "Swindon Town"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.395,
-    "la": 0.558
-   },
-   "probs": {
-    "pH": 0.5705,
-    "pD": 0.2868,
-    "pA": 0.1427,
-    "pO25": 0.3105,
-    "pU25": 0.6895,
-    "pBttsY": 0.327,
-    "pBttsN": 0.673
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6895,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1556913",
-   "nm": [
-    "Dunfermline",
-    "Stenhousemuir"
-   ],
-   "lg": "championship",
-   "comp": "sco-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.884,
-    "la": 1.073
-   },
-   "probs": {
-    "pH": 0.2881,
-    "pD": 0.3241,
-    "pA": 0.3879,
-    "pO25": 0.3116,
-    "pU25": 0.6884,
-    "pBttsY": 0.3928,
-    "pBttsN": 0.6072
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6884,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1563330",
-   "nm": [
-    "QPR",
-    "Watford"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.263,
-    "la": 0.7
-   },
-   "probs": {
-    "pH": 0.4927,
-    "pD": 0.3073,
-    "pA": 0.2,
-    "pO25": 0.3133,
-    "pU25": 0.6867,
-    "pBttsY": 0.3672,
-    "pBttsN": 0.6328
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6867,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 6,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1608782",
-   "nm": [
-    "Forli",
-    "Perugia"
-   ],
-   "lg": "seriecgironeb",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.059,
-    "la": 0.905
-   },
-   "probs": {
-    "pH": 0.3786,
-    "pD": 0.3241,
-    "pA": 0.2973,
-    "pO25": 0.3134,
-    "pU25": 0.6866,
-    "pBttsY": 0.3955,
-    "pBttsN": 0.6045
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6866,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 3,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1564453",
-   "nm": [
-    "Doncaster",
-    "Bromley"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.005,
-    "la": 1.529
-   },
-   "probs": {
-    "pH": 0.4841,
-    "pD": 0.2246,
-    "pA": 0.2913,
-    "pO25": 0.6855,
-    "pU25": 0.3145,
-    "pBttsY": 0.6823,
-    "pBttsN": 0.3177
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.6855,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563332",
-   "nm": [
-    "Stoke City",
-    "West Brom"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
    "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.009,
-    "la": 0.999
+    "lh": 0.797,
+    "la": 1.077
    },
    "probs": {
-    "pH": 0.3421,
-    "pD": 0.3213,
-    "pA": 0.3366,
-    "pO25": 0.3254,
-    "pU25": 0.6746,
-    "pBttsY": 0.4081,
-    "pBttsN": 0.5919
+    "pH": 0.26,
+    "pD": 0.3295,
+    "pA": 0.4104,
+    "pO25": 0.2893,
+    "pU25": 0.7107,
+    "pBttsY": 0.3688,
+    "pBttsN": 0.6312
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.6746,
+    "p": 0.7107,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -1003,163 +418,7 @@
     }
    },
    "sample": {
-    "comp_matches": 62,
-    "home_matches": 5,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1564456",
-   "nm": [
-    "Luton",
-    "Wigan"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.122,
-    "la": 0.891
-   },
-   "probs": {
-    "pH": 0.4015,
-    "pD": 0.3178,
-    "pA": 0.2808,
-    "pO25": 0.3269,
-    "pU25": 0.6731,
-    "pBttsY": 0.4044,
-    "pBttsN": 0.5956
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6731,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563333",
-   "nm": [
-    "West Ham",
-    "Bristol City"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.329,
-    "la": 0.686
-   },
-   "probs": {
-    "pH": 0.5154,
-    "pD": 0.2978,
-    "pA": 0.1868,
-    "pO25": 0.3274,
-    "pU25": 0.6726,
-    "pBttsY": 0.3712,
-    "pBttsN": 0.6288
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6726,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 5,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1557093",
-   "nm": [
-    "East Kilbride",
-    "East Fife"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.392,
-    "la": 0.638
-   },
-   "probs": {
-    "pH": 0.547,
-    "pD": 0.2882,
-    "pA": 0.1649,
-    "pO25": 0.3315,
-    "pU25": 0.6685,
-    "pBttsY": 0.3602,
-    "pBttsN": 0.6398
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6685,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1608406",
-   "nm": [
-    "Lumezzane",
-    "Treviso"
-   ],
-   "lg": "seriecgironea",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.592,
-    "la": 1.767
-   },
-   "probs": {
-    "pH": 0.3449,
-    "pD": 0.2369,
-    "pA": 0.4182,
-    "pO25": 0.6523,
-    "pU25": 0.3477,
-    "pBttsY": 0.6653,
-    "pBttsN": 0.3347
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6653,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.471,
-     "validated_n": 68
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
     "away_matches": 3
    }
@@ -1173,32 +432,32 @@
    "lg": "seriecgironeb",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 2.187,
-    "la": 0.903
+    "lh": 2.224,
+    "la": 0.885
    },
    "probs": {
-    "pH": 0.6621,
-    "pD": 0.1997,
-    "pA": 0.1382,
-    "pO25": 0.5966,
-    "pU25": 0.4034,
-    "pBttsY": 0.5322,
-    "pBttsN": 0.4678
+    "pH": 0.6732,
+    "pD": 0.1953,
+    "pA": 0.1315,
+    "pO25": 0.6008,
+    "pU25": 0.3992,
+    "pBttsY": 0.5282,
+    "pBttsN": 0.4718
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.6621,
+    "p": 0.6732,
     "confidence": {
      "label": "Low",
-     "tier": 0.456,
-     "validated_n": 68
+     "tier": 0.425,
+     "validated_n": 80
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 4,
     "away_matches": 2
    }
@@ -1212,24 +471,24 @@
    "lg": "seriecgironec",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.133,
-    "la": 0.921
+    "lh": 1.146,
+    "la": 0.904
    },
    "probs": {
-    "pH": 0.3976,
-    "pD": 0.3146,
-    "pA": 0.2877,
-    "pO25": 0.3379,
-    "pU25": 0.6621,
-    "pBttsY": 0.4146,
-    "pBttsN": 0.5854
+    "pH": 0.4055,
+    "pD": 0.3142,
+    "pA": 0.2803,
+    "pO25": 0.3369,
+    "pU25": 0.6631,
+    "pBttsY": 0.4126,
+    "pBttsN": 0.5874
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.6621,
+    "p": 0.6631,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -1237,7 +496,7 @@
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 4,
     "away_matches": 3
    }
@@ -1251,24 +510,24 @@
    "lg": "serieb",
    "comp": "it-serie-b",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.235,
-    "la": 0.826
+    "lh": 1.225,
+    "la": 0.841
    },
    "probs": {
-    "pH": 0.4515,
-    "pD": 0.3073,
-    "pA": 0.2412,
-    "pO25": 0.3398,
-    "pU25": 0.6602,
-    "pBttsY": 0.4051,
-    "pBttsN": 0.5949
+    "pH": 0.4446,
+    "pD": 0.3079,
+    "pA": 0.2475,
+    "pO25": 0.3413,
+    "pU25": 0.6587,
+    "pBttsY": 0.4083,
+    "pBttsN": 0.5917
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.6602,
+    "p": 0.6587,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -1276,321 +535,9 @@
     }
    },
    "sample": {
-    "comp_matches": 52,
+    "comp_matches": 57,
     "home_matches": 5,
     "away_matches": 5
-   }
-  },
-  {
-   "id": "1563908",
-   "nm": [
-    "Salford City",
-    "Colchester"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.866,
-    "la": 1.468
-   },
-   "probs": {
-    "pH": 0.4659,
-    "pD": 0.2342,
-    "pA": 0.2999,
-    "pO25": 0.6473,
-    "pU25": 0.3527,
-    "pBttsY": 0.6554,
-    "pBttsN": 0.3446
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6554,
-    "confidence": {
-     "label": "High",
-     "tier": 0.667,
-     "validated_n": 27
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1609163",
-   "nm": [
-    "Casarano",
-    "Cosenza"
-   ],
-   "lg": "seriecgironec",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.16,
-    "la": 0.94
-   },
-   "probs": {
-    "pH": 0.4011,
-    "pD": 0.3104,
-    "pA": 0.2884,
-    "pO25": 0.3504,
-    "pU25": 0.6496,
-    "pBttsY": 0.425,
-    "pBttsN": 0.575
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6496,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 5,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1564458",
-   "nm": [
-    "Milton Keynes Dons",
-    "Cambridge United"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.947,
-    "la": 1.172
-   },
-   "probs": {
-    "pH": 0.2881,
-    "pD": 0.3087,
-    "pA": 0.4032,
-    "pO25": 0.3554,
-    "pU25": 0.6446,
-    "pBttsY": 0.4291,
-    "pBttsN": 0.5709
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6446,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1557829",
-   "nm": [
-    "Annan Athletic",
-    "Edinburgh City"
-   ],
-   "lg": "leaguetwo",
-   "comp": "sco-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.977,
-    "la": 1.148
-   },
-   "probs": {
-    "pH": 0.3017,
-    "pD": 0.3094,
-    "pA": 0.3889,
-    "pO25": 0.3569,
-    "pU25": 0.6431,
-    "pBttsY": 0.4322,
-    "pBttsN": 0.5678
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6431,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 7,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1557091",
-   "nm": [
-    "Alloa Athletic",
-    "Ross County"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.053,
-    "la": 2.249
-   },
-   "probs": {
-    "pH": 0.1607,
-    "pD": 0.2001,
-    "pA": 0.6392,
-    "pO25": 0.6409,
-    "pU25": 0.3591,
-    "pBttsY": 0.5867,
-    "pBttsN": 0.4133
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.6409,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1564452",
-   "nm": [
-    "Burton Albion",
-    "Reading"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.501,
-    "la": 1.648
-   },
-   "probs": {
-    "pH": 0.3452,
-    "pD": 0.2463,
-    "pA": 0.4085,
-    "pO25": 0.6094,
-    "pU25": 0.3906,
-    "pBttsY": 0.6329,
-    "pBttsN": 0.3671
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6329,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.63,
-     "validated_n": 27
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 3,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1564451",
-   "nm": [
-    "Bradford",
-    "AFC Wimbledon"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.858,
-    "la": 1.35
-   },
-   "probs": {
-    "pH": 0.4892,
-    "pD": 0.2364,
-    "pA": 0.2744,
-    "pO25": 0.6218,
-    "pU25": 0.3782,
-    "pBttsY": 0.6303,
-    "pBttsN": 0.3697
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6303,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.63,
-     "validated_n": 27
-    }
-   },
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563904",
-   "nm": [
-    "Exeter City",
-    "Rochdale"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.004,
-    "la": 1.175
-   },
-   "probs": {
-    "pH": 0.3043,
-    "pD": 0.3049,
-    "pA": 0.3909,
-    "pO25": 0.3717,
-    "pU25": 0.6283,
-    "pBttsY": 0.4446,
-    "pBttsN": 0.5554
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6283,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 3
    }
   },
   {
@@ -1604,22 +551,22 @@
    "kd": "2026-12-13",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.477,
-    "la": 0.702
+    "lh": 1.498,
+    "la": 0.689
    },
    "probs": {
-    "pH": 0.5523,
-    "pD": 0.2763,
-    "pA": 0.1714,
-    "pO25": 0.3717,
-    "pU25": 0.6283,
-    "pBttsY": 0.3952,
-    "pBttsN": 0.6048
+    "pH": 0.5615,
+    "pD": 0.2732,
+    "pA": 0.1653,
+    "pO25": 0.3738,
+    "pU25": 0.6262,
+    "pBttsY": 0.3923,
+    "pBttsN": 0.6077
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Under 2.5",
-    "p": 0.6283,
+    "p": 0.6262,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -1627,320 +574,8 @@
     }
    },
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1563325",
-   "nm": [
-    "Cardiff",
-    "Southampton"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.857,
-    "la": 1.954
-   },
-   "probs": {
-    "pH": 0.1526,
-    "pD": 0.2218,
-    "pA": 0.6256,
-    "pO25": 0.5333,
-    "pU25": 0.4667,
-    "pBttsY": 0.4992,
-    "pBttsN": 0.5008
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Away win",
-    "p": 0.6256,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.435,
-     "validated_n": 46
-    }
-   },
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 4,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1609167",
-   "nm": [
-    "AZ Picerno",
-    "Casertana"
-   ],
-   "lg": "seriecgironec",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.861,
-    "la": 1.325
-   },
-   "probs": {
-    "pH": 0.4952,
-    "pD": 0.2364,
-    "pA": 0.2684,
-    "pO25": 0.6173,
-    "pU25": 0.3827,
-    "pBttsY": 0.6252,
-    "pBttsN": 0.3748
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6252,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.471,
-     "validated_n": 68
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 5,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1601661",
-   "nm": [
-    "Sampdoria",
-    "Vicenza Virtus"
-   ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.89,
-    "la": 0.811
-   },
-   "probs": {
-    "pH": 0.6233,
-    "pD": 0.2272,
-    "pA": 0.1495,
-    "pO25": 0.5067,
-    "pU25": 0.4933,
-    "pBttsY": 0.4769,
-    "pBttsN": 0.5231
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.6233,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.45,
-     "validated_n": 40
-    }
-   },
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 6,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1601657",
-   "nm": [
-    "Juve Stabia",
-    "Padova"
-   ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.987,
-    "la": 1.212
-   },
-   "probs": {
-    "pH": 0.5487,
-    "pD": 0.2265,
-    "pA": 0.2248,
-    "pO25": 0.6197,
-    "pU25": 0.3803,
-    "pBttsY": 0.6109,
-    "pBttsN": 0.3891
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.6197,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 5,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1563900",
-   "nm": [
-    "Bristol Rovers",
-    "Accrington ST"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.416,
-    "la": 0.827
-   },
-   "probs": {
-    "pH": 0.5025,
-    "pD": 0.2843,
-    "pA": 0.2132,
-    "pO25": 0.389,
-    "pU25": 0.611,
-    "pBttsY": 0.4325,
-    "pBttsN": 0.5675
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.611,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1557094",
-   "nm": [
-    "Montrose",
-    "Airdrie United"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.85,
-    "la": 1.397
-   },
-   "probs": {
-    "pH": 0.2223,
-    "pD": 0.2864,
-    "pA": 0.4913,
-    "pO25": 0.3899,
-    "pU25": 0.6101,
-    "pBttsY": 0.4373,
-    "pBttsN": 0.5627
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6101,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1563899",
-   "nm": [
-    "Barnet",
-    "Northampton"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.692,
-    "la": 0.705
-   },
-   "probs": {
-    "pH": 0.6056,
-    "pD": 0.2474,
-    "pA": 0.147,
-    "pO25": 0.4297,
-    "pU25": 0.5703,
-    "pBttsY": 0.4183,
-    "pBttsN": 0.5817
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.6056,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.296,
-     "validated_n": 27
-    }
-   },
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 4,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1608786",
-   "nm": [
-    "Pineto",
-    "Torres"
-   ],
-   "lg": "seriecgironeb",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.568,
-    "la": 0.704
-   },
-   "probs": {
-    "pH": 0.5754,
-    "pD": 0.2638,
-    "pA": 0.1607,
-    "pO25": 0.3966,
-    "pU25": 0.6034,
-    "pBttsY": 0.4058,
-    "pBttsN": 0.5942
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.6034,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 5,
     "away_matches": 4
    }
   },
@@ -1953,601 +588,64 @@
    "lg": "serieb",
    "comp": "it-serie-b",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.722,
-    "la": 0.807
-   },
-   "probs": {
-    "pH": 0.5858,
-    "pD": 0.2467,
-    "pA": 0.1676,
-    "pO25": 0.4636,
-    "pU25": 0.5364,
-    "pBttsY": 0.4605,
-    "pBttsN": 0.5395
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.5858,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.45,
-     "validated_n": 40
-    }
-   },
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 6,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1563331",
-   "nm": [
-    "Sheffield Utd",
-    "Burnley"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
    "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.78,
-    "la": 0.959
+    "lh": 1.716,
+    "la": 0.823
    },
    "probs": {
-    "pH": 0.5612,
-    "pD": 0.243,
-    "pA": 0.1957,
-    "pO25": 0.516,
-    "pU25": 0.484,
-    "pBttsY": 0.5184,
-    "pBttsN": 0.4816
+    "pH": 0.5803,
+    "pD": 0.2477,
+    "pA": 0.172,
+    "pO25": 0.4661,
+    "pU25": 0.5339,
+    "pBttsY": 0.4657,
+    "pBttsN": 0.5343
    },
    "pick": {
     "market": "1X2",
     "sel": "Home win",
-    "p": 0.5612,
+    "p": 0.5803,
     "confidence": {
      "label": "Low",
-     "tier": 0.435,
-     "validated_n": 46
+     "tier": 0.444,
+     "validated_n": 45
     }
    },
    "sample": {
-    "comp_matches": 62,
+    "comp_matches": 57,
     "home_matches": 6,
     "away_matches": 6
    }
   },
   {
-   "id": "1563902",
+   "id": "1551905",
    "nm": [
-    "Chesterfield",
-    "Grimsby"
+    "FC Volendam",
+    "FC Eindhoven"
    ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
+   "lg": "eerstedivisie",
+   "comp": "nl-eerste-divisie",
+   "kd": "2026-12-14",
    "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 1.7,
-    "la": 0.887
+    "lh": 1.41,
+    "la": 1.122
    },
    "probs": {
-    "pH": 0.5604,
-    "pD": 0.2507,
-    "pA": 0.1889,
-    "pO25": 0.4783,
-    "pU25": 0.5217,
-    "pBttsY": 0.4863,
-    "pBttsN": 0.5137
+    "pH": 0.4293,
+    "pD": 0.2773,
+    "pA": 0.2935,
+    "pO25": 0.4644,
+    "pU25": 0.5356,
+    "pBttsY": 0.5161,
+    "pBttsN": 0.4839
    },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.5604,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.296,
-     "validated_n": 27
-    }
-   },
+   "pick": null,
    "sample": {
-    "comp_matches": 41,
+    "comp_matches": 45,
     "home_matches": 3,
     "away_matches": 3
-   }
-  },
-  {
-   "id": "1563323",
-   "nm": [
-    "Blackburn",
-    "Derby"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.699,
-    "la": 0.905
-   },
-   "probs": {
-    "pH": 0.5554,
-    "pD": 0.2511,
-    "pA": 0.1935,
-    "pO25": 0.4825,
-    "pU25": 0.5175,
-    "pBttsY": 0.4922,
-    "pBttsN": 0.5078
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.5554,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.435,
-     "validated_n": 46
-    }
-   },
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 6,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1556914",
-   "nm": [
-    "Inverness CT",
-    "Queen's Park"
-   ],
-   "lg": "championship",
-   "comp": "sco-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.351,
-    "la": 1.076
-   },
-   "probs": {
-    "pH": 0.4239,
-    "pD": 0.2845,
-    "pA": 0.2916,
-    "pO25": 0.4371,
-    "pU25": 0.5629,
-    "pBttsY": 0.4946,
-    "pBttsN": 0.5054
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 1,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1557095",
-   "nm": [
-    "Peterhead",
-    "Hamilton Academical"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.053,
-    "la": 1.446
-   },
-   "probs": {
-    "pH": 0.2688,
-    "pD": 0.2763,
-    "pA": 0.4549,
-    "pO25": 0.4558,
-    "pU25": 0.5442,
-    "pBttsY": 0.5039,
-    "pBttsN": 0.4961
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 10,
-    "home_matches": 2,
-    "away_matches": 2
-   }
-  },
-  {
-   "id": "1563326",
-   "nm": [
-    "Charlton",
-    "Swansea"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.181,
-    "la": 1.74
-   },
-   "probs": {
-    "pH": 0.2534,
-    "pD": 0.2473,
-    "pA": 0.4993,
-    "pO25": 0.5589,
-    "pU25": 0.4411,
-    "pBttsY": 0.5769,
-    "pBttsN": 0.4231
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 5,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1563328",
-   "nm": [
-    "Portsmouth",
-    "Birmingham"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.587,
-    "la": 1.059
-   },
-   "probs": {
-    "pH": 0.4901,
-    "pD": 0.2626,
-    "pA": 0.2474,
-    "pO25": 0.493,
-    "pU25": 0.507,
-    "pBttsY": 0.5255,
-    "pBttsN": 0.4745
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 6,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1563329",
-   "nm": [
-    "Preston",
-    "Middlesbrough"
-   ],
-   "lg": "championship",
-   "comp": "eng-championship",
-   "kd": "2026-12-12",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.172,
-    "la": 1.189
-   },
-   "probs": {
-    "pH": 0.3494,
-    "pD": 0.2924,
-    "pA": 0.3582,
-    "pO25": 0.4201,
-    "pU25": 0.5799,
-    "pBttsY": 0.4866,
-    "pBttsN": 0.5134
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 62,
-    "home_matches": 6,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1563903",
-   "nm": [
-    "Crawley Town",
-    "Newport County"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.193,
-    "la": 1.169
-   },
-   "probs": {
-    "pH": 0.3596,
-    "pD": 0.2924,
-    "pA": 0.348,
-    "pO25": 0.4203,
-    "pU25": 0.5797,
-    "pBttsY": 0.4868,
-    "pBttsN": 0.5132
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 5,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563906",
-   "nm": [
-    "Oldham",
-    "Gillingham"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.915,
-    "la": 1.665
-   },
-   "probs": {
-    "pH": 0.2006,
-    "pD": 0.255,
-    "pA": 0.5444,
-    "pO25": 0.4765,
-    "pU25": 0.5235,
-    "pBttsY": 0.4919,
-    "pBttsN": 0.5081
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1563907",
-   "nm": [
-    "Rotherham",
-    "Walsall"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.779,
-    "la": 1.126
-   },
-   "probs": {
-    "pH": 0.5211,
-    "pD": 0.2442,
-    "pA": 0.2347,
-    "pO25": 0.5554,
-    "pU25": 0.4446,
-    "pBttsY": 0.5673,
-    "pBttsN": 0.4327
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1563910",
-   "nm": [
-    "Tranmere",
-    "York"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.7,
-    "la": 1.232
-   },
-   "probs": {
-    "pH": 0.4781,
-    "pD": 0.25,
-    "pA": 0.2719,
-    "pO25": 0.5615,
-    "pU25": 0.4385,
-    "pBttsY": 0.5846,
-    "pBttsN": 0.4154
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 41,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1564454",
-   "nm": [
-    "Huddersfield",
-    "Leyton Orient"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.072,
-    "la": 1.809
-   },
-   "probs": {
-    "pH": 0.2179,
-    "pD": 0.2413,
-    "pA": 0.5408,
-    "pO25": 0.5497,
-    "pU25": 0.4503,
-    "pBttsY": 0.5554,
-    "pBttsN": 0.4446
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1564457",
-   "nm": [
-    "Mansfield Town",
-    "Wycombe"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 0.944,
-    "la": 1.551
-   },
-   "probs": {
-    "pH": 0.2239,
-    "pD": 0.2675,
-    "pA": 0.5086,
-    "pO25": 0.4548,
-    "pU25": 0.5452,
-    "pBttsY": 0.4874,
-    "pBttsN": 0.5126
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1564460",
-   "nm": [
-    "Oxford United",
-    "Blackpool"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.558,
-    "la": 1.021
-   },
-   "probs": {
-    "pH": 0.4919,
-    "pD": 0.2659,
-    "pA": 0.2422,
-    "pO25": 0.4763,
-    "pU25": 0.5237,
-    "pBttsY": 0.5111,
-    "pBttsN": 0.4889
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1564461",
-   "nm": [
-    "Peterborough",
-    "Barnsley"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.727,
-    "la": 1.009
-   },
-   "probs": {
-    "pH": 0.5366,
-    "pD": 0.2489,
-    "pA": 0.2145,
-    "pO25": 0.5153,
-    "pU25": 0.4847,
-    "pBttsY": 0.5282,
-    "pBttsN": 0.4718
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 42,
-    "home_matches": 4,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1601660",
-   "nm": [
-    "Pisa",
-    "Ascoli"
-   ],
-   "lg": "serieb",
-   "comp": "it-serie-b",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.66,
-    "la": 0.974
-   },
-   "probs": {
-    "pH": 0.5287,
-    "pD": 0.2557,
-    "pA": 0.2155,
-    "pO25": 0.4901,
-    "pU25": 0.5099,
-    "pBttsY": 0.5099,
-    "pBttsN": 0.4901
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 52,
-    "home_matches": 5,
-    "away_matches": 6
-   }
-  },
-  {
-   "id": "1608401",
-   "nm": [
-    "Albinoleffe",
-    "Lecco"
-   ],
-   "lg": "seriecgironea",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.86,
-    "la": 1.176
-   },
-   "probs": {
-    "pH": 0.5285,
-    "pD": 0.2371,
-    "pA": 0.2344,
-    "pO25": 0.5847,
-    "pU25": 0.4153,
-    "pBttsY": 0.589,
-    "pBttsN": 0.411
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 3,
-    "away_matches": 4
    }
   },
   {
@@ -2559,144 +657,24 @@
    "lg": "seriecgironea",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.364,
-    "la": 0.939
+    "lh": 1.385,
+    "la": 0.924
    },
    "probs": {
-    "pH": 0.4602,
-    "pD": 0.2881,
-    "pA": 0.2518,
-    "pO25": 0.4048,
-    "pU25": 0.5952,
-    "pBttsY": 0.4597,
-    "pBttsN": 0.5403
+    "pH": 0.4695,
+    "pD": 0.2863,
+    "pA": 0.2443,
+    "pO25": 0.4061,
+    "pU25": 0.5939,
+    "pBttsY": 0.4583,
+    "pBttsN": 0.5417
    },
    "pick": null,
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1608408",
-   "nm": [
-    "Ospitaletto",
-    "Giana Erminio"
-   ],
-   "lg": "seriecgironea",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.517,
-    "la": 0.803
-   },
-   "probs": {
-    "pH": 0.5358,
-    "pD": 0.2717,
-    "pA": 0.1925,
-    "pO25": 0.4094,
-    "pU25": 0.5906,
-    "pBttsY": 0.4371,
-    "pBttsN": 0.5629
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 4,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1608410",
-   "nm": [
-    "Renate",
-    "PRO Vercelli"
-   ],
-   "lg": "seriecgironea",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.517,
-    "la": 0.803
-   },
-   "probs": {
-    "pH": 0.5358,
-    "pD": 0.2717,
-    "pA": 0.1925,
-    "pO25": 0.4094,
-    "pU25": 0.5906,
-    "pBttsY": 0.4371,
-    "pBttsN": 0.5629
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 3,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1608781",
-   "nm": [
-    "Atalanta II",
-    "Pianese"
-   ],
-   "lg": "seriecgironeb",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.19,
-    "la": 1.51
-   },
-   "probs": {
-    "pH": 0.2935,
-    "pD": 0.2665,
-    "pA": 0.44,
-    "pO25": 0.5064,
-    "pU25": 0.4936,
-    "pBttsY": 0.5481,
-    "pBttsN": 0.4519
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1608785",
-   "nm": [
-    "Ostia Mare",
-    "Campobasso FC"
-   ],
-   "lg": "seriecgironeb",
-   "comp": "it-serie-c",
-   "kd": "2026-12-12",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.357,
-    "la": 1.127
-   },
-   "probs": {
-    "pH": 0.414,
-    "pD": 0.2817,
-    "pA": 0.3043,
-    "pO25": 0.4519,
-    "pU25": 0.5481,
-    "pBttsY": 0.5082,
-    "pBttsN": 0.4918
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 108,
-    "home_matches": 2,
     "away_matches": 4
    }
   },
@@ -2709,23 +687,23 @@
    "lg": "seriecgironeb",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.391,
-    "la": 1.095
+    "lh": 1.41,
+    "la": 1.077
    },
    "probs": {
-    "pH": 0.4304,
-    "pD": 0.28,
-    "pA": 0.2896,
-    "pO25": 0.4527,
-    "pU25": 0.5473,
-    "pBttsY": 0.5063,
-    "pBttsN": 0.4937
+    "pH": 0.4395,
+    "pD": 0.2789,
+    "pA": 0.2815,
+    "pO25": 0.4529,
+    "pU25": 0.5471,
+    "pBttsY": 0.5048,
+    "pBttsN": 0.4952
    },
    "pick": null,
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
     "home_matches": 3,
     "away_matches": 3
    }
@@ -2739,23 +717,53 @@
    "lg": "seriecgironec",
    "comp": "it-serie-c",
    "kd": "2026-12-13",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
-    "lh": 1.365,
-    "la": 1.444
+    "lh": 1.386,
+    "la": 1.427
    },
    "probs": {
-    "pH": 0.3502,
-    "pD": 0.264,
-    "pA": 0.3858,
-    "pO25": 0.5327,
-    "pU25": 0.4673,
-    "pBttsY": 0.5749,
-    "pBttsN": 0.4251
+    "pH": 0.3588,
+    "pD": 0.2639,
+    "pA": 0.3772,
+    "pO25": 0.5338,
+    "pU25": 0.4662,
+    "pBttsY": 0.5759,
+    "pBttsN": 0.4241
    },
    "pick": null,
    "sample": {
-    "comp_matches": 108,
+    "comp_matches": 120,
+    "home_matches": 4,
+    "away_matches": 4
+   }
+  },
+  {
+   "id": "1609162",
+   "nm": [
+    "Barletta",
+    "Sorrento"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2026-12-14",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.386,
+    "la": 1.094
+   },
+   "probs": {
+    "pH": 0.4295,
+    "pD": 0.2805,
+    "pA": 0.29,
+    "pO25": 0.4511,
+    "pU25": 0.5489,
+    "pBttsY": 0.5051,
+    "pBttsN": 0.4949
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 120,
     "home_matches": 4,
     "away_matches": 4
    }
