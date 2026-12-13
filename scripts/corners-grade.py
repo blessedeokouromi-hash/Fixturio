@@ -17,6 +17,36 @@ import json
 from datetime import datetime, timezone
 
 
+def sportmonks_provider_block():
+    """Build the provider block from the adapter's own record.
+
+    The dashboard may only show what data/corner_sportmonks.json actually says;
+    nothing is claimed connected or verified unless the adapter's real
+    authenticated run recorded it.
+    """
+    try:
+        sm = json.load(open("data/corner_sportmonks.json", encoding="utf-8"))
+    except Exception:
+        sm = None
+    if not sm or sm.get("status") != "active":
+        return {"status": "not connected yet; tracked separately when active"}
+    return {
+        "status": "connected (free plan)",
+        "connected": True,
+        "last_run": sm.get("generated"),
+        "fixtures_with_corner_stats": len(sm.get("fixtures") or []),
+        "competitions_verified": [
+            {"country": v.get("country"), "name": v.get("name"),
+             "fixtures_with_corner_stats": v.get("fixtures_with_corner_stats")}
+            for v in (sm.get("competitions_verified") or []) if v.get("name")
+        ],
+        "source": ("Sportmonks API. The provider record is kept separate from the "
+                   "football-data.co.uk historical dataset the backtest uses; "
+                   "predictions are not generated from provider data until its corner "
+                   "statistic is verified for that competition."),
+    }
+
+
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
@@ -92,13 +122,13 @@ def main():
     by_league = {k: {"n": v[1], "hit": round(v[0] / v[1] * 100, 2)} for k, v in agg_l.items() if v[1]}
     by_conf = {k: {"n": v[1], "hit": round(v[0] / v[1] * 100, 2)} for k, v in agg_c.items() if v[1]}
 
-    out = {"generated": now, "model": "corner-ai-v1",
+    out = {"generated": now, "model": "corner-ai-v1", "flag": {"public": True},
            "live": {"graded": len(results), "new_this_run": graded_now,
                     "overall": by_market.get("all", None),
                     "by_market": by_market, "by_league": by_league,
                     "by_confidence": by_conf},
            "backtest": {k: bt.get(k) for k in ("method", "period", "predictions", "lines")} if bt else None,
-           "provider": {"sportmonks": {"status": "not connected yet; tracked separately when active"}}}
+           "provider": {"sportmonks": sportmonks_provider_block()}}
     json.dump(out, open("data/corner_model_performance.json", "w", encoding="utf-8"))
     print(f"corner-grade: {graded_now} newly graded, {len(results)} results on file")
 

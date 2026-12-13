@@ -1,0 +1,81 @@
+{
+ "tests": [
+  "parse unit tests PASS",
+  "pipeline integration test PASS"
+ ],
+ "record": {
+  "generated": "2026-12-13T20:11:04Z",
+  "status": "self-test",
+  "usage": {
+   "requests_this_run": 5,
+   "cache_hits": 0,
+   "cap": 20
+  },
+  "leagues": {
+   "Scotland": {
+    "id": 501,
+    "name": "Premiership",
+    "candidates": [
+     {
+      "id": 501,
+      "name": "Premiership"
+     }
+    ]
+   },
+   "Denmark": {
+    "id": 271,
+    "name": "Superliga",
+    "candidates": [
+     {
+      "id": 271,
+      "name": "Superliga"
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "id": 9001,
+    "date": "2026-12-10",
+    "home": "Celtic",
+    "away": "Rangers",
+    "corners_home": 7.0,
+    "corners_away": 4.0,
+    "league_id": 501,
+    "stat_type": {
+     "id": 86,
+     "name": "Corner Kicks",
+     "code": "corners",
+     "group": "corners"
+    }
+   }
+  ],
+  "stat_types_resolved": [
+   {
+    "id": 86,
+    "name": "Corner Kicks",
+    "code": "corners",
+    "group": "corners"
+   }
+  ],
+  "skipped_fixtures": [
+   {
+    "id": 9002,
+    "reason": "no corner statistic in the response",
+    "issues": [
+     "skipped corner row in section '1ST_HALF' (participant_id=4)"
+    ]
+   },
+   {
+    "id": 9003,
+    "reason": "league outside the free-plan targets"
+   },
+   {
+    "id": 9004,
+    "reason": "state NS, not finished"
+   }
+  ],
+  "competitions_verified": [],
+  "note_provider_separation": "Sportmonks records stay separate from the football-data.co.uk dataset; predictions are not generated from provider data until its corner statistic is verified from real responses for the competition."
+ }
+}

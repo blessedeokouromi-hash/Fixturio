@@ -233,26 +233,43 @@ def _blank_team():
 
 
 def backtest():
-    """Expanding-window backtest of this engine over its own match log."""
+    """Expanding-window backtest of this engine over its own match log.
+
+    Same-day leakage guard: matches are grouped by calendar date and every
+    prediction for a date is made BEFORE any of that date's results are added
+    to the aggregates. A match's outcome can therefore never influence a
+    prediction made on the same day, whatever the kickoff order.
+    """
     hist = json.load(open("data/corners-history.json", encoding="utf-8"))
     rows = []
     for div, season, date, home, away, hc, ac in hist.get("matches", []):
         d, m, y = date.split("/")
-        rows.append((int("20" + y), int(m), int(d), div, home, away, hc, ac))
+        y = int(y)
+        if y < 100:
+            y += 2000
+        rows.append((y, int(m), int(d), div, home, away, hc, ac))
     rows.sort(key=lambda r: (r[0], r[1], r[2], r[3]))
 
     teams = defaultdict(_blank_team)
     lg = defaultdict(lambda: {"n": 0, "tot": 0.0, "hcf": 0.0, "sum2": 0.0})
     res = defaultdict(lambda: [0, 0])
     preds = 0
-    first = last = None
-    for _, _, _, div, home, away, hc, ac in rows:
-        L = lg[div]
-        hkey, akey = f"{norm(home)}|{div}", f"{norm(away)}|{div}"
-        th, ta = teams[hkey], teams[akey]
-        hn = th["hn"] + th["an"]
-        an = ta["hn"] + ta["an"]
-        if L["n"] >= MIN_LEAGUE and hn >= MIN_TEAM and an >= MIN_TEAM:
+
+    by_date = defaultdict(list)
+    for r in rows:
+        by_date[r[:3]].append(r)
+
+    for day in sorted(by_date):
+        day_rows = by_date[day]
+        # phase 1: predict every match of this date on pre-day knowledge only
+        for _, _, _, div, home, away, hc, ac in day_rows:
+            L = lg[div]
+            hkey, akey = f"{norm(home)}|{div}", f"{norm(away)}|{div}"
+            th, ta = teams[hkey], teams[akey]
+            hn = th["hn"] + th["an"]
+            an = ta["hn"] + ta["an"]
+            if L["n"] < MIN_LEAGUE or hn < MIN_TEAM or an < MIN_TEAM:
+                continue
             mean = L["tot"] / L["n"]
             var = max(L["sum2"] / max(L["n"] - 1, 1) - mean * mean, mean + 0.3)
             r = max(1.5, min(mean * mean / (var - mean), 20.0))
@@ -269,39 +286,40 @@ def backtest():
                                               "for_rate": ta["recent"]["f"] / max(ta["rn"], 1),
                                               "against_rate": ta["recent"]["a"] / max(ta["rn"], 1)}}}}
             p = predict_match(div, norm(home), norm(away), st)
-            if p:
-                preds += 1
-                if first is None:
-                    first = (rows[0][0],)
-                last = rows[0][0]
-                total = hc + ac
-                for key, mkt in p["total_markets"].items():
-                    hit = (mkt["pick"] == "over" and total > mkt["line"]) or \
-                          (mkt["pick"] == "under" and total < mkt["line"])
-                    res[key][0] += hit
-                    res[key][1] += 1
-                    if mkt["edge"] >= 6.0:
-                        res[key + "|edge"][0] += hit
-                        res[key + "|edge"][1] += 1
-                for key, mkt in p["team_markets"].items():
-                    actual = hc if key.startswith("home") else ac
-                    hit = (mkt["pick"] == "over" and actual > mkt["line"]) or \
-                          (mkt["pick"] == "under" and actual < mkt["line"])
-                    res[key][0] += hit
-                    res[key][1] += 1
-        # update with this match AFTER predicting (expanding window)
-        for key, f, a, oppf, oppa in ((hkey, hc, ac, ac, hc), (akey, ac, hc, hc, ac)):
-            t = teams[key]
-            t["hn" if key == hkey else "an"] += 1
-            t["hf" if key == hkey else "af"] += f
-            t["ha" if key == hkey else "aa"] += a
-            t["recent"]["f"] += f
-            t["recent"]["a"] += a
-            t["rn"] += 1
-        L["n"] += 1
-        L["tot"] += hc + ac
-        L["hcf"] += hc
-        L["sum2"] += (hc + ac) ** 2
+            if not p:
+                continue
+            preds += 1
+            total = hc + ac
+            for key, mkt in p["total_markets"].items():
+                hit = (mkt["pick"] == "over" and total > mkt["line"]) or \
+                      (mkt["pick"] == "under" and total < mkt["line"])
+                res[key][0] += hit
+                res[key][1] += 1
+                if mkt["edge"] >= 6.0:
+                    res[key + "|edge"][0] += hit
+                    res[key + "|edge"][1] += 1
+            for key, mkt in p["team_markets"].items():
+                actual = hc if key.startswith("home") else ac
+                hit = (mkt["pick"] == "over" and actual > mkt["line"]) or \
+                      (mkt["pick"] == "under" and actual < mkt["line"])
+                res[key][0] += hit
+                res[key][1] += 1
+        # phase 2: only now fold the whole day's results into the aggregates
+        for _, _, _, div, home, away, hc, ac in day_rows:
+            L = lg[div]
+            hkey, akey = f"{norm(home)}|{div}", f"{norm(away)}|{div}"
+            for key, f, a in ((hkey, hc, ac), (akey, ac, hc)):
+                t = teams[key]
+                t["hn" if key == hkey else "an"] += 1
+                t["hf" if key == hkey else "af"] += f
+                t["ha" if key == hkey else "aa"] += a
+                t["recent"]["f"] += f
+                t["recent"]["a"] += a
+                t["rn"] += 1
+            L["n"] += 1
+            L["tot"] += hc + ac
+            L["hcf"] += hc
+            L["sum2"] += (hc + ac) ** 2
 
     lines = {}
     for key, (hit, n) in sorted(res.items()):
@@ -309,10 +327,11 @@ def backtest():
             lines[key] = {"hit": round(hit / n * 100, 2), "n": n}
     out = {"generated": __import__("datetime").datetime.now(
                __import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "engine": "corner-ai-v1", "method": "expanding window, no leakage (predict before update)",
+           "engine": "corner-ai-v1",
+           "method": "expanding window, no leakage: predictions for a date are made before any of that date's results enter the aggregates",
            "period": "seasons 2024/25 to 2025/26", "predictions": preds, "lines": lines}
     json.dump(out, open("data/corner-backtest-ckai.json", "w", encoding="utf-8"))
-    print(f"corner-ai-v1 backtest: {preds} predictions")
+    print(f"corner-ai-v1 backtest (leakage-guarded): {preds} predictions")
     for key, v in lines.items():
         print(f"  {key}: {v['hit']}% (n={v['n']})")
 
