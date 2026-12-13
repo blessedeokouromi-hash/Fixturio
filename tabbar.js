@@ -4,7 +4,7 @@
   var items=[["/standings.html","Standings"],["/news.html","News"],["/video.html","Video"],["/tools.html","Tools"],["/community.html","Community"],["/profile.html","Profile"],["/builder.html","Builder"],["/betcode.html","Codes"],["/wallet.html","Wallet"],["/info.html","About"],["/auth.html","Sign in"]];
   var home=(location.pathname.replace(/index\.html$/,"").replace(/\/+$/,"")||"/")==="/";
   /* On the homepage Video and Codes already sit in the quick-links row (and Codes in the tab bar), so the menu skips them there. */
-  var more=items.filter(function(it){return !(home&&(it[0]==="/video.html"||it[0]==="/betcode.html"));}).map(function(it){return '<a href="'+it[0]+'">'+it[1]+"</a>";}).join("").replace('<a href="/auth.html">Sign in</a>','<a id="fxMoreAuth" href="/auth.html">Sign in</a>')+'';
+  var more='<a href="/corner-ai.html" data-ckai style="display:none">Corner Kick AI</a>'+items.filter(function(it){return !(home&&(it[0]==="/video.html"||it[0]==="/betcode.html"));}).map(function(it){return '<a href="'+it[0]+'">'+it[1]+"</a>";}).join("").replace('<a href="/auth.html">Sign in</a>','<a id="fxMoreAuth" href="/auth.html">Sign in</a>')+'';
   var tabs = [
     {href:"/", label:"Home", icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/>'},
     {href:"/live.html", label:"Football", icon:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4"/>'},
@@ -30,6 +30,8 @@
   window.moreTgl = function(){var m=document.getElementById("morelist");if(!m)return;m.classList.toggle("open");};
   document.body.appendChild(sheet);
   document.body.appendChild(bar);
+  /* Corner Kick AI nav links stay hidden until its feature flag (data/corner_model_performance.json -> flag.public) says the feature is public; a failed fetch keeps them hidden. */
+  try{fetch("/data/corner_model_performance.json").then(function(r){return r.ok?r.json():null;}).then(function(f){if(f&&f.flag&&f.flag.public===true){var n=document.querySelectorAll("[data-ckai]");for(var i=0;i<n.length;i++)n[i].style.display="";}}).catch(function(){});}catch(e){}
   /* Menu sign-in link flips to Sign out once fxAuth reports a session (auth.js may load after this file, so retry briefly). */
   function fxMenuAuth(){
     var a=document.getElementById("fxMoreAuth");
