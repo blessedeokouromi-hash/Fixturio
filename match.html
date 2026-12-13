@@ -226,9 +226,10 @@ function hlEmbed(){
     if(!hit)return;
     const box=document.createElement("div");
     box.className="card";
-    box.innerHTML='<h3>Highlights</h3><div class="ytemb"><iframe src="https://www.youtube.com/embed/'+hit.id+'" allowfullscreen loading="lazy" title="Match highlights"></iframe></div><p class="note"><a href="https://www.youtube.com/watch?v='+hit.id+'" target="_blank" rel="noopener">Watch on YouTube</a></p>';
+    box.innerHTML='<h3>Highlights</h3><div class="ytemb"><iframe id="yts" src="https://www.youtube.com/embed/'+hit.id+'" allowfullscreen loading="lazy" title="Match highlights"></iframe></div><p class="note"><a href="https://www.youtube.com/watch?v='+hit.id+'" target="_blank" rel="noopener">Watch on YouTube</a></p>';
     const hero=document.querySelector(".hero");
     if(hero&&!document.querySelector(".ytemb"))hero.parentNode.insertBefore(box,hero.nextSibling);
+    if(window.fxYTGuard)fxYTGuard(document.getElementById("yts"),"https://www.youtube.com/watch?v="+hit.id);
   }).catch(function(){});
 }
 function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"});}
@@ -632,7 +633,7 @@ findIt();
 fetch("/all.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.m){p=d.m;render();}}).catch(function(){});
 </script>
 <script src="/markets.js" defer></script><script src="/share-image.js" defer></script><script src="/affiliate.js" defer></script>
-<script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=9" defer>
+<script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=10" defer>
 /* ================= Videos / Highlights tab (highlights feed) =================
    Matching rule: a video is offered on this match page ONLY when both team
    names from the video feed match this fixture (normalized, token-based, in
@@ -695,8 +696,9 @@ function vplay(id){
   const v=(window.__vidCache||[]).find(x=>x.id===id);
   const box=document.getElementById("vplayer");
   if(!v||!box)return;
-  box.innerHTML='<div class="vbox"><div class="vp16"><div class="vspin"></div><iframe src="'+esc(v.embed)+'" title="Match highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no" onload="var s=this.parentElement.querySelector(\'.vspin\');if(s)s.remove()"></iframe></div>'+
-    '<p class="note">Video not playing? Some clips are region-restricted. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open it at the provider</a>.</p></div>';
+  box.innerHTML='<div class="vbox"><div class="vp16"><div class="vspin"></div><iframe id="ytv" src="'+esc(v.embed)+'" title="Match highlights player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no" onload="var s=this.parentElement.querySelector(\'.vspin\');if(s)s.remove()"></iframe></div>'+
+    '<p class="note">Video not playing? Some clips are region-restricted or embed-blocked by the rights holder. <a href="'+esc(v.embed)+'" target="_blank" rel="noopener" style="color:var(--amb);font-weight:700">Open it at the provider</a>.</p></div>';
+  if(window.fxYTGuard)fxYTGuard(document.getElementById("ytv"),v.embed);
   try{
     const u=(window.fxAuth&&fxAuth.enabled()&&fxAuth.user())?fxAuth.user().id:"";
     fetch("/api/track?op=video&vid="+encodeURIComponent(v.id)+"&act=play"+(u?"&u="+encodeURIComponent(u):""),{mode:"no-cors"}).catch(()=>{});

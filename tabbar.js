@@ -64,3 +64,54 @@
     fxMenuAuth();
   })(20);
 })();
+
+/* ---------- YouTube embed guard: when a rights holder blocks embedding, swap the
+   broken player for a clean "Watch on YouTube" card instead of YouTube's raw error ---------- */
+(function(){
+  function ready(cb){
+    if(window.YT&&window.YT.Player){cb();return;}
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){if(prev)try{prev();}catch(e){}cb();};
+    if(!document.getElementById("fx-yt-api")){
+      var s=document.createElement("script");s.id="fx-yt-api";s.src="https://www.youtube.com/iframe_api";s.async=true;
+      document.head.appendChild(s);
+    }
+  }
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function card(host,watchUrl){
+    var wrap=document.createElement("div");
+    wrap.style.cssText="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:9px;background:#0c1118";
+    wrap.innerHTML=
+      '<div style="font-size:26px;line-height:1" aria-hidden="true">📺</div>'+
+      '<b style="color:#e8eef4;font-size:15px">This clip can\u2019t play here</b>'+
+      '<small style="color:#93a4b5;font-size:12.5px;max-width:420px;line-height:1.45">The rights holder restricts this video from playing outside YouTube. Watch it there instead.</small>'+
+      '<a href="'+esc(watchUrl)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0f1720;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;text-decoration:none;margin-top:4px">▶ Watch on YouTube</a>';
+    host.appendChild(wrap);
+  }
+  window.fxYTGuard=function(iframe,watchUrl){
+    try{
+      if(!iframe||!iframe.parentElement)return;
+      var src=iframe.getAttribute("src")||"";
+      var m=src.match(/embed\/([A-Za-z0-9_-]{6,})/);
+      if(!m)return;
+      var vid=m[1],host=iframe.parentElement,id=iframe.id;
+      var params={};
+      try{
+        var q=src.split("?")[1]||"";
+        q.split("&").forEach(function(kv){var p=kv.split("=");if(p[0]&&p[0]!=="v")params[p[0]]=decodeURIComponent((p[1]||"").replace(/\+/g," "));});
+      }catch(e){}
+      var done=false;
+      function fail(){
+        if(done)return;done=true;
+        var f=document.getElementById(id);if(f&&f.parentNode)f.parentNode.removeChild(f);
+        var sp=host.querySelector(".spin,.vspin");if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);
+        card(host,watchUrl||("https://www.youtube.com/watch?v="+vid));
+      }
+      ready(function(){
+        if(done)return;
+        try{new window.YT.Player(id,{videoId:vid,playerVars:params,events:{onError:function(){fail();}}});}
+        catch(e){/* API unavailable: the plain iframe stays */}
+      });
+    }catch(e){}
+  };
+})();
