@@ -307,7 +307,8 @@ async function autoResolve(body, first, base) {
     if (ok.length) cands[p.index] = ok;
   });
   const idxs = Object.keys(cands);
-  first.__auto = { cands: idxs.length, rounds: idxs.length ? Math.max.apply(null, idxs.map(function (i) { return cands[i].length; })) : 0 };
+  const amb0 = first.picks.filter(function (pp) { return pp.status === "ambiguous"; })[0] || {};
+  first.__auto = { cands: idxs.length, req0: String((orig[0] || {}).home_team) + " vs " + String((orig[0] || {}).away_team), req0market: String((orig[0] || {}).market) + "|" + String((orig[0] || {}).key), ambCands: JSON.stringify((amb0.candidates || []).slice(0, 1)), ambStatus: amb0.status, nPicks: first.picks.length };
   if (!idxs.length) return first;
   const rounds = Math.max.apply(null, idxs.map(function (i) { return cands[i].length; }));
   const pinned = {}; // pick index -> winning event_id
