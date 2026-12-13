@@ -11,7 +11,7 @@
 :root{--ink:#07090D;--s1:#0E1218;--s2:#14181F;--card:#14181F;--line:#24334F;--tx:#F2F5F7;--mu:#98A2B0;--em:#16A66A;--lime:#B7F84A;--amb:#F5B544;--live:#E5484D;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}body{padding-bottom:96px}
 .wrap{max-width:620px;margin:0 auto;padding:0 14px 48px}
 .top{position:sticky;top:0;z-index:4;background:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
 .top a{color:var(--mu);text-decoration:none;font-size:13px;font-weight:700}
@@ -29,7 +29,7 @@ body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-
 .card{margin:10px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .mh b{font-size:16px;font-weight:800}
-.mh .lg{color:var(--mu);font-size:12.5px}
+.mh .lg{color:var(--mu);font-size:12.5px}body .mh .lg{background:none;padding:0;margin-top:0;border:0}
 .mh .ko{margin-left:auto;color:var(--mu);font-size:12.5px}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
 .tag{padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);color:var(--mu)}
@@ -82,6 +82,7 @@ function ko(d){if(!d)return"";var x=new Date(d);if(isNaN(x))return d;return x.to
 function pct(v){return v==null?"-":v+"%"}
 function confTag(c){return c==="high"?'<span class="tag hi">High confidence</span>':'<span class="tag md">Medium confidence</span>'}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function fiso(s){var x=new Date(s);if(!s||isNaN(x))return esc(s||"");var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function p(n){return String(n).padStart(2,"0")}return p(x.getUTCDate())+" "+M[x.getUTCMonth()]+" "+x.getUTCFullYear()+", "+p(x.getUTCHours())+":"+p(x.getUTCMinutes())}
 function marketRow(k,v){var sel=v.pick?" class=sel":"";return "<tr"+sel+"><td>"+k+"</td><td class=pct>"+pct(v.p_over)+"</td><td>"+(v.pick?v.pick.toUpperCase():"-")+"</td><td>"+pct(v.p_pick)+"</td></tr>"}
 function aggTable(a){var ks=Object.keys(a||{});if(!ks.length)return '<div class="empty">Nothing graded in this view yet.</div>';
 var h='<table><tr><th>Market</th><th>Hit</th><th>n</th></tr>';ks.forEach(function(k){h+="<tr><td>"+k+"</td><td class=pct>"+pct(a[k].hit)+"</td><td>"+a[k].n+"</td></tr>"});return h+"</table>"}
@@ -94,12 +95,12 @@ document.getElementById("content").classList.remove("hidden");
 // live + backtest + provider
 document.getElementById("live").innerHTML=perf.live&&perf.live.graded?aggTable(perf.live.by_market)+"<p class=note>Graded predictions: "+perf.live.graded+". By league and confidence below.</p>"+aggTable(perf.live.by_league)+"<p class=note>By confidence:</p>"+aggTable(perf.live.by_confidence):'<div class="empty">No graded live results yet. Predictions are graded after full time; this section fills as matches finish.</div>';
 var bt=perf.backtest;
-document.getElementById("backtest").innerHTML=bt&&bt.lines?'<span class="btlabel">BACKTEST, NOT LIVE PERFORMANCE</span><table><tr><th>Market</th><th>Hit</th><th>n</th></tr>'+Object.keys(bt.lines).map(function(k){return "<tr><td>"+k+"</td><td class=pct>"+pct(bt.lines[k].hit)+"</td><td>"+bt.lines[k].n+"</td></tr>"}).join("")+"</table><p class=note>"+(bt.method||"")+". Period: "+bt.period+", "+bt.predictions+" predictions. Source: historical football-data.co.uk data, separate from the Sportmonks provider record.</p>":'<div class="empty">Backtest record not available yet.</div>';
+document.getElementById("backtest").innerHTML=bt&&bt.lines?'<span class="btlabel">BACKTEST, NOT LIVE PERFORMANCE</span><table><tr><th>Market</th><th>Hit</th><th>n</th></tr>'+Object.keys(bt.lines).map(function(k){return "<tr><td>"+k.split("|").join(" \u00b7 ")+"</td><td class=pct>"+pct(bt.lines[k].hit)+"</td><td>"+bt.lines[k].n+"</td></tr>"}).join("")+"</table><p class=note>"+(bt.method||"")+". Period: "+bt.period+", "+bt.predictions+" predictions. Source: historical football-data.co.uk data, separate from the Sportmonks provider record.</p>":'<div class="empty">Backtest record not available yet.</div>';
 var sm=perf.provider&&perf.provider.sportmonks;
 var vch=((sm&&sm.competitions_verified)||[]).map(function(v){return '<span class="tag pick">'+esc(v.name)+" · "+v.fixtures_with_corner_stats+" matches with stats</span>"}).join("");
 document.getElementById("provider").innerHTML='<div class="card"><div class="mh"><b>Sportmonks</b><span class="lg">'+((sm&&sm.status)||"unknown")+'</span></div>'
 +(vch?'<div class="tagrow">'+vch+'</div>':'')
-+((sm&&sm.fixtures_with_corner_stats!=null)?'<p class="note">Latest provider run: '+esc(sm.last_run||"")+' UTC · '+sm.fixtures_with_corner_stats+' finished matches with corner statistics.</p>':'')
++((sm&&sm.fixtures_with_corner_stats!=null)?'<p class="note">Latest provider run: '+fiso(sm.last_run)+' UTC · '+sm.fixtures_with_corner_stats+' finished matches with corner statistics.</p>':'')
 +'<p class="note">'+((sm&&sm.source)||"Sportmonks is not connected yet. When it connects, its data is tracked as a separate provider record and never merged into the model\u2019s own historical dataset.")+'</p></div>';
 // predictions
 fetch("/data/corner_predictions.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(pr){
@@ -120,7 +121,7 @@ return '<div class="card"><div class="mh"><b>'+esc(p.home)+" v "+esc(p.away)+'</
 +'<p class="sample">Sample: home '+s.home_matches+" matches · away "+s.away_matches+" · league "+s.league_matches+(s.recent_used?" · recent form used":" · recent form thin")+"</p>"
 +"<table><tr><th>Total line</th><th>P(over)</th><th>Pick</th><th>P(pick)</th></tr>"+tm+"</table>"
 +'<details class="det"><summary>Team corners markets</summary><table><tr><th>Line</th><th>P(over)</th><th>Pick</th><th>P(pick)</th></tr>'+tcm+"</table></details>"
-+'<p class="note">Recorded '+esc(p.recorded_at||"")+" UTC, before kickoff. First-half corners excluded: no reliable data source.</p></div>"}).join("")
++'<p class="note">Recorded '+fiso(p.recorded_at)+" UTC, before kickoff. First-half corners excluded: no reliable data source.</p></div>"}).join("")
 ||'<div class="empty">No corner predictions for '+latest+" in this view. Matches without enough recorded corner history are left out rather than guessed.</div>"}
 box.addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;cur=c.dataset.lg;box.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===c)});render()});
 if(!list.length){document.getElementById("preds").innerHTML='<div class="empty">No corner predictions recorded for '+latest+" yet. Predictions are recorded before kickoff in the nightly build; fixtures without enough corner history are left out.</div>"}else{render()}
