@@ -92,6 +92,7 @@ async function mbcResolveOnce(payload) {
 // is sent upstream, typed picks included.
 const MBC_KEY = {
   "1x2": "football:full:goals:result_3way:any",
+  "double chance": "football:full:goals:double_chance:any",
   "over/under": "football:full:goals:total:any",
   "btts": "football:full:goals:btts:any",
   "both teams to score": "football:full:goals:btts:any",
