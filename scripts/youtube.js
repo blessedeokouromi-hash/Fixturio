@@ -244,6 +244,17 @@ async function adminVideoConfig() {
   let items = base.items.concat(added).sort((a, b) => b.ts - a.ts);
   items = items.filter((v) => !hide.has(v.id));
   items.forEach((v) => { if (feat.has(v.id)) v.featured = true; });
+  // Carry over rights-holder embed-block flags from data/youtube-blocked.json so a
+  // nightly rebuild cannot lose them before yt-embed-check re-detects.
+  try {
+    const known = new Set(JSON.parse(fs.readFileSync("data/youtube-blocked.json", "utf8")).ids || []);
+    let re = 0;
+    items.forEach((v) => {
+      const m = (v.embed || "").match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
+      if (m && known.has(m[1])) { if (!v.blocked) re++; v.blocked = true; }
+    });
+    if (known.size) console.log("blocked-flag carryover: " + re + " newly re-applied (" + known.size + " known ids)");
+  } catch (e) { /* no sidecar yet */ }
   const out = Object.assign({}, base, {
     generated: new Date().toISOString(),
     count: items.length,

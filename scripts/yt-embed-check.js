@@ -8,8 +8,8 @@
 const fs = require("fs");
 
 const UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36";
-const MARKERS = ["UNPLAYABLE", "blocked it from display", "Embedding disabled by the video owner"];
-const CANARY = "6kxiTQhYCzk"; // Malaga 0-6 Barcelona, embed-blocked by LaLiga (confirmed Dec 13)
+const MARKERS = ["UNPLAYABLE", "blocked it from display", "Embedding disabled by the video owner", "Playback on other websites has been disabled"];
+const CANARIES = ["6kxiTQhYCzk", "PAf22VtHH9M"]; // Malaga 0-6 Barcelona x2, both embed-blocked by LaLiga (confirmed Dec 13)
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 function walk(obj, out) {
@@ -40,18 +40,21 @@ async function check(id) {
 }
 
 (async () => {
-  let canary = null;
-  for (let i = 0; i < 3 && canary !== true; i++) {
-    canary = await check(CANARY);
-    if (canary !== true) await sleep(20000);
+  const canaryState = {};
+  for (let i = 0; i < 3; i++) {
+    for (const c of CANARIES) if (canaryState[c] !== true) canaryState[c] = await check(c);
+    if (CANARIES.every((c) => canaryState[c] === true)) break;
+    await sleep(20000);
   }
-  if (canary !== true) { console.log("canary not detected (throttled); no flags written"); return; }
+  if (!CANARIES.every((c) => canaryState[c] === true)) { console.log("canaries not detected (throttled or unreadable vantage); no flags written"); return; }
   for (const f of ["highlights.json", "videos.json"]) {
     if (!fs.existsSync(f)) continue;
     let data;
     try { data = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { console.log(f + ": unreadable, skipped"); continue; }
     const cands = [];
     walk(data, cands);
+    const side = new Set();
+    try { (JSON.parse(fs.readFileSync("data/youtube-blocked.json", "utf8")).ids || []).forEach((i) => side.add(i)); } catch (e) {}
     const uniq = [];
     cands.forEach(c => { if (uniq.indexOf(c.vid) < 0) uniq.push(c.vid); });
     const res = {};
@@ -62,9 +65,14 @@ async function check(id) {
     }
     let flagged = 0;
     for (const c of cands) {
-      if (res[c.vid] === true) { if (!c.obj.blocked) flagged++; c.obj.blocked = true; }
+      if (res[c.vid] === true) { if (!c.obj.blocked) flagged++; c.obj.blocked = true; side.add(c.vid); }
     }
     fs.writeFileSync(f, JSON.stringify(data));
     console.log(f + ": " + uniq.length + " clips, " + Object.values(res).filter(Boolean).length + " blocked, " + flagged + " newly flagged");
   }
+  try {
+    fs.mkdirSync("data", { recursive: true });
+    fs.writeFileSync("data/youtube-blocked.json", JSON.stringify({ generated: new Date().toISOString(), ids: Array.from(side) }));
+    console.log("data/youtube-blocked.json: " + side.size + " known-blocked ids");
+  } catch (e) { console.log("sidecar write failed: " + e.message); }
 })();
