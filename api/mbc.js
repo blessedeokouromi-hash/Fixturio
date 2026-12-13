@@ -71,21 +71,37 @@ function teamMatch(a, b) {
   return S.every(function (t) { return L.indexOf(t) !== -1; });
 }
 
-// Abbreviation tolerance for candidate events only: "Man Utd" matches
-// "Manchester United" when every short-side token prefix-maps to a distinct
-// long-side token ("Man City" never matches Manchester United). The resolve
-// call still validates the market on the pinned event, so a wrong pin fails
-// visibly instead of silently.
-function tokPrefix(a, b) {
+// Bookmakers list short forms ("Man Utd", "Spurs", "Wolves") where the
+// engine sends full names ("Manchester United"). Used only to pin ambiguous
+// resolve candidates; the resolve itself validates the market on the pinned
+// event, so a wrong pin fails visibly instead of silently.
+const TEAM_ABBR = {
+  "utd": "united", "untd": "united",
+  "man": "manchester",
+  "spurs": "tottenham",
+  "wolves": "wolverhampton", "wanderers": "wolverhampton",
+  "inter": "internazionale",
+  "ath": "athletic"
+};
+function tokEq(s, l) {
+  if (!s || !l) return false;
+  if (s === l) return true;
+  if (l.indexOf(s) === 0) return true; // "inter" -> internazionale
+  return TEAM_ABBR[s] === l;
+}
+function teamAbbrMatch(a, b) {
   a = normTeam(a); b = normTeam(b);
   if (!a || !b || a === b) return false;
   const A = a.split(" "), B = b.split(" ");
   const S = A.length <= B.length ? A : B, L = A.length <= B.length ? B : A;
-  if (S.length < 2 || L.length < 2) return false;
+  if (S.length === 1) {
+    const exp = TEAM_ABBR[S[0]];
+    return !!exp && L.indexOf(exp) !== -1; // "Spurs" -> Tottenham Hotspur
+  }
   const used = {};
   return S.every(function (t) {
     for (let i = 0; i < L.length; i++) {
-      if (!used[i] && L[i].indexOf(t) === 0) { used[i] = 1; return true; }
+      if (!used[i] && tokEq(t, L[i])) { used[i] = 1; return true; }
     }
     return false;
   });
@@ -296,21 +312,17 @@ async function preSearch(body) {
 async function autoResolve(body, first, base) {
   const orig = Array.isArray(base) && base.length ? base : (Array.isArray(body.picks) ? body.picks : []);
   const cands = {}; // pick index -> candidate event_ids that match both teams
-  const dbgF = [];
   first.picks.forEach(function (p) {
     if (p.status !== "ambiguous") return;
     const req = orig[p.index] || {};
     const ok = (p.candidates || []).filter(function (c) {
-      const tH = teamMatch(c.home, req.home_team), pH = tokPrefix(c.home, req.home_team);
-      const tA = teamMatch(c.away, req.away_team), pA = tokPrefix(c.away, req.away_team);
-      dbgF.push({ cH: c.home, cA: c.away, rH: req.home_team, rA: req.away_team, tH: tH, pH: pH, tA: tA, pA: pA, idx: p.index });
-      return (tH || pH) && (tA || pA);
+      const okH = teamMatch(c.home, req.home_team) || teamAbbrMatch(c.home, req.home_team);
+      const okA = teamMatch(c.away, req.away_team) || teamAbbrMatch(c.away, req.away_team);
+      return okH && okA;
     }).map(function (c) { return c.event_id; }).slice(0, 3);
     if (ok.length) cands[p.index] = ok;
   });
   const idxs = Object.keys(cands);
-  const amb0 = first.picks.filter(function (pp) { return pp.status === "ambiguous"; })[0] || {};
-  first.__auto = { cands: idxs.length, ambStatus: amb0.status, nPicks: first.picks.length, filter: dbgF };
   if (!idxs.length) return first;
   const rounds = Math.max.apply(null, idxs.map(function (i) { return cands[i].length; }));
   const pinned = {}; // pick index -> winning event_id
@@ -337,9 +349,7 @@ async function autoResolve(body, first, base) {
     return q;
   });
   const fin = await mbcResolveOnce(Object.assign({}, body, { picks: picks }));
-  const dbg = fin || last;
-  dbg.__auto = Object.assign({}, dbg.__auto, { pinned: Object.keys(pinned).length, fin: fin ? (fin.summary || {}) : null });
-  return dbg;
+  return fin || last;
 }
 
 module.exports = async (req, res) => {
