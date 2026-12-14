@@ -188,8 +188,8 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <nav class="tabs tabsx"><a href="/">Home</a><a href="/live.html">Football</a><a class="on" href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
 <section class="intro"><h2>Today’s top 10</h2><p id="sub">Loading today’s picks…</p>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="add" onclick="shareImage()">Share as image</button></div></section>
-<div class="adslot" id="ad-banner"></div><div id="acca"></div><div id="track"></div>
-<div id="rec"></div>
+<div class="adslot" id="ad-banner"></div><aside class="pkr"><div id="acca"></div><div id="track"></div>
+<div id="rec"></div></aside>
 <div id="hero"></div>
 <div id="tiers"></div>
 <div class="bet-cta" data-banner="1"></div><div class="advt">Advertisement</div><div id="ad-native"></div>
@@ -530,4 +530,34 @@ try{fetch("/affiliate.json").then(function(r){return r.ok?r.json():null;}).then(
 try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}catch(e){}if(v)n.value=v;}}catch(e){}
 })();
 </script>
+
+<style id="fxv2-picks">
+/* ================= Fixturio v2 - Top 10 picks: premium analytical ================= */
+.pkr,#hero,#tiers{min-width:0}
+.tier header p{max-width:60ch}
+.pk{transition:background .15s}
+.pr b{font-variant-numeric:tabular-nums}
+@media (min-width:768px) and (max-width:1149px){.wrap{max-width:900px}}
+@media (min-width:1150px){
+  .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 344px;column-gap:26px;align-items:start}
+  .top,nav.tabs,#ad-banner,#hero,.bet-cta,.advt,#ad-native,.fine{grid-column:1/-1}
+  #tiers{grid-column:1}
+  .pkr{grid-column:2;position:sticky;top:100px;display:flex;flex-direction:column;gap:14px}
+  .pkr .acca,.pkr .rec{margin:0}
+  nav.tabs{flex-wrap:nowrap;gap:5px;justify-content:center}
+  nav.tabs a{padding:6px 10px;font-size:11.5px;white-space:nowrap}
+  .intro{padding:26px 0 10px}
+  .intro h2{font-size:34px}
+  .hero{padding:26px 28px;border-radius:20px}
+  .hero .mt{font-size:22px}
+  .hero .mk{font-size:18px}
+  .pk{grid-template-columns:minmax(0,1fr) 176px;column-gap:18px;padding:16px 20px;align-items:center}
+  .pr b{font-size:26px}
+  .tier h3{font-size:21px}
+}
+@media (max-width:767px){
+  .pk{padding:13px 14px}
+  .pr b{font-size:20px}
+}
+</style>
 </body></html>
