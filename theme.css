@@ -18,6 +18,7 @@ html:root{
 /* Light is strictly opt-in (visitor taps Light mode); device preference never decides */
 html[data-theme="light"]{
   --lime:#15803D;
+  --fg:#101D30;
   --ink:#F2F5FA;--s1:#FFFFFF;--s2:#EDF1F8;--line:#D9E1EE;
   --tx:#101D30;--mu:#4A5A76;--amb:#0E9C6E;--live:#D64550;--em:#0E9C6E;
   --slip:#F5B544;--sink:#101D30;--pitch:#FFFFFF;
@@ -29,6 +30,7 @@ html[data-theme="light"]{
   color-scheme:light;
 }
 html[data-theme="dark"]{
+  --fg:#F2F5F7;
   --ink:#07090D;--s1:#14181F;--s2:#0E1218;--line:#232A33;
   --tx:#F2F5F7;--mu:#98A2B0;--amb:#16A66A;--live:#E5484D;--em:#16A66A;
   --slip:#F5B544;--sink:#07090D;--pitch:#07090D;
