@@ -540,9 +540,14 @@ try{var n=$("slipname");if(n){var v=null;try{v=localStorage.getItem("fx_name");}
 @media (min-width:768px) and (max-width:1149px){.wrap{max-width:900px}}
 @media (min-width:1150px){
   .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 344px;column-gap:26px;align-items:start}
-  .top,nav.tabs,#ad-banner,#hero,.bet-cta,.advt,#ad-native,.fine{grid-column:1/-1}
-  #tiers{grid-column:1}
-  .pkr{grid-column:2;position:sticky;top:100px;display:flex;flex-direction:column;gap:14px}
+  .top{grid-column:1/-1;grid-row:1}
+  nav.tabs{grid-column:1/-1;grid-row:2}
+  .intro{grid-column:1/-1;grid-row:3}
+  #ad-banner{grid-column:1/-1;grid-row:4}
+  #hero{grid-column:1/-1;grid-row:5}
+  #tiers{grid-column:1;grid-row:6}
+  .pkr{grid-column:2;grid-row:6;position:sticky;top:100px;display:flex;flex-direction:column;gap:14px}
+  .bet-cta,.advt,#ad-native,.fine{grid-column:1/-1;grid-row:auto}
   .pkr .acca,.pkr .rec{margin:0}
   nav.tabs{flex-wrap:nowrap;gap:5px;justify-content:center}
   nav.tabs a{padding:6px 10px;font-size:11.5px;white-space:nowrap}
