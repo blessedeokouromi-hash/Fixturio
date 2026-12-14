@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T00:29:29.695Z",
+ "generated": "2026-12-14T11:17:16.201Z",
  "date": "2026-12-14",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-13",
   "stale_days": 1,
-  "generated": "2026-12-14T00:29:29.695Z"
+  "generated": "2026-12-14T11:17:16.201Z"
  },
  "validation_summary": {
   "n": 8412,
@@ -2748,8 +2748,8 @@
   }
  },
  "counts": {
-  "fixtures_matched": 250,
-  "with_pick": 169,
+  "fixtures_matched": 246,
+  "with_pick": 166,
   "rejected": {
    "league_too_small": 3,
    "thin_team_history": 17,
@@ -4180,114 +4180,6 @@
     "lg_matches": 38,
     "home_n": 3,
     "away_n": 4
-   }
-  },
-  "1554241": {
-   "id": "1554241",
-   "nm": [
-    "Loznica",
-    "Metalac GM"
-   ],
-   "lg": "prvaliga",
-   "kd": "2026-12-14",
-   "ln": "Prva Liga",
-   "cn": "Serbia",
-   "ko": "2026-12-14T12:00:00+00:00",
-   "model": {
-    "lh": 1.382,
-    "la": 1.43
-   },
-   "baseline": {
-    "avg_goals": 2.68,
-    "avg_home": 1.5,
-    "avg_away": 1.18,
-    "n": 34
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.3571,
-    "pD": 0.264,
-    "pA": 0.3789,
-    "pO05": 0.9339,
-    "pU05": 0.0661,
-    "pO15": 0.7768,
-    "pU15": 0.2232,
-    "pO25": 0.5333,
-    "pU25": 0.4667,
-    "pO35": 0.3106,
-    "pU35": 0.6894,
-    "pO45": 0.1541,
-    "pU45": 0.8459,
-    "pBttsY": 0.5755,
-    "pBttsN": 0.4245,
-    "pDC1X": 0.6211,
-    "pDC12": 0.736,
-    "pDCX2": 0.6429,
-    "pOdd": 0.4863,
-    "pEven": 0.5137,
-    "pHTO05": 0.7488,
-    "pHTU05": 0.2512,
-    "pHTO15": 0.4018,
-    "pHTU15": 0.5982,
-    "pATO05": 0.7607,
-    "pATU05": 0.2393,
-    "pATO15": 0.4184,
-    "pATU15": 0.5816,
-    "pDNBH": 0.4851,
-    "pDNBA": 0.5149,
-    "pEH1H": 0.166,
-    "pEH2H": 0.0602,
-    "pEH1A": 0.181,
-    "pEH2A": 0.0676,
-    "pHCS": 0.2393,
-    "pACS": 0.2512,
-    "pWTNH": 0.1733,
-    "pWTNA": 0.1851,
-    "pXBH": 0.1838,
-    "pXBD": 0.1979,
-    "pXBA": 0.1938,
-    "pXNH": 0.1733,
-    "pXND": 0.0661,
-    "pXNA": 0.1851,
-    "pEG0": 0.0661,
-    "pEG1": 0.1571,
-    "pEG2": 0.2435,
-    "pEG3": 0.2227,
-    "pEG4": 0.1565,
-    "pHEG0": 0.2512,
-    "pHEG1": 0.347,
-    "pHEG2": 0.2397,
-    "pHEG3": 0.1104,
-    "pAEG0": 0.2393,
-    "pAEG1": 0.3422,
-    "pAEG2": 0.2447,
-    "pAEG3": 0.1166,
-    "pMG12": 0.4007,
-    "pMG23": 0.4662,
-    "pMG34": 0.3792,
-    "pMG45": 0.2445,
-    "pHMG12": 0.5867,
-    "pHMG23": 0.3501,
-    "pAMG12": 0.5869,
-    "pAMG23": 0.3613
-   },
-   "best": null,
-   "rejected": {
-    "reason": "thin_team_history",
-    "detail": "a team has only 2 match(es) on file in this league (need 3+)"
-   },
-   "alts": [],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 34,
-    "home_n": 2,
-    "away_n": 3
    }
   },
   "1555227": {
@@ -6023,192 +5915,6 @@
      "t": "SHU25",
      "label": "Medium",
      "tier": 0.794,
-     "vN": 1961
-    }
-   ],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 31,
-    "home_n": 3,
-    "away_n": 3
-   }
-  },
-  "1560104": {
-   "id": "1560104",
-   "nm": [
-    "Zlin",
-    "Plzen"
-   ],
-   "lg": "czechliga",
-   "kd": "2026-12-14",
-   "ln": "Czech Liga",
-   "cn": "Czech-Republic",
-   "ko": "2026-12-14T16:00:00+00:00",
-   "model": {
-    "lh": 0.948,
-    "la": 2.024
-   },
-   "baseline": {
-    "avg_goals": 3.1,
-    "avg_home": 1.55,
-    "avg_away": 1.55,
-    "n": 31
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.1639,
-    "pD": 0.2177,
-    "pA": 0.6184,
-    "pO05": 0.9439,
-    "pU05": 0.0561,
-    "pO15": 0.8015,
-    "pU15": 0.1985,
-    "pO25": 0.5704,
-    "pU25": 0.4296,
-    "pO35": 0.3464,
-    "pU35": 0.6536,
-    "pO45": 0.18,
-    "pU45": 0.82,
-    "pBttsY": 0.5363,
-    "pBttsN": 0.4637,
-    "pDC1X": 0.3816,
-    "pDC12": 0.7823,
-    "pDCX2": 0.8361,
-    "pOdd": 0.4889,
-    "pEven": 0.5111,
-    "pHTO05": 0.6123,
-    "pHTU05": 0.3877,
-    "pHTO15": 0.245,
-    "pHTU15": 0.755,
-    "pATO05": 0.8679,
-    "pATU05": 0.1321,
-    "pATO15": 0.6005,
-    "pATU15": 0.3995,
-    "pDNBH": 0.2095,
-    "pDNBA": 0.7905,
-    "pEH1H": 0.0562,
-    "pEH2H": 0.0145,
-    "pEH1A": 0.3828,
-    "pEH2A": 0.1925,
-    "pHCS": 0.1321,
-    "pACS": 0.3877,
-    "pWTNH": 0.076,
-    "pWTNA": 0.3315,
-    "pXBH": 0.0879,
-    "pXBD": 0.1616,
-    "pXBA": 0.2869,
-    "pXNH": 0.076,
-    "pXND": 0.0561,
-    "pXNA": 0.3315,
-    "pEG0": 0.0561,
-    "pEG1": 0.1424,
-    "pEG2": 0.2311,
-    "pEG3": 0.224,
-    "pEG4": 0.1664,
-    "pHEG0": 0.3877,
-    "pHEG1": 0.3674,
-    "pHEG2": 0.1741,
-    "pHEG3": 0.055,
-    "pAEG0": 0.1321,
-    "pAEG1": 0.2674,
-    "pAEG2": 0.2706,
-    "pAEG3": 0.1826,
-    "pMG12": 0.3734,
-    "pMG23": 0.4551,
-    "pMG34": 0.3904,
-    "pMG45": 0.2653,
-    "pHMG12": 0.5414,
-    "pHMG23": 0.229,
-    "pAMG12": 0.538,
-    "pAMG23": 0.4532
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8015,
-    "p_adj": 0.7806,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.773,
-     "validated_n": 22
-    }
-   },
-   "rejected": null,
-   "alts": [
-    {
-     "m": "TT",
-     "sel": "Away over 0.5",
-     "p": 0.8679,
-     "p_adj": 0.8313,
-     "t": "ATO05",
-     "label": "Medium",
-     "tier": 0.818,
-     "vN": 22
-    },
-    {
-     "m": "2H",
-     "sel": "2H Over 0.5",
-     "p": 0.8098,
-     "p_adj": 0.7831,
-     "t": "SHO05",
-     "label": "Medium",
-     "tier": 0.783,
-     "vN": 1961
-    },
-    {
-     "m": "O/U",
-     "sel": "Over 1.5",
-     "p": 0.8015,
-     "p_adj": 0.7806,
-     "t": "O1.5",
-     "label": "Medium",
-     "tier": 0.773,
-     "vN": 22
-    },
-    {
-     "m": "DC",
-     "sel": "Home or away",
-     "p": 0.7823,
-     "p_adj": 0.7755,
-     "t": "DC12",
-     "label": "Medium",
-     "tier": 0.773,
-     "vN": 22
-    },
-    {
-     "m": "2H",
-     "sel": "2H Under 2.5",
-     "p": 0.7679,
-     "p_adj": 0.7679,
-     "t": "SHU25",
-     "label": "Medium",
-     "tier": 0.794,
-     "vN": 1961
-    },
-    {
-     "m": "O/U",
-     "sel": "Under 4.5",
-     "p": 0.82,
-     "p_adj": 0.7518,
-     "t": "U4.5",
-     "label": "Medium",
-     "tier": 0.727,
-     "vN": 22
-    },
-    {
-     "m": "1H",
-     "sel": "1H Under 1.5",
-     "p": 0.6227,
-     "p_adj": 0.6227,
-     "t": "FHU15",
-     "label": "Medium",
-     "tier": 0.637,
      "vN": 1961
     }
    ],
@@ -9596,10 +9302,10 @@
     "Forest Green"
    ],
    "lg": "nationalleague",
-   "kd": "2026-12-14",
+   "kd": "2026-12-15",
    "ln": "National League",
    "cn": "England",
-   "ko": "2026-12-14T19:45:00+00:00",
+   "ko": "2026-12-15T19:45:00+00:00",
    "model": {
     "lh": 1.855,
     "la": 1.345
@@ -22136,7 +21842,7 @@
    "kd": "2026-12-15",
    "ln": "Liga Alef",
    "cn": "Israel",
-   "ko": "2026-12-15T13:00:00+00:00",
+   "ko": "2026-12-15T16:00:00+00:00",
    "model": {
     "lh": 1.372,
     "la": 1.566
@@ -26894,242 +26600,6 @@
    "sample": {
     "lg_matches": 63,
     "home_n": 4,
-    "away_n": 4
-   }
-  },
-  "1627805": {
-   "id": "1627805",
-   "nm": [
-    "Cape Town City",
-    "University of Pretoria"
-   ],
-   "lg": "stdivision",
-   "kd": "2026-12-15",
-   "ln": "1st Division",
-   "cn": "South-Africa",
-   "ko": "2026-12-15T17:30:00+00:00",
-   "model": {
-    "lh": 1.121,
-    "la": 0.595
-   },
-   "baseline": {
-    "avg_goals": 2.57,
-    "avg_home": 1.48,
-    "avg_away": 1.1,
-    "n": 63
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.4777,
-    "pD": 0.3333,
-    "pA": 0.189,
-    "pO05": 0.8142,
-    "pU05": 0.1858,
-    "pO15": 0.5176,
-    "pU15": 0.4824,
-    "pO25": 0.2469,
-    "pU25": 0.7531,
-    "pO35": 0.0956,
-    "pU35": 0.9044,
-    "pO45": 0.0306,
-    "pU45": 0.9694,
-    "pBttsY": 0.3082,
-    "pBttsN": 0.6918,
-    "pDC1X": 0.811,
-    "pDC12": 0.6667,
-    "pDCX2": 0.5223,
-    "pOdd": 0.4718,
-    "pEven": 0.5282,
-    "pHTO05": 0.674,
-    "pHTU05": 0.326,
-    "pHTO15": 0.3086,
-    "pHTU15": 0.6914,
-    "pATO05": 0.4484,
-    "pATU05": 0.5516,
-    "pATO15": 0.1202,
-    "pATU15": 0.8798,
-    "pDNBH": 0.7165,
-    "pDNBA": 0.2835,
-    "pEH1H": 0.2071,
-    "pEH2H": 0.0668,
-    "pEH1A": 0.0482,
-    "pEH2A": 0.0086,
-    "pHCS": 0.5516,
-    "pACS": 0.326,
-    "pWTNH": 0.3658,
-    "pWTNA": 0.1402,
-    "pXBH": 0.1119,
-    "pXBD": 0.1474,
-    "pXBA": 0.0488,
-    "pXNH": 0.3658,
-    "pXND": 0.1858,
-    "pXNA": 0.1402,
-    "pEG0": 0.1858,
-    "pEG1": 0.2965,
-    "pEG2": 0.2707,
-    "pEG3": 0.1514,
-    "pEG4": 0.0649,
-    "pHEG0": 0.326,
-    "pHEG1": 0.3654,
-    "pHEG2": 0.2048,
-    "pHEG3": 0.0765,
-    "pAEG0": 0.5516,
-    "pAEG1": 0.3282,
-    "pAEG2": 0.0976,
-    "pAEG3": 0.0194,
-    "pMG12": 0.5672,
-    "pMG23": 0.4221,
-    "pMG34": 0.2163,
-    "pMG45": 0.0872,
-    "pHMG12": 0.5702,
-    "pHMG23": 0.2813,
-    "pAMG12": 0.4258,
-    "pAMG23": 0.117
-   },
-   "best": {
-    "market": "DC",
-    "sel": "Home or draw",
-    "p": 0.811,
-    "p_adj": 0.8017,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.8,
-     "validated_n": 45
-    }
-   },
-   "rejected": null,
-   "alts": [
-    {
-     "m": "2H",
-     "sel": "2H Under 2.5",
-     "p": 0.9272,
-     "p_adj": 0.8769,
-     "t": "SHU25",
-     "label": "Medium",
-     "tier": 0.846,
-     "vN": 13
-    },
-    {
-     "m": "O/U",
-     "sel": "Under 4.5",
-     "p": 0.9694,
-     "p_adj": 0.8629,
-     "t": "U4.5",
-     "label": "Medium",
-     "tier": 0.844,
-     "vN": 45
-    },
-    {
-     "m": "1H",
-     "sel": "1H Home or draw",
-     "p": 0.8502,
-     "p_adj": 0.8476,
-     "t": "FHDC1X",
-     "label": "Medium",
-     "tier": 0.846,
-     "vN": 13
-    },
-    {
-     "m": "2H",
-     "sel": "2H Home or draw",
-     "p": 0.8335,
-     "p_adj": 0.8335,
-     "t": "SHDC1X",
-     "label": "Medium",
-     "tier": 0.846,
-     "vN": 13
-    },
-    {
-     "m": "1H",
-     "sel": "1H Under 1.5",
-     "p": 0.824,
-     "p_adj": 0.824,
-     "t": "FHU15",
-     "label": "Medium",
-     "tier": 0.923,
-     "vN": 13
-    },
-    {
-     "m": "DC",
-     "sel": "Home or draw",
-     "p": 0.811,
-     "p_adj": 0.8017,
-     "t": "DC1X",
-     "label": "Medium",
-     "tier": 0.8,
-     "vN": 45
-    },
-    {
-     "m": "DNB",
-     "sel": "Home (no draw)",
-     "p": 0.7165,
-     "p_adj": 0.7165,
-     "t": "DNBH",
-     "label": "Medium",
-     "tier": 0.727,
-     "vN": 33
-    },
-    {
-     "m": "O/U",
-     "sel": "Under 3.5",
-     "p": 0.9044,
-     "p_adj": 0.7028,
-     "t": "U3.5",
-     "label": "Medium",
-     "tier": 0.667,
-     "vN": 45
-    },
-    {
-     "m": "TT",
-     "sel": "Home under 1.5",
-     "p": 0.6914,
-     "p_adj": 0.6707,
-     "t": "HTU15",
-     "label": "Medium",
-     "tier": 0.667,
-     "vN": 45
-    },
-    {
-     "m": "TT",
-     "sel": "Away under 1.5",
-     "p": 0.8798,
-     "p_adj": 0.6609,
-     "t": "ATU15",
-     "label": "Medium",
-     "tier": 0.622,
-     "vN": 45
-    },
-    {
-     "m": "2H",
-     "sel": "2H Home (no draw)",
-     "p": 0.6872,
-     "p_adj": 0.6388,
-     "t": "SHDNBH",
-     "label": "Medium",
-     "tier": 0.6,
-     "vN": 10
-    },
-    {
-     "m": "CS",
-     "sel": "Home clean sheet",
-     "p": 0.5516,
-     "p_adj": 0.5516,
-     "t": "HCS",
-     "label": "Low",
-     "tier": 0.556,
-     "vN": 45
-    }
-   ],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 63,
-    "home_n": 5,
     "away_n": 4
    }
   },
@@ -38186,222 +37656,6 @@
     "away_n": 5
    }
   },
-  "1646650": {
-   "id": "1646650",
-   "nm": [
-    "Real Kashmir",
-    "Mohammedan"
-   ],
-   "lg": "ileague",
-   "kd": "2026-12-14",
-   "ln": "I-League",
-   "cn": "India",
-   "ko": "2026-12-14T13:00:00+00:00",
-   "model": {
-    "lh": 2.164,
-    "la": 1.435
-   },
-   "baseline": {
-    "avg_goals": 3.14,
-    "avg_home": 1.45,
-    "avg_away": 1.69,
-    "n": 29
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.5378,
-    "pD": 0.2145,
-    "pA": 0.2477,
-    "pO05": 0.9684,
-    "pU05": 0.0316,
-    "pO15": 0.8785,
-    "pU15": 0.1215,
-    "pO25": 0.6971,
-    "pU25": 0.3029,
-    "pO35": 0.4846,
-    "pU35": 0.5154,
-    "pO45": 0.2934,
-    "pU45": 0.7066,
-    "pBttsY": 0.6786,
-    "pBttsN": 0.3214,
-    "pDC1X": 0.7523,
-    "pDC12": 0.7855,
-    "pDCX2": 0.4622,
-    "pOdd": 0.4911,
-    "pEven": 0.5089,
-    "pHTO05": 0.8852,
-    "pHTU05": 0.1148,
-    "pHTO15": 0.6367,
-    "pHTU15": 0.3633,
-    "pATO05": 0.7618,
-    "pATU05": 0.2382,
-    "pATO15": 0.4201,
-    "pATU15": 0.5799,
-    "pDNBH": 0.6846,
-    "pDNBA": 0.3154,
-    "pEH1H": 0.329,
-    "pEH2H": 0.1668,
-    "pEH1A": 0.1107,
-    "pEH2A": 0.0394,
-    "pHCS": 0.2382,
-    "pACS": 0.1148,
-    "pWTNH": 0.2066,
-    "pWTNA": 0.0832,
-    "pXBH": 0.3312,
-    "pXBD": 0.1829,
-    "pXBA": 0.1645,
-    "pXNH": 0.2066,
-    "pXND": 0.0316,
-    "pXNA": 0.0832,
-    "pEG0": 0.0316,
-    "pEG1": 0.0899,
-    "pEG2": 0.1814,
-    "pEG3": 0.2125,
-    "pEG4": 0.1912,
-    "pHEG0": 0.1148,
-    "pHEG1": 0.2485,
-    "pHEG2": 0.2689,
-    "pHEG3": 0.194,
-    "pAEG0": 0.2382,
-    "pAEG1": 0.3417,
-    "pAEG2": 0.2452,
-    "pAEG3": 0.1173,
-    "pMG12": 0.2713,
-    "pMG23": 0.3939,
-    "pMG34": 0.4037,
-    "pMG45": 0.3288,
-    "pHMG12": 0.5175,
-    "pHMG23": 0.463,
-    "pAMG12": 0.5869,
-    "pAMG23": 0.3624
-   },
-   "best": {
-    "market": "O/U",
-    "sel": "Over 1.5",
-    "p": 0.8785,
-    "p_adj": 0.8785,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.909,
-     "validated_n": 22
-    }
-   },
-   "rejected": null,
-   "alts": [
-    {
-     "m": "O/U",
-     "sel": "Over 1.5",
-     "p": 0.8785,
-     "p_adj": 0.8785,
-     "t": "O1.5",
-     "label": "Medium",
-     "tier": 0.909,
-     "vN": 22
-    },
-    {
-     "m": "TT",
-     "sel": "Home over 0.5",
-     "p": 0.8852,
-     "p_adj": 0.8696,
-     "t": "HTO05",
-     "label": "Medium",
-     "tier": 0.864,
-     "vN": 22
-    },
-    {
-     "m": "DC",
-     "sel": "Home or away",
-     "p": 0.7855,
-     "p_adj": 0.7855,
-     "t": "DC12",
-     "label": "Medium",
-     "tier": 0.818,
-     "vN": 22
-    },
-    {
-     "m": "2H",
-     "sel": "2H Over 0.5",
-     "p": 0.866,
-     "p_adj": 0.7833,
-     "t": "SHO05",
-     "label": "Medium",
-     "tier": 0.783,
-     "vN": 1961
-    },
-    {
-     "m": "TT",
-     "sel": "Away over 0.5",
-     "p": 0.7618,
-     "p_adj": 0.7618,
-     "t": "ATO05",
-     "label": "Medium",
-     "tier": 0.864,
-     "vN": 22
-    },
-    {
-     "m": "1H",
-     "sel": "1H Home or draw",
-     "p": 0.7657,
-     "p_adj": 0.7441,
-     "t": "FHDC1X",
-     "label": "Medium",
-     "tier": 0.744,
-     "vN": 1961
-    },
-    {
-     "m": "2H",
-     "sel": "2H Home or draw",
-     "p": 0.7549,
-     "p_adj": 0.7211,
-     "t": "SHDC1X",
-     "label": "Medium",
-     "tier": 0.721,
-     "vN": 1961
-    },
-    {
-     "m": "O/U",
-     "sel": "Under 4.5",
-     "p": 0.7066,
-     "p_adj": 0.7066,
-     "t": "U4.5",
-     "label": "Medium",
-     "tier": 0.864,
-     "vN": 22
-    },
-    {
-     "m": "O/U",
-     "sel": "Over 2.5",
-     "p": 0.6971,
-     "p_adj": 0.686,
-     "t": "O2.5",
-     "label": "Medium",
-     "tier": 0.682,
-     "vN": 22
-    },
-    {
-     "m": "2H",
-     "sel": "2H Under 2.5",
-     "p": 0.674,
-     "p_adj": 0.674,
-     "t": "SHU25",
-     "label": "Medium",
-     "tier": 0.794,
-     "vN": 1961
-    }
-   ],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 29,
-    "home_n": 5,
-    "away_n": 4
-   }
-  },
   "1646651": {
    "id": "1646651",
    "nm": [
@@ -41313,7 +40567,7 @@
    "kd": "2026-12-14",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-14T14:00:00+00:00",
+   "ko": "2026-12-14T13:00:00+00:00",
    "model": {
     "lh": 1.208,
     "la": 1.351
@@ -41519,7 +40773,7 @@
    "kd": "2026-12-14",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-14T14:00:00+00:00",
+   "ko": "2026-12-14T13:15:00+00:00",
    "model": {
     "lh": 1.196,
     "la": 0.989
@@ -46922,7 +46176,7 @@
    "kd": "2026-12-15",
    "ln": "Premier League",
    "cn": "Mauritania",
-   "ko": "2026-12-15T19:15:00+00:00",
+   "ko": "2026-12-15T16:15:00+00:00",
    "model": {
     "lh": 1.41,
     "la": 1.614
