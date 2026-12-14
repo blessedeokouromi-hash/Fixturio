@@ -17,6 +17,7 @@ html:root{
 }
 /* Light is strictly opt-in (visitor taps Light mode); device preference never decides */
 html[data-theme="light"]{
+  --lime:#15803D;
   --ink:#F2F5FA;--s1:#FFFFFF;--s2:#EDF1F8;--line:#D9E1EE;
   --tx:#101D30;--mu:#4A5A76;--amb:#0E9C6E;--live:#D64550;--em:#0E9C6E;
   --slip:#F5B544;--sink:#101D30;--pitch:#FFFFFF;
@@ -127,6 +128,17 @@ body .chk{color:var(--tx)}
 .star2.on,.add2.on{background:var(--amb);border-color:var(--amb);color:var(--sink)}
 .mrow .add2{padding:4px 10px;font-size:12px}
 .leg .rm{margin-top:6px;padding:2px 8px;font-size:11px;color:var(--mu)}
+
+/* Light mode: lime accent reads as deep green; surfaces tinted to match */
+html[data-theme="light"] body .chip.on,
+html[data-theme="light"] body .tag.pick,
+html[data-theme="light"] body tr.sel td{background:rgba(21,128,61,.09)}
+html[data-theme="light"] body .featcard .fico,
+html[data-theme="light"] body .expcard .eico{background:rgba(21,128,61,.1)}
+/* Lime-filled buttons keep white ink on the deep green */
+html[data-theme="light"] body .top>a.authlnk,
+html[data-theme="light"] body .hbtn{color:#FFFFFF}
+html[data-theme="light"] body .hbtn.ghost{color:var(--lime);background:transparent}
 
 /* Dark mode: selected states stay readable */
 html:not([data-theme="light"]) body .chip.on,
