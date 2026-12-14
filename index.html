@@ -452,7 +452,7 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
 <div class="sr"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search matches" autocomplete="off"></div>
 <div id="chips" class="chips"></div>
 <p id="cov" class="cov"></p>
-<main id="app"><p class="msg pad">Loading matches&hellip;</p></main>
+<div class="fxc"><div class="fxcmain"><main id="app"><p class="msg pad">Loading matches&hellip;</p></main></div>
 <section id="ubest" class="xwrap" hidden>
   <div class="xhead"><div><span class="xk">Predictions</span><b id="ubestTitle">Today&rsquo;s best predictions</b></div><span class="xlinks"><a class="xmore" href="/global-picks.html">All picks &rarr;</a><a class="xmore" href="/lowerleagues.html">Lower leagues &rarr;</a></span></div>
   <div id="ubestList" class="ublist"></div>
@@ -513,7 +513,7 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
 </section>
 </div>
 
-<section id="comWrap" class="xwrap" hidden>
+<aside class="fxrail"><section id="comWrap" class="xwrap" hidden>
   <div class="xhead"><div><span class="xk">Community</span><b>From the community</b></div><a class="xmore" href="/community.html">Open &rarr;</a></div>
   <div id="comSlot" class="nstrip"></div>
   <p style="margin:12px 2px 0"><a class="hbtn ghost" href="/community.html">Enter community</a></p>
@@ -533,6 +533,7 @@ body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdro
   </div>
 </section>
 
+</aside></div>
 <div class="bet-cta" data-banner="1"></div>
 <nav class="sitefoot" aria-label="Site links" style="display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 4px 8px;padding:0 4px"><a href="/today-predictions.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Today's predictions</a><a href="/weekend-predictions.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Weekend predictions</a><a href="/betcode.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Booking codes</a><a href="/lowerleagues.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Lower leagues</a><a href="/global-picks.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Global picks</a><a href="/accuracy.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Accuracy record</a><a href="/live.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Live scores</a><a href="/picks.html" style="color:var(--mut,#8b95a8);font-size:12.5px;text-decoration:none;white-space:nowrap">Top 10 picks</a></nav>
 <p class="fine foot">18+ only. Predictions are estimates, not guarantees. We publish our full record (wins and losses). A dot beside a time means deeper analysis using bookmaker odds. &#9989; or &#10060; shows whether our best pick won. Some links on this page are affiliate links; Fixturio may earn a commission if you sign up through them.</p>
@@ -1537,4 +1538,65 @@ header>b,header>small,header>a[href*="auth"],header .logo,header .authlnk{displa
 })();
 </script>
 <script src="/tabbar.js?v=10" defer></script>
+
+<style id="fxv2">
+/* ================= Fixturio v2 - homepage elevation ================= */
+.fxc,.fxcmain,.fxrail{display:contents}
+.m .st,.m .sc,.cnt,.pill,.dlab small,.dt b,.upk .t b{font-variant-numeric:tabular-nums}
+.lgc{border-radius:18px;box-shadow:var(--sh-1,0 1px 2px rgba(2,6,12,.08));background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 46%),var(--s1)}
+.lg{padding:12px 15px}
+.lg img{width:23px;height:23px}
+.cnt{height:22px;font-size:11.5px;padding:0 8px;background:var(--s2)}
+.pill{font-size:13.5px;padding:4px 10px;border-radius:8px}
+#ad-banner{max-width:760px;margin:16px auto 0}
+.ad-infeed{max-width:760px}
+/* light-mode scoping: hardcoded dark live panels now adapt */
+html:not([data-theme="dark"]) .mw:has(.st.live){background:rgba(228,0,43,.05)}
+html:not([data-theme="dark"]) .mw:has(.st.live) .tn>div>span{color:var(--tx)}
+html:not([data-theme="dark"]) .mw:has(.st.live) .pill{background:var(--s2);border-color:var(--line);color:var(--tx)}
+html:not([data-theme="dark"]) #liveWrap{background:var(--s1)}
+html:not([data-theme="dark"]) #liveWrap .lcard{background:var(--s1);border-color:var(--line);color:var(--tx)}
+@media (min-width:768px){
+  .wrap{max-width:1060px}
+  .qnav{justify-content:center;gap:30px}
+  .qnav a{flex:0 0 auto}
+  .qcards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:10px 16px 2px}
+  .qcard{width:auto;min-height:66px;padding:13px 15px}
+  .days{max-width:432px;margin:14px auto 0;padding:0}
+  .chips{justify-content:center;flex-wrap:wrap;gap:4px 18px}
+  .cov{text-align:center}
+  .xhead b{font-size:18px}
+  .xk{letter-spacing:.17em}
+  .lg{padding:13px 20px}
+  .lg b{font-size:15.5px}
+  .m{grid-template-columns:56px minmax(0,1fr) minmax(150px,190px) 56px 34px;column-gap:14px;padding:12px 20px}
+  .wrap.np .m{grid-template-columns:56px minmax(0,1fr) 56px 34px}
+  body.tm .m{grid-template-columns:28px 56px minmax(0,1fr) minmax(150px,190px) 56px 34px}
+  body.tm .wrap.np .m{grid-template-columns:28px 56px minmax(0,1fr) 56px 34px}
+  .tn{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .tn>div{height:26px}
+  .tn>div:last-child{flex-direction:row-reverse}
+  .tn>div:last-child .fbs{margin:0 6px 0 0}
+  .pr{min-width:0;justify-items:end}
+  .sc{text-align:center;min-width:0}
+  .lgc:hover{border-color:rgba(183,248,74,.4)}
+  .lgc:hover .lg b{color:var(--lime)}
+}
+@media (min-width:1150px){
+  .wrap{max-width:1180px}
+  nav.tabs{flex-wrap:nowrap;gap:5px;justify-content:center}
+  nav.tabs a{padding:6px 10px;font-size:11.5px;white-space:nowrap}
+  .fxc{display:grid;grid-template-columns:minmax(0,1fr) 336px;column-gap:26px;align-items:start;padding:0 20px}
+  .fxc>*{min-width:0}
+  .fxcmain{grid-column:1;grid-row:1}
+  .fxrail{grid-column:2;grid-row:1;position:sticky;top:80px;display:flex;flex-direction:column;gap:14px}
+  .fxc>:not(.fxcmain):not(.fxrail){grid-column:1/-1}
+  .fxc>.xwrap{padding:0;margin:24px 0 0}
+  .fxc>.trustbar{margin:14px 0 0}
+}
+@media (max-width:767px){
+  .lgc{margin:10px 10px 0;border-radius:16px}
+  .m{padding:11px 14px 11px 12px}
+}
+</style>
 </body></html>
