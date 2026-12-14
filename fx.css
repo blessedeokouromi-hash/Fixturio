@@ -91,9 +91,10 @@ img{display:block;max-width:100%}
 .fx-card{background:var(--fx-s1);border:1px solid var(--fx-hair);border-radius:var(--fx-r-m)}
 .fx-card.hov:hover{background:var(--fx-s2)}
 .fx-list{border:1px solid var(--fx-hair);border-radius:var(--fx-r-m);background:var(--fx-s1);overflow:hidden}
-.fx-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--fx-hair);transition:background var(--fx-tap) var(--fx-ease),transform var(--fx-tap) var(--fx-ease)}
+.fx-row{display:grid;grid-template-columns:64px minmax(0,1.35fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--fx-hair);transition:background var(--fx-tap) var(--fx-ease),transform var(--fx-tap) var(--fx-ease)}
 .fx-row:last-child{border-bottom:0}
 .fx-row:active{transform:scale(.995)}
+.fx-row .sig{justify-self:center;min-width:0}
 .fx-row:hover{background:var(--fx-s2)}
 .fx-when{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .fx-when .t{font-family:var(--fx-font-mono);font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:600;color:var(--fx-tx)}
