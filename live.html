@@ -10,7 +10,7 @@
 <style id="fx-sporty">
 /* SportyBet dark skin for the Football page (matches the homepage): deep midnight bg,
    charcoal cards, red header, emerald and gold accents. Page is always dark. */
-html:root,html[data-theme="light"],html[data-theme="dark"]{
+html:root{
   --ink:#07090D;--s1:#14181F;--s2:#0E1218;--line:#232A33;
   --tx:#F2F5F7;--mu:#98A2B0;--amb:#F5B544;--live:#E5484D;
   --slip:#F5B544;--sink:#07090D;--pitch:#07090D;
@@ -21,9 +21,12 @@ html:root,html[data-theme="light"],html[data-theme="dark"]{
   --t3:#3DDCA4;--t2:#FBBF24;--t1:#FF8A8A;--topbg:#07090D;
   color-scheme:dark;
 }
-body .top{background:rgba(5,7,11,.92)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-body .top .logo b{color:#fff!important}
-body .top>a{color:rgba(255,255,255,.85)!important}
+html:not([data-theme="light"]) body .top{background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html:not([data-theme="light"]) body .top .logo b{color:#fff}
+html:not([data-theme="light"]) body .top>a{color:rgba(255,255,255,.85)}
+html[data-theme="light"] body .top{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-theme="light"] body .top .logo b{color:var(--tx)}
+html[data-theme="light"] body .top>a{color:var(--amb)}
 #themeBtn{display:none!important}
 </style><script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0C1626");});</script><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <style>
