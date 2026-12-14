@@ -65,12 +65,15 @@ h2 small{display:block;font-weight:600;font-size:12px;color:var(--mu);margin-top
 <div class="flagbar" id="flagbar">Loading Corner Kick AI&hellip;</div>
 </div>
 <div id="content" class="hidden">
+<div class="ca-main">
 <div class="chips" id="lgchips"></div>
 <div id="preds"></div>
-<h2>Live graded performance <small>Actual results after full time, graded nightly. This is the only real performance record.</small></h2>
+</div>
+<div class="ca-rail"><h2>Live graded performance <small>Actual results after full time, graded nightly. This is the only real performance record.</small></h2>
 <div id="live"></div>
 <h2>Historical backtest <small>How the model would have performed on past seasons. This is a test record, not live performance.</small></h2>
 <div id="backtest"></div>
+</div>
 <p class="foot">18+ only. Predictions are estimates, not guarantees. Corner Kick AI records predictions before kickoff and grades them after full time; nothing here is invented when data is missing.</p>
 </div>
 </div>
@@ -121,4 +124,39 @@ if(!list.length){document.getElementById("preds").innerHTML='<div class="empty">
 }).catch(function(){document.getElementById("preds").innerHTML='<div class="empty">Corner prediction data is not available right now. The existing Fixturio predictions are unaffected.</div>'});
 }).catch(function(){document.getElementById("flagbar").innerHTML="Corner Kick AI data is not available right now. The existing Fixturio predictions are unaffected. <a href='' onclick='location.reload();return false' style='color:var(--lime);text-decoration:underline'>Retry</a>"});
 </script>
+
+<style id="fxv2-ca">
+/* ================= Fixturio v2 - Corner Kick AI: premium analytical ================= */
+.ca-main,.ca-rail{min-width:0}
+.card{transition:border-color .15s}
+.card:hover{border-color:rgba(183,248,74,.25)}
+.ex b{font-variant-numeric:tabular-nums}
+@media (min-width:1150px){
+  .wrap{max-width:1180px;padding:0 20px 64px}
+  .intro{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);column-gap:48px;row-gap:8px;align-items:center;padding:26px 0 8px}
+  .intro h1{grid-column:1;grid-row:1;font-size:38px;margin:0}
+  .intro p{grid-column:2;grid-row:1;margin:0;max-width:60ch;font-size:15px}
+  .flagbar{grid-column:2;grid-row:2;margin-top:12px}
+  #content{display:grid;grid-template-columns:minmax(0,1fr) 344px;column-gap:26px;align-items:start;margin-top:8px}
+  .ca-main{grid-column:1}
+  .ca-rail{grid-column:2;display:flex;flex-direction:column}
+  .ca-rail h2{margin:14px 0 4px}
+  .ca-rail .card{margin:0 0 10px}
+  .ca-rail table{margin-top:0}
+  .ca-rail .note{margin-top:6px}
+  .foot{grid-column:1/-1}
+  .card{padding:18px 20px;border-radius:16px}
+  .mh b{font-size:18px}
+  .ex{padding:10px 12px}
+  .ex b{font-size:17px}
+  th,td{padding:8px 10px}
+  tr.sel td{background:rgba(183,248,74,.06)}
+  table tr:last-child td{border-bottom:0}
+  table{margin-top:12px}
+}
+@media (min-width:768px) and (max-width:1149px){
+  .wrap{max-width:760px}
+  .intro h1{font-size:30px}
+}
+</style>
 </body></html>
