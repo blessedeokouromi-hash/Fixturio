@@ -309,3 +309,27 @@ table{font-variant-numeric:tabular-nums}
 .fx-modal-scrim{position:fixed;inset:0;z-index:300;background:rgba(2,8,14,.7);display:grid;place-items:center;padding:18px}
 .fx-modal{width:100%;max-width:430px;max-height:86vh;overflow-y:auto;background:var(--fx-card);border:1px solid var(--fx-line);border-radius:var(--fx-r-lg);padding:22px 20px;box-shadow:var(--fx-shadow)}
 @media (prefers-reduced-motion:reduce){.fx-modal-scrim,.fx-modal{transition:none}}
+
+/* ============================================================
+   FX DESIGN SYSTEM v2 — desktop foundation (Dec 14 2026)
+   Shared, additive layer: spacing/shadow scale, wider shared
+   container, card-set grid utility, dark-mode lime token.
+   Pages adopt these per page; nothing existing is redefined.
+   ============================================================ */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  --sh-1:0 2px 8px var(--shadow);--sh-2:0 12px 32px var(--shadow);
+  --wrap-max:1260px;
+}
+html[data-theme="dark"]{--lime:#B7F84A}
+@media (min-width:1024px){
+  body .fx-wrap{max-width:var(--wrap-max)}
+}
+/* Card-set grid utility pages adopt for feature/section cards */
+.fx-grid{display:grid;gap:var(--sp-3);align-items:start}
+@media (min-width:760px){.fx-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1200px){.fx-grid{grid-template-columns:repeat(3,1fr)}}
+@media (hover:hover) and (pointer:fine){
+  .fx-card{transition:box-shadow .15s ease,transform .15s ease}
+  .fx-card:hover{box-shadow:0 6px 18px var(--shadow)}
+}
