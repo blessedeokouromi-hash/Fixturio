@@ -703,5 +703,50 @@ window.slipAdd=slipAdd;window.slipOpen=slipOpen;window.slipClose=slipClose;windo
 <script src="/share-image.js" defer></script>
 <script src="/affiliate.js" defer></script>
 <script src="/auth.js"></script><script src="/ads.js" defer></script><script src="/tabbar.js?v=10" defer></script>
+
+<style id="fxv2-live">
+/* ================= Fixturio v2 - live scores: real-time sports centre ================= */
+.lsec{scroll-margin-top:64px}
+.lgh{position:sticky;top:58px;z-index:3;background:linear-gradient(180deg,var(--ink) 76%,rgba(0,0,0,0));padding:10px 2px 8px}
+.lgh img{width:20px;height:20px}
+.lgh b{font-size:14.5px;letter-spacing:-.01em}
+.lgh i{padding:2px 9px;border:1px solid var(--line);border-radius:999px}
+.mcard{border-radius:16px;box-shadow:var(--sh-1,0 1px 2px rgba(2,6,12,.08))}
+.fp.on{background:var(--lime,#B7F84A);border-color:var(--lime,#B7F84A);color:#0B0F14}
+#refresh:hover{border-color:rgba(183,248,74,.5)}
+#ad-banner,#ad-native{max-width:760px;margin-left:auto;margin-right:auto}
+@media (min-width:768px){
+  .wrap{max-width:960px}
+  .lh h1{font-size:24px}
+  .mcard{grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;padding:12px 18px}
+  .tm b{font-size:14.5px}
+  .sc b{font-size:17px}
+  .mcard:hover{border-color:rgba(183,248,74,.4);transform:translateY(-1px)}
+  .tools{flex-wrap:nowrap}
+  .tools input{flex:2 1 auto}
+  .tools select{flex:1 1 130px}
+}
+@media (min-width:1150px){
+  nav.tabs{flex-wrap:nowrap;gap:5px;justify-content:center}
+  nav.tabs a{padding:6px 10px;font-size:11.5px;white-space:nowrap}
+  .wrap{max-width:1180px}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 352px;column-gap:26px;align-items:start;padding:0 20px}
+  .lh,.fpills,.tools{grid-column:1/-1;padding-left:0;padding-right:0}
+  .fpills{padding-top:12px}
+  .tools{padding-top:10px}
+  #app{grid-column:1;grid-row:4;min-width:0}
+  #app .lsec{margin-left:0;margin-right:0}
+  #app .msg,#app .state{margin-left:0;margin-right:0}
+  #standsec{grid-column:2;grid-row:4;position:sticky;top:76px;min-width:0}
+  #standsec .xhead{padding:0 0 8px}
+  #standsec .chips{padding:0 0 4px}
+  #standsec .tblwrap,#standsec .note{margin-left:0;margin-right:0}
+  .scx{flex-direction:row;align-items:center;gap:14px;justify-content:flex-end}
+}
+@media (max-width:767px){
+  .mcard{padding:11px 13px}
+  .lsec{margin:12px 12px 0}
+}
+</style>
 </body>
 </html>
