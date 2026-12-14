@@ -209,13 +209,17 @@ html[data-theme="light"] .fx-skel:after{background:linear-gradient(90deg,transpa
   .fx-search kbd{display:none}
   .fx-ai-trigger{padding:0 12px;font-size:15px}
   .fx-wallet .fx-dim{display:none}
-  .fx-drawer{bottom:calc(62px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+  .fx-drawer{transform:none;bottom:calc(62px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+  .fx-drawer .bd{display:none}
+  .fx-drawer.open .bd{display:block;animation:fxup 240ms var(--fx-ease)}
+  .fx-ai-trigger .ai-t{display:none}
 }
+@keyframes fxup{from{opacity:0;transform:translateY(10px)}}
 /* compact rows on phones: pills drop to their own line, add button spans both rows */
 @media (max-width:640px){
   .fx-row{grid-template-columns:52px minmax(0,1fr) auto;row-gap:8px;padding:12px}
   .fx-row>div:nth-child(3){grid-column:2;grid-row:2;flex-wrap:wrap;gap:6px}
-  .fx-row .fx-add{grid-row:1/3;align-self:center}
+  .fx-row .fx-add{grid-column:3;grid-row:1/3;align-self:center}
   .fx-when .lg{max-width:52px}
 }
 
