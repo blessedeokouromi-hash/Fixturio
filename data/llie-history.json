@@ -2995,9 +2995,123 @@
      2
     ]
    ]
+  },
+  "2026-12-13": {
+   "it-serie-c": [
+    [
+     "athleticcarpi",
+     "trento",
+     1,
+     3
+    ],
+    [
+     "juventusu",
+     "folgorecaratese",
+     3,
+     0
+    ],
+    [
+     "arzignanovalchiampo",
+     "dolomitibellunesi",
+     1,
+     2
+    ],
+    [
+     "cittadella",
+     "alcione",
+     1,
+     0
+    ],
+    [
+     "novara",
+     "unionbrescia",
+     1,
+     1
+    ],
+    [
+     "pergolettese",
+     "desenzanocalvina",
+     2,
+     3
+    ],
+    [
+     "gubbio",
+     "sambenedettese",
+     0,
+     3
+    ],
+    [
+     "potenza",
+     "giugliano",
+     5,
+     0
+    ],
+    [
+     "ravenna",
+     "grosseto",
+     5,
+     0
+    ],
+    [
+     "reggiana",
+     "pescara",
+     1,
+     2
+    ],
+    [
+     "spezia",
+     "guidoniamontecelio",
+     3,
+     2
+    ],
+    [
+     "vispesaro",
+     "vado",
+     1,
+     1
+    ],
+    [
+     "bari",
+     "ssmonopoli",
+     0,
+     0
+    ],
+    [
+     "savoia",
+     "catania",
+     3,
+     3
+    ]
+   ],
+   "it-serie-b": [
+    [
+     "cremonese",
+     "carrarese",
+     2,
+     2
+    ],
+    [
+     "virtusentella",
+     "arezzo",
+     0,
+     1
+    ],
+    [
+     "avellino",
+     "empoli",
+     4,
+     3
+    ],
+    [
+     "modena",
+     "catanzaro",
+     1,
+     0
+    ]
+   ]
   }
  },
- "generated": "2026-12-13T11:19:54.088Z",
+ "generated": "2026-12-14T00:29:28.436Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"

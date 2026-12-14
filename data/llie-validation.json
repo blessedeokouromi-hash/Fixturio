@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T11:19:54.125Z",
+ "generated": "2026-12-14T00:29:28.499Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
@@ -203,42 +203,42 @@
    }
   },
   "it-serie-b": {
-   "n": 45,
+   "n": 49,
    "markets": {
     "1X2": {
-     "n": 45,
-     "hits": 20,
-     "acc": 0.444
+     "n": 49,
+     "hits": 23,
+     "acc": 0.469
     },
     "O2.5": {
-     "n": 45,
-     "hits": 27,
-     "acc": 0.6
+     "n": 49,
+     "hits": 30,
+     "acc": 0.612
     },
     "BTTS": {
-     "n": 45,
-     "hits": 24,
-     "acc": 0.533
+     "n": 49,
+     "hits": 26,
+     "acc": 0.531
     }
    }
   },
   "it-serie-c": {
-   "n": 80,
+   "n": 94,
    "markets": {
     "1X2": {
-     "n": 80,
-     "hits": 34,
-     "acc": 0.425
+     "n": 94,
+     "hits": 38,
+     "acc": 0.404
     },
     "O2.5": {
-     "n": 80,
-     "hits": 41,
-     "acc": 0.512
+     "n": 94,
+     "hits": 47,
+     "acc": 0.5
     },
     "BTTS": {
-     "n": 80,
-     "hits": 38,
-     "acc": 0.475
+     "n": 94,
+     "hits": 44,
+     "acc": 0.468
     }
    }
   },
@@ -264,22 +264,22 @@
   }
  },
  "overall": {
-  "n": 313,
+  "n": 331,
   "markets": {
    "1X2": {
-    "n": 313,
-    "hits": 141,
-    "acc": 0.45
+    "n": 331,
+    "hits": 148,
+    "acc": 0.447
    },
    "O2.5": {
-    "n": 313,
-    "hits": 180,
-    "acc": 0.575
+    "n": 331,
+    "hits": 189,
+    "acc": 0.571
    },
    "BTTS": {
-    "n": 313,
-    "hits": 171,
-    "acc": 0.546
+    "n": 331,
+    "hits": 179,
+    "acc": 0.541
    }
   }
  }

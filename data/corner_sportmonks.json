@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-13T20:11:05Z",
+ "generated": "2026-12-14T00:36:59Z",
  "status": "active",
  "usage": {
-  "requests_this_run": 0,
-  "cache_hits": 13,
+  "requests_this_run": 1,
+  "cache_hits": 10,
   "cap": 20
  },
  "leagues": {
@@ -31,36 +31,6 @@
   }
  },
  "fixtures": [
-  {
-   "id": 19713827,
-   "date": "2026-12-07",
-   "home": "Viborg FF",
-   "away": "S\u00f8nderjyske Fodbold",
-   "corners_home": 6.0,
-   "corners_away": 5.0,
-   "league_id": 271,
-   "stat_type": {
-    "id": 34,
-    "name": "Corners",
-    "code": "corners",
-    "group": null
-   }
-  },
-  {
-   "id": 19722724,
-   "date": "2026-12-07",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "corners_home": 6.0,
-   "corners_away": 6.0,
-   "league_id": 501,
-   "stat_type": {
-    "id": 34,
-    "name": "Corners",
-    "code": "corners",
-    "group": null
-   }
-  },
   {
    "id": 19722717,
    "date": "2026-12-12",
@@ -123,18 +93,6 @@
   }
  ],
  "stat_types_resolved": [
-  {
-   "id": 34,
-   "name": "Corners",
-   "code": "corners",
-   "group": null
-  },
-  {
-   "id": 34,
-   "name": "Corners",
-   "code": "corners",
-   "group": null
-  },
   {
    "id": 34,
    "name": "Corners",
@@ -243,13 +201,7 @@
    "country": "Scotland",
    "league_id": 501,
    "name": "Premiership",
-   "fixtures_with_corner_stats": 5
-  },
-  {
-   "country": "Denmark",
-   "league_id": 271,
-   "name": "Superliga",
-   "fixtures_with_corner_stats": 1
+   "fixtures_with_corner_stats": 4
   }
  ],
  "note_provider_separation": "Sportmonks records stay separate from the football-data.co.uk dataset; predictions are not generated from provider data until its corner statistic is verified from real responses for the competition."
