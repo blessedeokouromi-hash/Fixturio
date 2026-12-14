@@ -152,7 +152,7 @@
     try{localStorage.setItem('fx-theme-v2',n)}catch(e){}
   });
   /* sidebar collapse */
-  $('#collapse').addEventListener('click',function(){$('#side').classList.toggle('min')});
+  $('#collapse').addEventListener('click',function(){var m=$('#side').classList.toggle('min');document.body.classList.toggle('side-min',m)});
   /* slip drawer */
   var legs=[];
   function draw(){
@@ -170,7 +170,7 @@
     $$('#pickList .fx-add').forEach(function(b){
       var on=legs.some(function(l){return l.tm===b.closest('.fx-row').querySelector('.nm').textContent+' v '+b.closest('.fx-row').querySelectorAll('.nm')[1].textContent&&l.mk===b.dataset.mk});
       b.classList.toggle('added',on);
-      b.querySelector('.mk').textContent=on?'✓':b.dataset.mk.split(' ')[0].slice(0,4).toUpperCase();
+      b.querySelector('.mk').textContent=on?'✓':((b.dataset.mk||'').split(' ')[0]||'').slice(0,4).toUpperCase();
     });
   }
   $$('#pickList .fx-add').forEach(function(b){b.addEventListener('click',function(){

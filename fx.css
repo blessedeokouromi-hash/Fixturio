@@ -160,6 +160,8 @@ html[data-theme="light"] .fx-skel:after{background:linear-gradient(90deg,transpa
 .fx-leg .o{font-family:var(--fx-font-mono);font-variant-numeric:tabular-nums;font-weight:700}
 .fx-leg .x{width:28px;height:28px;border-radius:8px;background:var(--fx-s2);color:var(--fx-tx-2);display:grid;place-items:center;font-size:13px}
 @media (min-width:1024px){
+  body{padding-left:216px}
+  body.side-min{padding-left:64px}
   .fx-drawer{left:auto;right:18px;bottom:18px;width:320px;border-radius:14px;border:1px solid var(--fx-hair-2);transform:translateY(calc(100% + 40px))}
   .fx-drawer.open{transform:translateY(0)}
   .fx-drawer .grip:before{display:none}
