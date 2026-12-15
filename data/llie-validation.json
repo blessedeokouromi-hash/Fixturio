@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T11:17:14.635Z",
+ "generated": "2026-12-15T00:28:53.943Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
@@ -223,63 +223,63 @@
    }
   },
   "it-serie-c": {
-   "n": 94,
+   "n": 96,
    "markets": {
     "1X2": {
-     "n": 94,
-     "hits": 38,
-     "acc": 0.404
+     "n": 96,
+     "hits": 39,
+     "acc": 0.406
     },
     "O2.5": {
-     "n": 94,
-     "hits": 47,
-     "acc": 0.5
+     "n": 96,
+     "hits": 49,
+     "acc": 0.51
     },
     "BTTS": {
-     "n": 94,
-     "hits": 44,
-     "acc": 0.468
+     "n": 96,
+     "hits": 45,
+     "acc": 0.469
     }
    }
   },
   "nl-eerste-divisie": {
-   "n": 31,
+   "n": 33,
    "markets": {
     "1X2": {
-     "n": 31,
-     "hits": 19,
-     "acc": 0.613
+     "n": 33,
+     "hits": 20,
+     "acc": 0.606
     },
     "O2.5": {
-     "n": 31,
-     "hits": 22,
-     "acc": 0.71
+     "n": 33,
+     "hits": 23,
+     "acc": 0.697
     },
     "BTTS": {
-     "n": 31,
-     "hits": 15,
-     "acc": 0.484
+     "n": 33,
+     "hits": 16,
+     "acc": 0.485
     }
    }
   }
  },
  "overall": {
-  "n": 331,
+  "n": 335,
   "markets": {
    "1X2": {
-    "n": 331,
-    "hits": 148,
-    "acc": 0.447
+    "n": 335,
+    "hits": 150,
+    "acc": 0.448
    },
    "O2.5": {
-    "n": 331,
-    "hits": 189,
-    "acc": 0.571
+    "n": 335,
+    "hits": 192,
+    "acc": 0.573
    },
    "BTTS": {
-    "n": 331,
-    "hits": 179,
-    "acc": 0.541
+    "n": 335,
+    "hits": 181,
+    "acc": 0.54
    }
   }
  }

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T11:17:14.679Z",
- "date": "2026-12-14",
+ "generated": "2026-12-15T00:28:53.981Z",
+ "date": "2026-12-15",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -8,29 +8,29 @@
   "Low": "below that, or either team has under 3 matches on file"
  },
  "validation_summary": {
-  "n": 331,
+  "n": 335,
   "markets": {
    "1X2": {
-    "n": 331,
-    "hits": 148,
-    "acc": 0.447
+    "n": 335,
+    "hits": 150,
+    "acc": 0.448
    },
    "O2.5": {
-    "n": 331,
-    "hits": 189,
-    "acc": 0.571
+    "n": 335,
+    "hits": 192,
+    "acc": 0.573
    },
    "BTTS": {
-    "n": 331,
-    "hits": 179,
-    "acc": 0.541
+    "n": 335,
+    "hits": 181,
+    "acc": 0.54
    }
   }
  },
  "counts": {
-  "fixtures_matched": 9,
+  "fixtures_matched": 5,
   "cup_excluded": 0,
-  "with_pick": 6
+  "with_pick": 4
  },
  "picks": [
   {
@@ -70,84 +70,6 @@
     "comp_matches": 53,
     "home_matches": 5,
     "away_matches": 4
-   }
-  },
-  {
-   "id": "1608784",
-   "nm": [
-    "Latina",
-    "Livorno"
-   ],
-   "lg": "seriecgironeb",
-   "comp": "it-serie-c",
-   "kd": "2026-12-14",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 2.351,
-    "la": 0.476
-   },
-   "probs": {
-    "pH": 0.7919,
-    "pD": 0.1531,
-    "pA": 0.055,
-    "pO25": 0.5369,
-    "pU25": 0.4631,
-    "pBttsY": 0.3459,
-    "pBttsN": 0.6541
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Home win",
-    "p": 0.7919,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.404,
-     "validated_n": 94
-    }
-   },
-   "sample": {
-    "comp_matches": 134,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
-   "id": "1551904",
-   "nm": [
-    "Emmen",
-    "Helmond Sport"
-   ],
-   "lg": "eerstedivisie",
-   "comp": "nl-eerste-divisie",
-   "kd": "2026-12-14",
-   "st": "2-1, 1-1, 2-0",
-   "model": {
-    "lh": 2.182,
-    "la": 2.031
-   },
-   "probs": {
-    "pH": 0.4248,
-    "pD": 0.2073,
-    "pA": 0.3679,
-    "pO25": 0.7915,
-    "pU25": 0.2085,
-    "pBttsY": 0.7741,
-    "pBttsN": 0.2259
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Over 2.5",
-    "p": 0.7915,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 45,
-    "home_matches": 3,
-    "away_matches": 3
    }
   },
   {
@@ -237,7 +159,7 @@
    "lg": "leaguetwo",
    "comp": "eng-league-two",
    "kd": "2026-12-15",
-   "st": "1-1, 2-1, 1-2",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 1.279,
     "la": 1.787
@@ -268,36 +190,6 @@
    }
   },
   {
-   "id": "1551905",
-   "nm": [
-    "FC Volendam",
-    "FC Eindhoven"
-   ],
-   "lg": "eerstedivisie",
-   "comp": "nl-eerste-divisie",
-   "kd": "2026-12-14",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.41,
-    "la": 1.122
-   },
-   "probs": {
-    "pH": 0.4293,
-    "pD": 0.2773,
-    "pA": 0.2935,
-    "pO25": 0.4644,
-    "pU25": 0.5356,
-    "pBttsY": 0.5161,
-    "pBttsN": 0.4839
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 45,
-    "home_matches": 3,
-    "away_matches": 3
-   }
-  },
-  {
    "id": "1557062",
    "nm": [
     "Cove Rangers",
@@ -325,36 +217,6 @@
     "comp_matches": 15,
     "home_matches": 3,
     "away_matches": 3
-   }
-  },
-  {
-   "id": "1609162",
-   "nm": [
-    "Barletta",
-    "Sorrento"
-   ],
-   "lg": "seriecgironec",
-   "comp": "it-serie-c",
-   "kd": "2026-12-14",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.395,
-    "la": 1.08
-   },
-   "probs": {
-    "pH": 0.435,
-    "pD": 0.2803,
-    "pA": 0.2848,
-    "pO25": 0.4495,
-    "pU25": 0.5505,
-    "pBttsY": 0.5029,
-    "pBttsN": 0.4971
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 134,
-    "home_matches": 4,
-    "away_matches": 4
    }
   }
  ],

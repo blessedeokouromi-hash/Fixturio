@@ -3109,9 +3109,39 @@
      0
     ]
    ]
+  },
+  "2026-12-14": {
+   "nl-eerste-divisie": [
+    [
+     "emmen",
+     "helmondsport",
+     2,
+     3
+    ],
+    [
+     "fcvolendam",
+     "fceindhoven",
+     4,
+     0
+    ]
+   ],
+   "it-serie-c": [
+    [
+     "barletta",
+     "sorrento",
+     0,
+     0
+    ],
+    [
+     "latina",
+     "livorno",
+     3,
+     0
+    ]
+   ]
   }
  },
- "generated": "2026-12-14T11:17:14.569Z",
+ "generated": "2026-12-15T00:28:53.888Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"
