@@ -3139,9 +3139,47 @@
      0
     ]
    ]
+  },
+  "2026-12-15": {
+   "sco-league-one": [
+    [
+     "coverangers",
+     "eastkilbride",
+     1,
+     2
+    ]
+   ],
+   "eng-league-two": [
+    [
+     "colchester",
+     "portvale",
+     2,
+     1
+    ]
+   ],
+   "eng-league-one": [
+    [
+     "doncaster",
+     "oxfordunited",
+     1,
+     0
+    ],
+    [
+     "barnsley",
+     "miltonkeynesdons",
+     1,
+     1
+    ],
+    [
+     "peterborough",
+     "nottscounty",
+     1,
+     4
+    ]
+   ]
   }
  },
- "generated": "2026-12-15T17:19:25.382Z",
+ "generated": "2026-12-16T00:29:45.720Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"

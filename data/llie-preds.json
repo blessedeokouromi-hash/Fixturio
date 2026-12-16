@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T17:19:25.466Z",
- "date": "2026-12-15",
+ "generated": "2026-12-16T00:29:45.814Z",
+ "date": "2026-12-16",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -8,97 +8,58 @@
   "Low": "below that, or either team has under 3 matches on file"
  },
  "validation_summary": {
-  "n": 335,
+  "n": 340,
   "markets": {
    "1X2": {
-    "n": 335,
-    "hits": 150,
-    "acc": 0.448
+    "n": 340,
+    "hits": 153,
+    "acc": 0.45
    },
    "O2.5": {
-    "n": 335,
-    "hits": 192,
-    "acc": 0.573
+    "n": 340,
+    "hits": 195,
+    "acc": 0.574
    },
    "BTTS": {
-    "n": 335,
-    "hits": 181,
-    "acc": 0.54
+    "n": 340,
+    "hits": 183,
+    "acc": 0.538
    }
   }
  },
  "counts": {
-  "fixtures_matched": 5,
+  "fixtures_matched": 1,
   "cup_excluded": 0,
-  "with_pick": 4
+  "with_pick": 1
  },
  "picks": [
   {
-   "id": "1564339",
+   "id": "1563913",
    "nm": [
-    "Peterborough",
-    "Notts County"
+    "Crewe",
+    "Salford City"
    ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-15",
-   "st": "1-1, 1-0, 2-1",
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2026-12-17",
+   "st": "1-1, 2-1, 1-0",
    "model": {
-    "lh": 0.705,
-    "la": 0.737
+    "lh": 2.063,
+    "la": 1.985
    },
    "probs": {
-    "pH": 0.2963,
-    "pD": 0.3885,
-    "pA": 0.3151,
-    "pO25": 0.1767,
-    "pU25": 0.8233,
-    "pBttsY": 0.2699,
-    "pBttsN": 0.7301
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.8233,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 53,
-    "home_matches": 5,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1564321",
-   "nm": [
-    "Doncaster",
-    "Oxford United"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-15",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.746,
-    "la": 2.438
-   },
-   "probs": {
-    "pH": 0.2718,
-    "pD": 0.1986,
-    "pA": 0.5296,
-    "pO25": 0.7877,
-    "pU25": 0.2123,
-    "pBttsY": 0.7567,
-    "pBttsN": 0.2433
+    "pH": 0.4087,
+    "pD": 0.2127,
+    "pA": 0.3786,
+    "pO25": 0.7688,
+    "pU25": 0.2312,
+    "pBttsY": 0.7566,
+    "pBttsN": 0.2434
    },
    "pick": {
     "market": "O/U 2.5",
     "sel": "Over 2.5",
-    "p": 0.7877,
+    "p": 0.7688,
     "confidence": {
      "label": "Low",
      "tier": null,
@@ -106,117 +67,9 @@
     }
    },
    "sample": {
-    "comp_matches": 53,
+    "comp_matches": 54,
     "home_matches": 4,
     "away_matches": 5
-   }
-  },
-  {
-   "id": "1564332",
-   "nm": [
-    "Barnsley",
-    "Milton Keynes Dons"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-15",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 0.639,
-    "la": 1.796
-   },
-   "probs": {
-    "pH": 0.1216,
-    "pD": 0.231,
-    "pA": 0.6474,
-    "pO25": 0.4394,
-    "pU25": 0.5606,
-    "pBttsY": 0.3989,
-    "pBttsN": 0.6011
-   },
-   "pick": {
-    "market": "1X2",
-    "sel": "Away win",
-    "p": 0.6474,
-    "confidence": {
-     "label": "Low",
-     "tier": 0.447,
-     "validated_n": 38
-    }
-   },
-   "sample": {
-    "comp_matches": 53,
-    "home_matches": 5,
-    "away_matches": 4
-   }
-  },
-  {
-   "id": "1563782",
-   "nm": [
-    "Colchester",
-    "Port Vale"
-   ],
-   "lg": "leaguetwo",
-   "comp": "eng-league-two",
-   "kd": "2026-12-15",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.279,
-    "la": 1.787
-   },
-   "probs": {
-    "pH": 0.2692,
-    "pD": 0.2425,
-    "pA": 0.4882,
-    "pO25": 0.5915,
-    "pU25": 0.4085,
-    "pBttsY": 0.6062,
-    "pBttsN": 0.3938
-   },
-   "pick": {
-    "market": "BTTS",
-    "sel": "BTTS Yes",
-    "p": 0.6062,
-    "confidence": {
-     "label": "Medium",
-     "tier": 0.641,
-     "validated_n": 39
-    }
-   },
-   "sample": {
-    "comp_matches": 53,
-    "home_matches": 4,
-    "away_matches": 5
-   }
-  },
-  {
-   "id": "1557062",
-   "nm": [
-    "Cove Rangers",
-    "East Kilbride"
-   ],
-   "lg": "leagueone",
-   "comp": "sco-league-one",
-   "kd": "2026-12-15",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.237,
-    "la": 1.65
-   },
-   "probs": {
-    "pH": 0.2814,
-    "pD": 0.2539,
-    "pA": 0.4647,
-    "pO25": 0.5511,
-    "pU25": 0.4489,
-    "pBttsY": 0.5792,
-    "pBttsN": 0.4208
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 15,
-    "home_matches": 3,
-    "away_matches": 3
    }
   }
  ],
