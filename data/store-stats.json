@@ -778,6 +778,25 @@
   "poss_a": 54,
   "t": "2026-12-10T12:38:06.508Z"
  },
+ "1642220": {
+  "date": "2026-12-16T11:30:00+00:00",
+  "league": "Indian Super League / India",
+  "home": "Chennaiyin",
+  "away": "Inter Kashi",
+  "corners_h": 1,
+  "corners_a": 3,
+  "yellow_h": 2,
+  "yellow_a": 1,
+  "red_h": null,
+  "red_a": null,
+  "shots_h": 22,
+  "shots_a": 3,
+  "shots_on_h": 7,
+  "shots_on_a": 1,
+  "poss_h": 68,
+  "poss_a": 32,
+  "t": "2026-12-17T03:50:12.080Z"
+ },
  "1647902": {
   "date": "2026-12-16T20:00:00+00:00",
   "league": "League Cup / England",
