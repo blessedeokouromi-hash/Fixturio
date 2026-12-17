@@ -21,6 +21,5 @@ jobs:
         run: |
           git config user.name "fixturio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase -q origin main || true
-          git add data/basketball-results.json data/basketball-engine.json || true
+          git add -A data/
           if git diff --cached --quiet; then echo "No engine changes"; else git commit -q -m "Basketball engine: history + predictions [skip ci]" && git pull --rebase -q origin main && git push -q origin main && echo PUSHED; fi
