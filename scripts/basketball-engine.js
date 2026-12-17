@@ -17,6 +17,7 @@
 // nothing for it. Totals are scored averages against the bookmaker line and
 // are marked unvalidated.
 const fs = require("fs");
+const today = new Date().toISOString().slice(0, 10);
 const RESULTS = process.env.RESULTS_FILE || "data/basketball-results.json";
 const PICKS = process.env.PICKS_FILE || "data/basketball.json";
 const OUT = process.env.ENGINE_FILE || "data/basketball-engine.json";
