@@ -5,8 +5,8 @@
 // odds-implied (overround removed) because basketball has no historical
 // model here yet; nothing is presented as guaranteed.
 // Writes data/basketball.json: { date, generated, picks[15], acca, m[] }
-// Budget: 1 games call + 1 date-wide odds call when the API supports odds?date
-// (fallback: up to 40 per-game odds calls). MOCK=1 runs on sample data.
+// Budget: 1 games call + up to 40 per-game odds calls (the free plan has no
+// odds?date support, so the wide call was removed). MOCK=1 runs on sample data.
 const fs = require("fs");
 const KEY = process.env.BASKETBALL_KEY;
 const HOST = "https://v1.basketball.api-sports.io";
@@ -130,6 +130,103 @@ function totals(oddsRows) {
   return { line, oddO: Math.round(oo * 100) / 100, oddU: Math.round(ou * 100) / 100, pO: Math.round(io / (io + iu) * 100), pU: Math.round(iu / (io + iu) * 100) };
 }
 
+
+// --- Extra-market capture helpers (used for the odds history, not displayed) ---
+const qrow = (g) => {
+  const sc = g.scores;
+  if (!sc || !sc.home || !sc.away) return null;
+  const q = (t) => [t.quarter_1, t.quarter_2, t.quarter_3, t.quarter_4].map((x) => (x == null ? null : x));
+  const qh = q(sc.home), qa = q(sc.away);
+  if (qh.every((x) => x == null) && qa.every((x) => x == null)) return null;
+  return { h: qh, a: qa };
+};
+// Point handicap: group bookmakers by the exact home-side handicap they quote
+// (sign conventions differ between books, so averaging across conventions
+// would be noise); keep the most common convention, average its odds.
+function capHandicap(oddsRows) {
+  const acc = {};
+  (oddsRows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => {
+    if (!/handicap/i.test(String(bt.name || ""))) return;
+    let vh = null, va = null, line = null;
+    (bt.values || []).forEach(v => {
+      const s2 = String(v.value || "").trim().toLowerCase();
+      const o = parseFloat(v.odd);
+      if (!isFinite(o) || o < 1.02) return;
+      if (s2 === "home" || s2 === "1") { vh = o; if (v.handicap != null) line = String(v.handicap); }
+      if (s2 === "away" || s2 === "2") { va = o; }
+    });
+    if (vh && va && line != null) (acc[line] = acc[line] || []).push([vh, va]);
+  })));
+  const keys = Object.keys(acc).map(Number).filter((x) => isFinite(x));
+  if (!keys.length) return null;
+  keys.sort((a, b) => acc[b].length - acc[a].length);
+  const k = keys[0], pairs = acc[k];
+  const avg = (i) => pairs.reduce((sum, p) => sum + p[i], 0) / pairs.length;
+  return { line: k, oh: Math.round(avg(0) * 100) / 100, oa: Math.round(avg(1) * 100) / 100, books: pairs.length };
+}
+// Team totals (Over/Under on one team's points): most-booked line per side.
+function capOverUnder(oddsRows, nameTest, sideTest, otherTest) {
+  const acc = {};
+  (oddsRows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => {
+    const name = String(bt.name || "");
+    if (!nameTest.test(name) || !sideTest.test(name) || otherTest.test(name)) return;
+    if (/first half|1st half|quarter|period/i.test(name)) return;
+    const by = {};
+    (bt.values || []).forEach(v => {
+      const s2 = String(v.value || "").trim().toLowerCase();
+      const o = parseFloat(v.odd);
+      if (!isFinite(o) || o < 1.02) return;
+      const isO = /^over/.test(s2), isU = /^under/.test(s2);
+      if (!isO && !isU) return;
+      const lm = /([\d.]+)/.exec(s2);
+      const key = String(v.handicap != null ? v.handicap : (lm ? lm[1] : ""));
+      if (!key) return;
+      by[key] = by[key] || {}; by[key][isO ? "o" : "u"] = o;
+    });
+    Object.keys(by).forEach(k => {
+      const e = by[k];
+      if (!e.o || !e.u) return;
+      (acc[k] = acc[k] || []).push([e.o, e.u]);
+    });
+  })));
+  return capPair(acc);
+}
+// Period totals (first half / first quarter, both teams): most-booked line.
+function capPeriod(oddsRows, periodTest) {
+  const acc = {};
+  (oddsRows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => {
+    const name = String(bt.name || "");
+    if (!periodTest.test(name) || /home|away/i.test(name)) return;
+    if (!/over|under|total/i.test(name)) return;
+    const by = {};
+    (bt.values || []).forEach(v => {
+      const s2 = String(v.value || "").trim().toLowerCase();
+      const o = parseFloat(v.odd);
+      if (!isFinite(o) || o < 1.02) return;
+      const isO = /^over/.test(s2), isU = /^under/.test(s2);
+      if (!isO && !isU) return;
+      const lm = /([\d.]+)/.exec(s2);
+      const key = String(v.handicap != null ? v.handicap : (lm ? lm[1] : ""));
+      if (!key) return;
+      by[key] = by[key] || {}; by[key][isO ? "o" : "u"] = o;
+    });
+    Object.keys(by).forEach(k => {
+      const e = by[k];
+      if (!e.o || !e.u) return;
+      (acc[k] = acc[k] || []).push([e.o, e.u]);
+    });
+  })));
+  return capPair(acc);
+}
+function capPair(acc) {
+  const keys = Object.keys(acc).map(Number).filter((x) => isFinite(x));
+  if (!keys.length) return null;
+  keys.sort((a, b) => acc[b].length - acc[a].length || Math.abs(a - 90) - Math.abs(b - 90));
+  const k = keys[0], pairs = acc[k];
+  const avg = (i) => pairs.reduce((sum, p) => sum + p[i], 0) / pairs.length;
+  return { line: k, oo: Math.round(avg(0) * 100) / 100, ou: Math.round(avg(1) * 100) / 100, books: pairs.length };
+}
+
 (async () => {
   if (!KEY) { console.log("Basketball key missing; skipping the build."); process.exit(0); }
   // Refresh mode: when today's data is already built, one games call patches
@@ -184,37 +281,21 @@ function totals(oddsRows) {
   if (staleSkipped) console.log("basketball debug: skipped " + staleSkipped + " games whose start already passed");
   console.log("basketball debug: upcoming to price " + open.length);
 
-  // One date-wide odds call prices every game at once when the API supports
-  // odds?date=; the per-game path stays as the fallback (cap 40 calls).
-  let oddsByGame = null, usedWide = false, noOdds = 0;
-  if (process.env.MOCK !== "1") {
-    try {
-      const rows = await api("/odds?date=" + today);
-      if (rows && rows.length) {
-        oddsByGame = {};
-        rows.forEach(r => { const gid = r.game && r.game.id; if (gid) (oddsByGame[gid] = oddsByGame[gid] || []).push(r); });
-        usedWide = Object.keys(oddsByGame).length > 0;
-        console.log("basketball debug: date-wide odds covered " + Object.keys(oddsByGame).length + " games in one call");
-      } else console.log("basketball debug: date-wide odds empty; using per-game odds calls");
-    } catch (e) { console.log("basketball debug: date-wide odds failed, using per-game calls: " + String(e.message).slice(0, 160)); }
-  }
-
+  // The free plan has no odds?date support (verified), so every game is
+  // priced with one per-game odds call (cap 40 calls).
   const priced = [];
+  const extras = [];
   for (const g of open) {
-    let ml = null, tl = null;
+    let ml = null, tl = null, rows = null;
     if (process.env.MOCK === "1") ml = { home: g._odds.Home, away: g._odds.Away };
     else {
-      let rows = usedWide ? (oddsByGame[g.id] || null) : null;
-      if (rows && rows.length) { ml = moneyline(rows); tl = totals(rows); }
-      else if (!usedWide) {
-        try {
-          rows = await api("/odds?game=" + g.id);
-          ml = moneyline(rows);
-          tl = totals(rows);
-          if (!ml || !ml.home || !ml.away) console.log("basketball debug: no moneyline in odds for game " + g.id);
-        } catch (e) { console.log("basketball debug: odds failed for game " + g.id + ": " + String(e.message).slice(0, 180)); ml = null; }
-      }
-      if (!ml || !ml.home || !ml.away) { if (usedWide) noOdds++; continue; }
+      try {
+        rows = await api("/odds?game=" + g.id);
+        ml = moneyline(rows);
+        tl = totals(rows);
+        if (!ml || !ml.home || !ml.away) console.log("basketball debug: no moneyline in odds for game " + g.id);
+      } catch (e) { console.log("basketball debug: odds failed for game " + g.id + ": " + String(e.message).slice(0, 180)); ml = null; }
+      if (!ml || !ml.home || !ml.away) continue;
     }
     const p = implProb(ml.home, ml.away);
     const when = (g.date || "").slice(11, 16) || g.time || "";
@@ -223,7 +304,8 @@ function totals(oddsRows) {
       game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
       time: when, status: (g.status && g.status.short) || "", home: g.teams.home.name, away: g.teams.away.name,
       lh: g.teams.home.logo || "", la: g.teams.away.logo || "",
-      sc_h: tot("home"), sc_a: tot("away")
+      sc_h: tot("home"), sc_a: tot("away"),
+      qs: qrow(g)
     };
     priced.push(Object.assign({}, base, {
       market: "Home team to win", odd: Math.round(ml.home * 100) / 100,
@@ -241,8 +323,21 @@ function totals(oddsRows) {
         market: "Under " + tl.line + " pts", odd: tl.oddU, probability: tl.pU
       }));
     }
+    // Extra market captures from the same odds response (zero extra API
+    // calls): recorded for the odds history and future validation. None of
+    // these are shown as picks until they pass the validation gates.
+    if (rows) {
+      const hc = capHandicap(rows), tth = capOverUnder(rows, /total/i, /home/i, /away/i),
+        tta = capOverUnder(rows, /total/i, /away/i, /home/i),
+        fh = capPeriod(rows, /first\s+half|1st\s+half/i), fq = capPeriod(rows, /first\s+quarter|1st\s+quarter/i);
+      if (hc || tth || tta || fh || fq) {
+        extras.push({ game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
+          home: g.teams.home.name, away: g.teams.away.name, time: when,
+          hc: hc, tt: { h: tth, a: tta }, fh: fh, fq: fq });
+      }
+    }
   }
-  if (usedWide) console.log("basketball debug: " + noOdds + " upcoming games had no odds in the date-wide response");
+  if (extras.length) console.log("basketball debug: captured extra markets for " + extras.length + " games");
 
   priced.sort((a, b) => b.probability - a.probability);
 
@@ -316,7 +411,7 @@ function totals(oddsRows) {
 
   const out = {
     date: today, generated: new Date().toISOString(),
-    picks, acca,
+    picks, acca, x: extras,
     m: priced.map(p => ({ h: p.home, a: p.away, market: p.market, odd: p.odd, probability: p.probability, league: p.league, country: p.country, time: p.time, status: p.status || "", game_id: p.game_id, lh: p.lh || "", la: p.la || "", sc_h: p.sc_h, sc_a: p.sc_a }))
   };
   fs.writeFileSync(OUT, JSON.stringify(out));

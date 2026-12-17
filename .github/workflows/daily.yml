@@ -152,6 +152,14 @@ jobs:
       - name: Basketball engine predictions
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/basketball-engine.js
+      - name: Grade yesterday's basketball engine predictions
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/basketball-grade.js
+      - name: Build basketball odds history
+        if: github.event.schedule != '23 6-22 * * *'
+        continue-on-error: true
+        run: node scripts/basketball-odds-history.js
       - name: Save results
         if: always()
         run: |

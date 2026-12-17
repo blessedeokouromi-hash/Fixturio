@@ -179,6 +179,8 @@ body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 .lsc{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lsc .lmiss{color:var(--mu);font-weight:600;font-size:12px}
 .lstat{flex:none;width:74px;text-align:right;font-size:11px;color:var(--live);font-weight:700}
+.lq{flex:1 1 100%;font-size:10.5px;color:var(--mu);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lproj{display:inline-block;margin-left:8px;font-size:10.5px;color:var(--em);font-weight:700}
 .lnote{margin:0;padding:2px 14px 10px;font-size:11.5px;color:var(--mu)}
 #bbstand h3{margin:0 0 10px;font-size:16px}
 .btabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
@@ -348,7 +350,7 @@ function tog(id){
 }
 function paint(d){
   BB=d;window.bbData=d;
-  if(!ENGINE){try{fetch("/api/basketball?action=engine").then(r=>r.json()).then(j=>{if(j&&j.generated){ENGINE=j;draw();}}).catch(()=>{});}catch(e){}}
+  if(!ENGINE){try{fetch("/api/basketball?action=engine").then(r=>r.json()).then(j=>{if(j&&j.generated){ENGINE=j;draw();drawLive();}}).catch(()=>{});}catch(e){}}
   drawLive();
   pickSet=new Set((d.picks||[]).map(p=>p.game_id));
   $("days").hidden=false;
@@ -437,10 +439,30 @@ function drawLive(){
   h+='</div>';
   el.innerHTML=h;
 }
+function bbElapsed(st){
+  const s=String(st||"").toUpperCase();
+  if(s==="HT")return .5;if(s==="Q1")return .125;if(s==="Q2")return .375;if(s==="Q3")return .625;
+  if(s==="Q4")return .875;return null;
+}
 function liveRow(g){
   const miss=g.sh==null||g.sa==null;
   const st=String(g.status||"").replace(/^Quarter /,"Q").replace(/^Halftime$/,"HT").replace(/^Over ?time$/i,"OT");
-  return '<div class="lrow"><div class="lteams"><b>'+esc(g.home||"")+'</b><b>'+esc(g.away||"")+'</b></div><div class="lsc">'+(miss?'<span class="lmiss">no score yet</span>':esc(g.sh)+" \u2013 "+esc(g.sa))+'</div><div class="lstat">'+esc(st)+'</div></div>';
+  let qline="";
+  if(g.qh&&g.qa){
+    const parts=[];
+    for(let i=0;i<4;i++){if(g.qh[i]==null||g.qa[i]==null)break;parts.push(g.qh[i]+"\u2013"+g.qa[i]);}
+    if(parts.length)qline='<div class="lq">by quarter: '+parts.join(" \u00b7 ")+'</div>';
+  }
+  let proj="";
+  const eg=ENGINE&&ENGINE.games?ENGINE.games[g.game_id||g.id]:null;
+  if(!miss&&eg&&eg.qualified&&eg.moneyline&&eg.moneyline.em!=null){
+    const el=bbElapsed(g.status);
+    if(el!=null&&el<1){
+      const pm=(g.sh-g.sa)+eg.moneyline.em*(1-el);
+      proj='<span class="lproj">proj '+(pm>0?esc((g.home||"").split(" ").slice(-2).join(" "))+" +"+Math.round(pm):esc((g.away||"").split(" ").slice(-2).join(" "))+" +"+Math.round(-pm))+"</span>";
+    }
+  }
+  return '<div class="lrow"><div class="lteams"><b>'+esc(g.home||"")+'</b><b>'+esc(g.away||"")+'</b></div><div class="lsc">'+(miss?'<span class="lmiss">no score yet</span>':esc(g.sh)+" \u2013 "+esc(g.sa)+proj)+'</div><div class="lstat">'+esc(st)+'</div>'+(qline?'<div class="lrow" style="border:0">'+qline+'</div>':"")+'</div>';
 }
 async function loadStandings(){
   try{const r=await fetch("/api/basketball?action=standings",{cache:"no-store"});const d=await r.json();if(d&&Array.isArray(d.leagues)&&d.leagues.length)SD=d;}catch(e){}

@@ -13,6 +13,8 @@ const HOST = "https://v1.basketball.api-sports.io";
 const INPLAY_SHORT = new Set(["Q1", "Q2", "Q3", "Q4", "OT", "BT", "HT", "LIVE"]);
 const INPLAY_LONG = /quarter|halftime|over ?time|awaiting over|in ?play/i;
 
+const qArr = (t) => (!t ? [null, null, null, null] : [t.quarter_1, t.quarter_2, t.quarter_3, t.quarter_4].map((x) => (x == null ? null : x)));
+
 (async () => {
   fs.mkdirSync("data", { recursive: true });
   if (!KEY) { console.log("Skipped: no BASKETBALL_KEY"); return; }
@@ -49,7 +51,10 @@ const INPLAY_LONG = /quarter|halftime|over ?time|awaiting over|in ?play/i;
     away: (g.teams && g.teams.away && g.teams.away.name) || null,
     // Total points; null = not reported yet, shown as missing on the page
     sh: (g.scores && g.scores.home && g.scores.home.total != null) ? g.scores.home.total : null,
-    sa: (g.scores && g.scores.away && g.scores.away.total != null) ? g.scores.away.total : null
+    sa: (g.scores && g.scores.away && g.scores.away.total != null) ? g.scores.away.total : null,
+    // Quarter-by-quarter scores when the API reports them (same call, free)
+    qh: qArr(g.scores && g.scores.home),
+    qa: qArr(g.scores && g.scores.away)
   }));
   const sig = games.map(g => g.id + ":" + g.sh + ":" + g.sa + ":" + g.status).join("|");
   const prevSig = prev && Array.isArray(prev.games) ? prev.games.map(g => g.id + ":" + g.sh + ":" + g.sa + ":" + g.status).join("|") : "";

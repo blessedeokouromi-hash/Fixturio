@@ -48,6 +48,14 @@ const isFinished = (g) => (FINISHED.has(String((g.status && g.status.short) || "
   && g.scores && g.scores.home && g.scores.home.total != null
   && g.scores.away && g.scores.away.total != null;
 const keepGame = (g) => KEEP.test((g.league && g.league.name) || "");
+const qrow = (g) => {
+  const sc = g.scores;
+  if (!sc || !sc.home || !sc.away) return null;
+  const q = (t) => [t.quarter_1, t.quarter_2, t.quarter_3, t.quarter_4].map((x) => (x == null ? null : x));
+  const qh = q(sc.home), qa = q(sc.away);
+  if (qh.every((x) => x == null) && qa.every((x) => x == null)) return null;
+  return { h: qh, a: qa, oh: sc.home.over_time == null ? null : sc.home.over_time, oa: sc.away.over_time == null ? null : sc.away.over_time };
+};
 const row = (g, s) => ({
   gid: g.id, s,
   d: String(g.date || "").slice(0, 10),
@@ -56,7 +64,8 @@ const row = (g, s) => ({
   h: (g.teams && g.teams.home && g.teams.home.name) || "",
   a: (g.teams && g.teams.away && g.teams.away.name) || "",
   hs: g.scores.home.total, as: g.scores.away.total,
-  st: (g.status && g.status.short) || ""
+  st: (g.status && g.status.short) || "",
+  qs: qrow(g)
 });
 
 async function probe2() {

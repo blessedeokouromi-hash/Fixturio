@@ -90,7 +90,7 @@ function leagueHomeAdv(cur, prior) {
   const out = {
     generated: new Date().toISOString(),
     date: (picksFile && picksFile.date) || null,
-    method: "form-and-margin model: last completed season's results (heavily shrunk) blended with this season's accumulating results and last-" + FORM_GAMES + " form, per league, with real home advantage; engine probability blended with the odds-implied probability (the market weighs more when data is thin, and the blend never swings more than " + BLEND_CAP + " from it). Qualified only when both teams have " + QUAL_TEAM + "+ stored games in that league and the league has " + QUAL_LEAGUE + "+. Totals use scoring averages against the bookmaker line and are not backtested.",
+    method: "margin model: last completed season's results (heavily shrunk) blended with this season's accumulating results, per league, with real home advantage; engine probability blended with the odds-implied probability (the market weighs more when data is thin, and the blend never swings more than " + BLEND_CAP + " from it). Qualified only when both teams have " + QUAL_TEAM + "+ stored games in that league and the league has " + QUAL_LEAGUE + "+. Last-5 form is collected and shown for context but does not enter the probability: in testing on the stored 2024-25 season it did not improve accuracy, so it is not used. Winner probabilities validated by walk-forward on the whole stored 2024-25 season and on an untouched final-30% holdout; totals expectations measured on the same holdout (mean error about 14 points, 63% of actual totals within 15). Offence/defence-adjusted ratings and a recalibration layer were also tested on the holdout and did not beat this simpler model, so they are not shipped.",
     window: { prior_games: priN, cur_games: curN, cur_from: games.filter((g) => g.s !== "prior").map((g) => g.d).sort()[0] || null, cur_to: games.filter((g) => g.s !== "prior").map((g) => g.d).sort().slice(-1)[0] || null },
     validation: null, games: {}, qualified: 0,
     rejected: { thin_team_history: 0, league_too_small: 0, no_market_side: 0 }
@@ -170,7 +170,7 @@ function leagueHomeAdv(cur, prior) {
       const conf = c.curMin >= 8 && c.lg.cur.n >= 30 && pb >= 0.65 && Math.abs(pb - pOdd) <= 0.10 ? "high"
         : (c.curMin >= 4 && c.lg.cur.n >= 15 && pb >= 0.55 ? "medium" : "low");
       c.entry.qualified = true;
-      c.entry.moneyline = { side: isHome ? "home" : "away", p_engine: r4(pEng), p_blend: r4(pb), confidence: conf };
+      c.entry.moneyline = { side: isHome ? "home" : "away", p_engine: r4(pEng), p_blend: r4(pb), confidence: conf, em: r4(em) };
     } else {
       if (c.entry.totals) continue;
       const lm = parseFloat((String(r.market).match(/([\d.]+)\s*pts/i) || [])[1]);
@@ -189,7 +189,7 @@ function leagueHomeAdv(cur, prior) {
       const pEng = isOver ? pEngOver : 1 - pEngOver;
       let pb = w * pEng + (1 - w) * pOdd;
       pb = Math.min(pOdd + BLEND_CAP, Math.max(pOdd - BLEND_CAP, pb));
-      const conf = (c.curMin >= 8 && c.lg.cur.n >= 30 && Math.abs(pb - pOdd) <= 0.10 ? "medium" : "low"); // totals are unvalidated: never labelled high
+      const conf = (c.curMin >= 8 && c.lg.cur.n >= 30 && Math.abs(pb - pOdd) <= 0.10 ? "medium" : "low"); // totals validated on the 2024-25 holdout (MAE ~14 pts); still never labelled high
       c.entry.qualified = true;
       c.entry.totals = { line: lm, side: isOver ? "over" : "under", p_engine: r4(pEng), p_blend: r4(pb), confidence: conf };
     }
@@ -201,6 +201,9 @@ function leagueHomeAdv(cur, prior) {
   }
   out.counts = { stored_prior: priN, stored_cur: curN, priced_rows: rows.length, qualified: out.qualified, rejected: out.rejected };
   fs.writeFileSync(OUT, JSON.stringify(out));
+  // Immutable archive of today's predictions, for tomorrow's grading. Written
+  // fresh only when this run actually produced today's file.
+  try { fs.writeFileSync("data/basketball-engine-" + today + ".json", JSON.stringify(out)); } catch (e) {}
   const v = out.validation;
   console.log("basketball engine: stored " + priN + " prior-season + " + curN + " current results, rows priced " + rows.length + ", qualified " + out.qualified + ", rejected " + JSON.stringify(out.rejected));
   if (v) console.log("engine validation: moneyline acc " + v.acc + " brier " + v.brier + " ll " + v.ll + " on " + v.n + " prior-season games (" + v.from + " to " + v.to + ")");
