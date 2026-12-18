@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17T03:45:45.543Z",
- "days_covered": 33,
+ "generated": "2026-12-18T00:28:46.515Z",
+ "days_covered": 34,
  "competitions": {
   "eng-championship": {
    "matches": 72,
@@ -25,15 +25,15 @@
    "last": "2026-12-15"
   },
   "eng-league-two": {
-   "matches": 54,
-   "avg_goals": 2.83,
-   "home_win_pct": 48.1,
-   "draw_pct": 22.2,
-   "btts_pct": 55.6,
-   "avg_home_goals": 1.56,
-   "avg_away_goals": 1.28,
+   "matches": 55,
+   "avg_goals": 2.82,
+   "home_win_pct": 47.3,
+   "draw_pct": 23.6,
+   "btts_pct": 56.4,
+   "avg_home_goals": 1.55,
+   "avg_away_goals": 1.27,
    "first": "2026-10-26",
-   "last": "2026-12-15"
+   "last": "2026-12-17"
   },
   "sco-championship": {
    "matches": 13,
