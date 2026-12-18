@@ -553,7 +553,12 @@ function reason(m) {
   try {
     const up = JSON.parse(fs.readFileSync("data/universal-preds.json", "utf8"));
     if (up && up.date === date && up.picks) {
-      const recs = Object.values(up.picks).filter(r => r.best);
+      // TODAY ONLY: the board must never carry a match that kicks off
+      // after today. Tomorrow picks graded void in the tracker (no result
+      // exists yet when the next morning's build grades them), and they
+      // crowded out today's real matches. Kickoff date must equal the
+      // build date; the fallback pool below is already d0.json (today).
+      const recs = Object.values(up.picks).filter(r => r.best && ((r.ko || r.kd || "") + "").slice(0, 10) === date);
       const rank = r => { const b = r.best, c = b.confidence || {}; return [(c.label === "High" ? 0 : 1), -(c.tier || 0), -b.p_adj]; };
       recs.sort((a, b) => { const ka = rank(a), kb = rank(b); for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]; return 0; });
       engineRecs = recs;
