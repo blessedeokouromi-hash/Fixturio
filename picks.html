@@ -189,7 +189,6 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <section class="intro"><h2>Today’s top 10</h2><p id="sub">Loading today’s picks…</p>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="add" onclick="shareImage()">Share as image</button></div></section>
 <div class="adslot" id="ad-banner"></div><div id="acca"></div><div id="track"></div>
-<div id="rec"></div>
 <div id="hero"></div>
 <div id="tiers"></div>
 <div class="bet-cta" data-banner="1"></div><div class="advt">Advertisement</div><div id="ad-native"></div>
@@ -267,11 +266,6 @@ function draw(){
   if(window.slipRepaint)slipRepaint();
 }
 
-function toggleRec(){
-  const e=$("recList");
-  e.hidden=!e.hidden;
-  $("recBtn").textContent=e.hidden?"See those picks":"Hide those picks";
-}
 
 function renderTrack(t){
   const box=$("track");
@@ -280,36 +274,9 @@ function renderTrack(t){
   const cell=(label,x)=>'<div class="trk"><small>'+label+'</small><b>'+x.won+' of '+(x.won+x.lost)+' won</b><span>'+pct2(x)+' hit rate</span></div>';
   box.innerHTML='<section class="rec"><b class="rt">Our public record</b><div class="trks">'+cell("Last 7 days",t.d7)+cell("Last 30 days",t.d30)+'</div><p class="msg0">We grade every published pick after full time and show the real results — including losses. No hidden tips. Tracking since '+esc(t.since)+'.</p></section>';
 }
-function record(hist){
-  const box=$("rec");
-  const days=(hist&&hist.days)||[];
-  if(!days.length){
-    box.innerHTML='<section class="rec"><b class="rt">Track record</b><p class="msg0">Results tracking starts after the next morning update. Every pick will be marked won or lost, including the losses.</p></section>';
-    return;
-  }
-  const last=days[days.length-1];
-  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
-  const label=last.date===y?"Yesterday":new Date(last.date+"T12:00:00Z").toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
-  const fin=last.won+last.lost;
-  const recent=days.slice(-30);
-  let w=0,l=0;
-  const t={Bankers:[0,0],Solid:[0,0],Brave:[0,0]};
-  recent.forEach(d=>d.picks.forEach(p=>{
-    if(p.result!=="won"&&p.result!=="lost")return;
-    const k=p.probability>=80?"Bankers":p.probability>=65?"Solid":"Brave";
-    if(p.result==="won"){w++;t[k][0]++;}else{l++;t[k][1]++;}
-  }));
-  const pct=(a,b)=>b?Math.round(a*100/b)+"%":"–";
-  let h='<section class="rec"><div class="rh"><div><small>'+esc(label)+"</small><b>"+(fin?last.won+" of "+fin+" picks won":"No finished picks")+'</b></div></div></div>';
-  h+='<div class="dots" aria-hidden="true">'+last.picks.map(p=>'<i class="'+(p.result==="won"?"w":p.result==="lost"?"l":"")+'"></i>').join("")+"</div>";
-  h+='<div class="tr2">'+["Bankers","Solid","Brave"].filter(k=>t[k][0]+t[k][1]).map(k=>"<span>"+k+" <b>"+pct(t[k][0],t[k][0]+t[k][1])+"</b> ("+t[k][0]+" of "+(t[k][0]+t[k][1])+")</span>").join("")+"</div>";
-  h+='<button id="recBtn" class="link" onclick="toggleRec()">See those picks</button><div id="recList" class="rl" hidden>'+last.picks.map(p=>'<div><span class="'+(p.result==="won"?"w":p.result==="lost"?"l":"v")+'">'+(p.result==="won"?"Won":p.result==="lost"?"Lost":"Void")+"</span><span>"+esc(p.match)+"<br>"+esc(p.market)+"</span><span>"+esc(p.score||"")+"</span></div>").join("")+"</div></section>";
-  box.innerHTML=h;
-}
 
 $("date").textContent=new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
 fetch("/track.json").then(r=>r.ok?r.json():null).then(renderTrack).catch(()=>renderTrack(null));
-fetch("/history.json").then(r=>r.ok?r.json():null).then(record).catch(()=>record(null));
 function pickPaint(d){
   picks=(d.picks||[]).slice(0,10);
   acca=d.acca||null;
