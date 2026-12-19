@@ -607,6 +607,25 @@
   "poss_a": 44,
   "t": "2026-12-14T00:33:13.454Z"
  },
+ "1576566": {
+  "date": "2026-12-18T20:15:00+00:00",
+  "league": "Segunda Liga / Portugal",
+  "home": "Academica",
+  "away": "AVS",
+  "corners_h": 5,
+  "corners_a": 4,
+  "yellow_h": 3,
+  "yellow_a": 2,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 12,
+  "shots_a": 12,
+  "shots_on_h": 5,
+  "shots_on_a": 5,
+  "poss_h": 48,
+  "poss_a": 52,
+  "t": "2026-12-19T02:59:47.827Z"
+ },
  "1584493": {
   "date": "2026-12-12T13:00:00+00:00",
   "league": "Süper Lig / Turkey",
