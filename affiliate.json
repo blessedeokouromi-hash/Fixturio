@@ -15,7 +15,7 @@
   "match_text": "Like our read on this match? 1xBet has live prices on every market.",
   "slip_text": "Slip ready. Stake it where the odds are live.",
   "bonus_text": "",
-  "_docs": "Set enabled to true. url/brand/cta_* at the top level is the default partner. partners[] lists every approved affiliate; each entry needs url and brand (optional cta_* overrides). affiliate.js picks ONE partner per visitor (stored in localStorage fx_aff_pick) so every CTA on their visit matches one brand. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim. ad_text/bonus_text per partner feed the house-ad advert shown in the app's ad slots (#ad-banner, #ad-native) when no third-party ad zone is active.",
+  "_docs": "Set enabled to true. url/brand/cta_* at the top level is the default partner. partners[] lists every approved affiliate; each entry needs url and brand (optional cta_* overrides). affiliate.js rotates the big ad slots through all partners every ~6s (fx_aff_pick still governs contextual match/slip CTAs). ad_text is the first description line, ad_sub the second, bonus_text the lime bonus line; every brand card must render the same rows (text, second line, button, fine print) so rotation never shifts the page layout. Edit any cta_* or *_text field to change wording. Put a verified welcome-bonus offer in bonus_text to show it; leave it empty to show no bonus claim. ad_text/bonus_text per partner feed the house-ad advert shown in the app's ad slots (#ad-banner, #ad-native) when no third-party ad zone is active.",
   "partners": [
     {
       "brand": "1xBet",
@@ -26,12 +26,14 @@
     {
       "brand": "Afropari",
       "url": "https://aplink.digital/L?tag=d_6437905m_147572c_&site=6437905&ad=147572",
-      "ad_text": "Back your picks on Afropari. Odds on every match we cover."
+      "ad_text": "Back your picks on Afropari.",
+      "ad_sub": "Odds on every match we cover."
     },
     {
       "brand": "22Bet",
       "url": "https://che.fluxbrox.com/redirect.aspx?pid=203780&bid=1756&lpid=1844",
-      "ad_text": "Back your picks on 22Bet. Odds on every match we cover."
+      "ad_text": "Back your picks on 22Bet.",
+      "ad_sub": "Odds on every match we cover."
     }
   ]
 }
