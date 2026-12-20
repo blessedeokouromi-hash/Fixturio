@@ -57,7 +57,8 @@
     +".betslip .betfine{color:rgba(255,255,255,.78)}"
     +"@media(max-width:640px){.betrow{flex-direction:column;align-items:stretch}.betrow .betbtn{width:100%}}";
     document.head.appendChild(st);
-    fill();setInterval(fill,1200);
+    fill();setInterval(fill,1200);lockHeight();
+    var rzT=null;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(lockHeight,200);});
   }).catch(function(){});
   function brand(){return esc(cfg.brand||"1xBet");}
   function link(text,aria){
@@ -116,6 +117,34 @@
       +esc(pc.cta_banner||("Place Your Bet on "+b))+'</a>'
       +'<p class="fxad-fine">18+. T&amp;Cs apply. Opens the bookmaker in a new tab. Please gamble responsibly.</p>'
       +'</section>';
+  }
+  /* The partner cards wrap their copy differently, so the slot's height
+     changed on every 6s rotation and the whole page below it jumped.
+     Measure every partner once at the slot's real width and pin the slot
+     to the tallest card, so rotation swaps content in place. */
+  function lockHeight(){
+    var parts=(ALL&&ALL.partners&&ALL.partners.length)?ALL.partners:null;
+    if(!parts||parts.length<2)return;
+    var live=document.querySelector("#ad-banner .fxad,#ad-native .fxad");
+    var w=live?live.getBoundingClientRect().width:0;
+    if(!w)return;
+    var probe=document.createElement("div");
+    probe.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none";
+    probe.style.width=w+"px";
+    document.body.appendChild(probe);
+    var max=0;
+    for(var i=0;i<parts.length;i++){
+      probe.innerHTML=houseAd(false,mrg(parts[i]));
+      var h=probe.firstElementChild?probe.firstElementChild.getBoundingClientRect().height:0;
+      if(h>max)max=h;
+    }
+    probe.parentNode.removeChild(probe);
+    if(max>0){
+      var old=document.getElementById("fxad-lock");if(old)old.parentNode.removeChild(old);
+      var st2=document.createElement("style");st2.id="fxad-lock";
+      st2.textContent=".fxad:not(.fxad-c){min-height:"+Math.ceil(max+1)+"px}";
+      document.head.appendChild(st2);
+    }
   }
   /* The empty third-party ad slots (#ad-banner, #ad-native) now carry our own
      affiliate advert for the visitor's picked partner. If an ad network zone is
