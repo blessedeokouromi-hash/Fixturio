@@ -72,10 +72,29 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #slipname::placeholder{color:var(--mu)}
 .sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
 .fxmsg{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#07090D;color:#F2F5F7;font:700 14px Manrope,system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:99999;max-width:88vw;text-align:center}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/fx.css"><style id="fxshell-int">
+
+/* Fixturio shell integration (ui-redesign) */
+#themeBtn{display:none!important}
+body>#fxtzToggle{display:none!important}
+.fx-topbar #fxtzToggle{display:inline-flex!important;position:static!important;right:auto!important;bottom:auto!important;align-items:center;height:32px;padding:0 10px;border:1px solid var(--fx-hair);border-radius:99px;background:var(--fx-s1);color:var(--fx-tx-2);font:700 11px var(--fx-font-ui);white-space:nowrap}
+.fx-authpill{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--fx-mint);color:var(--fx-mint-ink);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;margin-left:8px}
+.fx-mbrand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--fx-tx);font-weight:800;font-size:15px;letter-spacing:-.02em;margin-right:4px;white-space:nowrap}
+.fx-mbrand img{width:26px;height:26px;border-radius:7px;flex:none}
+.fx-mbrand small{font-weight:600;font-size:11px;color:var(--fx-tx-3);margin-left:2px}
+.fx-moregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.fx-moregrid a{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--fx-hair);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--fx-tx-2);text-decoration:none}
+.fx-moregrid a:hover{background:var(--fx-s2)}
+.fx-search{min-width:0}
+.fx-moregrid button{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--fx-hair);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--fx-tx-2);background:var(--fx-bg);font-family:var(--fx-font-ui);cursor:pointer}
+.fx-moregrid button:hover{background:var(--fx-s2)}
+@media(min-width:1024px){.fx-mbrand b,.fx-mbrand small{display:none}}
+@media(max-width:767px){.fx-authpill{padding:0 11px;font-size:12px}.fx-topbar .fx-icon-btn{width:32px;height:32px}.fx-search{display:none}.fx-topbar #fxThemeBtn{display:none}.fx-mbrand small{display:none}}
+@media(max-width:1023px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}.fx-tabbar{display:block}}
+.fx-topbar .wbpill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid rgba(74,222,156,.4);border-radius:99px;background:rgba(74,222,156,.16);color:#16A66A;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap;margin-left:8px}
 </style></head>
 <body>
-<header class="top"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b><a href="/">Home</a></header><nav class="tabs tabsx"><a href="/">Home</a><a href="/live.html">Football</a><a href="/picks.html">Top 10</a><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/saved.html">Saved</a><a href="/tools.html">Tools</a><a href="/betcode.html">Codes</a><a href="/community.html">Community</a><a href="/profile.html">Profile</a><a href="/builder.html">Builder</a><a href="/wallet.html">Wallet</a></nav>
-<div class="wrap">
+<aside class="fx-side" id="fxside"><a class="brand" href="/"><i>F</i><span class="lbl">Fixturio</span></a><nav><span class="grp">Core</span><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></a><a href="/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span class="lbl">Live scores</span></a><a href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg><span class="lbl">Top 10 picks</span></a><a href="/basketball.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span class="lbl">Basketball</span></a><a href="/standings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="lbl">Standings</span></a><span class="grp">Media &amp; tools</span><a href="/news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="lbl">News</span></a><a href="/video.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="lbl">Video</span></a><a href="/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 1 0 4 4l3 3-2 2-3-3a4 4 0 0 1-4-4zM4 20l7-7"/></svg><span class="lbl">Tools</span></a><a href="/betcode.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg><span class="lbl">Codes</span></a><a href="/corner-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Corner Kick AI</span></a><span class="grp">Account</span><a href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-4.5 6-4.5s6 1.5 6 4.5"/></svg><span class="lbl">Community</span></a><a href="/saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="lbl">Saved</span></a><a href="/wallet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span class="lbl">Wallet</span></a><a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg><span class="lbl">Profile</span></a></nav><div class="foot"><button class="fx-collapse" id="fxcollapse" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg><span class="lbl">Collapse</span></button></div></aside><header class="fx-topbar"><a class="fx-mbrand" href="/"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b><small id="date"></small></a><button class="fx-icon-btn" id="fxBellBtn" aria-label="Match notifications"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="fx-icon-btn" id="fxThemeBtn" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a id="authlnk" class="fx-authpill" href="/auth.html">Sign in</a><button class="fx-ai-trigger" id="fxAiBtn" aria-label="AI tools">&#10022; <span class="ai-t">AI tools</span></button></header><div class="wrap">
 <h1>Best picks worldwide</h1>
 <p class="note" id="note">Loading today's picks…</p>
 <div class="filters" id="mktF"></div>
@@ -83,7 +102,7 @@ body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
 <div class="list" id="list"></div>
 <p class="note" style="padding:0 16px 24px">Probabilities come from a Dixon-Coles model fitted on each league's own stored results and backtested chronologically. Estimates, not guarantees. 18+ only. Predictions are estimates, not guarantees.</p>
 </div>
-<script src="/tabbar.js?v=10" defer></script>
+
 <script>
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function koTxt(p){try{if(!p.ko)return"";var dt=new Date(p.ko);if(isNaN(dt)||String(p.ko).length<=10)return"";return new Intl.DateTimeFormat("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:(window.FXTZ?FXTZ.zone():"Africa/Lagos")}).format(dt)+(window.FXTZ?FXTZ.suffix():" WAT");}catch(e){return"";}}
@@ -301,4 +320,42 @@ function bkCopy(btn){
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",slipLoad);}else{slipLoad();}
 </script>
 <script src="/ads.js" defer></script>
+<nav class="fx-tabbar" aria-label="Primary"><div class="in"><a class="fx-tab" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a class="fx-tab" href="/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>Live</a><a class="fx-tab" href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg>Top 10</a><button class="fx-tab fx-center" id="fxAiTab" aria-label="AI tools"><span class="mid">&#10022;</span><span style="margin-top:-8px">AI tools</span></button><button class="fx-tab" id="fxMoreTab" aria-label="More pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g></svg>More</button></div></nav>
+<div class="fx-sheet" id="fxAiSheet" role="dialog" aria-label="AI tools">
+  <h4>AI tools</h4>
+  <a class="opt" href="/scan.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 7 1.5-2h5L16 7"/><circle cx="12" cy="13" r="3.5"/></svg></span><div style="text-align:left"><b>Screenshot to slip</b><span>Upload a slip image, we find the matches</span></div></a>
+  <a class="opt" href="/betcode.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M13 8v9" stroke-dasharray="2 3"/></svg></span><div style="text-align:left"><b>Convert a booking code</b><span>51 bookmakers supported</span></div></a>
+  <a class="opt" href="/corner-ai.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21V4"/><path d="M7 5l10 3-10 3"/></svg></span><div style="text-align:left"><b>Corner Kick AI</b><span>Backtested corner intelligence</span></div></a>
+</div>
+<div class="fx-sheet" id="fxMoreSheet" role="dialog" aria-label="More pages"><h4>More</h4><div class="fx-moregrid"><a href="/basketball.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/profile.html">Profile</a><a href="/auth.html">Sign in / Account</a><button id="fxMoreTheme" type="button">Switch to light theme</button></div></div>
+<script id="fxshell-js">
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var root=document.documentElement;
+  function applyTheme(n){root.setAttribute('data-theme',n);try{localStorage.setItem('fx-theme-v2',n)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',n==='dark'?'#0C1626':'#F2F5FA');var lb=$('#fxMoreTheme');if(lb)lb.textContent=n==='dark'?'Switch to light theme':'Switch to dark theme';}
+  var tb=$('#fxThemeBtn'),mth=$('#fxMoreTheme');
+  if(tb)tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+  if(mth){mth.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});mth.textContent=root.getAttribute('data-theme')==='dark'?'Switch to light theme':'Switch to dark theme';}
+  var side=$('#fxside'),col=$('#fxcollapse');
+  if(col&&side)col.addEventListener('click',function(){var m=side.classList.toggle('min');document.body.classList.toggle('side-min',m)});
+  function closeSheets(){var a=$('#fxAiSheet'),b=$('#fxMoreSheet');if(a)a.classList.remove('open');if(b)b.classList.remove('open')}
+  function open_(el){closeSheets();if(el)el.classList.add('open')}
+  var ab=$('#fxAiBtn'),at=$('#fxAiTab'),mt=$('#fxMoreTab');
+  if(ab)ab.addEventListener('click',function(){open_($('#fxAiSheet'))});
+  if(at)at.addEventListener('click',function(){open_($('#fxAiSheet'))});
+  if(mt)mt.addEventListener('click',function(){open_($('#fxMoreSheet'))});
+  document.addEventListener('click',function(e){var s=e.target.closest?e.target.closest('.fx-sheet'):null;if(s&&!e.target.closest('.opt'))closeSheets()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheets()});
+  var bb=$('#fxBellBtn');
+  if(bb)bb.addEventListener('click',function(){try{Notification.requestPermission().then(function(p){if(p==='granted')bb.style.color='var(--fx-mint)';});}catch(e){}});
+  function moveTz(){
+    var t=document.getElementById('fxtzToggle');
+    if(t&&!t.getAttribute('data-fxmoved')){
+      t.setAttribute('data-fxmoved','1');
+      var top=$('.fx-topbar');if(top)top.insertBefore(t,top.querySelector('.fx-authpill')||top.lastChild);
+    }
+  }
+  moveTz();document.addEventListener('DOMContentLoaded',moveTz);setTimeout(moveTz,900);
+})();
+</script>
 </body></html>
