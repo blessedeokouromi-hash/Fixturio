@@ -515,14 +515,8 @@ $("copy").addEventListener("click",slipImage);
   var orb=document.createElement('button');orb.id='fxOrb';orb.className='fx-orb';orb.type='button';orb.setAttribute('aria-label','AI tools');orb.innerHTML='<img src="/mascot.webp" alt="" width="54" height="54" draggable="false">';
   document.body.appendChild(orb);
   function clampOrb(x,y){var r=orb.getBoundingClientRect();return[Math.min(Math.max(4,x),innerWidth-r.width-4),Math.min(Math.max(4,y),innerHeight-r.height-4)]}
-  try{var op=JSON.parse(localStorage.getItem('fx-orb-pos')||'null');if(op&&typeof op.x==='number'){var oc=clampOrb(op.x,op.y);orb.style.left=oc[0]+'px';orb.style.top=oc[1]+'px';orb.style.right='auto';orb.style.bottom='auto';}}catch(e){}
-  var ox=null,oy=null,osx=0,osy=0,odist=0,ojust=false;
   orb.addEventListener('contextmenu',function(ev){ev.preventDefault()});
-  orb.addEventListener('pointerdown',function(e){ox=e.clientX;oy=e.clientY;var r=orb.getBoundingClientRect();osx=r.left;osy=r.top;odist=0;try{orb.setPointerCapture(e.pointerId)}catch(err){}orb.classList.add('drag')});
-  orb.addEventListener('pointermove',function(e){if(ox==null)return;var dx=e.clientX-ox,dy=e.clientY-oy;odist+=Math.abs(dx)+Math.abs(dy);if(odist<6)return;var r=orb.getBoundingClientRect(),c=clampOrb(r.left+dx,r.top+dy);orb.style.left=c[0]+'px';orb.style.top=c[1]+'px';orb.style.right='auto';orb.style.bottom='auto';ox=e.clientX;oy=e.clientY});
-  orb.addEventListener('pointerup',function(){orb.classList.remove('drag');if(ox!=null){if(odist<30){orb.style.left=osx+'px';orb.style.top=osy+'px';var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)}else{try{var r=orb.getBoundingClientRect();localStorage.setItem('fx-orb-pos',JSON.stringify({x:r.left,y:r.top}))}catch(err){}}}ox=oy=null;ojust=true;setTimeout(function(){ojust=false},600)});
-  orb.addEventListener('pointercancel',function(){orb.classList.remove('drag');if(ox!=null&&odist>=30){try{var r=orb.getBoundingClientRect();localStorage.setItem('fx-orb-pos',JSON.stringify({x:r.left,y:r.top}))}catch(err){}}ox=oy=null;ojust=true;setTimeout(function(){ojust=false},600)});
-  orb.addEventListener('click',function(){if(!ojust){var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)}});
+  orb.addEventListener('click',function(){var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)});
 
   function moveTz(){
     var t=document.getElementById('fxtzToggle');

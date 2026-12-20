@@ -237,7 +237,7 @@ html[data-theme="light"] .fx-skel:after{background:linear-gradient(90deg,transpa
 .fx-side nav button.fx-ai-open:hover{background:var(--fx-s1);color:var(--fx-tx)}
 #fxScrim{position:fixed;inset:0;z-index:85;background:rgba(3,6,10,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s ease}
 #fxScrim.on{opacity:1;pointer-events:auto}
-.fx-orb{position:fixed;right:14px;bottom:104px;width:54px;height:54px;border-radius:999px;border:0;padding:0;background:#0d1120;overflow:hidden;z-index:75;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;font-family:var(--fx-font-ui);animation:fx-orb-pulse 2.8s ease-out infinite}
+.fx-orb{position:fixed;right:14px;bottom:104px;width:54px;height:54px;border-radius:999px;border:0;padding:0;background:#0d1120;overflow:hidden;z-index:75;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;font-family:var(--fx-font-ui);animation:fx-orb-pulse 2.8s ease-out infinite}
 .fx-orb img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;pointer-events:none}
-.fx-orb:active,.fx-orb.drag{cursor:grabbing;transform:scale(1.1);animation:none}
+.fx-orb:active{transform:scale(1.08);animation:none}
 @keyframes fx-orb-pulse{0%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 14px 2px rgba(59,130,246,.35),0 0 0 0 rgba(139,92,246,.4)}70%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px 5px rgba(139,92,246,.45),0 0 0 14px transparent}100%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 14px 2px rgba(59,130,246,.35),0 0 0 0 transparent}}
