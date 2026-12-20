@@ -578,7 +578,7 @@ loadBookies();
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheets()});
   var bb=$('#fxBellBtn');
   if(bb)bb.addEventListener('click',function(){try{Notification.requestPermission().then(function(p){if(p==='granted')bb.style.color='var(--fx-mint)';});}catch(e){}});
-  var orb=document.createElement('button');orb.id='fxOrb';orb.className='fx-orb';orb.type='button';orb.setAttribute('aria-label','AI tools');orb.innerHTML='&#10022;';
+  var orb=document.createElement('button');orb.id='fxOrb';orb.className='fx-orb';orb.type='button';orb.setAttribute('aria-label','AI tools');orb.innerHTML='<img src="/mascot.webp" alt="" width="54" height="54" draggable="false">';
   document.body.appendChild(orb);
   function clampOrb(x,y){var r=orb.getBoundingClientRect();return[Math.min(Math.max(4,x),innerWidth-r.width-4),Math.min(Math.max(4,y),innerHeight-r.height-4)]}
   try{var op=JSON.parse(localStorage.getItem('fx-orb-pos')||'null');if(op&&typeof op.x==='number'){var oc=clampOrb(op.x,op.y);orb.style.left=oc[0]+'px';orb.style.top=oc[1]+'px';orb.style.right='auto';orb.style.bottom='auto';}}catch(e){}
