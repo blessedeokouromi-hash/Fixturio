@@ -5,7 +5,7 @@
   // visible on every page, one cheap call to our own wallet API per page.
   function paintWallet(){
     try{
-      var top=document.querySelector('.top');
+      var top=document.querySelector('.top')||document.querySelector('.fx-topbar');
       if(!top||/wallet\.html$/.test(location.pathname))return;
       if(!user){var old=document.getElementById('wbal');if(old)old.remove();wbalDone=null;return;}
       if(wbalDone)return;
@@ -16,7 +16,7 @@
           var p=document.getElementById('wbal');
           if(!p){
             p=document.createElement('a');p.id='wbal';p.className='wbpill';p.href='/wallet.html';p.title='Wallet balance';
-            var lnk=top.querySelector('a.authlnk');
+            var lnk=top.querySelector('a.authlnk')||top.querySelector('.fx-authpill');
             if(lnk)top.insertBefore(p,lnk);else top.appendChild(p);
           }
           p.textContent='\u20a6'+((d.balance||0)/100).toLocaleString('en-NG');
