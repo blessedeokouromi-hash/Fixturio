@@ -197,8 +197,10 @@ conv();
   if(mth){mth.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});mth.textContent=root.getAttribute('data-theme')==='dark'?'Switch to light theme':'Switch to dark theme';}
   var side=$('#fxside'),col=$('#fxcollapse');
   if(col&&side)col.addEventListener('click',function(){var m=side.classList.toggle('min');document.body.classList.toggle('side-min',m)});
-  function closeSheets(){var a=$('#fxAiSheet'),b=$('#fxMoreSheet');if(a)a.classList.remove('open');if(b)b.classList.remove('open')}
-  function open_(el){closeSheets();if(el)el.classList.add('open')}
+  var scrim=document.createElement('div');scrim.id='fxScrim';document.body.appendChild(scrim);
+  function closeSheets(){var a=$('#fxAiSheet'),b=$('#fxMoreSheet');if(a)a.classList.remove('open');if(b)b.classList.remove('open');scrim.classList.remove('on')}
+  function open_(el){closeSheets();if(el){el.classList.add('open');scrim.classList.add('on')}}
+  scrim.addEventListener('click',closeSheets);
   var mt=$('#fxMoreTab');
   document.querySelectorAll('.fx-ai-open').forEach(function(b){b.addEventListener('click',function(){open_($('#fxAiSheet'))})});
   if(mt)mt.addEventListener('click',function(){open_($('#fxMoreSheet'))});
@@ -213,9 +215,9 @@ conv();
   var ox=null,oy=null,omoved=false,ojust=false;
   orb.addEventListener('contextmenu',function(ev){ev.preventDefault()});
   orb.addEventListener('pointerdown',function(e){ox=e.clientX;oy=e.clientY;omoved=false;try{orb.setPointerCapture(e.pointerId)}catch(err){}orb.classList.add('drag')});
-  orb.addEventListener('pointermove',function(e){if(ox==null)return;var dx=e.clientX-ox,dy=e.clientY-oy;if(!omoved&&Math.abs(dx)+Math.abs(dy)<8)return;omoved=true;var r=orb.getBoundingClientRect(),c=clampOrb(r.left+dx,r.top+dy);orb.style.left=c[0]+'px';orb.style.top=c[1]+'px';orb.style.right='auto';orb.style.bottom='auto';ox=e.clientX;oy=e.clientY});
-  orb.addEventListener('pointerup',function(){orb.classList.remove('drag');if(ox!=null){if(omoved){try{var r=orb.getBoundingClientRect();localStorage.setItem('fx-orb-pos',JSON.stringify({x:r.left,y:r.top}))}catch(err){}}else{open_($('#fxAiSheet'))}}ox=oy=null;ojust=true;setTimeout(function(){ojust=false},450)});
-  orb.addEventListener('click',function(){if(!ojust)open_($('#fxAiSheet'))});
+  orb.addEventListener('pointermove',function(e){if(ox==null)return;var dx=e.clientX-ox,dy=e.clientY-oy;if(!omoved&&Math.abs(dx)+Math.abs(dy)<5)return;omoved=true;var r=orb.getBoundingClientRect(),c=clampOrb(r.left+dx,r.top+dy);orb.style.left=c[0]+'px';orb.style.top=c[1]+'px';orb.style.right='auto';orb.style.bottom='auto';ox=e.clientX;oy=e.clientY});
+  orb.addEventListener('pointerup',function(){orb.classList.remove('drag');if(ox!=null){if(omoved){try{var r=orb.getBoundingClientRect();localStorage.setItem('fx-orb-pos',JSON.stringify({x:r.left,y:r.top}))}catch(err){}}else{var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)}}ox=oy=null;ojust=true;setTimeout(function(){ojust=false},450)});
+  orb.addEventListener('click',function(){if(!ojust){var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)}});
 
   function moveTz(){
     var t=document.getElementById('fxtzToggle');
