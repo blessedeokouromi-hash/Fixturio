@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T00:30:07.626Z",
+ "generated": "2026-12-20T02:37:57.387Z",
  "date": "2026-12-20",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-19",
   "stale_days": 1,
-  "generated": "2026-12-20T00:30:07.626Z"
+  "generated": "2026-12-20T02:37:57.388Z"
  },
  "validation_summary": {
   "n": 8884,
@@ -2758,10 +2758,10 @@
   }
  },
  "counts": {
-  "fixtures_matched": 677,
-  "with_pick": 549,
+  "fixtures_matched": 678,
+  "with_pick": 550,
   "rejected": {
-   "league_too_small": 17,
+   "league_too_small": 19,
    "thin_team_history": 17,
    "league_baseline_outlier": 4,
    "identity_excluded": 3
@@ -116916,6 +116916,222 @@
     "lg_matches": 35,
     "home_n": 4,
     "away_n": 3
+   }
+  },
+  "1648558": {
+   "id": "1648558",
+   "nm": [
+    "Salitas",
+    "Comoé"
+   ],
+   "lg": "ligue",
+   "kd": "2026-12-20",
+   "ln": "Ligue 1",
+   "cn": "Burkina-Faso",
+   "ko": "2026-12-20T15:30:00+00:00",
+   "model": {
+    "lh": 1.869,
+    "la": 0.692
+   },
+   "baseline": {
+    "avg_goals": 1.94,
+    "avg_home": 1.09,
+    "avg_away": 0.86,
+    "n": 35
+   },
+   "team_flags": {
+    "new_league_h": true,
+    "new_league_a": true
+   },
+   "probs": {
+    "pH": 0.6494,
+    "pD": 0.2244,
+    "pA": 0.1262,
+    "pO05": 0.9178,
+    "pU05": 0.0822,
+    "pO15": 0.7301,
+    "pU15": 0.2699,
+    "pO25": 0.4718,
+    "pU25": 0.5282,
+    "pO35": 0.2556,
+    "pU35": 0.7444,
+    "pO45": 0.1172,
+    "pU45": 0.8828,
+    "pBttsY": 0.4275,
+    "pBttsN": 0.5725,
+    "pDC1X": 0.8738,
+    "pDC12": 0.7756,
+    "pDCX2": 0.3506,
+    "pOdd": 0.487,
+    "pEven": 0.513,
+    "pHTO05": 0.8457,
+    "pHTU05": 0.1543,
+    "pHTO15": 0.5574,
+    "pHTU15": 0.4426,
+    "pATO05": 0.4996,
+    "pATU05": 0.5004,
+    "pATO15": 0.1531,
+    "pATU15": 0.8469,
+    "pDNBH": 0.8373,
+    "pDNBA": 0.1627,
+    "pEH1H": 0.3943,
+    "pEH2H": 0.191,
+    "pEH1A": 0.0348,
+    "pEH2A": 0.0069,
+    "pHCS": 0.5004,
+    "pACS": 0.1543,
+    "pWTNH": 0.4182,
+    "pWTNA": 0.0721,
+    "pXBH": 0.2312,
+    "pXBD": 0.1422,
+    "pXBA": 0.0541,
+    "pXNH": 0.4182,
+    "pXND": 0.0822,
+    "pXNA": 0.0721,
+    "pEG0": 0.0822,
+    "pEG1": 0.1877,
+    "pEG2": 0.2582,
+    "pEG3": 0.2162,
+    "pEG4": 0.1385,
+    "pHEG0": 0.1543,
+    "pHEG1": 0.2883,
+    "pHEG2": 0.2695,
+    "pHEG3": 0.1679,
+    "pAEG0": 0.5004,
+    "pAEG1": 0.3464,
+    "pAEG2": 0.1199,
+    "pAEG3": 0.0277,
+    "pMG12": 0.446,
+    "pMG23": 0.4744,
+    "pMG34": 0.3547,
+    "pMG45": 0.2094,
+    "pHMG12": 0.5578,
+    "pHMG23": 0.4373,
+    "pAMG12": 0.4664,
+    "pAMG23": 0.1476
+   },
+   "best": {
+    "market": "DC",
+    "sel": "Home or draw",
+    "p": 0.8738,
+    "p_adj": 0.7714,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.741,
+     "validated_n": 27
+    }
+   },
+   "rejected": null,
+   "alts": [
+    {
+     "m": "O/U",
+     "sel": "Under 4.5",
+     "p": 0.8828,
+     "p_adj": 0.8828,
+     "t": "U4.5",
+     "label": "Medium",
+     "tier": 0.963,
+     "vN": 27
+    },
+    {
+     "m": "2H",
+     "sel": "2H Under 2.5",
+     "p": 0.8263,
+     "p_adj": 0.8263,
+     "t": "SHU25",
+     "label": "Medium",
+     "tier": 0.909,
+     "vN": 11
+    },
+    {
+     "m": "2H",
+     "sel": "2H Home or draw",
+     "p": 0.8643,
+     "p_adj": 0.7848,
+     "t": "SHDC1X",
+     "label": "Medium",
+     "tier": 0.727,
+     "vN": 11
+    },
+    {
+     "m": "DC",
+     "sel": "Home or draw",
+     "p": 0.8738,
+     "p_adj": 0.7714,
+     "t": "DC1X",
+     "label": "Medium",
+     "tier": 0.741,
+     "vN": 27
+    },
+    {
+     "m": "TT",
+     "sel": "Away under 1.5",
+     "p": 0.8469,
+     "p_adj": 0.7652,
+     "t": "ATU15",
+     "label": "Medium",
+     "tier": 0.741,
+     "vN": 27
+    },
+    {
+     "m": "O/U",
+     "sel": "Under 3.5",
+     "p": 0.7444,
+     "p_adj": 0.7444,
+     "t": "U3.5",
+     "label": "Medium",
+     "tier": 0.852,
+     "vN": 27
+    },
+    {
+     "m": "2H",
+     "sel": "2H Over 0.5",
+     "p": 0.7606,
+     "p_adj": 0.7412,
+     "t": "SHO05",
+     "label": "Medium",
+     "tier": 0.727,
+     "vN": 11
+    },
+    {
+     "m": "1H",
+     "sel": "1H Home or draw",
+     "p": 0.8702,
+     "p_adj": 0.7346,
+     "t": "FHDC1X",
+     "label": "Medium",
+     "tier": 0.636,
+     "vN": 11
+    },
+    {
+     "m": "1H",
+     "sel": "1H Under 1.5",
+     "p": 0.6875,
+     "p_adj": 0.6577,
+     "t": "FHU15",
+     "label": "Medium",
+     "tier": 0.636,
+     "vN": 11
+    },
+    {
+     "m": "DNB",
+     "sel": "Home (no draw)",
+     "p": 0.8373,
+     "p_adj": 0.6277,
+     "t": "DNBH",
+     "label": "Medium",
+     "tier": 0.529,
+     "vN": 17
+    }
+   ],
+   "reserve": {
+    "h": false,
+    "a": false
+   },
+   "sample": {
+    "lg_matches": 35,
+    "home_n": 4,
+    "away_n": 4
    }
   },
   "1648560": {
