@@ -1,3 +1,4 @@
 data/push-subs.json
 scripts/__pycache__/
 scripts/node_modules/
+_*.png
