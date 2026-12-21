@@ -91,6 +91,7 @@ async function main() {
   const today = byDay[date] || [];
   const tiers = {}; today.forEach(r => { tiers[r.tier] = (tiers[r.tier] || 0) + 1; });
   fs.writeFileSync(OUT, JSON.stringify({ date: date, generated: new Date().toISOString(), source: "build", n: today.length, tiers: tiers, live: today.filter(r => r.live).map(r => r.id), m: today }));
+  if (!MOCK) { try { require("./tennis-elo.js").daily(__dirname + "/.."); } catch (e) { console.log("Elo step skipped: " + String(e).slice(0, 120)); } }
   const summ = dayKeys.map(d => d + ": " + (byDay[d] || []).length).join(", ");
   console.log("Tennis build (" + dayKeys.length + " days: " + summ + "). Live now: " + rows.filter(r => r.live).length + ".");
 }
