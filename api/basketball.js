@@ -1,5 +1,7 @@
 // Basketball picks, served from files the daily job keeps fresh, so any
 // number of visitors costs the basketball API nothing.
+// ?action=tennis serves the tennis scores/fixtures files the same way
+// (Hobby plan caps serverless functions at 12, so tennis shares this file).
 // ?action=live serves the 30-minute live-scores file; ?action=standings
 // serves the weekly NBA/Euroleague tables. No live fallback: basketball
 // data only exists when a build ran with a key.
@@ -7,6 +9,15 @@ module.exports = async (req, res) => {
   try {
     const u = new URL(req.url, "https://x");
     const act = u.searchParams.get("action");
+    if (act === "tennis") {
+      const tdt = (u.searchParams.get("date") || "").match(/^\d{4}-\d{2}-\d{2}$/);
+      const base = "https://" + req.headers.host;
+      const r = await fetch(base + (tdt ? "/data/tn-" + tdt[0] + ".json" : "/data/tennis.json"), { headers: { "Cache-Control": "no-cache" } });
+      if (!r.ok) return res.status(200).json({ date: tdt ? tdt[0] : null, n: 0, tiers: {}, live: [], m: [], empty: true });
+      const d = await r.json();
+      res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+      return res.status(200).json(d);
+    }
     if (act === "live" || act === "standings" || act === "engine") {
       const file = act === "live" ? "/data/basketball-live.json" : act === "engine" ? "/data/basketball-engine.json" : "/data/basketball-standings.json";
       const base = "https://" + req.headers.host;

@@ -365,10 +365,10 @@ async function getJson(url){
 async function loadDay(newOff){
   newOff=Math.max(-7,Math.min(1,newOff));
   const ds=dstr(newOff);
-  const d=await getJson(newOff===0?"/api/tennis":"/api/tennis?date="+ds);
+  const d=await getJson(newOff===0?"/api/basketball?action=tennis":"/api/basketball?action=tennis&date="+ds);
   if(newOff===0&&d&&(!d.m||!d.m.length)){
     for(let i=-1;i>=-7;i--){
-      const t=await getJson("/api/tennis?date="+dstr(i));
+      const t=await getJson("/api/basketball?action=tennis&date="+dstr(i));
       if(t&&t.m&&t.m.length){
         paint(t,i);
         const note=document.createElement("p");
