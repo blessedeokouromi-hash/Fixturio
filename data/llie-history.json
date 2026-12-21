@@ -3707,9 +3707,113 @@
      1
     ]
    ]
+  },
+  "2026-12-20": {
+   "it-serie-c": [
+    [
+     "desenzanocalvina",
+     "cittadella",
+     0,
+     1
+    ],
+    [
+     "dolomitibellunesi",
+     "pergolettese",
+     0,
+     0
+    ],
+    [
+     "interu",
+     "casarano",
+     4,
+     0
+    ],
+    [
+     "unionbrescia",
+     "lumezzane",
+     2,
+     1
+    ],
+    [
+     "folgorecaratese",
+     "ospitaletto",
+     2,
+     1
+    ],
+    [
+     "gianaerminio",
+     "arzignanovalchiampo",
+     3,
+     0
+    ],
+    [
+     "provercelli",
+     "albinoleffe",
+     1,
+     0
+    ],
+    [
+     "perugia",
+     "atalantaii",
+     0,
+     1
+    ],
+    [
+     "catania",
+     "foggia",
+     2,
+     0
+    ],
+    [
+     "lecco",
+     "renate",
+     1,
+     2
+    ],
+    [
+     "treviso",
+     "athleticcarpi",
+     2,
+     1
+    ],
+    [
+     "guidoniamontecelio",
+     "ravenna",
+     2,
+     2
+    ],
+    [
+     "giugliano",
+     "cavese",
+     1,
+     1
+    ]
+   ],
+   "eng-league-two": [
+    [
+     "colchester",
+     "fleetwoodtown",
+     0,
+     1
+    ]
+   ],
+   "it-serie-b": [
+    [
+     "catanzaro",
+     "arezzo",
+     1,
+     1
+    ],
+    [
+     "palermo",
+     "virtusentella",
+     5,
+     0
+    ]
+   ]
   }
  },
- "generated": "2026-12-20T02:37:55.665Z",
+ "generated": "2026-12-21T00:28:40.693Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"

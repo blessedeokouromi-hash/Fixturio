@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-20T02:45:00Z",
+ "generated": "2026-12-21T00:36:11Z",
  "status": "active",
  "usage": {
-  "requests_this_run": 0,
-  "cache_hits": 11,
+  "requests_this_run": 12,
+  "cache_hits": 1,
   "cap": 20
  },
  "leagues": {
@@ -90,6 +90,36 @@
     "code": "corners",
     "group": null
    }
+  },
+  {
+   "id": 19722715,
+   "date": "2026-12-20",
+   "home": "Aberdeen",
+   "away": "Celtic",
+   "corners_home": 5.0,
+   "corners_away": 10.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722711,
+   "date": "2026-12-20",
+   "home": "Rangers",
+   "away": "Hearts",
+   "corners_home": 5.0,
+   "corners_away": 5.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
   }
  ],
  "stat_types_resolved": [
@@ -116,13 +146,21 @@
    "name": "Corners",
    "code": "corners",
    "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
+  },
+  {
+   "id": 34,
+   "name": "Corners",
+   "code": "corners",
+   "group": null
   }
  ],
  "skipped_fixtures": [
-  {
-   "id": 19722058,
-   "reason": "league outside the free-plan targets"
-  },
   {
    "id": 19735080,
    "reason": "league outside the free-plan targets"
@@ -168,10 +206,6 @@
    "reason": "league outside the free-plan targets"
   },
   {
-   "id": 19722715,
-   "reason": "state 1, not finished"
-  },
-  {
    "id": 19722044,
    "reason": "league outside the free-plan targets"
   },
@@ -182,10 +216,6 @@
   {
    "id": 19722050,
    "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722711,
-   "reason": "state 1, not finished"
   },
   {
    "id": 19735077,
@@ -202,6 +232,10 @@
   {
    "id": 19735073,
    "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722049,
+   "reason": "league outside the free-plan targets"
   }
  ],
  "competitions_verified": [
@@ -209,7 +243,7 @@
    "country": "Scotland",
    "league_id": 501,
    "name": "Premiership",
-   "fixtures_with_corner_stats": 4
+   "fixtures_with_corner_stats": 6
   }
  ],
  "note_provider_separation": "Sportmonks records stay separate from the football-data.co.uk dataset; predictions are not generated from provider data until its corner statistic is verified from real responses for the competition."
