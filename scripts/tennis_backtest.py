@@ -7,19 +7,20 @@
 # validate prediction models internally; no mirror data is ever published or
 # served to visitors.
 #
-# What it measures, on a strictly chronological walk so every prediction uses
-# only information available before that match:
-#   1. Match winner: higher tour rank, overall Elo, surface-blended Elo.
-#   2. First-set winner: the Elo favourite taking set 1.
-#   3. Games totals: base rates for best-of-3 totals (descriptive, no model).
-# Every accuracy figure is reported with its sample size (N), the exact date
-# window it covers, and a Wilson 95% interval. A figure without N and period
-# is not allowed to leave this script.
+# Strictly chronological walk: every prediction uses only information that
+# existed before that match. Measured:
+#   1. Match winner: higher tour rank, overall Elo, surface-blend Elo (60/40),
+#      head-to-head record (standalone, needs 2+ prior meetings), recent form
+#      (last-10 win rate, needs 5+ each), and a fixed blend of Elo + form.
+#   2. Calibration: Elo's predicted win probability vs actual, in buckets.
+#   3. First-set winner and games totals base rates.
+# Every accuracy figure carries its sample size, exact window and a Wilson 95%
+# interval. A figure without N and period never leaves this script.
 #
 # Usage: python3 scripts/tennis_backtest.py [--years 2019-2026] [--oos 2026]
 #         [--cache /tmp/tnarch]
-import csv, io, math, os, sys, urllib.request
-from datetime import date
+import csv, math, os, statistics, sys, urllib.request
+from collections import deque
 
 MIRROR = "https://huggingface.co/datasets/Aneeshers/tennis-sackmann-archive/resolve/main"
 
@@ -34,11 +35,8 @@ def load_rows(cache, tour, year):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as f:
             f.write(fetch("%s/%s/%s_matches_%d.csv" % (MIRROR, tour, tour, year)))
-    rows = []
     with open(path, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            rows.append(r)
-    return rows
+        return list(csv.DictReader(f))
 
 def g(r, k, cast=None):
     v = (r.get(k) or "").strip()
@@ -46,23 +44,19 @@ def g(r, k, cast=None):
     try: return cast(v) if cast else v
     except ValueError: return None
 
-# ---- Elo (experience-weighted K, FiveThirtyEight-style) --------------------
 K0 = 250.0
 def kfac(n): return K0 / ((n + 5.0) ** 0.4)
 
 class Elo:
     def __init__(self):
         self.overall, self.surf, self.n = {}, {}, {}
-    def get(self, d, p):
-        return d.get(p, 1500.0)
-    def both(self, p, s):
-        return self.get(self.overall, p), self.get(self.surf, (p, s))
-    def update(self, w, l, s, wn, ln):
+    def get(self, d, p): return d.get(p, 1500.0)
+    def update(self, w, l, s):
         we, le = self.get(self.overall, w), self.get(self.overall, l)
         ws, ls = self.get(self.surf, (w, s)), self.get(self.surf, (l, s))
         e = 1.0 / (1.0 + 10 ** ((le - we) / 400.0))
-        kw, kl = kfac(self.n.get(w, 0)), kfac(self.n.get(l, 0))
-        self.overall[w] = we + kw * (1 - e); self.overall[l] = le - kl * (1 - e)
+        self.overall[w] = we + kfac(self.n.get(w, 0)) * (1 - e)
+        self.overall[l] = le - kfac(self.n.get(l, 0)) * (1 - e)
         es = 1.0 / (1.0 + 10 ** ((ls - ws) / 400.0))
         self.surf[(w, s)] = ws + kfac(self.n.get((w, s), 0)) * (1 - es)
         self.surf[(l, s)] = ls - kfac(self.n.get((l, s), 0)) * (1 - es)
@@ -80,7 +74,6 @@ def wilson(p, n, z=1.96):
 def pct(x): return "%.1f%%" % (100 * x)
 
 def parse_first_set(score):
-    # First token like "6-4" (ignores "7-6(5-3)" tails, walkovers, retire tags kept).
     for tok in (score or "").replace("RET", " ").replace("W/O", " ").split():
         if "-" in tok:
             a, _, b = tok.partition("-")
@@ -88,107 +81,151 @@ def parse_first_set(score):
                 return (1 if int(a) > int(b) else 2)
     return None
 
+def total_games(score):
+    toks = [t for t in (score or "").replace("RET", " ").replace("W/O", " ")
+             .replace("DEF", " ").split() if "-" in t]
+    if not toks: return None
+    tot = 0
+    for t in toks:
+        a = t.split("-")[0]; b = t.split("-")[1].split("(")[0]
+        if not (a.isdigit() and b.isdigit()): return None
+        tot += int(a) + int(b)
+    return tot
+
 def main():
     args = sys.argv[1:]
-    def opt(name, dflt):
-        return args[args.index(name) + 1] if name in args else dflt
-    y1, y2 = opt("--years", "2019-2026").split("-")
-    y1, y2 = int(y1), int(y2)
+    def opt(name, dflt): return args[args.index(name) + 1] if name in args else dflt
+    y1, y2 = (int(x) for x in opt("--years", "2019-2026").split("-"))
     oos_year = int(opt("--oos", "2026"))
     cache = opt("--cache", "/tmp/tnarch")
 
-    out = []
-    out.append("# Tennis backtest: first baselines")
-    out.append("")
-    out.append("Research artifact for the tennis prediction stage. Nothing here serves the")
-    out.append("live site. Data: Jeff Sackmann / Tennis Abstract tour-level singles archives")
-    out.append("(via the Aneeshers/tennis-sackmann-archive mirror; original GitHub repos now")
-    out.append("404). Licence CC BY-NC-SA 4.0: internal research use only, nothing republished.")
-    out.append("All figures carry their sample size and the exact window they cover.")
-    out.append("")
+    out = ["# Tennis backtest: baselines, head-to-head, form, calibration", "",
+      "Research artifact for the tennis prediction stage. Nothing here serves the",
+      "live site. Data: Jeff Sackmann / Tennis Abstract tour-level singles archives",
+      "(via the Aneeshers/tennis-sackmann-archive mirror; the original GitHub repos",
+      "now 404). Licence CC BY-NC-SA 4.0: internal research use only, nothing",
+      "republished. Every figure carries its sample size and exact window."]
 
     for tour, label in (("atp", "ATP"), ("wta", "WTA")):
         rows = []
         for y in range(y1, y2 + 1):
             rows += load_rows(cache, tour, y)
-        def dkey(r):
-            d = g(r, "tourney_date", int)
-            return d or 0
         rows = [r for r in rows if r.get("tourney_date")]
-        rows.sort(key=lambda r: (dkey(r), int(r.get("match_num") or 0)))
+        rows.sort(key=lambda r: (int(r["tourney_date"]), int(r.get("match_num") or 0)))
         el = Elo()
-        oos = [r for r in rows if dkey(r) // 10000 == oos_year]
-        if not oos:
-            continue
-        win = {"rank": 0, "rankn": 0, "elo": 0, "elon": 0, "blend": 0, "blendn": 0,
-               "set1": 0, "set1n": 0}
-        per_surf, per_surf1 = {}, {}
-        totals, tot3 = [], 0
+        h2h = {}                     # frozenset pair -> [wins_a, wins_b] keyed (lo,hi)
+        form = {}                    # player -> deque of last 10 results (1/0)
+        win = dict.fromkeys(("rank", "rankn", "elo", "elon", "blend", "blendn",
+                             "h2h", "h2hn", "form", "formn", "combo", "combon",
+                             "set1", "set1n"), 0)
+        per_surf = {}
+        cal = {}                     # prob bucket -> [wins, n]
+        totals = []
         for r in rows:
             w, l = (r.get("winner_name") or "").strip(), (r.get("loser_name") or "").strip()
-            s = (r.get("surface") or "").strip() or "Unknown"
-            if not w or not l or s == "Unknown":
-                continue
+            s = (r.get("surface") or "").strip() or None
+            if not w or not l or not s: continue
             wr, lr = g(r, "winner_rank", float), g(r, "loser_rank", float)
-            we, le = el.both(w, s)[0], el.both(l, s)[0]
-            ws, ls = el.both(w, s)[1], el.both(l, s)[1]
-            if dkey(r) // 10000 == oos_year:
+            we, le = el.get(el.overall, w), el.get(el.overall, l)
+            ws, ls = el.get(el.surf, (w, s)), el.get(el.surf, (l, s))
+            blendw, blendl = 0.6 * ws + 0.4 * we, 0.6 * ls + 0.4 * le
+            is_oos = int(r["tourney_date"]) // 10000 == oos_year
+            if is_oos:
                 if wr and lr:
                     win["rankn"] += 1
                     if wr < lr: win["rank"] += 1
-                elif wr or lr:  # one rank missing: not scored, counted as miss only for fairness of N
-                    pass
                 win["elon"] += 1
                 if we > le: win["elo"] += 1
                 win["blendn"] += 1
-                if 0.6 * ws + 0.4 * we > 0.6 * ls + 0.4 * le: win["blend"] += 1
+                bw = blendw > blendl
+                if bw: win["blend"] += 1
+                # calibration bucket on the blend Elo probability
+                e2 = 1.0 / (1.0 + 10 ** ((blendl - blendw) / 400.0))
+                p_fav = max(e2, 1.0 - e2)          # favourite's predicted win chance
+                b = min(9, int((p_fav - 0.5) / 0.05))
+                a = cal.setdefault(b, [0, 0]); a[1] += 1
+                if bw: a[0] += 1
+                # head-to-head (standalone)
+                pair = (w, l) if w < l else (l, w)
+                hw = h2h.get(pair, [0, 0])
+                if hw[0] + hw[1] >= 2:
+                    fav_w = hw[0] > hw[1] if w == pair[0] else hw[1] > hw[0]
+                    win["h2hn"] += 1
+                    if fav_w: win["h2h"] += 1
+                # recent form (standalone): last-10 win rate, needs 5+ each
+                fw = form.get(w); fl = form.get(l)
+                if fw and fl and len(fw) >= 5 and len(fl) >= 5:
+                    win["formn"] += 1
+                    if sum(fw) / len(fw) > sum(fl) / len(fl): win["form"] += 1
+                # fixed blend of surface Elo and form (weights set a priori, no fitting)
+                if fw and fl and len(fw) >= 5 and len(fl) >= 5:
+                    sw, sl = sum(fw) / len(fw), sum(fl) / len(fl)
+                    win["combon"] += 1
+                    if 0.7 * blendw + 0.3 * sw > 0.7 * blendl + 0.3 * sl: win["combo"] += 1
                 fs = parse_first_set(r.get("score") or "")
                 if fs:
-                    fav = 1 if 0.6 * ws + 0.4 * we > 0.6 * ls + 0.4 * le else 2
+                    fav = 1 if blendw > blendl else 2
                     win["set1n"] += 1
                     if fav == fs: win["set1"] += 1
-                    k = s
-                    a, b = per_surf1.get(k, [0, 0]); per_surf1[k] = [a + (fav == fs), b + 1]
-            el.update(w, l, s, w, l)
-            if dkey(r) // 10000 == oos_year:
-                k = s
-                a, b = per_surf.get(k, [0, 0]); per_surf[k] = [a + (0.6 * ws + 0.4 * we > 0.6 * ls + 0.4 * le), b + 1]
                 bo = g(r, "best_of", int)
-                sc = r.get("score") or ""
                 if bo == 3 and fs is not None:
-                    # count total games only for completed best-of-3 (no RET/W/O tokens)
-                    toks = [t for t in sc.replace("RET", " ").replace("W/O", " ").replace("DEF", " ").split() if "-" in t]
-                    ok = all(t.split("-")[0].isdigit() and t.split("-")[1].split("(")[0].isdigit() for t in toks)
-                    if ok and toks:
-                        tg = sum(int(t.split("-")[0]) + int(t.split("-")[1].split("(")[0]) for t in toks)
-                        totals.append(tg); tot3 += 1
-        dates = sorted(set(dkey(r) for r in oos))
-        lo = "%s" % ("%04d-%02d-%02d" % (dates[0] // 10000, dates[0] // 100 % 100, dates[0] % 100))
-        hi = "%s" % ("%04d-%02d-%02d" % (dates[-1] // 10000, dates[-1] // 100 % 100, dates[-1] % 100))
-        out.append("## %s (out-of-sample %s to %s)" % (label, lo, hi))
-        out.append("")
-        def line(name, k):
+                    tg = total_games(r.get("score") or "")
+                    if tg is not None: totals.append(tg)
+                a, b2 = per_surf.get(s, [0, 0]); per_surf[s] = [a + (blendw > blendl), b2 + 1]
+            el.update(w, l, s)
+            hw = h2h.setdefault((w, l) if w < l else (l, w), [0, 0])
+            hw[0 if w == ((w, l) if w < l else (l, w))[0] else 1] += 1
+            form.setdefault(w, deque(maxlen=10)).append(1)
+            form.setdefault(l, deque(maxlen=10)).append(0)
+
+        oos = [r for r in rows if int(r["tourney_date"]) // 10000 == oos_year]
+        ds = sorted(int(r["tourney_date"]) for r in oos)
+        lo = "%04d-%02d-%02d" % (ds[0] // 10000, ds[0] // 100 % 100, ds[0] % 100)
+        hi = "%04d-%02d-%02d" % (ds[-1] // 10000, ds[-1] // 100 % 100, ds[-1] % 100)
+        out += ["", "## %s (out-of-sample %s to %s)" % (label, lo, hi), ""]
+        for name, k in (("Higher tour rank wins", "rank"), ("Overall Elo favourite", "elo"),
+                        ("Surface-blend Elo favourite (60/40)", "blend"),
+                        ("Head-to-head record (2+ prior meetings)", "h2h"),
+                        ("Last-10 form (5+ matches each)", "form"),
+                        ("Elo + form blend (70/30)", "combo")):
             n, h = win[k + "n"], win[k]
-            if n == 0: return
-            wlo, whi = wilson(h / n, n)
-            out.append("- %s: %s (N=%d, 95%% interval %s to %s)" % (name, pct(h / n), n, pct(wlo), pct(whi)))
-        line("Higher tour rank wins", "rank")
-        line("Overall Elo favourite", "elo")
-        line("Surface-blend Elo favourite (60/40)", "blend")
+            if n:
+                wlo, whi = wilson(h / n, n)
+                out.append("- %s: %s (N=%d, 95%% interval %s to %s)" % (name, pct(h / n), n, pct(wlo), pct(whi)))
         n, h = win["set1n"], win["set1"]
-        if n: out.append("- Elo favourite takes set 1: %s (N=%d, 95%% interval %s to %s)" % (pct(h / n), n, *[pct(x) for x in wilson(h / n, n)]))
+        if n: out.append("- Elo favourite takes set 1: %s (N=%d, 95%% interval %s to %s)"
+                         % (pct(h / n), n, pct(wilson(h / n, n)[0]), pct(wilson(h / n, n)[1])))
         if per_surf:
-            parts = ", ".join("%s %s (N=%d)" % (s, pct(a / b), b) for s, (a, b) in sorted(per_surf.items()) if b)
-            out.append("- Surface-blend Elo, match winner, by surface: " + parts)
+            out.append("- Surface-blend Elo, match winner, by surface: " + ", ".join(
+                "%s %s (N=%d)" % (s, pct(a / b2), b2) for s, (a, b2) in sorted(per_surf.items()) if b2))
+        if cal:
+            out.append("- Calibration of Elo favourite probability (bucket: predicted range, actual, N): " +
+                ", ".join("%d-%d%%: %s (N=%d)" % (50 + 5 * b, 55 + 5 * b, pct(a / c), c)
+                          for b, (a, c) in sorted(cal.items()) if c >= 30))
         if totals:
-            import statistics
             for thr in (21.5, 22.5):
                 cnt = sum(1 for t in totals if t > thr)
-                wlo, whi = wilson(cnt / len(totals), len(totals))
-                out.append("- Best-of-3 total games over %.1f: %s (N=%d, 95%% interval %s to %s)" % (thr, pct(cnt / len(totals)), len(totals), pct(wlo), pct(whi)))
+                w3 = wilson(cnt / len(totals), len(totals))
+                out.append("- Best-of-3 total games over %.1f: %s (N=%d, 95%% interval %s to %s)"
+                           % (thr, pct(cnt / len(totals)), len(totals), pct(w3[0]), pct(w3[1])))
             out.append("- Total games median %d (N=%d completed best-of-3)" % (statistics.median(totals), len(totals)))
-        out.append("")
 
+    out += ["", "## Validation gates for tennis prediction markets (proposal)",
+      "",
+      "A market ships only when, on a full out-of-sample season with the mirror",
+      "archive refreshed, it clears its gate. In-sample results never count.",
+      "",
+      "- Match winner: beats the surface-blend Elo baseline by at least 1.5 points",
+      "  with N of at least 1,000 and the 95% interval of the lift excluding zero.",
+      "- Set-1 winner: same rule against the 62% baseline; small margins here are",
+      "  expected, so the interval test does the work.",
+      "- Games totals: needs calibrated pricing first (predicted over/under rates",
+      "  within 2 points of actual across buckets) before any tip; base rates above",
+      "  are descriptive only.",
+      "- Every published figure keeps its N and window, and thin slices (N under",
+      "  200) are never quoted on the site.",
+      "- Refresh: rerun this script each time the archive updates; a market that",
+      "  stops clearing its gate is retired, not defended."]
     doc = "\n".join(out) + "\n"
     os.makedirs("docs", exist_ok=True)
     with open("docs/tennis-backtest.md", "w", encoding="utf-8") as f:
