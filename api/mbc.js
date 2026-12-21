@@ -651,7 +651,9 @@ async function sendParsed(res, status, data, listKey, left, raw) {
     res.status(429).json(Object.assign({ error: "The bet-code service's daily credits are used up. Actions unlock again when the credits reset.", quota: true }, extra));
     return;
   }
-  const msg = data && (typeof data.message === "string" ? data.message : typeof data.error === "string" ? data.error : "");
+  const msg = data && (typeof data.message === "string" ? data.message
+    : typeof data.error === "string" ? data.error
+    : data.error && typeof data.error.message === "string" ? data.error.message : "");
   let friendly = "The bet-code service could not complete that. Check the details and try again.";
   if (/slip_not_found|not found|no slip/i.test(msg)) friendly = "No slip found for that code on that bookmaker. Double-check both.";
   else if (/invalid|validation/i.test(msg)) friendly = "That request is missing something. Check the inputs and try again.";
