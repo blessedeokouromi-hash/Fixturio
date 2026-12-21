@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d30">
+<title>Tennis scores &amp; fixtures | Fixturio</title>
+<meta name="description" content="Free tennis scores and fixtures today: ATP, WTA, Challenger and ITF matches with live status, set scores and results.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js" defer></script><script src="/tz.js"></script>
+<script src="/auth.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.fxAuth)fxAuth.on(function(u){var a=document.getElementById("authlnk");if(a)a.textContent=u?"Account":"Sign in";});});</script>
+<style>
+:root{--ink:#07090D;--s1:#0E1218;--s2:#14181F;--line:#24334F;--tx:#F2F5F7;--mu:#98A2B0;--em:#16A66A;--lime:#B7F84A;--amb:#F5B544;--live:#E5484D;--slip:#f5b544;--sink:#1D1B12;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto}
+.top{position:sticky;top:0;z-index:4;background:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:32px;height:32px;flex:none;border-radius:8px}
+.logo b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.logo small{display:block;font-size:12px;color:var(--mu)}
+body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14px;border-radius:999px;background:#f5b544;color:#101d30;font-weight:800;font-size:13px;text-decoration:none;border:0}
+.tabs{display:flex;align-items:center;gap:22px;padding:0 16px;border-bottom:1px solid var(--line)}
+.tabs a{padding:11px 0;color:var(--mu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:var(--tx);border-color:var(--amb)}
+.days{display:flex;align-items:stretch;gap:8px;padding:12px 16px 0}
+.darr{width:42px;border:1px solid var(--line);background:var(--s1);border-radius:10px;font-size:22px;font-weight:800;color:var(--tx);flex:none}
+.darr:disabled{opacity:.3}
+.dlab{flex:1;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:7px 6px;text-align:center}
+.dlab b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.dlab small{display:block;font-weight:600;font-size:11px;color:var(--mu)}
+.sr{padding:10px 16px 0}
+.sr input{width:100%;padding:11px 14px;background:var(--s1);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
+.sr input::placeholder{color:var(--mu)}
+.chips{display:flex;gap:8px;padding:12px 16px 8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.chip.lc{color:var(--live);border-color:rgba(255,91,91,.45)}
+.chip.lc.on{background:var(--live);color:#fff;border-color:var(--live)}
+.cov{margin:0;padding:0 16px 6px;font-size:12px;color:var(--mu)}
+.cov:empty{display:none}
+.lgc{margin:12px 16px 0;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lg{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);cursor:pointer}
+.lgt{min-width:0;flex:1}
+.lg b{font-weight:800;font-size:15px;display:block;line-height:1.2}
+.lg small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
+.cnt{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mu)}
+.chev{flex:none;width:0;height:0;border-left:6px solid var(--mu);border-top:5px solid transparent;border-bottom:5px solid transparent;transform:rotate(90deg);transition:transform .15s}
+.chev.rot{transform:rotate(0)}
+.grp{background:var(--s1)}
+.m{display:grid;grid-template-columns:42px 1fr auto auto 28px;column-gap:8px;align-items:center;padding:11px 12px 11px 16px}
+.mw{border-top:1px solid var(--line)}
+.mw:first-child{border-top:0}
+.fav{width:28px;height:28px;border:0;background:transparent;font-size:18px;line-height:1;color:var(--mu);padding:0;justify-self:center}
+.fav.on{color:var(--amb)}
+.pacts{display:flex;justify-content:center;padding:10px 0 2px}.star2{border:1px solid var(--line);background:transparent;color:var(--tx);font-weight:700;padding:8px 14px;border-radius:999px;font-size:13px}.star2.on{color:var(--amb);border-color:var(--amb)}
+.st{text-align:center;font-size:13px;font-weight:700;color:var(--mu);line-height:1.2}
+.st.live{color:var(--live)}
+.dot{display:block;width:6px;height:6px;margin:5px auto 0;border-radius:50%;background:#19c98a}
+.tn{min-width:0}
+.tn>div:not(.eng){display:flex;align-items:center;gap:8px;height:24px;font-size:15px;font-weight:600;min-width:0}
+.tn img{width:18px;height:18px;object-fit:contain;flex:none}
+.tn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmark{font-size:13px;margin-left:4px}
+.pn{border-top:1px solid var(--line);background:var(--s2);padding:8px 16px}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.prow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc.live div{color:var(--live)}
+.m{cursor:pointer}
+.tn .w{font-weight:800}
+.tn .l{color:var(--mu);font-weight:500}
+.pr{display:grid;justify-items:center;gap:5px;min-width:66px;max-width:96px}
+.pill{font-weight:800;font-size:14px;padding:3px 9px;border-radius:7px;background:var(--s2);border:1px solid var(--line)}
+.sig{display:flex;gap:2px;align-items:flex-end;height:10px}
+.sig i{display:block;width:4px;border-radius:1px;background:var(--line)}
+.sig i:nth-child(1){height:4px}
+.sig i:nth-child(2){height:7px}
+.sig i:nth-child(3){height:10px}
+.sig.s1 i:nth-child(1){background:#ff6b6b}
+.sig.s2 i:nth-child(-n+2){background:var(--amb)}
+.sig.s3 i{background:#19c98a}
+.sc{text-align:right;font-weight:800;font-size:15px;min-width:26px}
+.sc small{display:block;font-weight:600;font-size:10px;color:var(--mu)}
+.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.card h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.note{font-size:13px;color:var(--mu);margin:8px 0 0}
+.acca{border:1px solid var(--amb)}
+.acca .tot{font-size:26px;font-weight:800;color:var(--amb)}
+.acca .joint{font-size:13px;color:var(--mu)}
+.leg{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.leg:first-of-type{border-top:0}
+.leg small{color:var(--mu);display:block;font-size:12px}
+.leg b{white-space:nowrap;color:var(--amb)}
+.add{border:1px solid var(--line);background:var(--s2);border-radius:10px;padding:9px 14px;font-weight:700}
+.adslot{min-height:50px;margin:10px 16px;display:flex;justify-content:center;align-items:center}
+.adslot:empty{display:none}
+.fine{margin:16px 16px 0;font-size:12px;color:var(--mu)}
+.eng{font-size:10.5px;color:var(--mu);margin-top:3px;white-space:normal;text-align:left;line-height:1.3} .eng.high{color:var(--lime)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--s1);border-top:1px solid var(--line);padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;font-size:11px;font-weight:800;color:var(--mu);text-decoration:none;border:0;appearance:none;-webkit-appearance:none;background:var(--s1);font-family:inherit}
+.tbi svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tbi.on{color:var(--amb)}
+.morelist{position:fixed;left:0;right:0;bottom:58px;z-index:79;display:none;background:var(--s1);border-top:1px solid var(--line);padding:10px 14px;grid-template-columns:repeat(3,1fr);gap:8px}
+.morelist.open{display:grid}
+.morelist a{padding:10px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;color:var(--tx);text-decoration:none;text-align:center}
+@media (max-width:767px){nav.tabs{display:none}.tabbar{display:flex}body{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){.lg img,header img[src="/logo.png"]{animation:none}}
+
+/* Stage 4 polish */
+.lgc{box-shadow:0 1px 2px rgba(2,8,14,.08)}
+@media(min-width:768px){
+  .wrap{max-width:940px}
+  .dk{max-width:940px}
+  nav.tabs{gap:8px;padding:9px 16px;flex-wrap:wrap;justify-content:center}
+  nav.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;border-bottom:1px solid var(--line);font-size:12.5px;margin-bottom:0}
+  nav.tabs a.on{border-color:var(--amb);color:var(--amb);background:rgba(245,181,68,.09)}
+  .tabs span{position:absolute;left:-9999px}
+  .m:hover{background:var(--s2)}
+  .chips{scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .lg{padding:12px 18px}
+  .m{padding-left:20px}
+}
+
+/* Bet slip + booking (basketball) */
+#slipdock{position:fixed;left:16px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#16A66A;color:#fff;padding:0;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);border:0}
+#slipdock.show{display:grid}
+#slipdock svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#slipdock b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#04532A;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+#slipdock small,#slipdock button{display:none}
+@media(min-width:768px){#slipdock{bottom:16px}}
+body.fx-pushon #slipdock{bottom:calc(150px + env(safe-area-inset-bottom))}
+.mkadd{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--s2);color:var(--tx);font-size:17px;font-weight:800;line-height:1;padding:0;flex:none;cursor:pointer}
+.mkadd.on{background:var(--em);border-color:var(--em);color:#07090D}
+body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
+#slipsheet{position:fixed;inset:0;z-index:120;display:none}
+#slipsheet.open{display:block}
+#slipsheet .bw{position:absolute;inset:0;background:rgba(2,8,14,.6)}
+#slipsheet .bc{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:76vh;overflow-y:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#slipsheet h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.sli{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sli:first-of-type{border-top:0}
+.sli .si1{flex:1;min-width:0}
+.sli .si1 b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sli .si1 small{color:var(--mu);font-size:12px}
+.sli .sx{border:1px solid var(--line);background:var(--s2);color:var(--mu);border-radius:8px;width:30px;height:30px;font-size:14px;font-weight:800;padding:0;flex:none}
+.sliptip{margin:6px 0 0;font-size:13px;color:var(--mu)}
+.slact{display:flex;gap:10px;margin-top:14px}
+.slact .clr{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:var(--s2);color:var(--mu)}
+.bkrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.bkrow label{font-size:13px;font-weight:700;flex:none}
+.bkrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-weight:700;padding:11px;border-radius:10px}
+.go2{width:100%;margin-top:10px;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:15px;padding:13px;border-radius:12px}
+.go2:disabled{opacity:.6}
+.bkfail{font-size:13px;color:var(--mu);margin:10px 0 0}
+.bkout .codecard{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border:1px solid var(--em);background:rgba(0,140,74,.10);border-radius:14px}
+.bkout .code{flex:1;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--em);word-break:break-all}
+.bkout .cbtn{flex:none;border:0;background:var(--em);color:#07090D;font-weight:800;font-size:14px;padding:10px 14px;border-radius:10px}
+.bkout .cbtn:active{opacity:.8}
+.livecard{margin:12px 16px 0;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.livehead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--s2)}
+.livehead b{font-weight:800;font-size:15px}
+.livehead small{color:var(--mu);font-size:12px;margin-left:auto}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none;animation:bbpulse 1.6s ease-in-out infinite}
+@keyframes bbpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.livenote{margin:0;padding:10px 14px;font-size:13px;color:var(--mu);border-top:1px solid var(--line)}
+.lgl{display:flex;align-items:center;gap:8px;padding:10px 14px 4px}
+.lgl b{font-weight:800;font-size:13px}
+.lgl small{color:var(--mu);font-size:11px}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line)}
+.lteams{flex:1;min-width:0}
+.lteams b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsc{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lsc .lmiss{color:var(--mu);font-weight:600;font-size:12px}
+.lstat{flex:none;width:74px;text-align:right;font-size:11px;color:var(--live);font-weight:700}
+.lq{flex:1 1 100%;font-size:10.5px;color:var(--mu);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lproj{display:inline-block;margin-left:8px;font-size:10.5px;color:var(--em);font-weight:700}
+.lnote{margin:0;padding:2px 14px 10px;font-size:11.5px;color:var(--mu)}
+#bbstand h3{margin:0 0 10px;font-size:16px}
+.btabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.btab{border:1px solid var(--line);background:transparent;color:var(--tx);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.btab.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.sgrp{font-weight:800;font-size:12px;color:var(--mu);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.stbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.stbl th{color:var(--mu);font-size:11px;font-weight:700;text-align:left;padding:4px 0;border-bottom:1px solid var(--line)}
+.stbl th.r,.stbl td.r{text-align:right}
+.stbl td{padding:5px 0;border-bottom:1px solid var(--line)}
+.stbl tr:last-child td{border-bottom:0}
+.stbl .pos{color:var(--mu);width:22px}
+.sfoot{margin:10px 0 0;font-size:11px;color:var(--mu)}
+.srv{color:var(--em);font-size:10px;margin-left:4px}
+.typ{font-size:11px;color:var(--mu);font-weight:600;text-align:center}
+</style>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/fix.css">
+<link rel="canonical" href="https://fixturio.vercel.app/tennis.html">
+<meta property="og:title" content="Basketball picks | Fixturio">
+<meta property="og:description" content="Free tennis scores and fixtures today: ATP, WTA, Challenger and ITF matches with live status, set scores and results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fixturio.vercel.app/tennis.html">
+<meta property="og:image" content="https://fixturio.vercel.app/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/fx.css"><style id="fxshell-int">
+
+/* Fixturio shell integration (ui-redesign) */
+#themeBtn{display:none!important}
+body>#fxtzToggle{display:none!important}
+.fx-topbar #fxtzToggle{display:inline-flex!important;position:static!important;right:auto!important;bottom:auto!important;align-items:center;height:32px;padding:0 10px;border:1px solid var(--fx-hair);border-radius:99px;background:var(--fx-s1);color:var(--fx-tx-2);font:700 11px var(--fx-font-ui);white-space:nowrap}
+.fx-authpill{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--fx-mint);color:var(--fx-mint-ink);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;margin-left:8px}
+.fx-mbrand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--fx-tx);font-weight:800;font-size:15px;letter-spacing:-.02em;margin-right:4px;white-space:nowrap}
+.fx-mbrand img{width:26px;height:26px;border-radius:7px;flex:none}
+.fx-mbrand small{font-weight:600;font-size:11px;color:var(--fx-tx-3);margin-left:2px}
+.fx-moregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.fx-moregrid a{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--fx-hair);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--fx-tx-2);text-decoration:none}
+.fx-moregrid a:hover{background:var(--fx-s2)}
+.fx-search{min-width:0}
+.fx-moregrid button{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--fx-hair);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--fx-tx-2);background:var(--fx-bg);font-family:var(--fx-font-ui);cursor:pointer}
+.fx-moregrid button:hover{background:var(--fx-s2)}
+@media(min-width:1024px){.fx-mbrand b,.fx-mbrand small{display:none}}
+@media(max-width:767px){.fx-authpill{padding:0 11px;font-size:12px}.fx-topbar .fx-icon-btn{width:32px;height:32px}.fx-search{display:none}.fx-topbar #fxThemeBtn{display:none}.fx-mbrand small{display:none}}
+@media(max-width:1023px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}.fx-tabbar{display:block}}
+.fx-topbar .wbpill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid rgba(74,222,156,.4);border-radius:99px;background:rgba(74,222,156,.16);color:#16A66A;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap;margin-left:8px}
+</style></head>
+<body>
+<aside class="fx-side" id="fxside"><a class="brand" href="/"><i>F</i><span class="lbl">Fixturio</span></a><nav><span class="grp">Core</span><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></a><a href="/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span class="lbl">Live scores</span></a><a href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg><span class="lbl">Top 10 picks</span></a><a href="/tennis.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span class="lbl">Basketball</span></a><a href="/tennis.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5.6 6.9c2.8 1.8 2.8 8.4 0 10.2M18.4 6.9c-2.8 1.8-2.8 8.4 0 10.2"/></svg><span class="lbl">Tennis</span></a><a href="/standings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="lbl">Standings</span></a><span class="grp">Media &amp; tools</span><a href="/news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="lbl">News</span></a><a href="/video.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="lbl">Video</span></a><a href="/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 1 0 4 4l3 3-2 2-3-3a4 4 0 0 1-4-4zM4 20l7-7"/></svg><span class="lbl">Tools</span></a><button class="fx-ai-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4 5.4 2.1-5.4 2.1L12 18l-2.1-5.4-5.4-2.1 5.4-2.1z"/></svg><span class="lbl">AI tools</span></button><a href="/betcode.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg><span class="lbl">Codes</span></a><a href="/corner-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Corner Kick AI</span></a><span class="grp">Account</span><a href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-4.5 6-4.5s6 1.5 6 4.5"/></svg><span class="lbl">Community</span></a><a href="/saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="lbl">Saved</span></a><a href="/wallet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span class="lbl">Wallet</span></a><a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg><span class="lbl">Profile</span></a></nav><div class="foot"><button class="fx-collapse" id="fxcollapse" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg><span class="lbl">Collapse</span></button></div></aside><header class="fx-topbar"><a class="fx-mbrand" href="/"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b><small id="date"></small></a><button class="fx-icon-btn" id="fxBellBtn" aria-label="Match notifications"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="fx-icon-btn" id="fxThemeBtn" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a id="authlnk" class="fx-authpill" href="/auth.html">Sign in</a></header><div class="wrap">
+<div class="adslot" id="ad-banner"></div>
+<div id="days" class="days" hidden><button class="darr" disabled aria-label="Previous day" onclick="step(-1)">&#8249;</button><div class="dlab"><b id="dlab">Today</b><small id="dshort"></small></div><button class="darr" disabled aria-label="Next day" onclick="step(1)">&#8250;</button></div>
+<div class="sr" id="srrow"><input id="q" type="search" placeholder="Search player or tournament" oninput="setQ(this.value)" aria-label="Search tennis matches" autocomplete="off"></div>
+<div id="chips" class="chips"></div>
+<p id="cov" class="cov"></p>
+<main id="app">
+<div id="liveband"></div>
+<div id="lgcs"></div>
+<p class="fine">Scores and fixtures only for now: tennis predictions come in a later stage of this build. Where a score, time or round is missing, it shows a dash instead of a guess. Times are West Africa Time (WAT); this page refreshes a few times a day.</p>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DONE_RE=/finish|retire|walk|cancel|complete/i;
+let TN=null,off=0,q="",mode="all",lgsNow=[],lgClosed=new Set(),open=new Set(),panels={};
+function setQ(v){q=(v||"").toLowerCase().trim();draw();}
+function setMode(m){mode=m;draw();}
+function saved(){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s;}
+function fav(id){let s=saved();const k="tn:"+id;const i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.unshift(k);s=s.slice(0,60);localStorage.setItem("fixturio:saved",JSON.stringify(s));if(window.fxAuth){try{fxAuth.push(s);}catch(e){}}draw();}
+function keep(m){
+  if(q&&((m.p1+" "+m.p2+" "+m.tour).toLowerCase().indexOf(q)<0))return false;
+  if(mode==="live")return !!m.live;
+  if(mode==="finished")return !m.live&&DONE_RE.test(m.status||"");
+  if(mode==="upcoming")return !m.live&&!DONE_RE.test(m.status||"");
+  if(mode==="all")return true;
+  return m.tier===mode;
+}
+function chipRow(){
+  const ms=matches();
+  const lv=ms.filter(m=>m.live).length,fn=ms.filter(m=>!m.live&&DONE_RE.test(m.status||"")).length;
+  const up=ms.length-lv-fn;
+  let h=chip("all","All",ms.length);
+  if(lv)h+=chip("live","Live",lv," lc");
+  if(up)h+=chip("upcoming","Upcoming",up);
+  if(fn)h+=chip("finished","Finished",fn);
+  const tiers=TN&&TN.tiers?Object.keys(TN.tiers):[];
+  ["ATP","WTA","Challenger","ITF","Exhibition","Other"].forEach(t=>{if(tiers.indexOf(t)>=0)h+=chip(t,t,TN.tiers[t]);});
+  return h;
+}
+function chip(k,lab,n,cls){return '<button class="chip'+(cls||"")+(mode===k?" on":"")+'" onclick="setMode(\''+k+'\')">'+lab+' ('+n+')</button>';}
+function draw(){
+  if(!TN)return;
+  const ms=matches().filter(keep);
+  $("chips").innerHTML=chipRow();
+  $("cov").textContent=ms.length?(ms.length+" matches in "+new Set(ms.map(m=>m.tour)).size+" tournaments. Times are West Africa Time."):"";
+  const byT={};ms.forEach(m=>{(byT[m.tour]=byT[m.tour]||[]).push(m);});
+  lgsNow=Object.keys(byT).sort((x,y)=>byT[y].length-byT[x].length||x.localeCompare(y));
+  if(!ms.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No matches in this view.</p>';return;}
+  $("lgcs").innerHTML=lgsNow.map((t,i)=>{
+    const items=byT[t],closed=lgClosed.has(t);
+    const tier=items[0].tier||"";
+    return '<div class="lgc"><div class="lg" onclick="tgLg('+i+')"><div class="lgt"><b>'+esc(t)+'</b><small>'+esc(tier)+' &middot; '+items.length+' match'+(items.length>1?"es":"")+'</small></div><span class="cnt">'+items.length+'</span><span class="chev'+(closed?" rot":"")+'"></span></div><div class="grp"'+(closed?' style="display:none"':'')+'>'+items.map(row).join("")+'</div></div>';
+  }).join("");
+}
+function tgLg(i){const t=lgsNow[i];if(lgClosed.has(t))lgClosed.delete(t);else lgClosed.add(t);draw();}
+function winnerOf(m){
+  if(m.winner==="First Player")return 1;
+  if(m.winner==="Second Player")return 2;
+  const mm=/^\s*(\d+)\s*-\s*(\d+)/.exec(m.sets||"");
+  if(mm&&!m.live&&DONE_RE.test(m.status||""))return parseInt(mm[1],10)>parseInt(mm[2],10)?1:2;
+  return 0;
+}
+function row(m){
+  const w=winnerOf(m);
+  const serve1=m.live&&m.serve&&/first/i.test(m.serve),serve2=m.live&&m.serve&&/second/i.test(m.serve);
+  const stc=m.live?'<div class="st live">Live<i class="dot"></i></div>':(m.status&&DONE_RE.test(m.status)?'<div class="st">'+esc(m.status)+'</div>':'<div class="st">'+esc(m.time||"-")+'</div>');
+  const nm=(p,win,srv)=>'<span class="'+(win?"w":"l")+'">'+esc(p||"")+'</span>'+(srv?'<span class="srv">&bull;</span>':"");
+  const hasScore=!!(m.sets&&String(m.sets).trim());
+  const gsm=m.games&&m.games!=="-"?'<small>'+esc(m.games)+'</small>':"";
+  const scCell=hasScore?'<div class="sc'+(m.live?" live":"")+'"><div>'+esc(m.sets)+'</div>'+gsm+'</div>':'<div class="sc"><div>-</div></div>';
+  return '<div class="mw"><div class="m" onclick="tog('+m.id+')">'+stc+'<div class="tn"><div>'+nm(m.p1,w===1,serve1)+'</div><div>'+nm(m.p2,w===2,serve2)+'</div></div><div class="pr"><span class="'+(m.type==="Doubles"?"":"")+'typ">'+esc(m.type||"")+'</span></div><div class="sc2">'+scCell+'</div><button class="fav'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="fav(\''+m.id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+m.id+'"'+(open.has(String(m.id))?' style="display:block"':"")+'>'+(panels[m.id]||"")+'</div></div>';
+}
+function panel(m){
+  const w=winnerOf(m);
+  const rows=[
+    ["Round",m.round||"not in the data yet"],
+    ["Type",m.type||"not in the data yet"],
+    ["Status",m.status||"not in the data yet"],
+    ["Result (sets)",m.sets||"not in yet"],
+    ["Games by set",m.games&&m.games!=="-"?m.games:"not in yet"],
+    ["Winner",w===1?(m.p1||""):w===2?(m.p2||""):"not decided yet"],
+    ["Point-by-point",m.pbp?"on file":"not in this build"]
+  ];
+  return rows.map(r=>'<div class="prow"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="fav(\''+m.id+'\');this.outerHTML=panelBtn(m)">'+(saved().indexOf("tn:"+m.id)>=0?"\u2605 Saved":"\u2606 Save match")+'</button></div>';
+}
+function pSave(id){fav(id);const m=matches().find(x=>String(x.id)===String(id));if(m&&open.has(String(id)))panels[m.id]=panel(m);draw();}
+function tog(id){
+  const m=matches().find(x=>String(x.id)===String(id));
+  if(!m)return;
+  if(open.has(String(id)))open.delete(String(id));
+  else{open.add(String(id));panels[m.id]=panel(m);}
+  draw();
+}
+function agoTxt(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return "just now";if(m<60)return m+" min ago";const h=Math.floor(m/60);return h+"h "+(m%60)+"m ago";}
+function drawLive(){
+  const el=$("liveband");if(!el)return;
+  if(!TN||off!==0){el.style.display="none";return;}
+  el.style.display="";
+  const live=matches().filter(m=>m.live);
+  const gen=TN.generated?Date.parse(TN.generated):0;
+  if(!live.length){el.innerHTML=gen&&Date.now()-gen<3*3600e3?'<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b><small>nothing live right now</small></div><p class="livenote">Scores refresh a few times a day.</p></div>':"";return;}
+  let h='<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b>'+(gen?'<small>updated '+agoTxt(gen)+'</small>':'')+'</div>';
+  h+=live.slice(0,12).map(m=>'<div class="lrow"><div class="lteams"><b>'+esc(m.p1||"")+'</b><b>'+esc(m.p2||"")+'</b></div><div class="lsc">'+(m.sets?esc(m.sets):'<span class="lmiss">no score yet</span>')+'</div><div class="lstat">'+esc(m.status||"Live")+'</div></div>').join("");
+  if(live.length>12)h+='<p class="lnote">+'+(live.length-12)+' more live</p>';
+  h+='</div>';
+  el.innerHTML=h;
+}
+function paint(d,dayOff){
+  TN=d;off=dayOff;
+  drawLive();
+  $("days").hidden=false;
+  const ds=dstr(dayOff),lbl=new Date(ds+"T12:00:00Z");
+  $("dlab").textContent=dayOff===0?"Today":dayOff===1?"Tomorrow":lbl.toLocaleDateString([],{weekday:"long"});
+  $("dshort").textContent=lbl.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"});
+  var dt=$("date");if(dt)dt.textContent=lbl.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+  const arrs=document.querySelectorAll(".darr");arrs[0].disabled=dayOff<=-7;arrs[1].disabled=dayOff>=1;
+  open.clear();panels={};
+  const pool=(d.m||[]).length;
+  $("srrow").style.display=pool?"":"none";
+  $("chips").style.display=pool?"":"none";
+  $("cov").style.display=pool?"":"none";
+  if(!pool){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No tennis matches on file for this day.</p>';return;}
+  draw();
+}
+function dstr(o){const d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10);}
+function step(n){loadDay(off+n);}
+async function getJson(url){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
+  try{const r=await fetch(url,{cache:"no-store",signal:ctl.signal});clearTimeout(t);return await r.json();}
+  catch(e){clearTimeout(t);return null;}
+}
+async function loadDay(newOff){
+  newOff=Math.max(-7,Math.min(1,newOff));
+  const ds=dstr(newOff);
+  const d=await getJson(newOff===0?"/api/tennis":"/api/tennis?date="+ds);
+  if(newOff===0&&d&&(!d.m||!d.m.length)){
+    for(let i=-1;i>=-7;i--){
+      const t=await getJson("/api/tennis?date="+dstr(i));
+      if(t&&t.m&&t.m.length){
+        paint(t,i);
+        const note=document.createElement("p");
+        note.className="note";note.style.margin="0 16px";
+        note.textContent="No matches on file for today yet; showing the most recent results ("+dstr(i)+").";
+        $("lgcs").prepend(note);
+        return;
+      }
+    }
+    paint({date:ds,n:0,m:[],empty:true},0);
+    return;
+  }
+  if(!d){paint({date:ds,n:0,m:[],empty:true},newOff);return;}
+  try{localStorage.setItem("fx_tn_"+ds,JSON.stringify(d))}catch(e){}
+  paint(d,newOff);
+}
+(async()=>{
+  try{const ds=dstr(0);const c=JSON.parse(localStorage.getItem("fx_tn_"+ds)||"null");if(c&&c.date===ds){paint(c,0);}}catch(e){}
+  loadDay(0);
+})();
+</script>
+<script src="/share-image.js"></script><script src="/affiliate.js" defer></script>
+<script src="/ads.js" defer></script>
+
+<nav class="fx-tabbar" aria-label="Primary"><div class="in"><a class="fx-tab" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a class="fx-tab" href="/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>Live</a><a class="fx-tab" href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg>Top 10</a><button class="fx-tab" id="fxMoreTab" aria-label="More pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g></svg>More</button></div></nav>
+<div class="fx-sheet" id="fxAiSheet" role="dialog" aria-label="AI tools">
+  <h4>AI tools</h4>
+  <a class="opt" href="/scan.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 7 1.5-2h5L16 7"/><circle cx="12" cy="13" r="3.5"/></svg></span><div style="text-align:left"><b>Screenshot to slip</b><span>Upload a slip image, we find the matches</span></div></a>
+  <a class="opt" href="/betcode.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M13 8v9" stroke-dasharray="2 3"/></svg></span><div style="text-align:left"><b>Convert a booking code</b><span>51 bookmakers supported</span></div></a>
+  <a class="opt" href="/corner-ai.html"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21V4"/><path d="M7 5l10 3-10 3"/></svg></span><div style="text-align:left"><b>Corner Kick AI</b><span>Backtested corner intelligence</span></div></a>
+</div>
+<div class="fx-sheet" id="fxMoreSheet" role="dialog" aria-label="More pages"><h4>More</h4><div class="fx-moregrid"><a href="/tennis.html">Basketball</a><a href="/standings.html">Standings</a><a href="/news.html">News</a><a href="/video.html">Video</a><a href="/tools.html">Tools</a><a href="/community.html">Community</a><a href="/saved.html">Saved</a><a href="/wallet.html">Wallet</a><a href="/profile.html">Profile</a><a href="/auth.html">Sign in / Account</a><button class="fx-ai-open" type="button">AI tools</button><button id="fxMoreTheme" type="button">Switch to light theme</button></div></div>
+<script id="fxshell-js">
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var root=document.documentElement;
+  function applyTheme(n){root.setAttribute('data-theme',n);try{localStorage.setItem('fx-theme-v2',n)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',n==='dark'?'#0C1626':'#F2F5FA');var lb=$('#fxMoreTheme');if(lb)lb.textContent=n==='dark'?'Switch to light theme':'Switch to dark theme';}
+  var tb=$('#fxThemeBtn'),mth=$('#fxMoreTheme');
+  if(tb)tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+  if(mth){mth.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});mth.textContent=root.getAttribute('data-theme')==='dark'?'Switch to light theme':'Switch to dark theme';}
+  var side=$('#fxside'),col=$('#fxcollapse');
+  if(col&&side)col.addEventListener('click',function(){var m=side.classList.toggle('min');document.body.classList.toggle('side-min',m)});
+  var scrim=document.createElement('div');scrim.id='fxScrim';document.body.appendChild(scrim);
+  function closeSheets(){var a=$('#fxAiSheet'),b=$('#fxMoreSheet');if(a)a.classList.remove('open');if(b)b.classList.remove('open');scrim.classList.remove('on')}
+  function open_(el){closeSheets();if(el){el.classList.add('open');scrim.classList.add('on')}}
+  scrim.addEventListener('click',closeSheets);
+  var mt=$('#fxMoreTab');
+  document.querySelectorAll('.fx-ai-open').forEach(function(b){b.addEventListener('click',function(){open_($('#fxAiSheet'))})});
+  if(mt)mt.addEventListener('click',function(){open_($('#fxMoreSheet'))});
+  document.addEventListener('click',function(e){var s=e.target.closest?e.target.closest('.fx-sheet'):null;if(s&&!e.target.closest('.opt'))closeSheets()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheets()});
+  var bb=$('#fxBellBtn');
+  if(bb)bb.addEventListener('click',function(){try{Notification.requestPermission().then(function(p){if(p==='granted')bb.style.color='var(--fx-mint)';});}catch(e){}});
+  var orb=document.createElement('button');orb.id='fxOrb';orb.className='fx-orb';orb.type='button';orb.setAttribute('aria-label','AI tools');orb.innerHTML='<img src="/mascot.webp" alt="" width="54" height="54" draggable="false">';
+  document.body.appendChild(orb);
+  function clampOrb(x,y){var r=orb.getBoundingClientRect();return[Math.min(Math.max(4,x),innerWidth-r.width-4),Math.min(Math.max(4,y),innerHeight-r.height-4)]}
+  orb.addEventListener('contextmenu',function(ev){ev.preventDefault()});
+  orb.addEventListener('click',function(){var as=$('#fxAiSheet');if(as&&as.classList.contains('open'))closeSheets();else open_(as)});
+
+  function moveTz(){
+    var t=document.getElementById('fxtzToggle');
+    if(t&&!t.getAttribute('data-fxmoved')){
+      t.setAttribute('data-fxmoved','1');
+      var top=$('.fx-topbar');if(top)top.insertBefore(t,top.querySelector('.fx-authpill')||top.lastChild);
+    }
+  }
+  moveTz();document.addEventListener('DOMContentLoaded',moveTz);setTimeout(moveTz,900);
+})();
+</script>
+</body>
+</html>

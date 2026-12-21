@@ -1,0 +1,32 @@
+name: Tennis scores refresh
+on:
+  schedule:
+    - cron: "10 5,9,13,17,21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build tennis scores and fixtures
+        continue-on-error: true
+        run: node scripts/tennis.js
+        env:
+          API_TENNIS_KEY: ${{ secrets.API_TENNIS_KEY }}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Update tennis scores" || echo "No changes"
+          git pull --rebase origin main || true
+          git push
