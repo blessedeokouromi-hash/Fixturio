@@ -582,11 +582,11 @@ module.exports = async (req, res) => {
       return forward(res, r, null, left);
     }
     if (a === "view") {
-      const r = await fetch(BASE + "/view?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bk), { headers: headers() });
+      const r = await fetch(BASE + "/view?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bk), { headers: headers(), signal: AbortSignal.timeout(50000) });
       return forward(res, r, null, left);
     }
     if (a === "view_image") {
-      const r = await fetch(BASE + "/view/image?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bk), { headers: headers() });
+      const r = await fetch(BASE + "/view/image?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bk), { headers: headers(), signal: AbortSignal.timeout(50000) });
       if (r.ok) {
         const buf = Buffer.from(await r.arrayBuffer());
         res.setHeader("Content-Type", r.headers.get("content-type") || "image/png");
@@ -634,10 +634,10 @@ async function forward(res, r, listKey, left) {
   const text = await r.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (e) {}
-  return sendParsed(res, r.status, data, listKey, left);
+  return sendParsed(res, r.status, data, listKey, left, text);
 }
 
-async function sendParsed(res, status, data, listKey, left) {
+async function sendParsed(res, status, data, listKey, left, raw) {
   const extra = typeof left === "number" ? { left: left } : {};
   if (status < 400) {
     res.status(200).json(Object.assign({ ok: true, data: data }, extra));
@@ -663,7 +663,7 @@ async function sendParsed(res, status, data, listKey, left) {
   else if (/invalid_merge/i.test(msg)) friendly = "Merge needs 2 to 30 codes.";
   else if (/invalid_split_count/i.test(msg)) friendly = "Split needs 2 to 20 parts.";
   else if (/bookmaker_unavailable/i.test(msg)) friendly = "That bookmaker is unreachable right now. Try again in a moment.";
-  res.status(200).json(Object.assign({ error: friendly + (msg ? " (" + msg.slice(0, 140) + ")" : ""), detail: data || text.slice(0, 400) }, extra));
+  res.status(200).json(Object.assign({ error: friendly + (msg ? " (" + msg.slice(0, 140) + ")" : ""), detail: data || (raw ? String(raw).slice(0, 400) : null) }, extra));
 }
 
 // Search + resolve + retry rounds all run inside one request.
