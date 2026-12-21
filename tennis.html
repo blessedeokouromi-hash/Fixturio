@@ -315,7 +315,7 @@ function panel(m){
     ["Winner",w===1?(m.p1||""):w===2?(m.p2||""):"not decided yet"],
     ["Point-by-point",m.pbp?"on file":"not in this build"]
   ];
-  return rows.map(r=>'<div class="prow"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="fav(\''+m.id+'\');this.outerHTML=panelBtn(m)">'+(saved().indexOf("tn:"+m.id)>=0?"\u2605 Saved":"\u2606 Save match")+'</button></div>';
+  return rows.map(r=>'<div class="prow"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="pSave(\''+m.id+'\')">'+(saved().indexOf("tn:"+m.id)>=0?"\u2605 Saved":"\u2606 Save match")+'</button></div>';
 }
 function pSave(id){fav(id);const m=matches().find(x=>String(x.id)===String(id));if(m&&open.has(String(id)))panels[m.id]=panel(m);draw();}
 function tog(id){
