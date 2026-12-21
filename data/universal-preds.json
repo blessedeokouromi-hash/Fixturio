@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T00:28:42.287Z",
+ "generated": "2026-12-21T02:56:50.590Z",
  "date": "2026-12-21",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-20",
   "stale_days": 1,
-  "generated": "2026-12-21T00:28:42.287Z"
+  "generated": "2026-12-21T02:56:50.590Z"
  },
  "validation_summary": {
   "n": 9342,
@@ -8638,7 +8638,7 @@
    "kd": "2026-12-22",
    "ln": "Liga Revelação U23",
    "cn": "Portugal",
-   "ko": "2026-12-22T15:00:00+00:00",
+   "ko": "2026-12-22T11:00:00+00:00",
    "model": {
     "lh": null,
     "la": null
@@ -27479,7 +27479,7 @@
    "kd": "2026-12-22",
    "ln": "Sudani Premier League",
    "cn": "Sudan",
-   "ko": "2026-12-22T14:00:00+00:00",
+   "ko": "2026-12-22T13:00:00+00:00",
    "model": {
     "lh": 0.855,
     "la": 0.827
@@ -28965,7 +28965,7 @@
    "kd": "2026-12-22",
    "ln": "Professional League",
    "cn": "Oman",
-   "ko": "2026-12-22T15:10:00+00:00",
+   "ko": "2026-12-22T15:30:00+00:00",
    "model": {
     "lh": 1.442,
     "la": 0.997

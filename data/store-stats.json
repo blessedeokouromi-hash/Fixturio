@@ -1253,6 +1253,25 @@
   "poss_a": 33,
   "t": "2026-12-15T00:31:04.404Z"
  },
+ "1570069": {
+  "date": "2026-12-20T13:00:00+00:00",
+  "league": "Segunda División / Spain",
+  "home": "Albacete",
+  "away": "Mallorca",
+  "corners_h": 5,
+  "corners_a": 4,
+  "yellow_h": 1,
+  "yellow_a": 4,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 10,
+  "shots_a": 16,
+  "shots_on_h": 1,
+  "shots_on_a": 6,
+  "poss_h": 57,
+  "poss_a": 43,
+  "t": "2026-12-21T03:01:22.566Z"
+ },
  "1570070": {
   "date": "2026-12-19T20:00:00+00:00",
   "league": "Segunda División / Spain",
@@ -1652,6 +1671,25 @@
   "poss_a": 52,
   "t": "2026-12-19T02:59:47.827Z"
  },
+ "1576574": {
+  "date": "2026-12-20T11:00:00+00:00",
+  "league": "Segunda Liga / Portugal",
+  "home": "Vizela",
+  "away": "Penafiel",
+  "corners_h": 6,
+  "corners_a": 3,
+  "yellow_h": 3,
+  "yellow_a": 2,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 11,
+  "shots_a": 7,
+  "shots_on_h": 5,
+  "shots_on_a": 4,
+  "poss_h": 65,
+  "poss_a": 35,
+  "t": "2026-12-21T02:59:06.614Z"
+ },
  "1584493": {
   "date": "2026-12-12T13:00:00+00:00",
   "league": "Süper Lig / Turkey",
@@ -1822,6 +1860,25 @@
   "poss_h": 52,
   "poss_a": 48,
   "t": "2026-12-13T00:27:49.314Z"
+ },
+ "1598114": {
+  "date": "2026-12-20T12:00:00+00:00",
+  "league": "Thai League 1 / Thailand",
+  "home": "Ratchaburi",
+  "away": "Pattani",
+  "corners_h": 6,
+  "corners_a": 2,
+  "yellow_h": 2,
+  "yellow_a": 4,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 14,
+  "shots_a": 6,
+  "shots_on_h": 5,
+  "shots_on_a": 1,
+  "poss_h": 59,
+  "poss_a": 41,
+  "t": "2026-12-21T03:00:11.086Z"
  },
  "1601643": {
   "date": "2026-12-09T19:00:00+00:00",
