@@ -804,6 +804,39 @@ function reason(m) {
   const acca = accaBest
     ? { legs: accaBest.legs.map(mkLeg), total: Math.round(accaBest.total * 100) / 100, chance: Math.round(accaBest.hit * 1000) / 10 }
     : null;
+  // The confidence slip: the day's very safest legs stacked into one short
+  // slip, from the same independent pool as the acca (never from the picks
+  // list). Built to answer the long-odds lottery question head on: same
+  // engine, two slips, both graded daily in public, and the record decides
+  // which approach holds up. Each leg must clear a high probability bar and
+  // the slip logs whatever total odds the safest legs actually give.
+  const confOrder = () => allCands().slice()
+    .sort((a, b) => (b.probability - a.probability) || (valS(b) - valS(a)));
+  const buildConf = minProb => {
+    const seenF = {}, seenLg = {}, seenCt = {};
+    const legs = [];
+    let total = 1;
+    for (const p of confOrder()) {
+      // Fewer legs is the whole point: each extra leg multiplies the risk, so
+      // the slip stops as soon as the total odds clear 2.00 - the shortest
+      // stack of the day's safest legs that still doubles the money.
+      if (legs.length >= 6 || total >= 2 || p.probability < minProb) break;
+      if (seenF[p.fixture]) continue;
+      if ((seenLg[p.league] || 0) >= 2) continue;
+      if ((seenCt[p.country] || 0) >= 4) continue;
+      legs.push(p);
+      seenF[p.fixture] = 1;
+      seenLg[p.league] = (seenLg[p.league] || 0) + 1;
+      seenCt[p.country] = (seenCt[p.country] || 0) + 1;
+      total *= p.odd;
+    }
+    if (legs.length < 2) return null;
+    return { legs, total, hit: legs.reduce((t, l) => t * (l.probability / 100), 1) };
+  };
+  const confBest = buildConf(70) || buildConf(65) || buildConf(60);
+  const confAcca = confBest
+    ? { legs: confBest.legs.map(mkLeg), total: Math.round(confBest.total * 100) / 100, chance: Math.round(confBest.hit * 1000) / 10 }
+    : null;
 
   fs.writeFileSync("daily.json", JSON.stringify({
     date,
@@ -812,6 +845,7 @@ function reason(m) {
     px,
     picks: diverse.slice(0, 10),
     acca,
+    confAcca,
     summary,
   }));
   console.log("Wrote " + matches.length + " matches");

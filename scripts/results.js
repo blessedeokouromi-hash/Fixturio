@@ -154,9 +154,26 @@ function grade(market, h, a) {
           });
           if (ok) acca = { legs: old.acca.legs.length, prob: +prod.toFixed(3), result: allWon ? "won" : "lost" };
         }
+        // The day's confidence slip, graded exactly like the acca: every leg
+        // against the real final score, the slip wins only when every leg does.
+        let conf = null;
+        if (old.confAcca && old.confAcca.legs && old.confAcca.legs.length) {
+          let cok = true, cAllWon = true, cProd = 1;
+          old.confAcca.legs.forEach(leg => {
+            const m = byId[leg.fixture];
+            if (!m || FIN.indexOf(m.fixture.status.short) < 0) { cok = false; return; }
+            const ft = m.score && m.score.fulltime && m.score.fulltime.home !== null ? m.score.fulltime : m.goals;
+            if (!ft || ft.home === null || ft.away === null) { cok = false; return; }
+            const g = grade(leg.market, ft.home, ft.away);
+            if (g === null) { cok = false; return; }
+            cProd *= (leg.probability || 1);
+            if (!g) cAllWon = false;
+          });
+          if (cok) conf = { legs: old.confAcca.legs.length, odds: old.confAcca.total, prob: +cProd.toFixed(3), result: cAllWon ? "won" : "lost" };
+        }
         gr.updated = new Date().toISOString();
         if (!gr.since) gr.since = old.date;
-        gr.days.push({ date: old.date, n, brier: +(B / n * 100).toFixed(2), hit: +(hits / n * 100).toFixed(1), sc: +(sc / n * 100).toFixed(1), goals: [+(gPred / n).toFixed(2), +(gAct / n).toFixed(2)], acca });
+        gr.days.push({ date: old.date, n, brier: +(B / n * 100).toFixed(2), hit: +(hits / n * 100).toFixed(1), sc: +(sc / n * 100).toFixed(1), goals: [+(gPred / n).toFixed(2), +(gAct / n).toFixed(2)], acca, conf });
         gr.days = gr.days.slice(-60);
         const s = gr.sum;
         MK.forEach(x => {
@@ -165,6 +182,10 @@ function grade(market, h, a) {
         });
         s.n += n; s.brier += B; s.hit += hits; s.sc += sc;
         s.goals[0] += gPred; s.goals[1] += gAct;
+        // Running record for the confidence slip: slips settled, how many won,
+        // and the average total odds the slip actually carried.
+        if (!s.conf) s.conf = { n: 0, won: 0, odds: 0 };
+        if (conf) { s.conf.n++; if (conf.result === "won") s.conf.won++; s.conf.odds += (conf.odds || 0); }
         fs.writeFileSync("grading.json", JSON.stringify(gr));
         // The public tracker gains the model's own record (new fields only).
         const track = load("track.json", {});
@@ -176,6 +197,15 @@ function grade(market, h, a) {
           btts: { pred: +(bt.p / bt.n * 100).toFixed(1), real: +(bt.w / bt.n * 100).toFixed(1) },
           goals: [+(s.goals[0] / s.n).toFixed(2), +(s.goals[1] / s.n).toFixed(2)]
         };
+        if (s.conf && s.conf.n > 0) {
+          const confDays = gr.days.filter(d => d.conf);
+          track.model.accaConf = {
+            since: confDays.length ? confDays[0].date : gr.since,
+            days: confDays.length, slips: s.conf.n, won: s.conf.won,
+            hit: Math.round(s.conf.won * 1000 / s.conf.n) / 10,
+            avgOdds: Math.round(s.conf.odds / s.conf.n * 100) / 100
+          };
+        }
         fs.writeFileSync("track.json", JSON.stringify(track));
         console.log("Graded model on " + n + " matches: brier " + (B / n * 100).toFixed(2) + ", favourite hit " + (hits / n * 100).toFixed(1) + "%");
       } else {
