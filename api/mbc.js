@@ -17,6 +17,7 @@ const crypto = require("crypto");
 
 const BASE = "https://api.managebetcodes.app/v1";
 const DAILY_LIMIT = 3; // metered actions per visitor per day
+const WALLET_LIMIT = 100; // signed-in users are wallet-identified and pay per action for convert/book; a much higher ceiling than the anonymous 3
 const CACHE_MS = 24 * 3600 * 1000;
 
 let bookieCache = null; // { at, data }
@@ -36,6 +37,23 @@ function remainingToday(ip) {
     const left = DAILY_LIMIT - (row.hits || 0);
     return left > 0 ? left : 0;
   }).catch(function () { return DAILY_LIMIT; });
+}
+
+// A metered action only costs the visitor when the upstream actually served
+// it: a failed lookup (upstream error, quota reply, or our own failure) spent
+// no credits, so give the action back instead of punishing retries.
+async function refundMeter(kind, id) {
+  const key = kind + ":" + id;
+  try {
+    const r = await supa.sbSelect("rate_limits", { key: "eq." + key, select: "hits,window_start", limit: 1 });
+    const row = r.ok && Array.isArray(r.data) ? r.data[0] : null;
+    if (!row) return;
+    const start = new Date(row.window_start).getTime();
+    if (isNaN(start) || Date.now() - start >= 86400 * 1000) return;
+    const hits = row.hits || 0;
+    if (hits <= 1) await supa.sbDelete("rate_limits", { key: "eq." + key });
+    else await supa.sbUpdate("rate_limits", { key: "eq." + key }, { hits: hits - 1 });
+  } catch (e) {}
 }
 
 function headers() {
@@ -550,14 +568,14 @@ module.exports = async (req, res) => {
 
   // Signed-in users pay per action from their wallet (frontend gate + charge),
   // so the anonymous 3/day IP meter does not apply to them; they get their own
-  // abuse ceiling of 30 metered actions a day instead.
+  // abuse ceiling of WALLET_LIMIT metered actions a day instead.
   let walletUser = null;
   const tok = String(body.token || req.query.token || "");
   if (tok) { try { walletUser = await supa.who(tok, req.headers.host); } catch (e) { walletUser = null; } }
   if (!isBot) {
     if (walletUser) {
-      if (await supa.hitRate("mbcu", walletUser.id, 30, 86400)) {
-        res.status(429).json({ error: "You've reached today's action ceiling. Come back tomorrow.", left: 0, limit: 30 });
+      if (await supa.hitRate("mbcu", walletUser.id, WALLET_LIMIT, 86400)) {
+        res.status(429).json({ error: "You've reached today's action ceiling. Come back tomorrow.", left: 0, limit: WALLET_LIMIT });
         return;
       }
     } else if (await supa.hitRate("mbc", ip, DAILY_LIMIT, 86400)) {
@@ -566,23 +584,28 @@ module.exports = async (req, res) => {
     }
   }
 
+  let spent = true; // a metered action counts only when the upstream served it
   try {
     const left = await remainingToday(ip);
 
     if (a === "convert") {
       const r = await fetch(BASE + "/convert", { method: "POST", headers: headers(), body: JSON.stringify({ code: code, from: String(body.from).toLowerCase(), to: String(body.to).toLowerCase() }) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "convert_all") {
       const r = await fetch(BASE + "/convert/all", { method: "POST", headers: headers(), body: JSON.stringify({ code: code, from: String(body.from).toLowerCase() }) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "bulk") {
       const r = await fetch(BASE + "/convert/bulk", { method: "POST", headers: headers(), body: JSON.stringify({ codes: body.codes.map(cleanCode), from: String(body.from).toLowerCase(), to: String(body.to).toLowerCase() }) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "view") {
       const r = await fetch(BASE + "/view?code=" + encodeURIComponent(code) + "&bookmaker=" + encodeURIComponent(bk), { headers: headers(), signal: AbortSignal.timeout(50000) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "view_image") {
@@ -592,6 +615,7 @@ module.exports = async (req, res) => {
         res.setHeader("Content-Type", r.headers.get("content-type") || "image/png");
         res.status(200).send(buf);
       } else {
+        spent = false;
         return forward(res, r, null, left);
       }
       return;
@@ -599,6 +623,7 @@ module.exports = async (req, res) => {
     if (a === "merge") {
       const pairs = body.pairs.map(function (p) { return { bookmaker: String(p.bookmaker).toLowerCase(), code: cleanCode(p.code) }; });
       const r = await fetch(BASE + "/merge", { method: "POST", headers: headers(), body: JSON.stringify({ pairs: pairs, target: String(body.target || pairs[0].bookmaker).toLowerCase() }) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "split") {
@@ -606,26 +631,31 @@ module.exports = async (req, res) => {
       if (payload.pattern === "target_odds" && body.target_odds) payload.target_odds = String(body.target_odds);
       if (payload.pattern === "custom" && Array.isArray(body.counts)) payload.counts = body.counts;
       const r = await fetch(BASE + "/split", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "track_start") {
       const payload = { code: code, bookmaker: bk, mode: String(body.mode || "ticket") === "game" ? "game" : "ticket" };
       if (body.label) payload.label = String(body.label).slice(0, 60);
       const r = await fetch(BASE + "/track", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
     if (a === "book") {
       const payload = { bookmaker: bk, strict: body.strict !== false, accept_odds_change: !!body.accept_odds_change };
       if (body.plan_id) payload.plan_id = String(body.plan_id);
       else if (Array.isArray(body.picks) && body.picks.length) payload.picks = canonPicks(body.picks);
-      else { res.status(400).json({ error: "Nothing to book yet." }); return; }
+      else { spent = false; res.status(400).json({ error: "Nothing to book yet." }); return; }
       if (Array.isArray(body.to) && body.to.length) payload.to = body.to.map(String);
       const r = await fetch(BASE + "/book", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
+      if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }
   } catch (e) {
+    spent = false;
     res.status(502).json({ error: "The bet-code service is unreachable. Try again in a moment.", left: await remainingToday(ip) });
   }
+  if (!isBot && !spent) await refundMeter(walletUser ? "mbcu" : "mbc", walletUser ? walletUser.id : ip);
 };
 
 // Forward an upstream JSON response with friendly wording for the common
