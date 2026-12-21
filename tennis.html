@@ -246,6 +246,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DONE_RE=/finish|retire|walk|cancel|complete/i;
 let TN=null,off=0,q="",mode="all",lgsNow=[],lgClosed=new Set(),open=new Set(),panels={};
+function matches(){return TN&&TN.m?TN.m:[];}
 function setQ(v){q=(v||"").toLowerCase().trim();draw();}
 function setMode(m){mode=m;draw();}
 function saved(){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s;}
