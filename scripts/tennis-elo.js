@@ -5,9 +5,11 @@
 // Predictions are probabilities from Elo only. A player with too little
 // recorded history gets model "none" with the reason, never a made-up number.
 // Surface ratings are seeded with matches; live rows carry no surface, so the
-// daily refresh updates overall ratings only. Nothing here serves the site yet:
-// predictions go to data/tennis-predictions.json for review before any page
-// shows them.
+// daily refresh updates overall ratings only. The accuracy tracker logs every
+// prediction once (data/tennis-predlog.json) and grades it against the real
+// result when it lands: win/loss, or void for cancelled/retired matches and
+// ones whose result never arrived within 7 days. Nothing here serves the site
+// yet: predictions and the running accuracy record stay data-only for review.
 const fs = require("fs");
 const K0 = 250;
 const kfac = (n) => K0 / Math.pow(n + 5, 0.4);
@@ -125,10 +127,63 @@ function update(root, st) {
   return { folded, last };
 }
 
-function predict(root, st) {
+function loadLog(root) {
+  try { return JSON.parse(fs.readFileSync(root + "/data/tennis-predlog.json", "utf8")); }
+  catch (e) { return { generated: new Date().toISOString(), preds: {} }; }
+}
+function saveLog(root, log) {
+  log.updated = new Date().toISOString();
+  const g = Object.values(log.preds).filter(p => p.status === "graded");
+  const v = Object.values(log.preds).filter(p => p.status === "void").length;
+  const bands = {};
+  g.forEach(p => {
+    const fav = Math.max(p.p1win, 1 - p.p1win);
+    const b = fav < 0.6 ? "50-60%" : fav < 0.7 ? "60-70%" : fav < 0.8 ? "70-80%" : fav < 0.9 ? "80-90%" : "90%+";
+    const t = bands[b] || (bands[b] = { n: 0, correct: 0 });
+    t.n++; if (p.correct) t.correct++;
+  });
+  const correct = g.filter(p => p.correct).length;
+  log.stats = { graded: g.length, correct, void: v,
+    acc: g.length ? Math.round(1000 * correct / g.length) / 1000 : null, bands };
+  fs.writeFileSync(root + "/data/tennis-predlog.json", JSON.stringify(log));
+}
+
+// Grade every still-open prediction against the result files on disk.
+function grade(root, log) {
+  const byId = {};
+  const scan = (rows) => (Array.isArray(rows) ? rows : (rows && rows.m) || []).forEach(r => { if (r && r.id != null) byId[String(r.id)] = r; });
+  try { scan(JSON.parse(fs.readFileSync(root + "/data/tennis.json", "utf8"))); } catch (e) {} // today's board first
+  fs.readdirSync(root + "/data").filter(f => /^tn-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().forEach(f => {
+    try { scan(JSON.parse(fs.readFileSync(root + "/data/" + f, "utf8"))); } catch (e) {} // result files win, newest last
+  });
+  let graded = 0, voided = 0;
+  const now = Date.now();
+  for (const id of Object.keys(log.preds)) {
+    const p = log.preds[id];
+    if (p.status !== "open") continue;
+    const row = byId[id];
+    if (!row) {
+      if (now - Date.parse(p.logged + "T12:00:00Z") > 7 * 86400000) { p.status = "void"; p.why = "no result captured within 7 days"; voided++; }
+      continue;
+    }
+    const stz = String(row.status || "");
+    if (/cancel|postpon|abandon|walkover|walk over/i.test(stz)) { p.status = "void"; p.why = "match " + stz.toLowerCase(); voided++; continue; }
+    if (stz !== "Finished") continue; // still pending or in progress
+    const w = winnerOf(row);
+    if (!w) { p.status = "void"; p.why = "finished but winner not determinable"; voided++; continue; }
+    p.winner = w;
+    p.correct = (w === 1) === (p.p1win >= 0.5);
+    p.status = "graded"; p.graded_at = new Date().toISOString();
+    graded++;
+  }
+  return { graded, voided };
+}
+
+function predict(root, st, log) {
   let today = {};
   try { today = JSON.parse(fs.readFileSync(root + "/data/tennis.json", "utf8")); } catch (e) { return null; }
   const preds = [], skipped = [];
+  const todayIso = new Date().toISOString().slice(0, 10);
   for (const r of (today.m || [])) {
     if (r.tier !== "ATP" && r.tier !== "WTA") continue;
     if (r.type !== "Singles" || r.status === "Finished") continue;
@@ -136,9 +191,14 @@ function predict(root, st) {
     const [r1, n1] = k1 ? get(st.ratings, k1) : [1500, 0];
     const [r2, n2] = k2 ? get(st.ratings, k2) : [1500, 0];
     if (n1 < 10 || n2 < 10) { skipped.push({ id: r.id, p1: r.p1, p2: r.p2, reason: "insufficient rating history" }); continue; }
-    preds.push({ id: r.id, p1: r.p1, p2: r.p2, tour: r.tour, round: r.round, date: r.date, time: r.time, p1win: Math.round(winP(r1, r2) * 1000) / 1000, n1, n2 });
+    const prob = Math.round(winP(r1, r2) * 1000) / 1000;
+    preds.push({ id: r.id, p1: r.p1, p2: r.p2, tour: r.tour, round: r.round, date: r.date, time: r.time, p1win: prob, n1, n2 });
+    // Log once at first sighting; the logged probability is frozen as the record.
+    if (log && !log.preds[String(r.id)]) {
+      log.preds[String(r.id)] = { p1: r.p1, p2: r.p2, tour: r.tour, round: r.round, date: r.date, time: r.time, p1win: prob, n1, n2, logged: todayIso, status: "open" };
+    }
   }
-  const out = { date: today.date || "", generated: new Date().toISOString(), model: "Elo, trained through " + (st.trained_through || "n/a") + " (" + st.matches_seen + " matches)", n: preds.length, skipped_n: skipped.length, m: preds, skipped: skipped.slice(0, 50) };
+  const out = { date: today.date || "", generated: new Date().toISOString(), model: "Elo, trained through " + (st.trained_through || "n/a") + " (" + st.matches_seen + " matches)", n: preds.length, skipped_n: skipped.length, m: preds, skipped: skipped.slice(0, 50), accuracy: log ? log.stats : undefined };
   fs.writeFileSync(root + "/data/tennis-predictions.json", JSON.stringify(out));
   return out;
 }
@@ -147,8 +207,13 @@ function daily(root) {
   const st = load(root);
   if (!st) throw new Error("no ratings store; run: node scripts/tennis-elo.js seed <cacheDir>");
   const u = update(root, st);
-  const p = predict(root, st);
-  console.log("Elo: folded " + u.folded + " new results (through " + st.trained_through + "); predicted " + (p ? p.n : 0) + " matches, " + (p ? p.skipped_n : 0) + " without enough history.");
+  const log = loadLog(root);
+  const gr = grade(root, log);
+  const p = predict(root, st, log);
+  saveLog(root, log);
+  save(root, st);
+  const acc = log.stats && log.stats.graded ? ("running accuracy " + (100 * log.stats.acc).toFixed(1) + "% on " + log.stats.graded + " graded") : "no graded predictions yet";
+  console.log("Elo: folded " + u.folded + " new results (through " + st.trained_through + "); graded " + gr.graded + " predictions; predicted " + (p ? p.n : 0) + " matches, " + (p ? p.skipped_n : 0) + " without enough history; " + acc + ".");
   return p;
 }
 
