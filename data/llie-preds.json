@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T02:56:49.328Z",
- "date": "2026-12-21",
+ "generated": "2026-12-22T00:28:37.349Z",
+ "date": "2026-12-22",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -28,11 +28,50 @@
   }
  },
  "counts": {
-  "fixtures_matched": 1,
+  "fixtures_matched": 6,
   "cup_excluded": 1,
-  "with_pick": 1
+  "with_pick": 2
  },
  "picks": [
+  {
+   "id": "1557105",
+   "nm": [
+    "Ross County",
+    "Montrose"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2026-12-23",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 2.656,
+    "la": 0.745
+   },
+   "probs": {
+    "pH": 0.7761,
+    "pD": 0.1467,
+    "pA": 0.0772,
+    "pO25": 0.6606,
+    "pU25": 0.3394,
+    "pBttsY": 0.4919,
+    "pBttsN": 0.5081
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.7761,
+    "confidence": {
+     "label": "High",
+     "tier": 0.625,
+     "validated_n": 16
+    }
+   },
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 4,
+    "away_matches": 4
+   }
+  },
   {
    "id": "1564324",
    "nm": [
@@ -42,7 +81,7 @@
    "lg": "leagueone",
    "comp": "eng-league-one",
    "kd": "2026-12-22",
-   "st": "1-1, 1-0, 0-1",
+   "st": "1-1, 1-0, 2-1",
    "model": {
     "lh": 0.629,
     "la": 1.458
@@ -70,6 +109,126 @@
     "comp_matches": 68,
     "home_matches": 6,
     "away_matches": 5
+   }
+  },
+  {
+   "id": "1556921",
+   "nm": [
+    "Arbroath",
+    "Inverness CT"
+   ],
+   "lg": "championship",
+   "comp": "sco-championship",
+   "kd": "2026-12-23",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.211,
+    "la": 1.365
+   },
+   "probs": {
+    "pH": 0.3252,
+    "pD": 0.277,
+    "pA": 0.3978,
+    "pO25": 0.4756,
+    "pU25": 0.5244,
+    "pBttsY": 0.5291,
+    "pBttsN": 0.4709
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 17,
+    "home_matches": 4,
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "1557101",
+   "nm": [
+    "Alloa Athletic",
+    "East Fife"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2026-12-23",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.566,
+    "la": 1.066
+   },
+   "probs": {
+    "pH": 0.4829,
+    "pD": 0.2645,
+    "pA": 0.2526,
+    "pO25": 0.4897,
+    "pU25": 0.5103,
+    "pBttsY": 0.5248,
+    "pBttsN": 0.4752
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 4,
+    "away_matches": 4
+   }
+  },
+  {
+   "id": "1557840",
+   "nm": [
+    "Elgin City",
+    "Forfar Athletic"
+   ],
+   "lg": "leaguetwo",
+   "comp": "sco-league-two",
+   "kd": "2026-12-23",
+   "st": "1-1, 2-1, 1-2",
+   "model": {
+    "lh": 1.227,
+    "la": 1.752
+   },
+   "probs": {
+    "pH": 0.2624,
+    "pD": 0.2459,
+    "pA": 0.4917,
+    "pO25": 0.5722,
+    "pU25": 0.4278,
+    "pBttsY": 0.5898,
+    "pBttsN": 0.4102
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 12,
+    "home_matches": 3,
+    "away_matches": 2
+   }
+  },
+  {
+   "id": "1557843",
+   "nm": [
+    "Stranraer",
+    "Annan Athletic"
+   ],
+   "lg": "leaguetwo",
+   "comp": "sco-league-two",
+   "kd": "2026-12-23",
+   "st": "1-1, 2-1, 1-2",
+   "model": {
+    "lh": 1.574,
+    "la": 1.088
+   },
+   "probs": {
+    "pH": 0.4801,
+    "pD": 0.2633,
+    "pA": 0.2566,
+    "pO25": 0.497,
+    "pU25": 0.503,
+    "pBttsY": 0.5317,
+    "pBttsN": 0.4683
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 12,
+    "home_matches": 2,
+    "away_matches": 4
    }
   }
  ],
