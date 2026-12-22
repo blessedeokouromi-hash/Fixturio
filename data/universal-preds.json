@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T00:28:38.511Z",
+ "generated": "2026-12-22T04:38:29.707Z",
  "date": "2026-12-22",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-21",
   "stale_days": 1,
-  "generated": "2026-12-22T00:28:38.511Z"
+  "generated": "2026-12-22T04:38:29.707Z"
  },
  "validation_summary": {
   "n": 9307,
@@ -5434,7 +5434,7 @@
    "kd": "2026-12-23",
    "ln": "Superliga",
    "cn": "Albania",
-   "ko": "2026-12-23T17:30:00+00:00",
+   "ko": "2026-12-23T12:30:00+00:00",
    "model": {
     "lh": 1.537,
     "la": 0.813
@@ -7943,7 +7943,7 @@
    "kd": "2026-12-22",
    "ln": "Liga Revelação U23",
    "cn": "Portugal",
-   "ko": "2026-12-22T14:00:00+00:00",
+   "ko": "2026-12-22T15:00:00+00:00",
    "model": {
     "lh": null,
     "la": null
@@ -18870,7 +18870,7 @@
    "kd": "2026-12-23",
    "ln": "Premier League",
    "cn": "Lebanon",
-   "ko": "2026-12-23T13:00:00+00:00",
+   "ko": "2026-12-23T12:15:00+00:00",
    "model": {
     "lh": 1.125,
     "la": 1.818
@@ -28846,7 +28846,7 @@
    "kd": "2026-12-23",
    "ln": "Championnat D1",
    "cn": "Gabon",
-   "ko": "2026-12-23T14:30:00+00:00",
+   "ko": "2026-12-23T13:00:00+00:00",
    "model": {
     "lh": 1.284,
     "la": 1.567
@@ -29032,7 +29032,7 @@
    "kd": "2026-12-23",
    "ln": "Championnat D1",
    "cn": "Gabon",
-   "ko": "2026-12-23T14:30:00+00:00",
+   "ko": "2026-12-23T15:00:00+00:00",
    "model": {
     "lh": 0.799,
     "la": 1.027
