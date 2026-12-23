@@ -152,6 +152,8 @@ jobs:
       - name: Basketball engine predictions
         if: github.event.schedule != '23 6-22 * * *'
         run: node scripts/basketball-engine.js
+      - name: Basketball quarter-totals engine
+        run: node scripts/basketball-quarters.js
       - name: Grade yesterday's basketball engine predictions
         if: github.event.schedule != '23 6-22 * * *'
         continue-on-error: true

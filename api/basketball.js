@@ -18,11 +18,11 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
       return res.status(200).json(d);
     }
-    if (act === "live" || act === "standings" || act === "engine") {
-      const file = act === "live" ? "/data/basketball-live.json" : act === "engine" ? "/data/basketball-engine.json" : "/data/basketball-standings.json";
+    if (act === "live" || act === "standings" || act === "engine" || act === "quarters") {
+      const file = act === "live" ? "/data/basketball-live.json" : act === "engine" ? "/data/basketball-engine.json" : act === "quarters" ? "/data/basketball-quarters.json" : "/data/basketball-standings.json";
       const base = "https://" + req.headers.host;
       const r = await fetch(base + file, { headers: { "Cache-Control": "no-cache" } });
-      if (!r.ok) return res.status(200).json(act === "live" ? { generated: null, games: [] } : act === "engine" ? { generated: null, games: {} } : { generated: null, leagues: [] });
+      if (!r.ok) return res.status(200).json(act === "live" ? { generated: null, games: [] } : act === "engine" || act === "quarters" ? { generated: null, games: {} } : { generated: null, leagues: [] });
       const d = await r.json();
       res.setHeader("Cache-Control", act === "live" ? "s-maxage=60, stale-while-revalidate=120" : act === "engine" ? "s-maxage=600, stale-while-revalidate=1200" : "s-maxage=3600, stale-while-revalidate=7200");
       return res.status(200).json(d);

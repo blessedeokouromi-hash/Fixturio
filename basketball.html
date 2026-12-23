@@ -194,6 +194,22 @@ body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 .stbl tr:last-child td{border-bottom:0}
 .stbl .pos{color:var(--mu);width:22px}
 .sfoot{margin:10px 0 0;font-size:11px;color:var(--mu)}
+.qpanel{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.qhead{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.qhead b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c8ff4d}
+.qhead small{color:#8ea0b8;font-size:11px}
+.qtbl{width:100%;border-collapse:collapse;font-size:12px}
+.qtbl th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#8ea0b8;padding:4px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.qtbl td{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.qtbl .qq{color:#8ea0b8;font-weight:800;white-space:nowrap}
+.qtbl .qproj b{color:#c8ff4d;font-size:14px}
+.qside{font-variant-numeric:tabular-nums;color:#dbe6f5;white-space:nowrap}
+.qover{background:rgba(140,220,60,.16);color:#b6f24a;border:1px solid rgba(140,220,60,.5);border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.qunder{background:rgba(255,99,99,.14);color:#ff9a9a;border:1px solid rgba(255,99,99,.5);border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.qnone{color:#4a5a74}
+.qtot td{border-bottom:none;font-weight:800}
+.qfoot{margin:8px 0 0;font-size:11px;color:#8ea0b8;line-height:1.45}
+.qlegend{margin:3px 0 0;font-size:10px;color:#5c6d86}
 </style>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -340,11 +356,27 @@ function gameRow(g){
   const scCell=hasScore?'<div class="sc'+(lv?" live":"")+'"><div>'+g.sc_h+'</div><div>'+g.sc_a+"</div></div>":(best.odd?"<div>"+best.odd+"</div><small>odd</small>":"");
   return '<div class="mw"><div class="m" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div>'+egl+'</div><div class="pr">'+pill+sgc+'</div><div class="sc">'+scCell+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div></div>";
 }
+let QUARTERS=null;
+function shortName(n){return String(n||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/).slice(-2).join(" ");}
+function qChip(p){return p==="over"?'<span class="qover">OVER</span>':p==="under"?'<span class="qunder">UNDER</span>':'<span class="qnone">\u2013</span>';}
+function quarterPanel(g){
+  if(!QUARTERS||!QUARTERS.games||!QUARTERS.games[g.game_id])return "";
+  const q=QUARTERS.games[g.game_id];
+  if(!q||!q.quarters)return "";
+  const row=(lbl,l,r,proj,pick,cls)=>'<tr class="qrow'+(cls?" "+cls:"")+'"><td class="qq">'+lbl+'</td><td class="qside">'+l+'</td><td class="qproj"><b>'+proj+'</b></td><td class="qside">'+r+'</td><td class="qpick">'+qChip(pick)+'</td></tr>';
+  let body="";
+  (q.quarters||[]).forEach((x,i)=>{if(!x)return;body+=row("Q"+(i+1),x.home.scored+" \u00b7 "+x.home.conceded,x.away.scored+" \u00b7 "+x.away.conceded,x.proj,x.pick,x.pick);});
+  if(q.h1&&q.h1.proj!=null)body+=row("1st half","\u00b7","\u00b7",q.h1.proj,q.h1.pick,q.h1.pick);
+  let total=null;(q.quarters||[]).forEach(x=>{if(x&&x.proj!=null)total=(total||0)+x.proj;});
+  const v=QUARTERS.validation,vn=v&&v.markets?Object.keys(v.markets).reduce((s,k)=>s+((v.markets[k]&&v.markets[k].n)||0),0):0;
+  const foot=(vn>=100)?("Quarter-pick record on real results so far: "+Object.keys(v.markets).map(k=>k.toUpperCase()+" "+Math.round(v.markets[k].acc*100)+"% ("+v.markets[k].n+" picks)").join(" \u00b7 ")+", "+v.from+" to "+v.to+". Estimates, not guarantees."):"Sample building: quarter scores only started being collected on Dec 17. The record line appears here once the sample is big enough. Projections are estimates, not guarantees.";
+  return '<div class="qpanel"><div class="qhead"><b>Quarter battle</b><small>'+esc(q.teams.league||"")+'</small></div><table class="qtbl"><thead><tr><th>Q</th><th>'+esc(shortName(q.teams.h))+'</th><th>Projected</th><th>'+esc(shortName(q.teams.a))+'</th><th>Pick</th></tr></thead><tbody>'+body+(total?'<tr class="qrow qtot"><td class="qq">Full game</td><td class="qside"></td><td class="qproj"><b>'+Math.round(total)+'</b></td><td class="qside"></td><td class="qpick"></td></tr>':"")+'</tbody></table><p class="qfoot">'+esc(foot)+'</p><p class="qlegend">each side: points scored \u00b7 conceded, most recent games</p></div>';
+}
 function panel(g){
   const win=winnerOf(g);
   const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:true})));
   try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
-  return rows.map((r,i)=>{
+  return quarterPanel(g)+rows.map((r,i)=>{
     let mark="";
     if(r.tot){const L=parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
@@ -363,6 +395,7 @@ function tog(id){
 function paint(d){
   BB=d;window.bbData=d;
   if(!ENGINE){try{fetch("/api/basketball?action=engine").then(r=>r.json()).then(j=>{if(j&&j.generated){ENGINE=j;draw();drawLive();}}).catch(()=>{});}catch(e){}}
+  if(!QUARTERS){try{fetch("/api/basketball?action=quarters").then(r=>r.json()).then(j=>{if(j&&j.generated){QUARTERS=j;draw();}}).catch(()=>{});}catch(e){}}
   drawLive();
   pickSet=new Set((d.picks||[]).map(p=>p.game_id));
   $("days").hidden=false;
