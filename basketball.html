@@ -208,6 +208,19 @@ body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 .qunder{background:rgba(255,99,99,.14);color:#ff9a9a;border:1px solid rgba(255,99,99,.5);border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap}
 .qnone{color:#4a5a74}
 .qtot td{border-bottom:none;font-weight:800}
+.qpanel{overflow-x:auto}
+.qtbl{min-width:330px}
+.qside b{color:#fff;font-weight:800}
+.qside .qcon{color:#8ea0b8}
+.qtbl tbody tr:nth-child(odd){background:rgba(255,255,255,.028)}
+.qrow.qover-row td:first-child{box-shadow:inset 3px 0 0 rgba(182,242,74,.65)}
+.qrow.qunder-row td:first-child{box-shadow:inset 3px 0 0 rgba(255,138,138,.55)}
+.qrow.qover-row .qq{color:#b6f24a}
+.qrow.qunder-row .qq{color:#ff9a9a}
+.qtot td{border-top:1px solid rgba(200,255,77,.3)}
+.qtot .qq{color:#c8ff4d}
+.qtbl .qproj b{font-size:15px}
+.qhead b{background:linear-gradient(90deg,#d6ff62,#7ee787);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .qfoot{margin:8px 0 0;font-size:11px;color:#8ea0b8;line-height:1.45}
 .qlegend{margin:3px 0 0;font-size:10px;color:#5c6d86}
 </style>
@@ -357,20 +370,31 @@ function gameRow(g){
   return '<div class="mw"><div class="m" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div>'+egl+'</div><div class="pr">'+pill+sgc+'</div><div class="sc">'+scCell+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div></div>";
 }
 let QUARTERS=null;
-function shortName(n){return String(n||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/).slice(-2).join(" ");}
+function shortName(n){const w=String(n||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);return w[w.length-1]||"";}
 function qChip(p){return p==="over"?'<span class="qover">OVER</span>':p==="under"?'<span class="qunder">UNDER</span>':'<span class="qnone">\u2013</span>';}
+function qSide(s,c){return (s==null||c==null)?"\u2013":'<b>'+s+'</b><span class="qcon"> \u00b7 '+c+'</span>';}
 function quarterPanel(g){
   if(!QUARTERS||!QUARTERS.games||!QUARTERS.games[g.game_id])return "";
   const q=QUARTERS.games[g.game_id];
   if(!q||!q.quarters)return "";
-  const row=(lbl,l,r,proj,pick,cls)=>'<tr class="qrow'+(cls?" "+cls:"")+'"><td class="qq">'+lbl+'</td><td class="qside">'+l+'</td><td class="qproj"><b>'+proj+'</b></td><td class="qside">'+r+'</td><td class="qpick">'+qChip(pick)+'</td></tr>';
+  const qs=(q.quarters||[]).filter(Boolean);
+  if(!qs.length)return "";
+  const sum=(side,f)=>qs.reduce((t,x)=>t+((x[side]&&x[side][f])||0),0);
+  const fx=n=>(Math.round(n*10)/10).toFixed(1);
+  const row=(lbl,l,r,proj,pick)=>'<tr class="qrow'+(pick==="over"?" qover-row":pick==="under"?" qunder-row":"")+'"><td class="qq">'+lbl+'</td><td class="qside">'+l+'</td><td class="qproj"><b>'+(proj==null?"\u2013":proj)+'</b></td><td class="qside">'+r+'</td><td class="qpick">'+qChip(pick)+'</td></tr>';
   let body="";
-  (q.quarters||[]).forEach((x,i)=>{if(!x)return;body+=row("Q"+(i+1),x.home.scored+" \u00b7 "+x.home.conceded,x.away.scored+" \u00b7 "+x.away.conceded,x.proj,x.pick,x.pick);});
-  if(q.h1&&q.h1.proj!=null)body+=row("1st half","\u00b7","\u00b7",q.h1.proj,q.h1.pick,q.h1.pick);
-  let total=null;(q.quarters||[]).forEach(x=>{if(x&&x.proj!=null)total=(total||0)+x.proj;});
+  qs.forEach((x,i)=>{body+=row("Q"+(i+1),qSide(x.home.scored,x.home.conceded),qSide(x.away.scored,x.away.conceded),x.proj,x.pick);});
+  if(qs.length>=2){
+    const h1s=fx((qs[0].home.scored||0)+(qs[1].home.scored||0)),h1c=fx((qs[0].home.conceded||0)+(qs[1].home.conceded||0));
+    const a1s=fx((qs[0].away.scored||0)+(qs[1].away.scored||0)),a1c=fx((qs[0].away.conceded||0)+(qs[1].away.conceded||0));
+    const h1p=(q.h1&&q.h1.proj!=null)?Math.round(q.h1.proj*10)/10:(Math.round(((qs[0].proj||0)+(qs[1].proj||0))*10)/10);
+    body+=row("1st half",qSide(h1s,h1c),qSide(a1s,a1c),h1p,(q.h1&&q.h1.pick)||null);
+  }
+  const total=qs.reduce((t,x)=>t+((x.proj!=null)?x.proj:0),0);
+  const fg=qSide(fx(sum("home","scored")),fx(sum("home","conceded"))),fa=qSide(fx(sum("away","scored")),fx(sum("away","conceded")));
   const v=QUARTERS.validation,vn=v&&v.markets?Object.keys(v.markets).reduce((s,k)=>s+((v.markets[k]&&v.markets[k].n)||0),0):0;
   const foot=(vn>=100)?("Quarter-pick record on real results so far: "+Object.keys(v.markets).map(k=>k.toUpperCase()+" "+Math.round(v.markets[k].acc*100)+"% ("+v.markets[k].n+" picks)").join(" \u00b7 ")+", "+v.from+" to "+v.to+". Estimates, not guarantees."):"Sample building: quarter scores only started being collected on Dec 17. The record line appears here once the sample is big enough. Projections are estimates, not guarantees.";
-  return '<div class="qpanel"><div class="qhead"><b>Quarter battle</b><small>'+esc(q.teams.league||"")+'</small></div><table class="qtbl"><thead><tr><th>Q</th><th>'+esc(shortName(q.teams.h))+'</th><th>Projected</th><th>'+esc(shortName(q.teams.a))+'</th><th>Pick</th></tr></thead><tbody>'+body+(total?'<tr class="qrow qtot"><td class="qq">Full game</td><td class="qside"></td><td class="qproj"><b>'+Math.round(total)+'</b></td><td class="qside"></td><td class="qpick"></td></tr>':"")+'</tbody></table><p class="qfoot">'+esc(foot)+'</p><p class="qlegend">each side: points scored \u00b7 conceded, most recent games</p></div>';
+  return '<div class="qpanel"><div class="qhead"><b>Quarter battle</b><small>'+esc(q.teams.league||"")+'</small></div><table class="qtbl"><thead><tr><th>Q</th><th>'+esc(shortName(q.teams.h))+'</th><th>Projected</th><th>'+esc(shortName(q.teams.a))+'</th><th>Pick</th></tr></thead><tbody>'+body+'<tr class="qrow qtot"><td class="qq">Full game</td><td class="qside">'+fg+'</td><td class="qproj"><b>'+Math.round(total)+'</b></td><td class="qside">'+fa+'</td><td class="qpick"></td></tr></tbody></table><p class="qfoot">'+esc(foot)+'</p><p class="qlegend">each side: <b>points scored</b> \u00b7 conceded, season averages from recent games</p></div>';
 }
 function panel(g){
   const win=winnerOf(g);
