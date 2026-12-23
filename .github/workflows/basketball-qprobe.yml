@@ -1,0 +1,17 @@
+name: Basketball quarter probe
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Probe quarter scores for prior season
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+        run: node scripts/basketball-qprobe.js
