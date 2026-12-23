@@ -7,7 +7,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   if (!KEY) { console.log("no key"); return; }
   const rem = { v: null };
-  for (const q of ["league=132&season=2024-2025", "league=132&season=2024"]) {
+  for (const q of ["league=12&season=2024-2025", "league=12&season=2024"]) {
     const r = await fetch(HOST + "/games?" + q, { headers: { "x-apisports-key": KEY } });
     rem.v = parseInt(r.headers.get("x-ratelimit-remaining") || "", 10);
     const d = await r.json();
