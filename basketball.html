@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dlab small{display:block;font-weight:600;font-size:11.5px;color:var(--mu)}
 .bhh{margin:16px 16px 0;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .sharerow{display:flex;justify-content:flex-end;padding:2px 16px 0}
+.sharerow[hidden],#days[hidden]{display:none}
 .ghostbtn{border:1px solid var(--line);background:transparent;color:var(--mu);font-weight:700;padding:7px 12px;border-radius:999px;font-size:12.5px;font-family:inherit}
 .ghostbtn:hover{color:var(--tx);border-color:var(--mu)}
 .sr{padding:10px 16px 0}
@@ -261,7 +262,7 @@ body>#fxtzToggle{display:none!important}
 </div>
 <div class="sharerow" id="sharerow" hidden><button class="ghostbtn" type="button" onclick="shareImageBB()">Share as image</button></div>
 <div id="liveband"></div>
-<div id="lgcs"></div>
+<div id="lgcs"><p class="note" style="margin:14px 16px">Loading today’s games…</p></div>
 <div id="bbstand" class="card" hidden></div>
 <div class="bet-cta" data-banner="1"></div>
 <p class="fine">Predictions are estimates based on bookmaker odds, not guarantees. 18+ only. The Engine line is our own form model blended with those odds; it appears only once both teams have enough games on file. One day at a time: the build runs every morning. ✅ / ❌ on a finished game shows whether our pick won.</p>
