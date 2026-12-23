@@ -484,7 +484,7 @@ function drawLive(){
   const games=(LIVEd&&LIVEd.games)||[];
   const gen=LIVEd&&LIVEd.generated?Date.parse(LIVEd.generated):0;
   const fresh=gen&&Date.now()-gen<3*3600e3;
-  if(!games.length){el.innerHTML=fresh?'<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b><small>nothing live right now</small></div><p class="livenote">Scores refresh every 30 minutes.</p></div>':"";return;}
+  if(!games.length||!fresh){if(!fresh){el.style.display="none";return;}el.innerHTML='<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b><small>nothing live right now</small></div><p class="livenote">Scores refresh every 30 minutes.</p></div>';return;}
   const by={};games.forEach(g=>{(by[g.league||"Other"]=by[g.league||"Other"]||[]).push(g);});
   let h='<div class="livecard"><div class="livehead"><span class="ldot"></span><b>Live now</b>'+(gen?'<small>updated '+agoTxt(gen)+'</small>':'')+'</div>';
   Object.keys(by).sort((a,b)=>by[b].length-by[a].length).forEach(lg=>{
