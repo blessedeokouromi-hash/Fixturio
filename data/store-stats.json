@@ -1994,6 +1994,25 @@
   "poss_a": 56,
   "t": "2026-12-23T00:37:08.004Z"
  },
+ "1598117": {
+  "date": "2026-12-22T12:00:00+00:00",
+  "league": "Thai League 1 / Thailand",
+  "home": "Bangkok United",
+  "away": "Chiangrai United",
+  "corners_h": 13,
+  "corners_a": 2,
+  "yellow_h": 3,
+  "yellow_a": 2,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 14,
+  "shots_a": 12,
+  "shots_on_h": 5,
+  "shots_on_a": 4,
+  "poss_h": 61,
+  "poss_a": 39,
+  "t": "2026-12-23T03:57:26.408Z"
+ },
  "1601643": {
   "date": "2026-12-09T19:00:00+00:00",
   "league": "Serie B / Italy",
