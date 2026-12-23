@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22T04:38:28.813Z",
- "date": "2026-12-22",
+ "generated": "2026-12-23T00:32:54.341Z",
+ "date": "2026-12-23",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -8,29 +8,29 @@
   "Low": "below that, or either team has under 3 matches on file"
  },
  "validation_summary": {
-  "n": 438,
+  "n": 439,
   "markets": {
    "1X2": {
-    "n": 438,
-    "hits": 206,
-    "acc": 0.47
+    "n": 439,
+    "hits": 207,
+    "acc": 0.472
    },
    "O2.5": {
-    "n": 438,
-    "hits": 241,
-    "acc": 0.55
+    "n": 439,
+    "hits": 242,
+    "acc": 0.551
    },
    "BTTS": {
-    "n": 438,
+    "n": 439,
     "hits": 230,
-    "acc": 0.525
+    "acc": 0.524
    }
   }
  },
  "counts": {
-  "fixtures_matched": 6,
-  "cup_excluded": 1,
-  "with_pick": 2
+  "fixtures_matched": 5,
+  "cup_excluded": 0,
+  "with_pick": 1
  },
  "picks": [
   {
@@ -42,7 +42,7 @@
    "lg": "leagueone",
    "comp": "sco-league-one",
    "kd": "2026-12-23",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 2.656,
     "la": 0.745
@@ -70,45 +70,6 @@
     "comp_matches": 21,
     "home_matches": 4,
     "away_matches": 4
-   }
-  },
-  {
-   "id": "1564324",
-   "nm": [
-    "Mansfield Town",
-    "Leyton Orient"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-22",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 0.629,
-    "la": 1.458
-   },
-   "probs": {
-    "pH": 0.1546,
-    "pD": 0.2781,
-    "pA": 0.5673,
-    "pO25": 0.347,
-    "pU25": 0.653,
-    "pBttsY": 0.3641,
-    "pBttsN": 0.6359
-   },
-   "pick": {
-    "market": "O/U 2.5",
-    "sel": "Under 2.5",
-    "p": 0.653,
-    "confidence": {
-     "label": "Low",
-     "tier": null,
-     "validated_n": 0
-    }
-   },
-   "sample": {
-    "comp_matches": 68,
-    "home_matches": 6,
-    "away_matches": 5
    }
   },
   {
@@ -232,15 +193,5 @@
    }
   }
  ],
- "cup_excluded": [
-  {
-   "id": "1652077",
-   "nm": [
-    "Notts County",
-    "Blackpool"
-   ],
-   "comp": "eng-league-one",
-   "lg": "efltrophy"
-  }
- ]
+ "cup_excluded": []
 }
