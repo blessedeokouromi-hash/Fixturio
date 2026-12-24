@@ -167,8 +167,14 @@ function capHandicap(oddsRows) {
       const s2 = String(v.value || "").trim().toLowerCase();
       const o = parseFloat(v.odd);
       if (!isFinite(o) || o < 1.02) return;
-      if (s2 === "home" || s2 === "1") { vh = o; if (v.handicap != null) line = String(v.handicap); }
-      if (s2 === "away" || s2 === "2") { va = o; }
+      const isH = s2 === "home" || s2 === "1" || /^home/.test(s2);
+      const isA = s2 === "away" || s2 === "2" || /^away/.test(s2);
+      if (isH) {
+        vh = o;
+        if (v.handicap != null) line = String(v.handicap);
+        else { const m = /([+-]?\d+(?:\.\d+)?)/.exec(s2); if (m) line = m[1]; }
+      }
+      if (isA) { va = o; }
     });
     if (vh && va && line != null) (acc[line] = acc[line] || []).push([vh, va]);
   })));
@@ -302,12 +308,14 @@ function capPair(acc) {
   const priced = [];
   const extras = [];
   const xm = [];
+  const betCounts = {};
   for (const g of open) {
     let ml = null, tl = null, rows = null;
     if (process.env.MOCK === "1") ml = { home: g._odds.Home, away: g._odds.Away };
     else {
       try {
         rows = await api("/odds?game=" + g.id);
+        (rows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => { betCounts[bt.name] = (betCounts[bt.name] || 0) + 1; })));
         ml = moneyline(rows);
         tl = totals(rows);
         if (!ml || !ml.home || !ml.away) console.log("basketball debug: no moneyline in odds for game " + g.id);
@@ -374,6 +382,7 @@ function capPair(acc) {
     }
   }
   if (extras.length) console.log("basketball debug: captured extra markets for " + extras.length + " games");
+  console.log("basketball debug: bet names the feed carried: " + JSON.stringify(Object.keys(betCounts).sort().map(k => k + " x" + betCounts[k])));
 
   priced.sort((a, b) => b.probability - a.probability);
 

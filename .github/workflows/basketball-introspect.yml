@@ -1,0 +1,22 @@
+name: Basketball odds introspect
+on:
+  workflow_dispatch:
+    inputs:
+      game_id:
+        description: "api-basketball game id to introspect"
+        required: false
+        default: "519943"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: List every bet market the feed prices for one game
+        env:
+          BASKETBALL_KEY: ${{ secrets.BASKETBALL_KEY }}
+        run: node scripts/bb-introspect.js ${{ github.event.inputs.game_id || '519943' }}

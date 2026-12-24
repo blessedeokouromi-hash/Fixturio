@@ -441,6 +441,7 @@ function panel(g){
     let mark="";
     const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
     if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
+    else if(r.kind==="hcp"){const m=/Handicap\s+([+-]?[\d.]+)/.exec(r.lab);const L=m?parseFloat(m[1]):NaN;const isH=/: Home/i.test(r.lab);if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const cov=(g.sc_h-g.sc_a)+L,c=isH?cov:-cov;if(c>0.001)mark="\u2705";else if(c<-0.001)mark="\u274c";}}
     else if(r.kind==="half"){const L=lineOf(),q=g.qs;if(DONE.includes(g.status)&&q&&q.h&&q.a&&q.h[0]!=null&&q.h[1]!=null&&q.a[0]!=null&&q.a[1]!=null&&isFinite(L)){const tt=q.h[0]+q.h[1]+q.a[0]+q.a[1];if(tt>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(tt<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
     else if(r.tot){const L=lineOf();if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
