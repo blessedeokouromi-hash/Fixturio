@@ -164,6 +164,7 @@ go.addEventListener('click',function(){
   verify(code,key,function(errkind,d){
     if(errkind==='network'){ go.disabled=false; stat('Network hiccup. Try again.','bad'); return; }
     if(errkind==='slip_not_found'){ go.disabled=false; stat('That code did not open at '+(bk?bk.name:key)+'. Check the code or pick the right bookmaker.','bad'); return; }
+    if(d&&d.error&&/free bet-code actions/i.test(d.error)){ go.disabled=false; stat("Today's free code checks are used up. Sign in for a bigger allowance, or try again tomorrow.",'bad'); return; }
     if(errkind){ go.disabled=false; stat('The code check did not go through. Try again in a moment.','bad'); return; }
     var n=(d&&d.data&&(d.data.selections||[]).length)||0;
     stat('Code verified'+(n?' · '+n+(n===1?' game':' games')+' on the slip':'')+'. Drawing your card.','ok');
