@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1626">
 <title>Code Card Generator | Fixturio</title>
-<meta name="description" content="Turn any booking code into a clean, premium share card for TikTok, WhatsApp and X. Type your own heading, code and bookmaker tag, then download the image.">
+<meta name="description" content="Turn any real booking code into a clean, premium share card for TikTok, WhatsApp and X. The code is checked with the bookmaker first, so only genuine codes get a card.">
 <link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
 <script src="/auth.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
@@ -26,8 +26,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note{font-size:13px;color:var(--mu);margin:8px 0 0}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
 label span{color:var(--mu);font-weight:500}
-input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-input.soft{text-transform:none;letter-spacing:normal;font-weight:500}
+input,select{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px}
+input{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+input.soft,select{text-transform:none;letter-spacing:normal;font-weight:500}
+#vstat.ok{color:var(--okfg);font-weight:700}
+#vstat.bad{color:var(--badfg)}
 .btn{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--amb);color:#04110a;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
 .btn[disabled]{opacity:.45}
 #prev{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
@@ -37,15 +40,17 @@ input.soft{text-transform:none;letter-spacing:normal;font-weight:500}
   <div class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio"><b>FIXTURIO.</b></a><a href="/">Done</a></div>
   <div class="card">
     <h3>Code card generator</h3>
-    <p class="note">Turn any booking code into a clean share card for TikTok, WhatsApp and X. The card carries only what you type: your heading, the code and a short bookmaker tag. No odds, no stake talk, nothing that reads as a bet slip.</p>
+    <p class="note">Turn a real booking code into a clean share card for TikTok, WhatsApp and X. Every code is checked with the bookmaker before a card is drawn, so a made-up code can never get an image. The card carries only what you type: no odds, no stake talk, nothing that reads as a bet slip.</p>
     <label>Heading <span>(optional, your own words)</span></label>
     <input id="h" class="soft" maxlength="60" placeholder="e.g. Straight from the numbers" autocomplete="off">
-    <label>Code</label>
+    <label>Booking code</label>
     <input id="c" maxlength="12" placeholder="e.g. 9XK2F7" autocomplete="off" autocapitalize="characters">
-    <label>Bookmaker tag <span>(short, never the full name)</span></label>
-    <input id="b" class="soft" maxlength="10" placeholder="e.g. Sporty, 1X, MS" autocomplete="off">
+    <label>Bookmaker</label>
+    <select id="b"><option value="">Choose the bookmaker</option></select>
+    <p class="note" id="taghint">On the card it shows as the short form, e.g. Sporty.</p>
     <label>Kickoff <span>(optional)</span></label>
     <input id="k" class="soft" maxlength="40" placeholder="e.g. Sat 20 Dec · 5:30 PM WAT" autocomplete="off">
+    <p class="note" id="vstat"></p>
     <button id="go" class="btn" disabled>Generate card</button>
   </div>
   <div id="out" hidden>
@@ -61,32 +66,39 @@ input.soft{text-transform:none;letter-spacing:normal;font-weight:500}
 <canvas id="cv" width="1080" height="1920" hidden></canvas>
 <script>
 var INK='#0a0d12',LIME='#a3e635',PANEL='#0f141c',CHIPBG='#1a2230',TX='#e8ecf1',MU='#7e8b9d';
+try{ if(window.fxAuth){ window.fxAuth.ready().then(function(){ return window.fxAuth.token(); }).then(function(t){ if(t) window.__ccTok=t; }).catch(function(){}); } }catch(e){}
+var BOOKIES=[];
 function rr(x,y,w,h,r){var c=ctx;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function tracked(t,x,y,sp){var cx=x;for(var i=0;i<t.length;i++){ctx.fillText(t[i],cx,y);cx+=ctx.measureText(t[i]).width+sp;}return cx-x;}
 function tw(t,sp){var w=0;for(var i=0;i<t.length;i++)w+=ctx.measureText(t[i]).width+sp;return w-sp;}
 function wrap(t,max,size){ctx.font='700 '+size+'px "Space Grotesk"';var words=t.split(/\s+/),lines=[],cur='';for(var i=0;i<words.length;i++){var n=cur?cur+' '+words[i]:words[i];if(ctx.measureText(n).width>max&&cur){lines.push(cur);cur=words[i];}else cur=n;}if(cur)lines.push(cur);return lines.slice(0,3);}
 var ctx=document.getElementById('cv').getContext('2d');
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.textContent;}
-function draw(){
+var COUNTRIES=/\s*(nigeria|ghana|kenya|tanzania|south africa|zambia|malawi|mozambique|botswana|uganda|ethiopia|global|international)\s*$/i;
+var OV={'1xbet':'1X','sportybet':'Sporty'};
+function tagFor(key,name){
+  var n=(name||key||'').replace(/\s*\([^)]*\)\s*/g,'').replace(COUNTRIES,'').trim();
+  var k=n.toLowerCase();
+  if(OV[k]) return OV[k];
+  return n;
+}
+function draw(tag){
  var h=esc(document.getElementById('h').value.trim());
  var c=esc(document.getElementById('c').value.trim().toUpperCase().replace(/\s+/g,''));
- var b=esc(document.getElementById('b').value.trim());
+ var b=tag||'';
  var k=esc(document.getElementById('k').value.trim());
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle=INK;ctx.fillRect(0,0,1080,1920);
  var g=ctx.createRadialGradient(540,-100,60,540,-100,720);
  g.addColorStop(0,'rgba(163,230,53,.16)');g.addColorStop(1,'rgba(163,230,53,0)');
  ctx.fillStyle=g;ctx.fillRect(0,0,1080,900);
- // wordmark
  ctx.textBaseline='alphabetic';ctx.fillStyle='#fff';ctx.font="800 46px 'Space Grotesk'";
  var wm=tracked('FIXTURIO',84,150,7);
  ctx.fillStyle=LIME;ctx.fillText('.',wm+7,150);
  var y=280;
- // heading
  if(h){var lines=wrap(h,900,96);ctx.fillStyle='#fff';
   for(var i=0;i<lines.length;i++){ctx.font="700 96px 'Space Grotesk'";ctx.fillText(lines[i],84,y);y+=104;}
   y+=60;}
- // code block
  ctx.font="700 210px 'JetBrains Mono'";
  var fs=210;while(ctx.measureText(c).width>720&&fs>90){fs-=6;ctx.font="700 "+fs+"px 'JetBrains Mono'";}
  var chipH=b?86:0;
@@ -103,7 +115,7 @@ function draw(){
   var cyy=y+110+fs*0.78+70;rr(bx+96,cyy,bwd,86,43);ctx.fillStyle=CHIPBG;ctx.fill();
   ctx.fillStyle=TX;ctx.fillText(b,bx+96+40,cyy+58);}
  if(k){ctx.fillStyle=MU;ctx.font="500 34px 'Space Grotesk'";ctx.fillText(k,84,1790);}
- return {c:c,b:b};
+ return {c:c};
 }
 function tw2(t,fs){ctx.font="700 "+fs+"px 'JetBrains Mono'";return tw(t,fs*0.055);}
 function fontsReady(){return Promise.all([
@@ -111,21 +123,65 @@ function fontsReady(){return Promise.all([
  document.fonts.load("700 96px 'Space Grotesk'"),
  document.fonts.load("500 40px 'Space Grotesk'"),
  document.fonts.load("700 210px 'JetBrains Mono'")]);}
-var go=document.getElementById('go'),cin=document.getElementById('c');
+var go=document.getElementById('go'),cin=document.getElementById('c'),bin=document.getElementById('b'),vs=document.getElementById('vstat');
+function stat(msg,cls){vs.textContent=msg||'';vs.className='note'+(cls?' '+cls:'');}
 cin.addEventListener('input',function(){go.disabled=!cin.value.trim();});
+fetch("/api/mbc?action=bookies").then(function(r){return r.json()}).then(function(d){
+  BOOKIES=(d&&d.bookies)||[];
+  BOOKIES.forEach(function(bk){var o=document.createElement('option');o.value=bk.key;o.textContent=bk.name;bin.appendChild(o);});
+}).catch(function(){});
+bin.addEventListener('change',function(){
+  var bk=BOOKIES.filter(function(x){return x.key===bin.value})[0];
+  document.getElementById('taghint').textContent = bk? 'On the card it shows as: '+tagFor(bk.key,bk.name) : 'On the card it shows as the short form, e.g. Sporty.';
+});
+function verify(code,key,cb){
+  var ck='fx:ccv:'+code+'|'+key;
+  try{var t=+localStorage.getItem(ck);if(t&&(Date.now()-t)<7*864e5){cb(null,{cached:true});return;}}catch(e){}
+  var body={action:'view',code:code,bookmaker:key}; if(window.__ccTok) body.token=window.__ccTok;
+  fetch("/api/mbc",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){return r.json()}).then(function(d){
+     if(d&&d.error){ var code2=(d.detail&&d.detail.error&&d.detail.error.code)||''; cb(code2||'error',d); return; }
+     try{localStorage.setItem(ck,String(Date.now()));}catch(e){}
+     cb(null,d);
+   }).catch(function(){cb('network');});
+}
 go.addEventListener('click',function(){
- go.disabled=true;go.textContent='Drawing...';
- fontsReady().then(function(){
-  var meta=draw();
-  var cv=document.getElementById('cv');
-  var url=cv.toDataURL('image/png');
-  var img=document.getElementById('prev');img.src=url;
-  var dl=document.getElementById('dl');dl.href=url;
-  dl.download='fixturio-code-'+(meta.c||'card')+'.png';
-  document.getElementById('out').hidden=false;
-  document.getElementById('out').scrollIntoView({behavior:'smooth'});
-  go.disabled=false;go.textContent='Generate card';
- });
+  var code=cin.value.trim().toUpperCase().replace(/\s+/g,'');
+  var key=bin.value;
+  if(!code){stat('Enter the booking code first.','bad');return;}
+  if(!key){stat('Choose the bookmaker first.','bad');return;}
+  var bk=BOOKIES.filter(function(x){return x.key===key})[0];
+  var tag=tagFor(bk?bk.key:key,bk?bk.name:key);
+  go.disabled=true;
+  var cached=null;
+  try{var t=+localStorage.getItem('fx:ccv:'+code+'|'+key);if(t&&(Date.now()-t)<7*864e5)cached=true;}catch(e){}
+  if(!cached) stat('Checking the code with '+ (bk?bk.name:key) +'...');
+  var proceed=function(res){
+    if(cached){ drawCard(tag); return; }
+    if(res){ go.disabled=false; return; }
+  };
+  if(cached){ stat('Already verified earlier. Drawing your card.','ok'); drawCard(tag); return; }
+  verify(code,key,function(errkind,d){
+    if(errkind==='network'){ go.disabled=false; stat('Network hiccup. Try again.','bad'); return; }
+    if(errkind==='slip_not_found'){ go.disabled=false; stat('That code did not open at '+(bk?bk.name:key)+'. Check the code or pick the right bookmaker.','bad'); return; }
+    if(errkind){ go.disabled=false; stat('The code check did not go through. Try again in a moment.','bad'); return; }
+    var n=(d&&d.data&&(d.data.selections||[]).length)||0;
+    stat('Code verified'+(n?' · '+n+(n===1?' game':' games')+' on the slip':'')+'. Drawing your card.','ok');
+    drawCard(tag);
+  });
+  function drawCard(tag){
+    go.textContent='Drawing...';
+    fontsReady().then(function(){
+      var meta=draw(tag);
+      var url=document.getElementById('cv').toDataURL('image/png');
+      document.getElementById('prev').src=url;
+      var dl=document.getElementById('dl');dl.href=url;
+      dl.download='fixturio-code-'+(meta.c||'card')+'.png';
+      document.getElementById('out').hidden=false;
+      document.getElementById('out').scrollIntoView({behavior:'smooth'});
+      go.disabled=false;go.textContent='Generate card';
+    });
+  }
 });
 </script>
 </body></html>
