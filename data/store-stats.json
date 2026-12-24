@@ -2032,6 +2032,25 @@
   "poss_a": 67,
   "t": "2026-12-24T00:33:17.240Z"
  },
+ "1598120": {
+  "date": "2026-12-23T11:30:00+00:00",
+  "league": "Thai League 1 / Thailand",
+  "home": "Sukhothai FC",
+  "away": "BG Pathum United",
+  "corners_h": 3,
+  "corners_a": 3,
+  "yellow_h": 2,
+  "yellow_a": 3,
+  "red_h": 0,
+  "red_a": 0,
+  "shots_h": 18,
+  "shots_a": 12,
+  "shots_on_h": 6,
+  "shots_on_a": 4,
+  "poss_h": 40,
+  "poss_a": 60,
+  "t": "2026-12-24T04:01:04.174Z"
+ },
  "1601643": {
   "date": "2026-12-09T19:00:00+00:00",
   "league": "Serie B / Italy",
