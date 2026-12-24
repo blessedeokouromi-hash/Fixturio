@@ -196,6 +196,14 @@ body.fxs-open #ad-banner,body.fxs-open #ad-native{visibility:hidden}
 .qtbl{width:100%;border-collapse:collapse;font-size:12px}
 .qtbl th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#8ea0b8;padding:4px 4px;text-align:center;border-bottom:1px solid var(--line)}
 .qtbl td{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.qsc{margin:10px 0 2px}
+.qsc table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.03);border-radius:10px;overflow:hidden}
+.qsc th,.qsc td{padding:7px 4px;text-align:center;font-size:13px;border-bottom:1px solid rgba(255,255,255,.06)}
+.qsc thead th{color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.qsc tbody tr:last-child th,.qsc tbody tr:last-child td{border-bottom:0}
+.qsc .qteam{text-align:left;font-weight:700;color:var(--tx);padding-left:10px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qsc .qt{color:var(--lime);font-weight:700}
+.qscnote{display:block;margin-top:4px;color:var(--mu);font-size:10.5px}
 .qtbl .qq{color:#8ea0b8;font-weight:800;white-space:nowrap}
 .qtbl .qproj b{color:#c8ff4d;font-size:14px}
 .qside{font-variant-numeric:tabular-nums;color:#dbe6f5;white-space:nowrap}
@@ -405,13 +413,31 @@ function quarterPanel(g){
   const foot=(vn>=100)?("Quarter-pick record on real results so far: "+Object.keys(v.markets).map(k=>k.toUpperCase()+" "+Math.round(v.markets[k].acc*100)+"% ("+v.markets[k].n+" picks)").join(" \u00b7 ")+", "+v.from+" to "+v.to+". Estimates, not guarantees."):"Sample building: quarter scores only started being collected on Dec 17. The record line appears here once the sample is big enough. Projections are estimates, not guarantees.";
   return '<div class="qpanel"><div class="qhead"><b>Quarter battle</b><small>'+esc(q.teams.league||"")+'</small></div><table class="qtbl"><thead><tr><th>Q</th><th>'+esc(shortName(q.teams.h))+'</th><th>Projected</th><th>'+esc(shortName(q.teams.a))+'</th><th>Pick</th></tr></thead><tbody>'+body+'<tr class="qrow qtot"><td class="qq">Full game</td><td class="qside">'+fg+'</td><td class="qproj"><b>'+Math.round(total)+'</b></td><td class="qside">'+fa+'</td><td class="qpick"></td></tr></tbody></table><p class="qfoot">'+esc(foot)+'</p><p class="qlegend">each side: <b>points scored</b> \u00b7 conceded, season averages from recent games</p></div>';
 }
+
+function qScoreTable(g){
+  let qh=null,qa=null,live=false,gen=0;
+  if(LIVEd&&LIVEd.generated)gen=Date.parse(LIVEd.generated);
+  const lv=(LIVEd&&LIVEd.games)?LIVEd.games.find(x=>String(x.id)===String(g.game_id)):null;
+  const lvSt=String(lv&&lv.status||"").toUpperCase().replace(/^Quarter /,"Q").replace(/^Halftime$/,"HT");
+  if(lv&&gen&&Date.now()-gen<90*60e3&&LIVE.includes(lvSt)&&lv.qh&&lv.qa&&lv.qh.some(x=>x!=null)){qh=lv.qh;qa=lv.qa;live=true;}
+  else if(g.qs&&g.qs.h&&g.qs.a&&g.qs.h.some(x=>x!=null)){qh=g.qs.h;qa=g.qs.a;}
+  if(!qh)return "";
+  const n=Math.max(qh.length,qa.length,4);
+  const head=[];for(let i=0;i<n;i++)head.push('<th>'+(i<4?String(i+1):"OT")+'</th>');
+  const cells=a=>{let t="";for(let i=0;i<n;i++)t+='<td>'+(a[i]!=null?String(a[i]):"-")+'</td>';return t;};
+  const tot=a=>a.reduce((t,x)=>t+(x||0),0);
+  return '<div class="qsc'+(live?" live":"")+'"><table><thead><tr><th class="qteam"></th>'+head.join("")+'<th class="qt">T</th></tr></thead><tbody>'
+    +'<tr><th class="qteam">'+esc(shortName(g.h))+'</th>'+cells(qh)+'<td class="qt"><b>'+tot(qh)+'</b></td></tr>'
+    +'<tr><th class="qteam">'+esc(shortName(g.a))+'</th>'+cells(qa)+'<td class="qt"><b>'+tot(qa)+'</b></td></tr>'
+    +'</tbody></table>'+(live?'<small class="qscnote">live \u00b7 updated '+agoTxt(gen)+'</small>':'<small class="qscnote">final quarter scores</small>')+'</div>';
+}
 function panel(g){
   const win=winnerOf(g);
   const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:!(mk.kind&&mk.kind!=="gtot"),kind:mk.kind||""})));
   try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
   const emk=(ENGINE&&ENGINE.games&&ENGINE.games[g.game_id]&&ENGINE.games[g.game_id].markets||[]).filter(m=>m.engine_only&&m.p_blend>=0.5).slice(0,6);
   const eml=emk.length?'<div class="eng" style="margin:10px 0 2px">Engine also rates: '+emk.map(m=>esc(m.market)+' '+esc(m.selection)+' <b>'+Math.round((m.p_blend||0)*100)+'%</b> ('+esc(m.confidence||"low")+')').join(' &middot; ')+'</div>':"";
-  return eml+quarterPanel(g)+rows.map((r,i)=>{
+  return qScoreTable(g)+eml+quarterPanel(g)+rows.map((r,i)=>{
     let mark="";
     const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
     if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
@@ -502,6 +528,7 @@ function agoTxt(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return "just 
 async function loadLive(){
   try{const r=await fetch("/api/basketball?action=live",{cache:"no-store"});const d=await r.json();if(d&&typeof d==="object"&&Array.isArray(d.games))LIVEd=d;}catch(e){}
   drawLive();
+  try{var ch=false;open.forEach(function(id){var g=games().find(function(x){return x.game_id===id;});if(g){panels[id]=panel(g);ch=true;}});if(ch&&BB)draw();}catch(e){}
 }
 function drawLive(){
   const el=$("liveband");if(!el)return;
@@ -574,7 +601,7 @@ function drawStandings(){
   el.hidden=false;el.innerHTML=h;
 }
 function bbStandSet(b){bbStandTab=b.getAttribute("data-n");drawStandings();}
-loadStandings();
+loadLive();loadStandings();setInterval(loadLive,10*60*1000);
 </script>
 <div id="slipdock" onclick="slipOpen()" role="button" aria-label="My slip"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/></svg><b id="slipcnt">0</b><small id="sliphint"></small></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" style="width:100%" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
