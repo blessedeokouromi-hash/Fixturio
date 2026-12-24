@@ -3821,9 +3821,47 @@
      1
     ]
    ]
+  },
+  "2026-12-23": {
+   "sco-championship": [
+    [
+     "arbroath",
+     "invernessct",
+     0,
+     1
+    ]
+   ],
+   "sco-league-one": [
+    [
+     "alloaathletic",
+     "eastfife",
+     0,
+     1
+    ],
+    [
+     "rosscounty",
+     "montrose",
+     0,
+     0
+    ]
+   ],
+   "sco-league-two": [
+    [
+     "elgincity",
+     "forfarathletic",
+     0,
+     4
+    ],
+    [
+     "stranraer",
+     "annanathletic",
+     2,
+     4
+    ]
+   ]
   }
  },
- "generated": "2026-12-23T03:52:54.346Z",
+ "generated": "2026-12-24T00:28:26.614Z",
  "days_covered": 21,
  "source": "teamdata.json rolling store mapped into LLIE competitions by seed-club membership (data/llie-competitions.json); append-only, preserved beyond the rolling window",
  "mapping": "provisional: hand-classified seed lists pending provider-roster reconciliation"

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:52:54.416Z",
+ "generated": "2026-12-24T00:28:26.675Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
@@ -63,62 +63,62 @@
    }
   },
   "sco-championship": {
-   "n": 12,
+   "n": 13,
    "markets": {
     "1X2": {
-     "n": 12,
-     "hits": 6,
-     "acc": 0.5
+     "n": 13,
+     "hits": 7,
+     "acc": 0.538
     },
     "O2.5": {
-     "n": 12,
-     "hits": 4,
-     "acc": 0.333
+     "n": 13,
+     "hits": 5,
+     "acc": 0.385
     },
     "BTTS": {
-     "n": 12,
+     "n": 13,
      "hits": 7,
-     "acc": 0.583
+     "acc": 0.538
     }
    }
   },
   "sco-league-one": {
-   "n": 16,
+   "n": 18,
    "markets": {
     "1X2": {
-     "n": 16,
+     "n": 18,
      "hits": 10,
-     "acc": 0.625
+     "acc": 0.556
     },
     "O2.5": {
-     "n": 16,
-     "hits": 7,
-     "acc": 0.438
+     "n": 18,
+     "hits": 8,
+     "acc": 0.444
     },
     "BTTS": {
-     "n": 16,
-     "hits": 10,
-     "acc": 0.625
+     "n": 18,
+     "hits": 11,
+     "acc": 0.611
     }
    }
   },
   "sco-league-two": {
-   "n": 5,
+   "n": 7,
    "markets": {
     "1X2": {
-     "n": 5,
-     "hits": 4,
-     "acc": 0.8
+     "n": 7,
+     "hits": 5,
+     "acc": 0.714
     },
     "O2.5": {
-     "n": 5,
-     "hits": 4,
-     "acc": 0.8
+     "n": 7,
+     "hits": 5,
+     "acc": 0.714
     },
     "BTTS": {
-     "n": 5,
-     "hits": 2,
-     "acc": 0.4
+     "n": 7,
+     "hits": 3,
+     "acc": 0.429
     }
    }
   },
@@ -264,22 +264,22 @@
   }
  },
  "overall": {
-  "n": 439,
+  "n": 444,
   "markets": {
    "1X2": {
-    "n": 439,
-    "hits": 207,
-    "acc": 0.472
+    "n": 444,
+    "hits": 209,
+    "acc": 0.471
    },
    "O2.5": {
-    "n": 439,
-    "hits": 242,
-    "acc": 0.551
+    "n": 444,
+    "hits": 245,
+    "acc": 0.552
    },
    "BTTS": {
-    "n": 439,
-    "hits": 230,
-    "acc": 0.524
+    "n": 444,
+    "hits": 232,
+    "acc": 0.523
    }
   }
  }

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T03:52:54.340Z",
- "days_covered": 38,
+ "generated": "2026-12-24T00:28:26.610Z",
+ "days_covered": 39,
  "competitions": {
   "eng-championship": {
    "matches": 83,
@@ -36,37 +36,37 @@
    "last": "2026-12-20"
   },
   "sco-championship": {
-   "matches": 17,
-   "avg_goals": 2.82,
-   "home_win_pct": 52.9,
-   "draw_pct": 17.6,
-   "btts_pct": 52.9,
-   "avg_home_goals": 1.59,
-   "avg_away_goals": 1.24,
+   "matches": 18,
+   "avg_goals": 2.72,
+   "home_win_pct": 50,
+   "draw_pct": 16.7,
+   "btts_pct": 50,
+   "avg_home_goals": 1.5,
+   "avg_away_goals": 1.22,
    "first": "2026-11-20",
-   "last": "2026-12-19"
+   "last": "2026-12-23"
   },
   "sco-league-one": {
-   "matches": 21,
-   "avg_goals": 2.95,
-   "home_win_pct": 28.6,
-   "draw_pct": 23.8,
-   "btts_pct": 47.6,
-   "avg_home_goals": 1.29,
-   "avg_away_goals": 1.67,
+   "matches": 23,
+   "avg_goals": 2.74,
+   "home_win_pct": 26.1,
+   "draw_pct": 26.1,
+   "btts_pct": 43.5,
+   "avg_home_goals": 1.17,
+   "avg_away_goals": 1.57,
    "first": "2026-11-21",
-   "last": "2026-12-19"
+   "last": "2026-12-23"
   },
   "sco-league-two": {
-   "matches": 12,
-   "avg_goals": 3.5,
-   "home_win_pct": 25,
-   "draw_pct": 16.7,
-   "btts_pct": 58.3,
-   "avg_home_goals": 1.33,
-   "avg_away_goals": 2.17,
+   "matches": 14,
+   "avg_goals": 3.71,
+   "home_win_pct": 21.4,
+   "draw_pct": 14.3,
+   "btts_pct": 57.1,
+   "avg_home_goals": 1.29,
+   "avg_away_goals": 2.43,
    "first": "2026-11-21",
-   "last": "2026-12-19"
+   "last": "2026-12-23"
   },
   "fra-ligue-2": {
    "matches": 5,
