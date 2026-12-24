@@ -81,6 +81,22 @@ body>#fxtzToggle{display:none!important}
 <div id="vlist" style="margin-top:10px"></div>
 </div>
 <div class="card">
+<h3>Basketball API budget</h3>
+<p>Every basketball API request is recorded against the provider's 100-a-day limit, with ceilings per job: fixtures 3, odds 40, results 15, emergency 10. When a ceiling is reached the build skips that work instead of silently exceeding the limit. Predictions are computed from stored results, so no prediction step spends requests.</p>
+<div id="bbusage" style="margin-top:8px;font-size:13px">Loading…</div>
+</div>
+<script>
+(function(){
+  fetch("/data/bb-api-usage.json",{headers:{Accept:"application/json"}}).then(r=>r.json()).then(u=>{
+    if(!u||!u.date){document.getElementById("bbusage").textContent="No usage recorded yet for today.";return;}
+    const cats=u.budget||{},used=u.used||{};
+    let h='<p style="margin:6px 0"><b>'+u.total+' / 100 requests used</b> · '+(u.cap-u.total)+' left ('+u.date+')</p>';
+    Object.keys(cats).forEach(k=>{h+='<p style="margin:2px 0">'+k+': '+(used[k]||0)+' / '+cats[k]+'</p>';});
+    document.getElementById("bbusage").innerHTML=h;
+  }).catch(()=>{document.getElementById("bbusage").textContent="Could not load the usage ledger.";});
+})();
+</script>
+<div class="card">
 <h3>One-time setup (Vercel)</h3>
 <p>1. In Vercel, open your Fixturio project → Settings → Environment Variables.</p>
 <p>2. Add <code>ADMIN_TOKEN</code> with any secret phrase you choose. That is the password for this page.</p>

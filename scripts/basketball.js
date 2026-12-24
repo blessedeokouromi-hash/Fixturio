@@ -5,9 +5,15 @@
 // odds-implied (overround removed) because basketball has no historical
 // model here yet; nothing is presented as guaranteed.
 // Writes data/basketball.json: { date, generated, picks[15], acca, m[] }
-// Budget: 1 games call + up to 40 per-game odds calls (the free plan has no
-// odds?date support, so the wide call was removed). MOCK=1 runs on sample data.
+// API budget: every request is recorded in data/bb-api-usage.json by
+// scripts/bb-budget.js and refused once the day's ceiling is reached
+// (fixtures 3, odds 40, results 15, emergency 10 of the provider's 100/day;
+// standings and injuries have no useful free-plan endpoint). A refused odds
+// call never kills the build - the game just stays unpriced. Predictions
+// come from scripts/bb-model.js on stored results (zero API calls).
+// MOCK=1 runs on sample data.
 const fs = require("fs");
+const budget = require("./bb-budget.js");
 const KEY = process.env.BASKETBALL_KEY;
 const HOST = "https://v1.basketball.api-sports.io";
 const OUT = process.env.MOCK === "1" ? "/tmp/basketball.json" : "data/basketball.json";
@@ -20,10 +26,14 @@ const KEEP = /nba|wnba|ncaa|euroleague|eurocup|aba|acb|liga acb|serie a|lega|bbl
 const MIN_ODD = 1.05, ACCA_MAX_ODD = 2.2;
 
 let nCalls = 0;
-async function api(path) {
+async function api(path, cat) {
   if (!KEY) { console.log("Basketball key missing; skipping the build."); process.exit(0); }
   nCalls++;
-  if (nCalls > 45) throw new Error("basketball call cap reached");
+  const c = cat || "odds";
+  if (process.env.MOCK !== "1" && !budget.charge(c, 1, "basketball.js", path)) {
+    if (c === "odds") { console.log("basketball budget: " + c + " ceiling reached, skipping further pricing"); return []; }
+    throw new Error("basketball budget: " + c + " ceiling reached");
+  }
   await new Promise(r => setTimeout(r, 7500));
   const r = await fetch(HOST + path, { headers: { "x-apisports-key": KEY } });
   const d = await r.json();
@@ -57,7 +67,7 @@ function sample() {
 
 async function games() {
   if (process.env.MOCK === "1") return sample();
-  return api("/games?date=" + today);
+  return api("/games?date=" + today, "fixtures");
 }
 
 // Average moneyline odds across bookmakers for one game.
@@ -242,6 +252,7 @@ function capPair(acc) {
     try {
       const cur = JSON.parse(fs.readFileSync(OUT, "utf8"));
       if (cur.date === today) {
+        if (!budget.charge("fixtures", 1, "basketball.js", "refresh /games")) throw new Error("basketball budget: fixtures ceiling reached");
         const r = await fetch(HOST + "/games?date=" + today, { headers: { "x-apisports-key": KEY } });
         const d = await r.json();
         if (d.errors && Object.keys(d.errors).length) throw new Error("api error " + JSON.stringify(d.errors).slice(0, 200));

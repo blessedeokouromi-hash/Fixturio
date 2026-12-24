@@ -12,6 +12,7 @@
 // Writes data/basketball-results.json (committed by the engine workflow so
 // each day accrues). The engine works purely from the stored file.
 const fs = require("fs");
+const budget = require("./bb-budget.js");
 const KEY = process.env.BASKETBALL_KEY;
 const HOST = "https://v1.basketball.api-sports.io";
 const OUT = "data/basketball-results.json";
@@ -31,6 +32,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const dayShift = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 
 async function call(path, remRef) {
+  if (!budget.charge("results", 1, "basketball-history.js", path)) { console.log("basketball budget: results ceiling reached; stopping history pulls"); return []; }
   const r = await fetch(HOST + path, { headers: { "x-apisports-key": KEY } });
   const rem = parseInt(r.headers.get("x-ratelimit-remaining") || "", 10);
   if (Number.isFinite(rem)) remRef.v = rem;

@@ -273,12 +273,17 @@ body>#fxtzToggle{display:none!important}
 <div class="joint" id="acca-joint"></div>
 <div id="acca-legs"></div>
 </div>
+<div class="card" id="safe-card" hidden>
+<h3>Engine's safest picks</h3>
+<p class="fine" id="safe-sub"></p>
+<div id="safe-list"></div>
+</div>
 <div class="sharerow" id="sharerow" hidden><button class="ghostbtn" type="button" onclick="shareImageBB()">Share as image</button></div>
 <div id="liveband"></div>
 <div id="lgcs"><p class="note" style="margin:14px 16px">Loading today’s games…</p></div>
 <div id="bbstand" class="card" hidden></div>
 <div class="bet-cta" data-banner="1"></div>
-<p class="fine">Predictions are estimates based on bookmaker odds, not guarantees. 18+ only. The Engine line is our own form model blended with those odds; it appears only once both teams have enough games on file. One day at a time: the build runs every morning. ✅ / ❌ on a finished game shows whether our pick won.</p>
+<p class="fine">Predictions are estimates, not guarantees. 18+ only. The Engine line is our own ensemble (form and scoring-margin model plus margin-of-victory ELO ratings) blended with the bookmaker odds, built on stored results; it appears only once both teams have enough games on file, and never for markets we lack data for, such as player props and injuries. Every published pick is recorded before the game and graded the next morning, misses included. One day at a time: the build runs every morning. ✅ / ❌ on a finished game shows whether our pick won.</p>
 </main>
 </div>
 <script>
@@ -336,9 +341,15 @@ function draw(){
     if(ENGINE&&ENGINE.generated){
       const c=ENGINE.counts||{},v=ENGINE.validation;
       en.hidden=false;
-      en.textContent="Engine: our own form and scoring-margin model blended with the bookmaker odds."+(v?(" Backtest last season: "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games ("+v.from+" to "+v.to+")."):"");
+      en.textContent="Engine: our own ensemble (a form and scoring-margin model plus margin-of-victory ELO ratings) blended with the bookmaker odds, computed from every stored result with no extra API calls."+(v?(" Backtest "+v.from+" to "+v.to+": "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games; totals land within "+(v.totals?v.totals.mae:"?")+" points on average"+(v.team_points?", team totals within "+v.team_points.mae:"")+". Every pick is graded the next morning."):"");
     } else en.hidden=true;
   }
+  const sc=$("safe-card");
+  if(sc&&ENGINE&&ENGINE.safest&&ENGINE.safest.length){
+    sc.hidden=false;
+    $("safe-sub").textContent="Ranked by the engine's blended probability across every market it rates. Only games with enough stored history qualify.";
+    $("safe-list").innerHTML=ENGINE.safest.slice(0,8).map(s2=>'<div class="prow"><span>'+esc(s2.match)+' <small>'+esc(s2.league)+'</small></span><span><b>'+esc(s2.market)+'</b> '+esc(s2.selection)+' <b>'+s2.probability+'%</b>'+(s2.odd?' @'+esc(s2.odd):'')+' ('+esc(s2.confidence)+')</span></div>').join("");
+  } else if(sc){sc.hidden=true;}
   const byLg={};gs.forEach(g=>{(byLg[g.league]=byLg[g.league]||[]).push(g);});
   lgsNow=Object.keys(byLg).sort((x,y)=>byLg[y].length-byLg[x].length||x.localeCompare(y));
   if(!gs.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No games here.</p>';return;}
@@ -410,7 +421,9 @@ function panel(g){
   const win=winnerOf(g);
   const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:!(mk.kind&&mk.kind!=="gtot"),kind:mk.kind||""})));
   try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
-  return quarterPanel(g)+rows.map((r,i)=>{
+  const emk=(ENGINE&&ENGINE.games&&ENGINE.games[g.game_id]&&ENGINE.games[g.game_id].markets||[]).filter(m=>m.engine_only&&m.p_blend>=0.5).slice(0,6);
+  const eml=emk.length?'<div class="eng" style="margin:10px 0 2px">Engine also rates: '+emk.map(m=>esc(m.market)+' '+esc(m.selection)+' <b>'+Math.round((m.p_blend||0)*100)+'%</b> ('+esc(m.confidence||"low")+')').join(' &middot; ')+'</div>':"";
+  return eml+quarterPanel(g)+rows.map((r,i)=>{
     let mark="";
     const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
     if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
