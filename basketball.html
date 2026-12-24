@@ -294,8 +294,17 @@ function fav(id){let s=saved();const k="bb:"+id;const i=s.indexOf(k);if(i>=0)s.s
 function pSave(id){fav(id);const on=saved().indexOf("bb:"+id)>=0;const b=document.querySelector("#p"+id+" .star2");if(b){b.classList.toggle("on",on);b.textContent=on?"\u2605 Saved":"\u2606 Save match";}}
 function utcNow(){const n=new Date();return String(n.getUTCHours()).padStart(2,"0")+":"+String(n.getUTCMinutes()).padStart(2,"0");}
 function games(){
-  const by={};(BB.m||[]).forEach(p=>{const g=by[p.game_id]||(by[p.game_id]={game_id:p.game_id,league:p.league,country:p.country,time:p.time,status:p.status||"",h:p.h,a:p.a,ph:0,pa:0,oh:null,oa:null,sc_h:p.sc_h,sc_a:p.sc_a,lh:p.lh,la:p.la,mkts:[]});if(/^home/i.test(p.market)){g.ph=p.probability;g.oh=p.odd;}else if(/^away/i.test(p.market)){g.pa=p.probability;g.oa=p.odd;}else{g.mkts.push({market:p.market,odd:p.odd,p:p.probability});}});
+  const by={};(BB.m||[]).forEach(p=>{const g=by[p.game_id]||(by[p.game_id]={game_id:p.game_id,league:p.league,country:p.country,time:p.time,status:p.status||"",h:p.h,a:p.a,ph:0,pa:0,oh:null,oa:null,sc_h:p.sc_h,sc_a:p.sc_a,lh:p.lh,la:p.la,mkts:[]});if(/^home/i.test(p.market)){g.ph=p.probability;g.oh=p.odd;}else if(/^away/i.test(p.market)){g.pa=p.probability;g.oa=p.odd;}else{g.mkts.push({market:p.market,odd:p.odd,p:p.probability,kind:"gtot"});}});
+  (BB.xm||[]).forEach(p=>{const g=by[p.game_id];if(!g)return;g.mkts.push({market:p.market,odd:p.odd,p:p.probability,kind:mkind(p.market)});});
   return Object.values(by);
+}
+function mkind(m){
+  if(/^Home (over|under)/i.test(m))return"tt-h";
+  if(/^Away (over|under)/i.test(m))return"tt-a";
+  if(/^1st half/i.test(m))return"half";
+  if(/^1st quarter/i.test(m))return"q1";
+  if(/^Handicap/i.test(m))return"hcp";
+  return"gtot";
 }
 function keep(g){
   if(q&&((g.h+" "+g.a+" "+g.league+" "+g.country).toLowerCase().indexOf(q)<0))return false;
@@ -342,7 +351,7 @@ function tgLg(i){const l=lgsNow[i];if(lgClosed.has(l))lgClosed.delete(l);else lg
 function winnerOf(g){const dn=DONE.includes(g.status),hasScore=g.sc_h!=null&&g.sc_a!=null;return dn&&hasScore?(g.sc_h>g.sc_a?"1":"2"):null;}
 function bestOf(g){
   let best=g.ph>=g.pa?{lab:"1",p:g.ph,odd:g.oh,market:""}:{lab:"2",p:g.pa,odd:g.oa,market:""};
-  (g.mkts||[]).forEach(mk=>{if(mk.p>best.p){const om=/^(Over|Under)\s+([\d.]+)/.exec(mk.market);best={lab:om?(om[1]==="Over"?"O":"U"):"?",line:om?om[2]:"",p:mk.p,odd:mk.odd,market:mk.market};}});
+  (g.mkts||[]).forEach(mk=>{if(mk.p>best.p&&(!mk.kind||mk.kind==="gtot")){const om=/^(Over|Under)\s+([\d.]+)/.exec(mk.market);best={lab:om?(om[1]==="Over"?"O":"U"):"?",line:om?om[2]:"",p:mk.p,odd:mk.odd,market:mk.market};}});
   return best;
 }
 function totMark(g,best){
@@ -399,11 +408,14 @@ function quarterPanel(g){
 }
 function panel(g){
   const win=winnerOf(g);
-  const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:true})));
+  const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:!(mk.kind&&mk.kind!=="gtot"),kind:mk.kind||""})));
   try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
   return quarterPanel(g)+rows.map((r,i)=>{
     let mark="";
-    if(r.tot){const L=parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
+    const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
+    if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
+    else if(r.kind==="half"){const L=lineOf(),q=g.qs;if(DONE.includes(g.status)&&q&&q.h&&q.a&&q.h[0]!=null&&q.h[1]!=null&&q.a[0]!=null&&q.a[1]!=null&&isFinite(L)){const tt=q.h[0]+q.h[1]+q.a[0]+q.a[1];if(tt>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(tt<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
+    else if(r.tot){const L=lineOf();if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
     const sig="sig "+(r.p>=70?"s3":r.p>=50?"s2":"s1");
     return '<div class="prow"><span>'+esc(r.lab)+(mark?'<span class="rmark">'+mark+"</span>":"")+'</span><span class="'+sig+'"><i></i><i></i><i></i></span><span><b>'+Math.round(r.p)+"%</b>"+(r.odd?" · @"+r.odd:"")+(r.pick?'<button class="mkadd" data-id="'+g.game_id+'" data-i="'+i+'" onclick="slipAdd(\''+g.game_id+'\','+i+');event.stopPropagation()" aria-label="Add to slip">+</button>':'')+"</span></div>";

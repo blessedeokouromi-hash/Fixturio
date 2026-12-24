@@ -123,11 +123,16 @@ function totals(oddsRows) {
   if (!lines.length) return null;
   // The line with the most bookmakers wins; tie-break toward a typical game total.
   lines.sort((a, b) => acc[b].length - acc[a].length || Math.abs(a - 160) - Math.abs(b - 160));
-  const line = lines[0], pairs = acc[line];
-  let so = 0, su = 0; pairs.forEach(pp => { so += 1 / pp[0]; su += 1 / pp[1]; });
-  const oo = pairs.length / so, ou = pairs.length / su;
-  const io = 1 / oo, iu = 1 / ou;
-  return { line, oddO: Math.round(oo * 100) / 100, oddU: Math.round(ou * 100) / 100, pO: Math.round(io / (io + iu) * 100), pU: Math.round(iu / (io + iu) * 100) };
+  const all = lines.map(k => {
+    const ps = acc[k];
+    let so = 0, su = 0; ps.forEach(pp => { so += 1 / pp[0]; su += 1 / pp[1]; });
+    const oo = ps.length / so, ou = ps.length / su;
+    const io = 1 / oo, iu = 1 / ou;
+    return { line: k, oddO: Math.round(oo * 100) / 100, oddU: Math.round(ou * 100) / 100, pO: Math.round(io / (io + iu) * 100), pU: Math.round(iu / (io + iu) * 100) };
+  });
+  const line = lines[0];
+  const best = all.find(e2 => e2.line === line);
+  return Object.assign({ all }, best);
 }
 
 
@@ -285,6 +290,7 @@ function capPair(acc) {
   // priced with one per-game odds call (cap 40 calls).
   const priced = [];
   const extras = [];
+  const xm = [];
   for (const g of open) {
     let ml = null, tl = null, rows = null;
     if (process.env.MOCK === "1") ml = { home: g._odds.Home, away: g._odds.Away };
@@ -335,6 +341,25 @@ function capPair(acc) {
           home: g.teams.home.name, away: g.teams.away.name, time: when,
           hc: hc, tt: { h: tth, a: tta }, fh: fh, fq: fq });
       }
+      // Every extra market the bookmakers price for this game goes out as a
+      // real, odds-backed row in xm (shown on the page, never invented):
+      // additional game-total lines, team totals, first-half/first-quarter
+      // totals and handicaps when the feed carries them.
+      const fair = (o1, o2) => { const i1 = 1 / o1, i2 = 1 / o2, s2 = i1 + i2; return Math.round(i1 / s2 * 100); };
+      const xr = (market, odd, prob) => xm.push({
+        h: g.teams.home.name, a: g.teams.away.name, market: market, odd: Math.round(odd * 100) / 100, probability: prob,
+        league: g.league.name, country: (g.country && g.country.name) || "", time: when,
+        status: (g.status && g.status.short) || "", game_id: g.id,
+        lh: g.teams.home.logo || "", la: g.teams.away.logo || "", sc_h: tot("home"), sc_a: tot("away")
+      });
+      (tl && tl.all ? tl.all : []).filter(e2 => e2.line !== tl.line).forEach(e2 => {
+        xr("Over " + e2.line + " pts", e2.oddO, e2.pO); xr("Under " + e2.line + " pts", e2.oddU, e2.pU);
+      });
+      if (tth) { const ph = fair(tth.oo, tth.ou); xr("Home over " + tth.line + " pts", tth.oo, ph); xr("Home under " + tth.line + " pts", tth.ou, 100 - ph); }
+      if (tta) { const pa = fair(tta.oo, tta.ou); xr("Away over " + tta.line + " pts", tta.oo, pa); xr("Away under " + tta.line + " pts", tta.ou, 100 - pa); }
+      if (fh) { const pf = fair(fh.oo, fh.ou); xr("1st half over " + fh.line + " pts", fh.oo, pf); xr("1st half under " + fh.line + " pts", fh.ou, 100 - pf); }
+      if (fq) { const pq = fair(fq.oo, fq.ou); xr("1st quarter over " + fq.line + " pts", fq.oo, pq); xr("1st quarter under " + fq.line + " pts", fq.ou, 100 - pq); }
+      if (hc) { const pc = fair(hc.oh, hc.oa); xr("Handicap " + hc.line + ": Home", hc.oh, pc); xr("Handicap " + hc.line + ": Away", hc.oa, 100 - pc); }
     }
   }
   if (extras.length) console.log("basketball debug: captured extra markets for " + extras.length + " games");
@@ -411,7 +436,7 @@ function capPair(acc) {
 
   const out = {
     date: today, generated: new Date().toISOString(),
-    picks, acca, x: extras,
+    picks, acca, x: extras, xm,
     m: priced.map(p => ({ h: p.home, a: p.away, market: p.market, odd: p.odd, probability: p.probability, league: p.league, country: p.country, time: p.time, status: p.status || "", game_id: p.game_id, lh: p.lh || "", la: p.la || "", sc_h: p.sc_h, sc_a: p.sc_a }))
   };
   fs.writeFileSync(OUT, JSON.stringify(out));
