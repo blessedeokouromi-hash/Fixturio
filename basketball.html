@@ -301,7 +301,7 @@ function fav(id){let s=saved();const k="bb:"+id;const i=s.indexOf(k);if(i>=0)s.s
 function pSave(id){fav(id);const on=saved().indexOf("bb:"+id)>=0;const b=document.querySelector("#p"+id+" .star2");if(b){b.classList.toggle("on",on);b.textContent=on?"\u2605 Saved":"\u2606 Save match";}}
 function utcNow(){const n=new Date();return String(n.getUTCHours()).padStart(2,"0")+":"+String(n.getUTCMinutes()).padStart(2,"0");}
 function games(){
-  const by={};(BB.m||[]).forEach(p=>{const g=by[p.game_id]||(by[p.game_id]={game_id:p.game_id,league:p.league,country:p.country,time:p.time,status:p.status||"",h:p.h,a:p.a,ph:0,pa:0,oh:null,oa:null,sc_h:p.sc_h,sc_a:p.sc_a,lh:p.lh,la:p.la,mkts:[]});if(/^home/i.test(p.market)){g.ph=p.probability;g.oh=p.odd;}else if(/^away/i.test(p.market)){g.pa=p.probability;g.oa=p.odd;}else{g.mkts.push({market:p.market,odd:p.odd,p:p.probability,kind:"gtot"});}});
+  const by={};(BB.m||[]).forEach(p=>{const g=by[p.game_id]||(by[p.game_id]={game_id:p.game_id,league:p.league,country:p.country,time:p.time,status:p.status||"",h:p.h,a:p.a,ph:0,pa:0,oh:null,oa:null,sc_h:p.sc_h,sc_a:p.sc_a,qs:p.qs||null,lh:p.lh,la:p.la,mkts:[]});if(/^home/i.test(p.market)){g.ph=p.probability;g.oh=p.odd;}else if(/^away/i.test(p.market)){g.pa=p.probability;g.oa=p.odd;}else{g.mkts.push({market:p.market,odd:p.odd,p:p.probability,kind:"gtot"});}});
   (BB.xm||[]).forEach(p=>{const g=by[p.game_id];if(!g)return;g.mkts.push({market:p.market,odd:p.odd,p:p.probability,kind:mkind(p.market)});});
   return Object.values(by);
 }
