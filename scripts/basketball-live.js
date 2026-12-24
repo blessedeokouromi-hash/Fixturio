@@ -7,13 +7,14 @@
 // suspension. A score the API has not reported is stored as null and shown
 // as missing on the page, never guessed.
 const fs = require("fs");
+const { patchPicksFile } = require("./bb-live-patch.js");
 const KEY = process.env.BASKETBALL_KEY;
-const FLOOR = 10;
+const FLOOR = 3; // lowered Dec 24: with only a handful of calls left, one fresh refresh is worth more than a padded floor; resets at midnight UTC
 const HOST = "https://v1.basketball.api-sports.io";
 const INPLAY_SHORT = new Set(["Q1", "Q2", "Q3", "Q4", "OT", "BT", "HT", "LIVE"]);
 const INPLAY_LONG = /quarter|halftime|over ?time|awaiting over|in ?play/i;
 
-const qArr = (t) => (!t ? [null, null, null, null] : [t.quarter_1, t.quarter_2, t.quarter_3, t.quarter_4].map((x) => (x == null ? null : x)));
+const { qArr } = require("./bb-live-patch.js");
 
 (async () => {
   fs.mkdirSync("data", { recursive: true });
@@ -37,6 +38,19 @@ const qArr = (t) => (!t ? [null, null, null, null] : [t.quarter_1, t.quarter_2, 
     console.log("Skipped live refresh: " + JSON.stringify(d.errors));
     return;
   }
+  // Freshen the whole day, not just in-play games: finished games get their
+  // final status, scores and quarter splits, so the page never sits on a
+  // frozen halftime snapshot. Same response, zero extra API calls.
+  const allGames = (d.response || []).map((g) => ({
+    id: g.id,
+    status: (g.status && g.status.short) || null,
+    sh: (g.scores && g.scores.home && g.scores.home.total != null) ? g.scores.home.total : null,
+    sa: (g.scores && g.scores.away && g.scores.away.total != null) ? g.scores.away.total : null,
+    qh: qArr(g.scores && g.scores.home),
+    qa: qArr(g.scores && g.scores.away)
+  }));
+  let patched = { changed: 0 };
+  try { patched = patchPicksFile("data/basketball.json", allGames, date); } catch (e) { patched = { changed: 0, err: String(e) }; }
   const games = (d.response || []).filter(g => {
     const st = g.status || {};
     const s = String(st.short || "").toUpperCase();
@@ -70,5 +84,5 @@ const qArr = (t) => (!t ? [null, null, null, null] : [t.quarter_1, t.quarter_2, 
     quota: { date, remaining: Number.isFinite(rem) ? rem : (prevRem != null ? prevRem : null) },
     games
   }));
-  console.log("Basketball live refresh: " + games.length + " live games" + (Number.isFinite(rem) ? ", " + rem + " API calls left today" : ""));
+  console.log("Basketball live refresh: " + games.length + " live games" + (Number.isFinite(rem) ? ", " + rem + " API calls left today" : "") + ", day rows freshened: " + (patched.changed || 0) + (patched.err ? " (patch error: " + patched.err + ")" : ""));
 })();
