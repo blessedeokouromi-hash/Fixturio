@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1626">
+<title>Code Card Generator | Fixturio</title>
+<meta name="description" content="Turn any booking code into a clean, premium share card for TikTok, WhatsApp and X. Type your own heading, code and bookmaker tag, then download the image.">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script><script src="/tz.js"></script>
+<script src="/auth.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--tx);font:500 15px/1.4 var(--f);-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 420px at 50% -80px,var(--shadow),transparent 65%),var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:4;background:var(--pitch);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:32px;height:32px;flex:none;border-radius:8px}
+.logo b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.top>a{color:var(--hmu);text-decoration:none;font-weight:700}
+.card{margin:12px 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);box-shadow:0 8px 24px var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.card h3::after{content:"";display:block;width:36px;height:3px;background:var(--amb);border-radius:2px;margin-top:7px}
+.note{font-size:13px;color:var(--mu);margin:8px 0 0}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+label span{color:var(--mu);font-weight:500}
+input{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+input.soft{text-transform:none;letter-spacing:normal;font-weight:500}
+.btn{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--amb);color:#04110a;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.btn[disabled]{opacity:.45}
+#prev{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.foot{margin:10px 16px 0;font-size:12px;color:var(--mu)}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="logo" href="/"><img src="/logo.png" alt="Fixturio"><b>FIXTURIO.</b></a><a href="/">Done</a></div>
+  <div class="card">
+    <h3>Code card generator</h3>
+    <p class="note">Turn any booking code into a clean share card for TikTok, WhatsApp and X. The card carries only what you type: your heading, the code and a short bookmaker tag. No odds, no stake talk, nothing that reads as a bet slip.</p>
+    <label>Heading <span>(optional, your own words)</span></label>
+    <input id="h" class="soft" maxlength="60" placeholder="e.g. Straight from the numbers" autocomplete="off">
+    <label>Code</label>
+    <input id="c" maxlength="12" placeholder="e.g. 9XK2F7" autocomplete="off" autocapitalize="characters">
+    <label>Bookmaker tag <span>(short, never the full name)</span></label>
+    <input id="b" class="soft" maxlength="10" placeholder="e.g. Sporty, 1X, MS" autocomplete="off">
+    <label>Kickoff <span>(optional)</span></label>
+    <input id="k" class="soft" maxlength="40" placeholder="e.g. Sat 20 Dec · 5:30 PM WAT" autocomplete="off">
+    <button id="go" class="btn" disabled>Generate card</button>
+  </div>
+  <div id="out" hidden>
+    <div class="card">
+      <h3>Your card</h3>
+      <img id="prev" alt="Your code card">
+      <a id="dl" class="btn" download="fixturio-code.png">Download PNG</a>
+      <p class="note">On a phone you can also long-press the image and save it straight to your gallery.</p>
+    </div>
+  </div>
+  <p class="foot">Cards are generated on your phone; nothing is uploaded or stored.</p>
+</div>
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+<script>
+var INK='#0a0d12',LIME='#a3e635',PANEL='#0f141c',CHIPBG='#1a2230',TX='#e8ecf1',MU='#7e8b9d';
+function rr(x,y,w,h,r){var c=ctx;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function tracked(t,x,y,sp){var cx=x;for(var i=0;i<t.length;i++){ctx.fillText(t[i],cx,y);cx+=ctx.measureText(t[i]).width+sp;}return cx-x;}
+function tw(t,sp){var w=0;for(var i=0;i<t.length;i++)w+=ctx.measureText(t[i]).width+sp;return w-sp;}
+function wrap(t,max,size){ctx.font='700 '+size+'px "Space Grotesk"';var words=t.split(/\s+/),lines=[],cur='';for(var i=0;i<words.length;i++){var n=cur?cur+' '+words[i]:words[i];if(ctx.measureText(n).width>max&&cur){lines.push(cur);cur=words[i];}else cur=n;}if(cur)lines.push(cur);return lines.slice(0,3);}
+var ctx=document.getElementById('cv').getContext('2d');
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.textContent;}
+function draw(){
+ var h=esc(document.getElementById('h').value.trim());
+ var c=esc(document.getElementById('c').value.trim().toUpperCase().replace(/\s+/g,''));
+ var b=esc(document.getElementById('b').value.trim());
+ var k=esc(document.getElementById('k').value.trim());
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.fillStyle=INK;ctx.fillRect(0,0,1080,1920);
+ var g=ctx.createRadialGradient(540,-100,60,540,-100,720);
+ g.addColorStop(0,'rgba(163,230,53,.16)');g.addColorStop(1,'rgba(163,230,53,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,900);
+ // wordmark
+ ctx.textBaseline='alphabetic';ctx.fillStyle='#fff';ctx.font="800 46px 'Space Grotesk'";
+ var wm=tracked('FIXTURIO',84,150,7);
+ ctx.fillStyle=LIME;ctx.fillText('.',wm+7,150);
+ var y=280;
+ // heading
+ if(h){var lines=wrap(h,900,96);ctx.fillStyle='#fff';
+  for(var i=0;i<lines.length;i++){ctx.font="700 96px 'Space Grotesk'";ctx.fillText(lines[i],84,y);y+=104;}
+  y+=60;}
+ // code block
+ ctx.font="700 210px 'JetBrains Mono'";
+ var fs=210;while(ctx.measureText(c).width>720&&fs>90){fs-=6;ctx.font="700 "+fs+"px 'JetBrains Mono'";}
+ var chipH=b?86:0;
+ var bh=110+fs*0.78+(b?70:0)+110;
+ if(!h){y=Math.max(560,(1920-140-(k?120:0)-bh)/2);}
+ var bx=84,bw=912;
+ ctx.save();ctx.shadowColor='rgba(163,230,53,.25)';ctx.shadowBlur=70;ctx.shadowOffsetY=10;
+ rr(bx,y,bw,bh,40);ctx.fillStyle=PANEL;ctx.fill();ctx.restore();
+ ctx.lineWidth=3;ctx.strokeStyle='rgba(163,230,53,.55)';rr(bx,y,bw,bh,40);ctx.stroke();
+ ctx.fillStyle=LIME;ctx.font="700 "+fs+"px 'JetBrains Mono'";
+ var cx=(1080-tw2(c,fs))/2;
+ ctx.fillText(c,cx,y+110+fs*0.78);
+ if(b){ctx.font="500 40px 'Space Grotesk'";var bwd=ctx.measureText(b).width+80;
+  var cyy=y+110+fs*0.78+70;rr(bx+96,cyy,bwd,86,43);ctx.fillStyle=CHIPBG;ctx.fill();
+  ctx.fillStyle=TX;ctx.fillText(b,bx+96+40,cyy+58);}
+ if(k){ctx.fillStyle=MU;ctx.font="500 34px 'Space Grotesk'";ctx.fillText(k,84,1790);}
+ return {c:c,b:b};
+}
+function tw2(t,fs){ctx.font="700 "+fs+"px 'JetBrains Mono'";return tw(t,fs*0.055);}
+function fontsReady(){return Promise.all([
+ document.fonts.load("800 46px 'Space Grotesk'"),
+ document.fonts.load("700 96px 'Space Grotesk'"),
+ document.fonts.load("500 40px 'Space Grotesk'"),
+ document.fonts.load("700 210px 'JetBrains Mono'")]);}
+var go=document.getElementById('go'),cin=document.getElementById('c');
+cin.addEventListener('input',function(){go.disabled=!cin.value.trim();});
+go.addEventListener('click',function(){
+ go.disabled=true;go.textContent='Drawing...';
+ fontsReady().then(function(){
+  var meta=draw();
+  var cv=document.getElementById('cv');
+  var url=cv.toDataURL('image/png');
+  var img=document.getElementById('prev');img.src=url;
+  var dl=document.getElementById('dl');dl.href=url;
+  dl.download='fixturio-code-'+(meta.c||'card')+'.png';
+  document.getElementById('out').hidden=false;
+  document.getElementById('out').scrollIntoView({behavior:'smooth'});
+  go.disabled=false;go.textContent='Generate card';
+ });
+});
+</script>
+</body></html>
