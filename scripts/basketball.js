@@ -162,6 +162,7 @@ function capHandicap(oddsRows) {
   const acc = {};
   (oddsRows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => {
     if (!/handicap/i.test(String(bt.name || ""))) return;
+    if (/half|quarter|qtr|period/i.test(String(bt.name || ""))) return;
     let vh = null, va = null, line = null;
     (bt.values || []).forEach(v => {
       const s2 = String(v.value || "").trim().toLowerCase();
@@ -238,6 +239,26 @@ function capPeriod(oddsRows, periodTest) {
     });
   })));
   return capPair(acc);
+}
+// Period result (winner of a quarter or half): averages each side across
+// bookmakers for one named market. Draw legs are averaged too so the two
+// decisive rows can carry honest three-way shares.
+function cap3way(oddsRows, nameTest) {
+  const acc = {};
+  (oddsRows || []).forEach(r => (r.bookmakers || []).forEach(b => (b.bets || []).forEach(bt => {
+    if (!nameTest.test(String(bt.name || ""))) return;
+    (bt.values || []).forEach(v => {
+      const s2 = String(v.value || "").trim().toLowerCase();
+      const o = parseFloat(v.odd);
+      if (!isFinite(o) || o < 1.02) return;
+      const side = s2 === "home" || s2 === "1" ? "h" : (s2 === "away" || s2 === "2" ? "a" : (s2 === "draw" || s2 === "x" ? "d" : null));
+      if (!side) return;
+      (acc[side] = acc[side] || []).push(o);
+    });
+  })));
+  const avg = k => acc[k] && acc[k].length ? acc[k].reduce((sum, x) => sum + x, 0) / acc[k].length : null;
+  const h = avg("h"), a = avg("a"), d = avg("d");
+  return h && a ? { h: h, a: a, d: d } : null;
 }
 function capPair(acc) {
   const keys = Object.keys(acc).map(Number).filter((x) => isFinite(x));
@@ -379,6 +400,21 @@ function capPair(acc) {
       if (fh) { const pf = fair(fh.oo, fh.ou); xr("1st half over " + fh.line + " pts", fh.oo, pf); xr("1st half under " + fh.line + " pts", fh.ou, 100 - pf); }
       if (fq) { const pq = fair(fq.oo, fq.ou); xr("1st quarter over " + fq.line + " pts", fq.oo, pq); xr("1st quarter under " + fq.line + " pts", fq.ou, 100 - pq); }
       if (hc) { const pc = fair(hc.oh, hc.oa); xr("Handicap " + hc.line + ": Home", hc.oh, pc); xr("Handicap " + hc.line + ": Away", hc.oa, 100 - pc); }
+      // Period results from the same payload: quarter winners (3-way, draw
+      // legs priced by the books but only the decisive rows shown) and the
+      // 1st-half result (2-way; a tied half grades as a push).
+      [["1", /3\s*way result -\s*1st qtr/i], ["2", /3\s*way result -\s*2nd qtr/i], ["3", /3\s*way result -\s*3rd qtr/i], ["4", /3\s*way result -\s*4th qtr/i]].forEach(pair => {
+        const w = cap3way(rows, pair[1]);
+        if (w && w.d) {
+          const ih = 1 / w.h, id = 1 / w.d, ia = 1 / w.a, sum = ih + id + ia;
+          const ph = Math.round(ih / sum * 100), pd = Math.round(id / sum * 100);
+          xr("Q" + pair[0] + " result: Home", w.h, ph); xr("Q" + pair[0] + " result: Away", w.a, 100 - ph - pd);
+        }
+      });
+      const hhalf = cap3way(rows, /home\/away -\s*1st half/i);
+      if (hhalf && !hhalf.d) { const p = fair(hhalf.h, hhalf.a); xr("1st half result: Home", hhalf.h, p); xr("1st half result: Away", hhalf.a, 100 - p); }
+      const sh = capPeriod(rows, /2nd\s+half/i);
+      if (sh) { const ps = fair(sh.oo, sh.ou); xr("2nd half over " + sh.line + " pts", sh.oo, ps); xr("2nd half under " + sh.line + " pts", sh.ou, 100 - ps); }
     }
   }
   if (extras.length) console.log("basketball debug: captured extra markets for " + extras.length + " games");

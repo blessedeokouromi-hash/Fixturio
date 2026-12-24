@@ -306,6 +306,9 @@ function games(){
   return Object.values(by);
 }
 function mkind(m){
+  if(/^Q[1-4] result/i.test(m))return"q"+m.charAt(1)+"r";
+  if(/^1st half result/i.test(m))return"hr1";
+  if(/^2nd half (over|under)/i.test(m))return"half2";
   if(/^Home (over|under)/i.test(m))return"tt-h";
   if(/^Away (over|under)/i.test(m))return"tt-a";
   if(/^1st half/i.test(m))return"half";
@@ -442,6 +445,9 @@ function panel(g){
     const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
     if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
     else if(r.kind==="hcp"){const m=/Handicap\s+([+-]?[\d.]+)/.exec(r.lab);const L=m?parseFloat(m[1]):NaN;const isH=/: Home/i.test(r.lab);if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const cov=(g.sc_h-g.sc_a)+L,c=isH?cov:-cov;if(c>0.001)mark="\u2705";else if(c<-0.001)mark="\u274c";}}
+    else if(/^(q[1-4])r$/.test(r.kind)){const qi=parseInt(r.kind.charAt(1))-1,qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[qi]!=null&&qq.a[qi]!=null){if(qq.h[qi]>qq.a[qi])mark=/Home/i.test(r.lab)?"\u2705":"\u274c";else if(qq.a[qi]>qq.h[qi])mark=/Home/i.test(r.lab)?"\u274c":"\u2705";}}
+    else if(r.kind==="hr1"){const qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[0]!=null&&qq.h[1]!=null&&qq.a[0]!=null&&qq.a[1]!=null){const hh2=qq.h[0]+qq.h[1],aa=qq.a[0]+qq.a[1];if(hh2>aa)mark=/Home/i.test(r.lab)?"\u2705":"\u274c";else if(aa>hh2)mark=/Home/i.test(r.lab)?"\u274c":"\u2705";}}
+    else if(r.kind==="half2"){const L=lineOf(),qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[2]!=null&&qq.h[3]!=null&&qq.a[2]!=null&&qq.a[3]!=null&&isFinite(L)){const t2=qq.h[2]+qq.h[3]+qq.a[2]+qq.a[3];if(t2>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(t2<L)mark=/under/i.test(r.lab)?"\u274c":"\u2705";}}
     else if(r.kind==="half"){const L=lineOf(),q=g.qs;if(DONE.includes(g.status)&&q&&q.h&&q.a&&q.h[0]!=null&&q.h[1]!=null&&q.a[0]!=null&&q.a[1]!=null&&isFinite(L)){const tt=q.h[0]+q.h[1]+q.a[0]+q.a[1];if(tt>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(tt<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
     else if(r.tot){const L=lineOf();if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
