@@ -33,6 +33,21 @@ module.exports = async (req, res) => {
     const r = await fetch(base + file, { headers: { "Cache-Control": "no-cache" } });
     if (!r.ok) return res.status(200).json({ date: dt ? dt[0] : null, picks: [], acca: null, m: [], empty: true });
     const d = await r.json();
+    // Past days: the daily snapshot froze mid-game statuses and partial
+    // scores. Merge the final results the history job already stores, so
+    // browsing back shows real final scores. No extra API cost.
+    const today = new Date().toISOString().slice(0, 10);
+    if (dt && dt[0] < today) {
+      try {
+        const rr = await fetch(base + "/data/basketball-results.json", { headers: { "Cache-Control": "no-cache" } });
+        if (rr.ok) {
+          const R = await rr.json();
+          const fin = {};
+          (R.games || []).forEach(g => { if (g && g.gid != null && g.st) fin[g.gid] = g; });
+          (d.m || []).forEach(p => { const g = fin[p.game_id]; if (g) { if (g.st) p.status = g.st; if (g.hs != null) { p.sc_h = g.hs; p.sc_a = g.as; } if (g.qs) p.qs = g.qs; } });
+        }
+      } catch (e) {}
+    }
     res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1200");
     return res.status(200).json(d);
   } catch (e) {
