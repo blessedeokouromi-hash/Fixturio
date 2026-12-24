@@ -273,17 +273,11 @@ body>#fxtzToggle{display:none!important}
 <div class="joint" id="acca-joint"></div>
 <div id="acca-legs"></div>
 </div>
-<div class="card" id="safe-card" hidden>
-<h3>Engine's safest picks</h3>
-<p class="fine" id="safe-sub"></p>
-<div id="safe-list"></div>
-</div>
 <div class="sharerow" id="sharerow" hidden><button class="ghostbtn" type="button" onclick="shareImageBB()">Share as image</button></div>
-<div id="liveband"></div>
 <div id="lgcs"><p class="note" style="margin:14px 16px">Loading today’s games…</p></div>
 <div id="bbstand" class="card" hidden></div>
 <div class="bet-cta" data-banner="1"></div>
-<p class="fine">Predictions are estimates, not guarantees. 18+ only. The Engine line is our own ensemble (form and scoring-margin model plus margin-of-victory ELO ratings) blended with the bookmaker odds, built on stored results; it appears only once both teams have enough games on file, and never for markets we lack data for, such as player props and injuries. Every published pick is recorded before the game and graded the next morning, misses included. One day at a time: the build runs every morning. ✅ / ❌ on a finished game shows whether our pick won.</p>
+<p class="fine">Predictions are estimates, not guarantees. 18+ only. Our Engine line is calculated from stored results only: recent form, scoring margins and margin-of-victory ELO ratings. It never calculates on bookmaker odds; a price shown beside a pick is only the bookmaker’s odds for reference. The Engine appears only once both teams have enough games on file, and never for markets we lack data for, such as player props and injuries. Every published pick is recorded before the game and graded the next morning, misses included. One day at a time: the build runs every morning. ✅ / ❌ on a finished game shows whether our pick won.</p>
 </main>
 </div>
 <script>
@@ -341,15 +335,9 @@ function draw(){
     if(ENGINE&&ENGINE.generated){
       const c=ENGINE.counts||{},v=ENGINE.validation;
       en.hidden=false;
-      en.textContent="Engine: our own ensemble (a form and scoring-margin model plus margin-of-victory ELO ratings) blended with the bookmaker odds, computed from every stored result with no extra API calls."+(v?(" Backtest "+v.from+" to "+v.to+": "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games; totals land within "+(v.totals?v.totals.mae:"?")+" points on average"+(v.team_points?", team totals within "+v.team_points.mae:"")+". Every pick is graded the next morning."):"");
+      en.textContent="Engine: our own model, computed from stored results (form, scoring margins, margin-of-victory ELO ratings). Bookmaker odds are not part of the calculation."+(v?(" Backtest "+v.from+" to "+v.to+": "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games; totals land within "+(v.totals?v.totals.mae:"?")+" points on average"+(v.team_points?", team totals within "+v.team_points.mae:"")+". Every pick is graded the next morning."):"");
     } else en.hidden=true;
   }
-  const sc=$("safe-card");
-  if(sc&&ENGINE&&ENGINE.safest&&ENGINE.safest.length){
-    sc.hidden=false;
-    $("safe-sub").textContent="Ranked by the engine's blended probability across every market it rates. Only games with enough stored history qualify.";
-    $("safe-list").innerHTML=ENGINE.safest.slice(0,8).map(s2=>'<div class="prow"><span>'+esc(s2.match)+' <small>'+esc(s2.league)+'</small></span><span><b>'+esc(s2.market)+'</b> '+esc(s2.selection)+' <b>'+s2.probability+'%</b>'+(s2.odd?' @'+esc(s2.odd):'')+' ('+esc(s2.confidence)+')</span></div>').join("");
-  } else if(sc){sc.hidden=true;}
   const byLg={};gs.forEach(g=>{(byLg[g.league]=byLg[g.league]||[]).push(g);});
   lgsNow=Object.keys(byLg).sort((x,y)=>byLg[y].length-byLg[x].length||x.localeCompare(y));
   if(!gs.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No games here.</p>';return;}
@@ -586,7 +574,7 @@ function drawStandings(){
   el.hidden=false;el.innerHTML=h;
 }
 function bbStandSet(b){bbStandTab=b.getAttribute("data-n");drawStandings();}
-loadLive();loadStandings();setInterval(loadLive,5*60*1000);
+loadStandings();
 </script>
 <div id="slipdock" onclick="slipOpen()" role="button" aria-label="My slip"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/></svg><b id="slipcnt">0</b><small id="sliphint"></small></div>
 <div id="slipsheet"><div class="bw" onclick="slipClose()"></div><div class="bc"><h3>My slip</h3><p class="sliptip">Tap + next to a pick to add it here, up to 40 games.</p><div id="sliprows"></div><div class="slact"><button class="clr" type="button" style="width:100%" onclick="slipClear()">Clear all</button></div><div class="bkrow"><label for="bksel">Bookmaker</label><select id="bksel"><option value="">Choose a bookmaker</option></select></div><button class="go2" id="bkgo" type="button" onclick="ticketBook()">Generate booking code (₦100)</button><div id="bkres"></div></div></div>
