@@ -295,15 +295,43 @@ html body{background:
 .lrow{border-top-color:rgba(255,255,255,.055)}
 .ghostbtn{border-color:rgba(255,255,255,.12)}
 .mkadd{border-radius:9px}
+.lh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:16px}
+.upd{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-top:18px}
+.upd button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-weight:800;padding:8px 14px;border-radius:999px;font-size:13px;font-family:inherit;transition:opacity .2s}
+.upd button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.upd small{font-size:10.5px;color:var(--mu)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 0}
+.tools input{grid-column:1/-1;width:100%;padding:12px 14px;background:var(--s1);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--tx);font:inherit;font-size:15px}
+.tools input::placeholder{color:var(--mu)}
+.tools select{width:100%;padding:12px 12px;background:var(--s1);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--tx);font:inherit;font-size:14px;font-weight:600}
+.lsec{margin:14px 16px 0}
+.lgh{display:flex;align-items:center;gap:8px;padding:10px 2px 8px;border-bottom:1px solid rgba(255,255,255,.09)}
+.lgh b{font-family:'Space Grotesk',var(--f);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.lgh span{font-size:11.5px;color:var(--mu)}
+.lgh i{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);background:var(--s2);border-radius:999px;padding:2px 8px}
+.mcard{display:grid;grid-template-columns:54px minmax(0,1fr) 44px 92px 28px;column-gap:8px;align-items:center;background:var(--s1);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:11px 12px;margin-top:8px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .1s}
+.mcard.live{border-color:rgba(229,72,77,.45);background:linear-gradient(90deg,rgba(229,72,77,.09),var(--s1) 34%)}
+.mcard.live::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#E5484D}
+.mcard:active{transform:scale(.995)}
+@media(min-width:768px){.mcard:hover{background:rgba(255,255,255,.03)}.mcard.live:hover{background:linear-gradient(90deg,rgba(229,72,77,.09),var(--s1) 34%)}}
+@media(max-width:480px){.mcard{grid-template-columns:44px minmax(0,1fr) 38px 78px 26px;column-gap:6px;padding:10px 8px 10px 10px}}
+.pn{margin:4px 2px 2px;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:rgba(255,255,255,.02);padding:8px 14px 10px}
+@media(max-width:480px){.tools select{padding:11px 10px;font-size:13px}}
 </style>
 </head>
 <body>
 <aside class="fx-side" id="fxside"><a class="brand" href="/"><i>F</i><span class="lbl">Fixturio</span></a><nav><span class="grp">Core</span><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></a><a href="/live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span class="lbl">Live scores</span></a><a href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg><span class="lbl">Top 10 picks</span></a><a href="/basketball.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span class="lbl">Basketball</span></a><a href="/tennis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5.6 6.9c2.8 1.8 2.8 8.4 0 10.2M18.4 6.9c-2.8 1.8-2.8 8.4 0 10.2"/></svg><span class="lbl">Tennis</span></a><a href="/standings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="lbl">Standings</span></a><span class="grp">Media &amp; tools</span><a href="/news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="lbl">News</span></a><a href="/video.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="lbl">Video</span></a><a href="/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 1 0 4 4l3 3-2 2-3-3a4 4 0 0 1-4-4zM4 20l7-7"/></svg><span class="lbl">Tools</span></a><button class="fx-ai-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4 5.4 2.1-5.4 2.1L12 18l-2.1-5.4-5.4-2.1 5.4-2.1z"/></svg><span class="lbl">AI tools</span></button><a href="/betcode.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg><span class="lbl">Codes</span></a><a href="/corner-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Corner Kick AI</span></a><span class="grp">Account</span><a href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-4.5 6-4.5s6 1.5 6 4.5"/></svg><span class="lbl">Community</span></a><a href="/saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="lbl">Saved</span></a><a href="/wallet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span class="lbl">Wallet</span></a><a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg><span class="lbl">Profile</span></a></nav><div class="foot"><button class="fx-collapse" id="fxcollapse" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg><span class="lbl">Collapse</span></button></div></aside><header class="fx-topbar"><a class="fx-mbrand" href="/"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b><small id="date"></small></a><button class="fx-icon-btn" id="fxBellBtn" aria-label="Match notifications"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="fx-icon-btn" id="fxThemeBtn" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a id="authlnk" class="fx-authpill" href="/auth.html">Sign in</a></header><div class="wrap">
 <div class="adslot" id="ad-banner"></div>
-<h1 class="bhh">Basketball</h1>
+<div class="lh"><h1 class="bhh">Basketball</h1><div class="upd"><button id="bbref" onclick="bbReload()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Refresh</button><small id="bbupd"></small></div></div>
 <div id="days" class="days" hidden><button class="darr" disabled aria-label="Previous day" onclick="step(-1)">&#8249;</button><div class="dlab"><b id="dlab">Today</b><small id="dshort"></small></div><button class="darr" disabled aria-label="Next day" onclick="step(1)">&#8250;</button></div>
 <div class="sr" id="srrow"><input id="q" type="search" placeholder="Search team, league or country" oninput="setQ(this.value)" aria-label="Search basketball games" autocomplete="off"></div>
 <div id="chips" class="chips"></div>
+  <div class="tools">
+    <input id="bq" type="search" placeholder="Search teams" autocomplete="off" oninput="setQ(this.value)">
+    <select id="bflg" onchange="setLg(this.value)"><option value="">All leagues</option></select>
+    <select id="bfcn" onchange="setCn(this.value)"><option value="">All countries</option></select>
+    <select id="bsort" onchange="setSort(this.value)"><option value="top">Top matches first</option><option value="time">Kick-off time</option><option value="az">League name A-Z</option></select>
+  </div>
 <p id="engnote" class="fine" hidden></p>
 <main id="app">
 <div class="card acca" id="acca-card" hidden>
@@ -323,9 +351,14 @@ html body{background:
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LIVE=["Q1","Q2","Q3","Q4","OT","BT","HT","LIVE"],DONE=["FT","AOT","POST"];
-let BB=null,mode="all",q="",lgsNow=[],lgClosed=new Set(),pickSet=new Set(),open=new Set(),panels={};
+let BB=null,mode="all",q="",lgsNow=[],lgClosed=new Set(),pickSet=new Set(),open=new Set(),panels={},flgQ="",fcnQ="",sortM="top";
 let ENGINE=null;
 function setQ(v){q=(v||"").toLowerCase().trim();draw();}
+function setLg(v){flgQ=v||"";draw();}
+function setCn(v){fcnQ=v||"";draw();}
+function setSort(v){sortM=v||"top";draw();}
+function bbReload(){var b=$("bbref");if(b)b.style.opacity=".5";bbTop(0);drawLive();setTimeout(function(){if(b)b.style.opacity="";},700);}
+function setUpd(){var u=$("bbupd");if(!u)return;var gens=[BB&&BB.generated?Date.parse(BB.generated):0];if(typeof LIVEd!=="undefined"&&LIVEd&&LIVEd.generated)gens.push(Date.parse(LIVEd.generated));var g=Math.max.apply(null,gens);u.textContent=g?"Updated "+new Date(g).toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"";}
 function setMode(m){mode=m;draw();}
 function saved(){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s;}
 function fav(id){let s=saved();const k="bb:"+id;const i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.unshift(k);s=s.slice(0,60);localStorage.setItem("fixturio:saved",JSON.stringify(s));if(window.fxAuth){try{fxAuth.push(s);}catch(e){}}draw();}
@@ -349,6 +382,8 @@ function mkind(m){
 }
 function keep(g){
   if(q&&((g.h+" "+g.a+" "+g.league+" "+g.country).toLowerCase().indexOf(q)<0))return false;
+  if(flgQ&&g.league!==flgQ)return false;
+  if(fcnQ&&(g.country||"Basketball")!==fcnQ)return false;
   if(mode==="live")return LIVE.includes(g.status);
   if(mode==="finished")return DONE.includes(g.status);
   if(mode==="upcoming"){if(g.status)return !LIVE.includes(g.status)&&!DONE.includes(g.status);return !g.time||g.time>utcNow();}
@@ -380,13 +415,24 @@ function draw(){
       en.textContent="Engine: our own model, computed from stored results (form, scoring margins, margin-of-victory ELO ratings). Bookmaker odds are not part of the calculation."+(v?(" Backtest "+v.from+" to "+v.to+": "+Math.round(v.acc*100)+"% right on "+v.n.toLocaleString()+" games; totals land within "+(v.totals?v.totals.mae:"?")+" points on average"+(v.team_points?", team totals within "+v.team_points.mae:"")+". Every pick is graded the next morning."):"");
     } else en.hidden=true;
   }
+  const all=games();
+  const lgMap=new Map(),cnMap=new Map();
+  all.forEach(g=>{const k=g.league;if(!lgMap.has(k))lgMap.set(k,{n:0,c:g.country||"Basketball"});lgMap.get(k).n++;const c=g.country||"Basketball";cnMap.set(c,(cnMap.get(c)||0)+1);});
+  const f1=$("bflg"),f2=$("bfcn");
+  if(f1)f1.innerHTML='<option value="">All leagues</option>'+[...lgMap.entries()].sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===flgQ?" selected":"")+'>'+esc(k)+(v.c&&v.c!=="Basketball"?" \u00b7 "+esc(v.c):"")+' ('+v.n+')</option>').join("");
+  if(f2)f2.innerHTML='<option value="">All countries</option>'+[...cnMap.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===fcnQ?" selected":"")+'>'+esc(k)+' ('+v+')</option>').join("");
   const byLg={};gs.forEach(g=>{(byLg[g.league]=byLg[g.league]||[]).push(g);});
-  lgsNow=Object.keys(byLg).sort((x,y)=>byLg[y].length-byLg[x].length||x.localeCompare(y));
-  if(!gs.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No games here.</p>';return;}
-  $("lgcs").innerHTML=lgsNow.map((lg,i)=>{
-    const items=byLg[lg],closed=lgClosed.has(lg);
-    return '<div class="lgc"><div class="lg" onclick="tgLg('+i+')"><div class="lgt"><b>'+esc(lg)+'</b><small>'+esc(items[0].country||"Basketball")+'</small></div><span class="cnt">'+items.length+'</span><span class="chev'+(closed?" rot":"")+'"></span></div><div class="grp"'+(closed?' style="display:none"':'')+'>'+items.map(gameRow).join("")+"</div></div>";
+  lgsNow=Object.keys(byLg);
+  if(sortM==="az")lgsNow.sort((a,b)=>a.localeCompare(b));
+  else if(sortM==="time")lgsNow.sort((x,y)=>(Math.min.apply(null,byLg[x].map(g=>g.time||"99:99"))<Math.min.apply(null,byLg[y].map(g=>g.time||"99:99")))?-1:1);
+  else lgsNow.sort((x,y)=>byLg[y].length-byLg[x].length||x.localeCompare(y));
+  if(sortM==="time")lgsNow.forEach(lg=>byLg[lg].sort((a,b)=>((a.time||"99:99")<(b.time||"99:99"))?-1:1));
+  if(!gs.length){$("lgcs").innerHTML='<p class="note" style="margin:14px 16px">No games here.</p>';setUpd();return;}
+  $("lgcs").innerHTML=lgsNow.map(function(lg){
+    const items=byLg[lg];
+    return '<section class="lsec"><div class="lgh"><b>'+esc(lg)+'</b><span>'+esc(items[0].country||"Basketball")+'</span><i>'+items.length+'</i></div>'+items.map(gameRow).join("")+'</section>';
   }).join("");
+  setUpd();
 }
 function tgLg(i){const l=lgsNow[i];if(lgClosed.has(l))lgClosed.delete(l);else lgClosed.add(l);draw();}
 function winnerOf(g){const dn=DONE.includes(g.status),hasScore=g.sc_h!=null&&g.sc_a!=null;return dn&&hasScore?(g.sc_h>g.sc_a?"1":"2"):null;}
@@ -418,7 +464,7 @@ function gameRow(g){
   const sgc=dn?"":'<span class="'+sig+'"><i></i><i></i><i></i></span>';
   const logo=t=>t?'<img src="'+esc(t)+'" alt="" loading="lazy">':"";
   const scCell=hasScore?'<div class="sc'+(lv?" live":"")+'"><div'+(g.sc_h>g.sc_a?' class="sw"':'')+'>'+g.sc_h+'</div><div'+(g.sc_a>g.sc_h?' class="sw"':'')+'>'+g.sc_a+"</div></div>":(best.odd?"<div>"+best.odd+"</div><small>odd</small>":"");
-  return '<div class="mw"><div class="m" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div>'+egl+'</div><div class="sc">'+scCell+'</div><div class="pr">'+pill+sgc+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div></div>";
+  return '<div class="mcard'+(lv?" live":"")+'" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div>'+egl+'</div><div class="sc">'+scCell+'</div><div class="pr">'+pill+sgc+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div>";
 }
 let QUARTERS=null;
 function shortName(n){const w=String(n||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);return w[w.length-1]||"";}
