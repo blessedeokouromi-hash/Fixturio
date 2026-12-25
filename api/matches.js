@@ -93,7 +93,7 @@ module.exports = async (req, res) => {
       const base0 = await fromFile(0);
       try {
         const ko = require("../lib/ko");
-        snap = await ko.snapshot(date, base0 ? base0.response : null);
+        snap = await ko.snapshot(date, base0 ? base0.response : null, base0 && base0.generated);
         shorts = ko.LIVE_SHORTS; diag = ko.diag;
       } catch (e) {}
       const d = diag ? diag() : null;

@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0}
 .lh h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#E5484D;display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+.dot[hidden]{display:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .lh .sub{font-size:12.5px;color:var(--mu);margin-top:3px}
 .upd{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -65,6 +66,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fp.on{background:var(--amb);border-color:var(--amb);color:var(--ink)}
 .fp .n{opacity:.75;font-weight:800;margin-left:3px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
+.daynav{display:flex;align-items:center;gap:8px;margin:12px 16px 0}
+.daynav .dn{width:36px;height:36px;flex:none;border:1px solid var(--line);background:var(--s1);color:var(--tx);border-radius:999px;font-size:19px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+.daynav .dn:disabled{opacity:.35;cursor:default}
+.daynav .dcur{flex:1;min-width:0;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:999px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.daynav .dcur.off{border-color:var(--lime);color:var(--lime)}
 .tools input{flex:1 1 100%;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 12px;font:inherit;color:var(--tx)}
 .tools input::placeholder{color:var(--mu)}
 .tools select{flex:1 1 44%;min-width:0;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:10px 8px;font:inherit;color:var(--tx)}
@@ -219,6 +225,11 @@ body>#fxtzToggle{display:none!important}
     <div><h1><span class="dot" id="dot" hidden></span>Football</h1><div class="sub" id="sub">Loading…</div></div>
     <div class="upd"><button id="refresh" onclick="load(true)" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Refresh</button><small id="upd"></small></div>
   </div>
+  <div class="daynav">
+    <button class="dn" id="dprev" type="button" aria-label="Previous day" onclick="stepDay(-1)">&#8249;</button>
+    <button class="dcur" id="dlabel" type="button" onclick="setDay(0)">Today</button>
+    <button class="dn" id="dnext" type="button" aria-label="Next day" onclick="stepDay(1)">&#8250;</button>
+  </div>
   <div class="fpills" role="tablist">
     <button class="fp on" data-f="all" onclick="setF('all')">All</button>
     <button class="fp" data-f="live" onclick="setF('live')">Live<span class="n" id="n1"></span></button>
@@ -247,6 +258,7 @@ const LIVE=["1H","2H","HT","ET","BT","P","LIVE"],DONE=["FT","AET","PEN"];
 const LABEL={NS:"Not started","1H":"First half",HT:"Half-time","2H":"Second half",ET:"Extra time",BT:"Break in extra time",P:"Penalties",LIVE:"In play",FT:"Full-time",AET:"After extra time",PEN:"On penalties",PST:"Postponed",CANC:"Cancelled",ABD:"Abandoned",SUSP:"Suspended"};
 const COVERED=[["Premier League","epl"],["English Premier League","epl"],["La Liga","laliga"],["Bundesliga","bundesliga"],["Serie A","serie_a"],["Ligue 1","ligue1"],["UEFA Champions League","cl"],["MLS","mls"]];
 let data=[],filter="all",timer=null,anyLive=false,loaded=false,failed="";
+let dayOff=0,lastGen="";
 let sortBy="top";try{sortBy=localStorage.getItem("fx_sort")||"top";}catch(e){}
 function setSort(v){sortBy=v;try{localStorage.setItem("fx_sort",v);}catch(e){}render();}
 try{const _fs=document.getElementById("fsort");if(_fs)_fs.value=sortBy;}catch(e){}
@@ -469,20 +481,55 @@ function buildTools(){
   $cn.innerHTML='<option value="">All countries</option>'+[...cns.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===keepC?" selected":"")+'>'+esc(k)+' ('+v+')</option>').join("");
 }
 function setF(f){filter=f;document.querySelectorAll(".fp").forEach(b=>b.classList.toggle("on",b.dataset.f===f));render();}
+function isoDay(off){return new Date(Date.now()+off*864e5).toISOString().slice(0,10);}
+function dayLabel(off){
+  if(off===0)return"Today";
+  const d=new Date(isoDay(off)+"T12:00:00Z");
+  const s=d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+  return(off<0?"Yesterday":"Tomorrow")+" \u00b7 "+s;
+}
+function paintDay(){
+  const lab=$("dlabel");
+  if(lab){lab.textContent=dayLabel(dayOff);lab.classList.toggle("off",dayOff!==0);}
+  const p=$("dprev"),n=$("dnext");
+  if(p)p.disabled=dayOff<=-1;
+  if(n)n.disabled=dayOff>=1;
+  const ss=$("standsec");
+  if(ss)ss.style.display=dayOff===0?"":"none";
+}
+function stepDay(d){setDay(dayOff+d);}
+function setDay(off){
+  off=Math.max(-1,Math.min(1,off));
+  if(off===dayOff){paintDay();if(loaded)render();return;}
+  dayOff=off;paintDay();load(false);
+}
+function dayEmpty(){
+  const t=dayOff<0
+    ?["No saved results for yesterday yet","Yesterday\'s final scores are written by the overnight build, so they appear here each morning."]
+    :["Tomorrow\'s fixtures aren\'t in yet","The next day\'s fixtures are written by the overnight build, so they appear here each morning."];
+  return '<div class="state"><b>'+t[0]+'</b><p>'+t[1]+'</p><button onclick="load(true)">Retry</button></div>';
+}
 function updStamp(){
-  const d=data.length?new Date(data[0].generated||Date.now()):null;
+  const d=lastGen?new Date(lastGen):null;
   $("upd").textContent=d?"Updated "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}):"";
-  $("sub").textContent=dstr()+(anyLive?" · scores update every few minutes while matches are on":" · next check in 5 minutes");
+  $("sub").textContent=dayOff===0
+    ?dstr()+(anyLive?" · scores update every minute while matches are on":" · auto-refreshes every 5 minutes")
+    :dayLabel(dayOff)+(dayOff<0?" · final scores":" · kickoff times can still change");
 }
 function load(manual){
   const btn=$("refresh");btn.classList.add("spin");
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-  fetch("/api/matches?date=0",{signal:ctl.signal,cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+  fetch("/api/matches?date="+(dayOff===0?"0":isoDay(dayOff)),{signal:ctl.signal,cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
     clearTimeout(t);
     if(!d||!d.response){failed="empty";renderErr();return;}
     data=d.response;loaded=true;failed="";
-    anyLive=data.some(m=>LIVE.includes(m.fixture.status.short));
-    buildTools();try{render();}catch(e){fxdbg(e,"render-load");}updStamp();schedule();
+    lastGen=d.generated||"";
+    anyLive=dayOff===0&&data.some(m=>LIVE.includes(m.fixture.status.short));
+    buildTools();
+    if(dayOff!==0&&!data.length){$("n1").textContent="";$("n2").textContent=" 0";$("n3").textContent=" 0";$("dot").hidden=true;$("app").innerHTML=dayEmpty();}
+    else{try{render();}catch(e){fxdbg(e,"render-load");}}
+    updStamp();
+    if(dayOff===0)schedule();else if(timer){clearInterval(timer);timer=null;}
   }).catch(()=>{
     clearTimeout(t);
     if(navigator.onLine===false){failed="offline";}else{failed="net";}
@@ -497,9 +544,10 @@ function schedule(){
   if(timer)clearInterval(timer);
   timer=setInterval(()=>{if(!document.hidden)load(true);},anyLive?60000:300000);
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)load(true);});
-window.addEventListener("online",()=>{if(loaded)load(true);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded&&dayOff===0)load(true);});
+window.addEventListener("online",()=>{if(loaded&&dayOff===0)load(true);});
 window.addEventListener("offline",()=>{failed="offline";if(!loaded)renderErr();});
+paintDay();
 
 /* league tables: lazy, one request per league, cached upstream for 10 min */
 let chipBusy=null;
