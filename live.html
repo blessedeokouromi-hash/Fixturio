@@ -219,7 +219,11 @@ body>#fxtzToggle{display:none!important}
     <div><h1><span class="dot" id="dot" hidden></span>Football</h1><div class="sub" id="sub">Loading…</div></div>
     <div class="upd"><button id="refresh" onclick="load(true)" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Refresh</button><small id="upd"></small></div>
   </div>
-  <div class="fpills" role="tablist">
+  <div id="newbie" style="margin:2px 16px 0;padding:12px 14px;border:1px solid rgba(140,153,171,.25);border-radius:14px;background:rgba(140,153,171,.06)">
+  <b style="font-size:13.5px">New here?</b>
+  <p style="margin:4px 0 0;font-size:13px;color:#8C99AB;line-height:1.5">Red minute badges are matches in play; a plain time is a kick-off still to come. Scores update when you tap <b style="color:#EAF0F8">Refresh</b>, top right. Tap any match for full details, and use the pills below to show only live, upcoming or finished games.</p>
+</div>
+<div class="fpills" role="tablist">
     <button class="fp on" data-f="all" onclick="setF('all')">All</button>
     <button class="fp" data-f="live" onclick="setF('live')">Live<span class="n" id="n1"></span></button>
     <button class="fp" data-f="upcoming" onclick="setF('upcoming')">Upcoming<span class="n" id="n2"></span></button>
