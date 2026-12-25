@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-04T04:27:15.145Z",
-  "run": "universal",
-  "matched": 912,
-  "with_pick": 684,
-  "rejected": {
-   "league_too_small": 12,
-   "thin_team_history": 365,
-   "league_baseline_outlier": 0,
-   "identity_excluded": 107
-  },
-  "store_days": 44,
-  "store_last": "2026-12-03"
- },
- {
   "at": "2026-12-04T04:27:38.532Z",
   "run": "universal",
   "matched": 912,
@@ -830,6 +816,20 @@
   "run": "universal",
   "matched": 397,
   "with_pick": 328,
+  "rejected": {
+   "league_too_small": 2,
+   "thin_team_history": 4,
+   "league_baseline_outlier": 0,
+   "identity_excluded": 1
+  },
+  "store_days": 45,
+  "store_last": "2026-12-24"
+ },
+ {
+  "at": "2026-12-25T03:40:45.036Z",
+  "run": "universal",
+  "matched": 395,
+  "with_pick": 326,
   "rejected": {
    "league_too_small": 2,
    "thin_team_history": 4,
