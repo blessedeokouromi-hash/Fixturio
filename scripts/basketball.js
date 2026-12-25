@@ -177,7 +177,10 @@ function capHandicap(oddsRows) {
       }
       if (isA) { va = o; }
     });
-    if (vh && va && line != null) (acc[line] = acc[line] || []).push([vh, va]);
+    if (vh && va && line != null) {
+      const ln = parseFloat(line);
+      if (isFinite(ln)) (acc[ln] = acc[ln] || []).push([vh, va]);
+    }
   })));
   const keys = Object.keys(acc).map(Number).filter((x) => isFinite(x));
   if (!keys.length) return null;
@@ -208,7 +211,8 @@ function capOverUnder(oddsRows, nameTest, sideTest, otherTest) {
     Object.keys(by).forEach(k => {
       const e = by[k];
       if (!e.o || !e.u) return;
-      (acc[k] = acc[k] || []).push([e.o, e.u]);
+      const lk = parseFloat(k);
+      if (isFinite(lk)) (acc[lk] = acc[lk] || []).push([e.o, e.u]);
     });
   })));
   return capPair(acc);
@@ -235,7 +239,8 @@ function capPeriod(oddsRows, periodTest) {
     Object.keys(by).forEach(k => {
       const e = by[k];
       if (!e.o || !e.u) return;
-      (acc[k] = acc[k] || []).push([e.o, e.u]);
+      const lk = parseFloat(k);
+      if (isFinite(lk)) (acc[lk] = acc[lk] || []).push([e.o, e.u]);
     });
   })));
   return capPair(acc);
@@ -343,80 +348,87 @@ function capPair(acc) {
       } catch (e) { console.log("basketball debug: odds failed for game " + g.id + ": " + String(e.message).slice(0, 180)); ml = null; }
       if (!ml || !ml.home || !ml.away) continue;
     }
-    const p = implProb(ml.home, ml.away);
-    const when = (g.date || "").slice(11, 16) || g.time || "";
-    const tot = side => g.scores && g.scores[side] && g.scores[side].total != null ? g.scores[side].total : null;
-    const base = {
-      game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
-      time: when, status: (g.status && g.status.short) || "", home: g.teams.home.name, away: g.teams.away.name,
-      lh: g.teams.home.logo || "", la: g.teams.away.logo || "",
-      sc_h: tot("home"), sc_a: tot("away"),
-      qs: qrow(g)
-    };
-    priced.push(Object.assign({}, base, {
-      market: "Home team to win", odd: Math.round(ml.home * 100) / 100,
-      probability: Math.round(p.home * 100)
-    }));
-    priced.push(Object.assign({}, base, {
-      market: "Away team to win", odd: Math.round(ml.away * 100) / 100,
-      probability: Math.round(p.away * 100)
-    }));
-    if (tl) {
+    // One game's odds payload must never kill the whole build: if the feed
+    // carries a shape we didn't expect, log it (with the stack head) and skip
+    // this game instead of failing the day. Nothing is invented for it.
+    try {
+      const p = implProb(ml.home, ml.away);
+      const when = (g.date || "").slice(11, 16) || g.time || "";
+      const tot = side => g.scores && g.scores[side] && g.scores[side].total != null ? g.scores[side].total : null;
+      const base = {
+        game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
+        time: when, status: (g.status && g.status.short) || "", home: g.teams.home.name, away: g.teams.away.name,
+        lh: g.teams.home.logo || "", la: g.teams.away.logo || "",
+        sc_h: tot("home"), sc_a: tot("away"),
+        qs: qrow(g)
+      };
       priced.push(Object.assign({}, base, {
-        market: "Over " + tl.line + " pts", odd: tl.oddO, probability: tl.pO
+        market: "Home team to win", odd: Math.round(ml.home * 100) / 100,
+        probability: Math.round(p.home * 100)
       }));
       priced.push(Object.assign({}, base, {
-        market: "Under " + tl.line + " pts", odd: tl.oddU, probability: tl.pU
+        market: "Away team to win", odd: Math.round(ml.away * 100) / 100,
+        probability: Math.round(p.away * 100)
       }));
-    }
-    // Extra market captures from the same odds response (zero extra API
-    // calls): recorded for the odds history and future validation. None of
-    // these are shown as picks until they pass the validation gates.
-    if (rows) {
-      const hc = capHandicap(rows), tth = capOverUnder(rows, /total/i, /home/i, /away/i),
-        tta = capOverUnder(rows, /total/i, /away/i, /home/i),
-        fh = capPeriod(rows, /first\s+half|1st\s+half/i), fq = capPeriod(rows, /first\s+quarter|1st\s+quarter/i);
-      if (hc || tth || tta || fh || fq) {
-        extras.push({ game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
-          home: g.teams.home.name, away: g.teams.away.name, time: when,
-          hc: hc, tt: { h: tth, a: tta }, fh: fh, fq: fq });
+      if (tl) {
+        priced.push(Object.assign({}, base, {
+          market: "Over " + tl.line + " pts", odd: tl.oddO, probability: tl.pO
+        }));
+        priced.push(Object.assign({}, base, {
+          market: "Under " + tl.line + " pts", odd: tl.oddU, probability: tl.pU
+        }));
       }
-      // Every extra market the bookmakers price for this game goes out as a
-      // real, odds-backed row in xm (shown on the page, never invented):
-      // additional game-total lines, team totals, first-half/first-quarter
-      // totals and handicaps when the feed carries them.
-      const fair = (o1, o2) => { const i1 = 1 / o1, i2 = 1 / o2, s2 = i1 + i2; return Math.round(i1 / s2 * 100); };
-      const xr = (market, odd, prob) => xm.push({
-        h: g.teams.home.name, a: g.teams.away.name, market: market, odd: Math.round(odd * 100) / 100, probability: prob,
-        league: g.league.name, country: (g.country && g.country.name) || "", time: when,
-        status: (g.status && g.status.short) || "", game_id: g.id,
-        lh: g.teams.home.logo || "", la: g.teams.away.logo || "", sc_h: tot("home"), sc_a: tot("away")
-      });
-      (tl && tl.all ? tl.all : []).filter(e2 => e2.line !== tl.line).forEach(e2 => {
-        xr("Over " + e2.line + " pts", e2.oddO, e2.pO); xr("Under " + e2.line + " pts", e2.oddU, e2.pU);
-      });
-      if (tth) { const ph = fair(tth.oo, tth.ou); xr("Home over " + tth.line + " pts", tth.oo, ph); xr("Home under " + tth.line + " pts", tth.ou, 100 - ph); }
-      if (tta) { const pa = fair(tta.oo, tta.ou); xr("Away over " + tta.line + " pts", tta.oo, pa); xr("Away under " + tta.line + " pts", tta.ou, 100 - pa); }
-      if (fh) { const pf = fair(fh.oo, fh.ou); xr("1st half over " + fh.line + " pts", fh.oo, pf); xr("1st half under " + fh.line + " pts", fh.ou, 100 - pf); }
-      if (fq) { const pq = fair(fq.oo, fq.ou); xr("1st quarter over " + fq.line + " pts", fq.oo, pq); xr("1st quarter under " + fq.line + " pts", fq.ou, 100 - pq); }
-      if (hc) { const pc = fair(hc.oh, hc.oa); xr("Handicap " + hc.line + ": Home", hc.oh, pc); xr("Handicap " + hc.line + ": Away", hc.oa, 100 - pc); }
-      // Period results from the same payload: quarter winners (3-way, draw
-      // legs priced by the books but only the decisive rows shown) and the
-      // 1st-half result (2-way; a tied half grades as a push).
-      [["1", /3\s*way result -\s*1st qtr/i], ["2", /3\s*way result -\s*2nd qtr/i], ["3", /3\s*way result -\s*3rd qtr/i], ["4", /3\s*way result -\s*4th qtr/i]].forEach(pair => {
-        const w = cap3way(rows, pair[1]);
-        if (w && w.d) {
-          const ih = 1 / w.h, id = 1 / w.d, ia = 1 / w.a, sum = ih + id + ia;
-          const ph = Math.round(ih / sum * 100), pd = Math.round(id / sum * 100);
-          xr("Q" + pair[0] + " result: Home", w.h, ph); xr("Q" + pair[0] + " result: Away", w.a, 100 - ph - pd);
+      // Extra market captures from the same odds response (zero extra API
+      // calls): recorded for the odds history and future validation. None of
+      // these are shown as picks until they pass the validation gates.
+      if (rows) {
+        const hc = capHandicap(rows), tth = capOverUnder(rows, /total/i, /home/i, /away/i),
+          tta = capOverUnder(rows, /total/i, /away/i, /home/i),
+          fh = capPeriod(rows, /first\s+half|1st\s+half/i), fq = capPeriod(rows, /first\s+quarter|1st\s+quarter/i);
+        if (hc || tth || tta || fh || fq) {
+          extras.push({ game_id: g.id, league: g.league.name, country: (g.country && g.country.name) || "",
+            home: g.teams.home.name, away: g.teams.away.name, time: when,
+            hc: hc, tt: { h: tth, a: tta }, fh: fh, fq: fq });
         }
-      });
-      const hhalf = cap3way(rows, /home\/away -\s*1st half/i);
-      if (hhalf && !hhalf.d) { const p = fair(hhalf.h, hhalf.a); xr("1st half result: Home", hhalf.h, p); xr("1st half result: Away", hhalf.a, 100 - p); }
-      const sh = capPeriod(rows, /2nd\s+half/i);
-      if (sh) { const ps = fair(sh.oo, sh.ou); xr("2nd half over " + sh.line + " pts", sh.oo, ps); xr("2nd half under " + sh.line + " pts", sh.ou, 100 - ps); }
+        // Every extra market the bookmakers price for this game goes out as a
+        // real, odds-backed row in xm (shown on the page, never invented):
+        // additional game-total lines, team totals, first-half/first-quarter
+        // totals and handicaps when the feed carries them.
+        const fair = (o1, o2) => { const i1 = 1 / o1, i2 = 1 / o2, s2 = i1 + i2; return Math.round(i1 / s2 * 100); };
+        const xr = (market, odd, prob) => xm.push({
+          h: g.teams.home.name, a: g.teams.away.name, market: market, odd: Math.round(odd * 100) / 100, probability: prob,
+          league: g.league.name, country: (g.country && g.country.name) || "", time: when,
+          status: (g.status && g.status.short) || "", game_id: g.id,
+          lh: g.teams.home.logo || "", la: g.teams.away.logo || "", sc_h: tot("home"), sc_a: tot("away")
+        });
+        (tl && tl.all ? tl.all : []).filter(e2 => e2.line !== tl.line).forEach(e2 => {
+          xr("Over " + e2.line + " pts", e2.oddO, e2.pO); xr("Under " + e2.line + " pts", e2.oddU, e2.pU);
+        });
+        if (tth) { const ph = fair(tth.oo, tth.ou); xr("Home over " + tth.line + " pts", tth.oo, ph); xr("Home under " + tth.line + " pts", tth.ou, 100 - ph); }
+        if (tta) { const pa = fair(tta.oo, tta.ou); xr("Away over " + tta.line + " pts", tta.oo, pa); xr("Away under " + tta.line + " pts", tta.ou, 100 - pa); }
+        if (fh) { const pf = fair(fh.oo, fh.ou); xr("1st half over " + fh.line + " pts", fh.oo, pf); xr("1st half under " + fh.line + " pts", fh.ou, 100 - pf); }
+        if (fq) { const pq = fair(fq.oo, fq.ou); xr("1st quarter over " + fq.line + " pts", fq.oo, pq); xr("1st quarter under " + fq.line + " pts", fq.ou, 100 - pq); }
+        if (hc) { const pc = fair(hc.oh, hc.oa); xr("Handicap " + hc.line + ": Home", hc.oh, pc); xr("Handicap " + hc.line + ": Away", hc.oa, 100 - pc); }
+        // Period results from the same payload: quarter winners (3-way, draw
+        // legs priced by the books but only the decisive rows shown) and the
+        // 1st-half result (2-way; a tied half grades as a push).
+        [["1", /3\s*way result -\s*1st qtr/i], ["2", /3\s*way result -\s*2nd qtr/i], ["3", /3\s*way result -\s*3rd qtr/i], ["4", /3\s*way result -\s*4th qtr/i]].forEach(pair => {
+          const w = cap3way(rows, pair[1]);
+          if (w && w.d) {
+            const ih = 1 / w.h, id = 1 / w.d, ia = 1 / w.a, sum = ih + id + ia;
+            const ph = Math.round(ih / sum * 100), pd = Math.round(id / sum * 100);
+            xr("Q" + pair[0] + " result: Home", w.h, ph); xr("Q" + pair[0] + " result: Away", w.a, 100 - ph - pd);
+          }
+        });
+        const hhalf = cap3way(rows, /home\/away -\s*1st half/i);
+        if (hhalf && !hhalf.d) { const p = fair(hhalf.h, hhalf.a); xr("1st half result: Home", hhalf.h, p); xr("1st half result: Away", hhalf.a, 100 - p); }
+        const sh = capPeriod(rows, /2nd\s+half/i);
+        if (sh) { const ps = fair(sh.oo, sh.ou); xr("2nd half over " + sh.line + " pts", sh.oo, ps); xr("2nd half under " + sh.line + " pts", sh.ou, 100 - ps); }
+      }
+    } catch (e) {
+      console.log("basketball debug: post-odds processing failed for game " + g.id + ": " + String(e && e.message) + (e && e.stack ? " | " + String(e.stack).split("\n").slice(1, 4).join(" | ") : ""));
     }
-  }
+    }
   if (extras.length) console.log("basketball debug: captured extra markets for " + extras.length + " games");
   console.log("basketball debug: bet names the feed carried: " + JSON.stringify(Object.keys(betCounts).sort().map(k => k + " x" + betCounts[k])));
 
@@ -498,4 +510,4 @@ function capPair(acc) {
   fs.writeFileSync(OUT, JSON.stringify(out));
   dated(out);
   console.log("basketball: " + priced.length / 2 + " priced games, " + picks.length + " picks, acca " + (acca ? acca.total + " (" + acca.legs.length + " legs, " + acca.joint + "%)" : "none") + ", " + nCalls + " api calls");
-})().catch(e => { console.error("Basketball build failed: " + (e && e.message ? e.message : e)); process.exit(1); });
+})().catch(e => { console.error("Basketball build failed: " + (e && e.message ? e.message : e) + (e && e.stack ? " | " + String(e.stack).split("\n").slice(1, 4).join(" | ") : "")); process.exit(1); });
