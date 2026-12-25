@@ -139,6 +139,19 @@ module.exports = async (req, res) => {
       } catch (e) { return null; }
     }
 
+    // Date-keyed archive files (data/archive/YYYY-MM-DD.json) keep past days
+    // readable as the rolling week window moves forward.
+    async function fromArchive(iso) {
+      try {
+        const r = await fetch(base + "/data/archive/" + iso + ".json");
+        if (!r.ok) return null;
+        const d = await r.json();
+        if (!d || !d.response || !d.response.length) return null;
+        if (d.date && d.date !== date) return null;
+        return d;
+      } catch (e) { return null; }
+    }
+
     // Matches are served from the files the daily and live-refresh jobs keep
     // fresh, so any number of visitors costs the football API nothing. The
     // live API is only touched when no saved file carries the requested date
@@ -149,9 +162,10 @@ module.exports = async (req, res) => {
     const saved =
       (await fromFile(diff)) ||
       (diff === 0 ? await fromFile(1, 0) : null) ||
-      (diff === -1 ? await fromFile(0, 0) : null);
-    // Tomorrow and the day after are file-served only: the saved list from the
-    // daily build is the answer, and a missing or stale file returns an empty
+      (diff === -1 ? await fromFile(0, 0) : null) ||
+      (diff !== 0 ? await fromArchive(date) : null);
+    // Every day except today is file-served only (the rolling week window): the
+    // saved list is the answer, and a missing or stale file returns an empty
     // list rather than spending the football API on a visitor's request.
     if (diff !== 0) {
       res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1200");

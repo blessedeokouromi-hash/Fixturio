@@ -506,7 +506,7 @@ function setDay(off){
   dayOff=off;paintDay();load(false);
 }
 function dayEmpty(){
-  return '<div class="state"><b>No saved list for this day yet</b><p>This day\'s list is written by the overnight build, so it appears here each morning.</p><button onclick="load(true)">Retry</button></div>';
+  return '<div class="state"><b>No list saved for this day yet</b><p>Days fill in as the overnight build runs. A day that stays empty isn\'t covered by the free data plan yet.</p><button onclick="load(true)">Retry</button></div>';
 }
 function updStamp(){
   const d=lastGen?new Date(lastGen):null;

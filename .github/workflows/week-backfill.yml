@@ -18,6 +18,7 @@ jobs:
         run: node scripts/matches.js -7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
       - name: Save results
         run: |
           git config user.name "fixturio-bot"
