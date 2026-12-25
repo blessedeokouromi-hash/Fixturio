@@ -33,7 +33,7 @@ const FLOOR = 15;
   }
   const r = await fetch("https://v3.football.api-sports.io/fixtures?date=" + date,
     { headers: { "x-apisports-key": KEY } });
-  const rem = parseInt(r.headers.get("x-ratelimit-remaining") || "", 10);
+  const rem = parseInt(r.headers.get("x-ratelimit-requests-remaining") || "", 10);
   if (!isNaN(rem)) fs.writeFileSync("data/quota.json", JSON.stringify({ date, remaining: rem, checked: new Date().toISOString() }));
   const d = await r.json();
   if (d.errors && Object.keys(d.errors).length) {

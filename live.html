@@ -472,7 +472,7 @@ function setF(f){filter=f;document.querySelectorAll(".fp").forEach(b=>b.classLis
 function updStamp(){
   const d=data.length?new Date(data[0].generated||Date.now()):null;
   $("upd").textContent=d?"Updated "+d.toLocaleTimeString([],{timeZone:(window.FXTZ?FXTZ.zone():undefined),hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}):"";
-  $("sub").textContent=dstr()+(anyLive?" · scores refresh every minute while matches are on":" · next check in 5 minutes");
+  $("sub").textContent=dstr()+(anyLive?" · scores update every few minutes while matches are on":" · next check in 5 minutes");
 }
 function load(manual){
   const btn=$("refresh");btn.classList.add("spin");
