@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rmark{font-size:13px;margin-left:4px}
 .pn{border-top:1px solid var(--line);background:var(--s2);padding:8px 16px}
 .prow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0;font-size:14px}
-.prow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtab{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}.mtab th{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);text-align:left;padding:4px 8px 5px;border-bottom:1px solid var(--line);font-weight:700}.mtab th.ocol{text-align:right}.mtab td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.mtab tr:last-child td{border-bottom:0}.mtab td.mcol{color:var(--tx)}.mtab td.pcol{color:var(--mu);white-space:nowrap}.mtab td.pcol b{color:var(--tx);font-size:14px}.mtab td.ocol{text-align:right;color:var(--mu);white-space:nowrap}.mtab tr.mfoot td{color:var(--mu);font-size:11.5px;padding-top:8px}
 .sc.live div{color:var(--live)}
 .m{cursor:pointer}
 .tn .w{font-weight:800}
@@ -332,7 +332,7 @@ html body{background:
     <select id="bfcn" onchange="setCn(this.value)"><option value="">All countries</option></select>
     <select id="bsort" onchange="setSort(this.value)"><option value="top">Top matches first</option><option value="time">Kick-off time</option><option value="az">League name A-Z</option></select>
   </div>
-<p id="engnote" class="fine" hidden></p>
+<p id="engnote" class="fine" hidden></p><p id="covnote" class="fine" style="margin:6px 16px 0 0">Feed note: Japan\u2019s B League (B1 and B2) is not part of our basketball data source, so its fixtures can\u2019t be listed here.</p>
 <main id="app">
 <div class="card acca" id="acca-card" hidden>
 <h3>Acca of the day</h3>
@@ -464,10 +464,10 @@ function gameRow(g){
   const sgc=dn?"":'<span class="'+sig+'"><i></i><i></i><i></i></span>';
   const logo=t=>t?'<img src="'+esc(t)+'" alt="" loading="lazy">':"";
   const scCell=hasScore?'<div class="sc'+(lv?" live":"")+'"><div'+(g.sc_h>g.sc_a?' class="sw"':'')+'>'+g.sc_h+'</div><div'+(g.sc_a>g.sc_h?' class="sw"':'')+'>'+g.sc_a+"</div></div>":(best.odd?"<div>"+best.odd+"</div><small>odd</small>":"");
-  return '<div class="mcard'+(lv?" live":"")+'" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(g.h)+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(g.a)+'</span></div>'+egl+'</div><div class="sc">'+scCell+'</div><div class="pr">'+pill+sgc+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div>";
+  return '<div class="mcard'+(lv?" live":"")+'" onclick="tog('+g.game_id+')">'+stc+'<div class="tn"><div>'+logo(g.lh)+'<span class="'+(best.lab==="1"?"w":"l")+'">'+esc(bbFix(g.h))+'</span></div><div>'+logo(g.la)+'<span class="'+(best.lab==="2"?"w":"l")+'">'+esc(bbFix(g.a))+'</span></div>'+egl+'</div><div class="sc">'+scCell+'</div><div class="pr">'+pill+sgc+'</div><button class="fav'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="fav(\''+g.game_id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+g.game_id+'"'+(open.has(g.game_id)?' style="display:block"':"")+'>'+(panels[g.game_id]||"")+"</div>";
 }
 let QUARTERS=null;
-function shortName(n){const w=String(n||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);return w[w.length-1]||"";}
+function shortName(n){const w=String(bbFix(n)||"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/).filter(Boolean);if(w.length>1&&/^w$/i.test(w[w.length-1]))w.pop();return w[w.length-1]||"";}
 function qChip(p){return p==="over"?'<span class="qover">OVER</span>':p==="under"?'<span class="qunder">UNDER</span>':'<span class="qnone">\u2013</span>';}
 function qSide(s,c){return (s==null||c==null)?"\u2013":'<b>'+s+'</b><span class="qcon"> \u00b7 '+c+'</span>';}
 function quarterPanel(g){
@@ -507,17 +507,20 @@ function qScoreTable(g){
   const cells=a=>{let t="";for(let i=0;i<n;i++)t+='<td>'+(a[i]!=null?String(a[i]):"-")+'</td>';return t;};
   const tot=a=>a.reduce((t,x)=>t+(x||0),0);
   return '<div class="qsc'+(live?" live":"")+'"><table><thead><tr><th class="qteam"></th>'+head.join("")+'<th class="qt">T</th></tr></thead><tbody>'
-    +'<tr><th class="qteam">'+esc(shortName(g.h))+'</th>'+cells(qh)+'<td class="qt"><b>'+tot(qh)+'</b></td></tr>'
-    +'<tr><th class="qteam">'+esc(shortName(g.a))+'</th>'+cells(qa)+'<td class="qt"><b>'+tot(qa)+'</b></td></tr>'
+    +'<tr><th class="qteam">'+esc(shortName(bbFix(g.h)))+'</th>'+cells(qh)+'<td class="qt"><b>'+tot(qh)+'</b></td></tr>'
+    +'<tr><th class="qteam">'+esc(shortName(bbFix(g.a)))+'</th>'+cells(qa)+'<td class="qt"><b>'+tot(qa)+'</b></td></tr>'
     +'</tbody></table>'+(live?'<small class="qscnote">live \u00b7 updated '+agoTxt(gen)+'</small>':'<small class="qscnote">final quarter scores</small>')+'</div>';
 }
-function panel(g){
-  const win=winnerOf(g);
-  const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:!(mk.kind&&mk.kind!=="gtot"),kind:mk.kind||""})));
-  try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
-  const emk=(ENGINE&&ENGINE.games&&ENGINE.games[g.game_id]&&ENGINE.games[g.game_id].markets||[]).filter(m=>m.engine_only&&m.p_blend>=0.5).slice(0,6);
-  const eml=emk.length?'<div class="eng" style="margin:10px 0 2px">Engine also rates: '+emk.map(m=>esc(m.market)+' '+esc(m.selection)+' <b>'+Math.round((m.p_blend||0)*100)+'%</b> ('+esc(m.confidence||"low")+')').join(' &middot; ')+'</div>':"";
-  return qScoreTable(g)+eml+quarterPanel(g)+rows.map((r,i)=>{
+// Display aliases: some feed team names arrive short ("Seoul Knights"). Mapped
+// at render time only, so stored data and the results archive keep matching.
+var BB_ALIAS={"Seoul Knights":"Seoul SK Knights","Seoul Thunders":"Samsung Thunders","Samsung Blue Minx W":"Yongin Blue Minx W","S-Birds W":"Shinhan Bank S-Birds W","Sydney":"Sydney Kings","LG Sakers":"Changwon LG Sakers","KoGas":"Daegu KOGAS","Mobis Phoebus":"Ulsan Mobis Phoebus","Goyang Sono":"Goyang Sono Skygunners","Dubai":"Dubai Basketball"};
+function bbFix(n){return (n&&BB_ALIAS[n])||n||"";}
+function bbFixMatch(m){return String(m||"").split(" vs ").map(bbFix).join(" vs ");}
+function mkTable(g,rows){
+  const MAXM=10,win=winnerOf(g);
+  let body="";
+  rows.forEach((r,i)=>{
+    if(i>=MAXM)return;
     let mark="";
     const lineOf=()=>parseFloat((/([\d.]+)/.exec(r.lab)||[])[1]);
     if(r.kind==="tt-h"||r.kind==="tt-a"){const L=lineOf(),s=r.kind==="tt-h"?g.sc_h:g.sc_a;if(DONE.includes(g.status)&&s!=null&&isFinite(L)){if(s>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(s<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
@@ -525,12 +528,21 @@ function panel(g){
     else if(/^(q[1-4])r$/.test(r.kind)){const qi=parseInt(r.kind.charAt(1))-1,qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[qi]!=null&&qq.a[qi]!=null){if(qq.h[qi]>qq.a[qi])mark=/Home/i.test(r.lab)?"\u2705":"\u274c";else if(qq.a[qi]>qq.h[qi])mark=/Home/i.test(r.lab)?"\u274c":"\u2705";}}
     else if(r.kind==="hr1"){const qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[0]!=null&&qq.h[1]!=null&&qq.a[0]!=null&&qq.a[1]!=null){const hh2=qq.h[0]+qq.h[1],aa=qq.a[0]+qq.a[1];if(hh2>aa)mark=/Home/i.test(r.lab)?"\u2705":"\u274c";else if(aa>hh2)mark=/Home/i.test(r.lab)?"\u274c":"\u2705";}}
     else if(r.kind==="half2"){const L=lineOf(),qq=g.qs;if(DONE.includes(g.status)&&qq&&qq.h&&qq.a&&qq.h[2]!=null&&qq.h[3]!=null&&qq.a[2]!=null&&qq.a[3]!=null&&isFinite(L)){const t2=qq.h[2]+qq.h[3]+qq.a[2]+qq.a[3];if(t2>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(t2<L)mark=/under/i.test(r.lab)?"\u274c":"\u2705";}}
-    else if(r.kind==="half"){const L=lineOf(),q=g.qs;if(DONE.includes(g.status)&&q&&q.h&&q.a&&q.h[0]!=null&&q.h[1]!=null&&q.a[0]!=null&&q.a[1]!=null&&isFinite(L)){const tt=q.h[0]+q.h[1]+q.a[0]+q.a[1];if(tt>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(tt<L)mark=/under/i.test(r.lab)?"\u2705":"\u274c";}}
-    else if(r.tot){const L=lineOf();if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u2705":"\u274c";}}
+    else if(r.kind==="half"){const L=lineOf(),q=g.qs;if(DONE.includes(g.status)&&q&&q.h&&q.a&&q.h[0]!=null&&q.h[1]!=null&&q.a[0]!=null&&q.a[1]!=null&&isFinite(L)){const tt=q.h[0]+q.h[1]+q.a[0]+q.a[1];if(tt>L)mark=/over/i.test(r.lab)?"\u2705":"\u274c";else if(tt<L)mark=/under/i.test(r.lab)?"\u274c":"\u2705";}}
+    else if(r.tot){const L=lineOf();if(DONE.includes(g.status)&&g.sc_h!=null&&g.sc_a!=null&&isFinite(L)){const tt=g.sc_h+g.sc_a;if(tt>L)mark=r.lab.indexOf("Over")===0?"\u2705":"\u274c";else if(tt<L)mark=r.lab.indexOf("Under")===0?"\u274c":"\u2705";}}
     else mark=win?(r.k===win?"\u2705":"\u274c"):"";
-    const sig="sig "+(r.p>=70?"s3":r.p>=50?"s2":"s1");
-    return '<div class="prow"><span>'+esc(r.lab)+(mark?'<span class="rmark">'+mark+"</span>":"")+'</span><span class="'+sig+'"><i></i><i></i><i></i></span><span><b>'+Math.round(r.p)+"%</b>"+(r.odd?" · @"+r.odd:"")+(r.pick?'<button class="mkadd" data-id="'+g.game_id+'" data-i="'+i+'" onclick="slipAdd(\''+g.game_id+'\','+i+');event.stopPropagation()" aria-label="Add to slip">+</button>':'')+"</span></div>";
-  }).join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="pSave('+g.game_id+')">'+(saved().indexOf("bb:"+g.game_id)>=0?"\u2605 Saved":"\u2606 Save match")+"</button></div>";
+    body+='<tr><td class="mcol">'+esc(r.lab)+(mark?'<span class="rmark">'+mark+"</span>":"")+'</td><td class="pcol"><b>'+Math.round(r.p)+"%</b></td><td class=\"ocol\">"+(r.odd?"@"+r.odd:"")+(r.pick?'<button class="mkadd" data-id="'+g.game_id+'" data-i="'+i+'" onclick="slipAdd(\''+g.game_id+'\','+i+');event.stopPropagation()" aria-label="Add to slip">+</button>':"")+"</td></tr>";
+  });
+  const foot=rows.length>MAXM?'<tr class="mfoot"><td colspan="3">Showing '+MAXM+" of "+rows.length+' markets</td></tr>':"";
+  return '<table class="mtab"><thead><tr><th>Market</th><th>Probability</th><th class="ocol">Bookie odds</th></tr></thead><tbody>'+body+foot+"</tbody></table>";
+}
+function panel(g){
+  const win=winnerOf(g);
+  const rows=[{lab:"Home team to win",k:"1",p:g.ph,odd:g.oh},{lab:"Away team to win",k:"2",p:g.pa,odd:g.oa}].concat((g.mkts||[]).map(mk=>({lab:mk.market,k:mk.market,p:mk.p,odd:mk.odd,tot:!(mk.kind&&mk.kind!=="gtot"),kind:mk.kind||""})));
+  try{window.slipReg&&window.slipReg(g,rows);}catch(e){}
+  const emk=(ENGINE&&ENGINE.games&&ENGINE.games[g.game_id]&&ENGINE.games[g.game_id].markets||[]).filter(m=>m.engine_only&&m.p_blend>=0.5).slice(0,6);
+  const eml=emk.length?'<div class="eng" style="margin:10px 0 2px">Engine also rates: '+emk.map(m=>esc(m.market)+' '+esc(m.selection)+' <b>'+Math.round((m.p_blend||0)*100)+'%</b> ('+esc(m.confidence||"low")+')').join(' &middot; ')+'</div>':"";
+  return qScoreTable(g)+eml+quarterPanel(g)+mkTable(g,rows)+'<div class="pacts"><button class="star2'+(saved().indexOf("bb:"+g.game_id)>=0?" on":"")+'" onclick="pSave('+g.game_id+')">'+(saved().indexOf("bb:"+g.game_id)>=0?"\u2605 Saved":"\u2606 Save match")+"</button></div>";
 }
 function tog(id){
   const g=games().find(x=>x.game_id===id);
@@ -556,7 +568,7 @@ function paint(d){
       $("acca-card").hidden=false;
       $("acca-total").textContent="Total odds "+tot;
       $("acca-joint").textContent=jt+"% chance every leg lands";
-      $("acca-legs").innerHTML=legs.map(l=>'<div class="leg"><div><b style="color:var(--tx);font-size:14px">'+esc(l.match)+'</b><small>'+esc(l.market)+" · "+esc(l.league)+(l.time?" · "+esc(l.time):"")+'</small></div><b>@'+l.odd+'</b></div>').join("");
+      $("acca-legs").innerHTML=legs.map(l=>'<div class="leg"><div><b style="color:var(--tx);font-size:14px">'+esc(bbFixMatch(l.match))+'</b><small>'+esc(l.market)+" · "+esc(l.league)+(l.time?" · "+esc(l.time):"")+'</small></div><b>@'+l.odd+'</b></div>').join("");
       if(legs.length<d.acca.legs.length){BB=Object.assign({},d,{acca:Object.assign({},d.acca,{legs:legs,total:tot,joint:jt})});window.bbData=BB;}
     } else $("acca-card").hidden=true;
   }
@@ -648,7 +660,7 @@ function liveRow(g){
       proj='<span class="lproj">proj '+(pm>0?esc((g.home||"").split(" ").slice(-2).join(" "))+" +"+Math.round(pm):esc((g.away||"").split(" ").slice(-2).join(" "))+" +"+Math.round(-pm))+"</span>";
     }
   }
-  return '<div class="lrow"><div class="lteams"><b>'+esc(g.home||"")+'</b><b>'+esc(g.away||"")+'</b></div><div class="lsc">'+(miss?'<span class="lmiss">no score yet</span>':esc(g.sh)+" \u2013 "+esc(g.sa)+proj)+'</div><div class="lstat">'+esc(st)+'</div>'+(qline?'<div class="lrow" style="border:0">'+qline+'</div>':"")+'</div>';
+  return '<div class="lrow"><div class="lteams"><b>'+esc(bbFix(g.home)||"")+'</b><b>'+esc(bbFix(g.away)||"")+'</b></div><div class="lsc">'+(miss?'<span class="lmiss">no score yet</span>':esc(g.sh)+" \u2013 "+esc(g.sa)+proj)+'</div><div class="lstat">'+esc(st)+'</div>'+(qline?'<div class="lrow" style="border:0">'+qline+'</div>':"")+'</div>';
 }
 async function loadStandings(){
   try{const r=await fetch("/api/basketball?action=standings",{cache:"no-store"});const d=await r.json();if(d&&Array.isArray(d.leagues)&&d.leagues.length)SD=d;}catch(e){}
