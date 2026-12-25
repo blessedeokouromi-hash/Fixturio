@@ -11,6 +11,10 @@
 // ones whose result never arrived within 7 days. Nothing here serves the site
 // yet: predictions and the running accuracy record stay data-only for review.
 const fs = require("fs");
+// Tiers whose singles results fold into training and can earn predictions
+// once both players carry 10+ rated matches. Ratings only ever come from
+// stored real results, never invented.
+const TIERS = { ATP: 1, WTA: 1, Challenger: 1, ITF: 1 };
 const K0 = 250;
 const kfac = (n) => K0 / Math.pow(n + 5, 0.4);
 const winP = (a, b) => 1 / (1 + Math.pow(10, (b - a) / 400));
@@ -109,7 +113,7 @@ function update(root, st) {
     try { rows = JSON.parse(fs.readFileSync(root + "/data/" + f, "utf8")); } catch (e) { continue; }
     if (!Array.isArray(rows)) rows = rows.m || [];
     for (const r of rows) {
-      if (!r || r.tier !== "ATP" && r.tier !== "WTA") continue;
+      if (!r || !TIERS[r.tier]) continue;
       if (r.type !== "Singles" || r.status !== "Finished") continue;
       const id = String(r.id);
       if (st.folded[id]) continue;
@@ -185,7 +189,7 @@ function predict(root, st, log) {
   const preds = [], skipped = [];
   const todayIso = new Date().toISOString().slice(0, 10);
   for (const r of (today.m || [])) {
-    if (r.tier !== "ATP" && r.tier !== "WTA") continue;
+    if (!TIERS[r.tier]) continue;
     if (r.type !== "Singles" || r.status === "Finished") continue;
     const k1 = pkey(r.p1), k2 = pkey(r.p2);
     const [r1, n1] = k1 ? get(st.ratings, k1) : [1500, 0];

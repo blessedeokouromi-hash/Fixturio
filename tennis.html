@@ -313,7 +313,7 @@ function engRows(m){
   const p=PRED[String(m.id)];
   if(p){const pct=Math.round(Math.max(p.p1win,1-p.p1win)*100);
     return [["Engine pick",(p.p1win>=0.5?p.p1:p.p2)+" to win"],["Engine estimate","Elo "+pct+"%"],["Rating history",p.n1+" and "+p.n2+" rated matches"]];}
-  if((m.tier==="ATP"||m.tier==="WTA")&&m.type==="Singles"){const sk=SKIP[String(m.id)];
+  if(["ATP","WTA","Challenger","ITF"].indexOf(m.tier)>=0&&m.type==="Singles"){const sk=SKIP[String(m.id)];
     return [["Engine pick","none yet"+(sk&&sk.reason?": "+sk.reason:"")]];}
   return [];
 }
@@ -359,7 +359,7 @@ function paint(d,dayOff){
   const ef=$("engfine");
   if(ef){const acc=pr.accuracy||{};
     const rec=acc.graded?("Engine record: "+acc.correct+" of "+acc.graded+" picks graded correct since Dec 25, 2026"+(acc.acc!=null?" ("+Math.round(acc.acc*100)+"%)":"")+"."):"The engine record is empty so far; first picks grade as results come in.";
-    ef.textContent=(pr.model?pr.model+". ":"Predictions: Elo engine. ")+"Predictions cover ATP and WTA singles with 10+ rated matches per player; ITF, Challenger and doubles show none. Estimates come from results history only; bookmaker odds are not part of the calculation. "+rec;}
+    ef.textContent=(pr.model?pr.model+". ":"Predictions: Elo engine. ")+"Predictions cover singles (ATP, WTA, Challenger, ITF) where both players have 10+ rated matches on file; doubles show none. Estimates come from results history only; bookmaker odds are not part of the calculation. "+rec;}
   drawLive();
   $("days").hidden=false;
   const ds=dstr(dayOff),lbl=new Date(ds+"T12:00:00Z");
