@@ -486,28 +486,27 @@ function dayLabel(off){
   if(off===0)return"Today";
   const d=new Date(isoDay(off)+"T12:00:00Z");
   const s=d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
-  return(off<0?"Yesterday":"Tomorrow")+" \u00b7 "+s;
+  if(off===-1)return"Yesterday \u00b7 "+s;
+  if(off===1)return"Tomorrow \u00b7 "+s;
+  return s;
 }
 function paintDay(){
   const lab=$("dlabel");
   if(lab){lab.textContent=dayLabel(dayOff);lab.classList.toggle("off",dayOff!==0);}
   const p=$("dprev"),n=$("dnext");
-  if(p)p.disabled=dayOff<=-1;
-  if(n)n.disabled=dayOff>=1;
+  if(p)p.disabled=dayOff<=-7;
+  if(n)n.disabled=dayOff>=7;
   const ss=$("standsec");
   if(ss)ss.style.display=dayOff===0?"":"none";
 }
 function stepDay(d){setDay(dayOff+d);}
 function setDay(off){
-  off=Math.max(-1,Math.min(1,off));
+  off=Math.max(-7,Math.min(7,off));
   if(off===dayOff){paintDay();if(loaded)render();return;}
   dayOff=off;paintDay();load(false);
 }
 function dayEmpty(){
-  const t=dayOff<0
-    ?["No saved results for yesterday yet","Yesterday\'s final scores are written by the overnight build, so they appear here each morning."]
-    :["Tomorrow\'s fixtures aren\'t in yet","The next day\'s fixtures are written by the overnight build, so they appear here each morning."];
-  return '<div class="state"><b>'+t[0]+'</b><p>'+t[1]+'</p><button onclick="load(true)">Retry</button></div>';
+  return '<div class="state"><b>No saved list for this day yet</b><p>This day\'s list is written by the overnight build, so it appears here each morning.</p><button onclick="load(true)">Retry</button></div>';
 }
 function updStamp(){
   const d=lastGen?new Date(lastGen):null;

@@ -1,0 +1,28 @@
+name: Week window backfill
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Save match lists (week window)
+        run: node scripts/matches.js -7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Save results
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Week window: refresh day files -7..+7" || echo "No changes"
+          git pull --rebase origin main || true
+          git push
