@@ -27,6 +27,7 @@ async function api(path) {
   for (const o of offs) {
     const date = new Date(Date.now() + o * 864e5).toISOString().slice(0, 10);
     let response = null, src = "apisports";
+    const archPath = "data/archive/" + date + ".json";
     if (Math.abs(o) <= 1 && KEY) {
       const d = await api("/fixtures?date=" + date);
       if (d.errors && Object.keys(d.errors).length) {
@@ -48,12 +49,25 @@ async function api(path) {
         }));
       }
     }
+    // A past day we already archived keeps its full data: the fallback
+    // provider only carries a sliver of finished matches, so archived full
+    // rows always win over a fresh thin fetch.
+    if ((!response || !response.length) && o !== 0 && fs.existsSync(archPath)) {
+      try {
+        const a = JSON.parse(fs.readFileSync(archPath, "utf8"));
+        if (a && a.date === date && a.response && a.response.length) { response = a.response; src = a.src || "archive"; }
+      } catch (e) {}
+    }
     if ((!response || !response.length) && Math.abs(o) >= 2 && bbs) {
       await sleep(1200);
       try {
         const rows = await bbs.fullFetch(date);
-        if (rows && rows.length) { response = rows; src = "bigballs"; }
-        else console.log("Skipped " + date + " (bigballs): empty");
+        // Only keep a fallback day when it is a real list: the fallback
+        // provider carries slivers (a handful of matches) for days outside
+        // today, and a 3-match "day" reads as broken. Below the threshold the
+        // day stays unsaved and the page shows its honest empty state.
+        if (rows && rows.length >= 25) { response = rows; src = "bigballs"; }
+        else console.log("Skipped " + date + " (bigballs): only " + ((rows && rows.length) || 0) + " rows");
       } catch (e) { console.log("Skipped " + date + " (bigballs): " + (e && e.message || e)); }
     }
     if (!response || !response.length) continue;
