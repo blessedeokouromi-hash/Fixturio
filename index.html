@@ -472,7 +472,14 @@ body>#fxtzToggle{display:none!important}
   <div id="ubestList" class="ublist"></div>
   <p class="note" id="ubestNote" style="padding:0 2px 6px"></p>
   <button id="ubTicket" class="moreln" style="display:none;margin:2px 2px 0;padding:10px 14px;border:1px solid var(--amb);border-radius:12px;background:transparent;color:var(--amb);font-weight:700;font-size:14px;cursor:pointer">Make these picks a ticket &rarr;</button>
-</section><div class="fxcmain"><main id="app"><p class="msg pad">Loading matches&hellip;</p></main></div>
+</section><section id="newbieWrap" class="xwrap">
+  <div class="card" style="margin:0 2px 4px;padding:14px 16px">
+    <b>New here?</b>
+    <p class="note" style="margin:6px 0 0">Fixturio studies the numbers and highlights matches worth a second look. No account needed to read picks. Not sure what a word on a card means? The 60-second guide opens below.</p>
+    <button class="hbtn" type="button" style="margin-top:12px" onclick="weShow()">Start here: how Fixturio works</button>
+  </div>
+</section>
+<div class="fxcmain"><main id="app"><p class="msg pad">Loading matches&hellip;</p></main></div>
 
 <div id="trustbar" class="trustbar" style="display:none" role="link" tabindex="0" onclick="location.href='accuracy.html'" title="See our full tracked record">
   <div><b id="tb-rate">&mdash;</b> <span id="tb-detail"> Loading record&hellip;</span></div>
@@ -1380,6 +1387,18 @@ document.addEventListener("DOMContentLoaded",fxFeeds);
 <li><b>Saved</b> &mdash; matches you starred, synced to your account.</li>
 <li><b>Tools</b> &mdash; accumulator calculator and odds converter.</li>
 <li><b>Community</b> &mdash; share slips, comment and chat.</li>
+</ul>
+<h3>What the words mean</h3>
+<ul>
+<li><b>1X2</b> &mdash; the three outcomes: 1 = home wins, X = draw, 2 = away wins.</li>
+<li><b>12, 1X, X2 (double chance)</b> &mdash; two outcomes in one pick; safer, usually pays less.</li>
+<li><b>Over/Under 2.5</b> &mdash; over means 3 or more total goals; under means 2 or fewer.</li>
+<li><b>Both teams to score</b> &mdash; each team scores at least once.</li>
+<li><b>Handicap</b> &mdash; the favourite starts a goal or points behind to even the game.</li>
+<li><b>Acca (accumulator)</b> &mdash; several picks joined into one bet; every leg must win.</li>
+<li><b>Void</b> &mdash; a pick that no longer counts, like a match postponed or cancelled.</li>
+<li><b>Confidence</b> &mdash; how sure the model is, learned from past results. An estimate, never a promise.</li>
+<li><b>Booking code</b> &mdash; a short code that rebuilds a whole slip at a bookmaker, so nobody retypes it.</li>
 </ul>
 <h3>Stay updated</h3>
 <p>Tap any match for full details, star matches to save them, and turn on <b>notifications</b> to get today&rsquo;s picks and match alerts.</p>
