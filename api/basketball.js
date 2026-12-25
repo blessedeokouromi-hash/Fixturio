@@ -15,6 +15,14 @@ module.exports = async (req, res) => {
       const r = await fetch(base + (tdt ? "/data/tn-" + tdt[0] + ".json" : "/data/tennis.json"), { headers: { "Cache-Control": "no-cache" } });
       if (!r.ok) return res.status(200).json({ date: tdt ? tdt[0] : null, n: 0, tiers: {}, live: [], m: [], empty: true });
       const d = await r.json();
+      // Attach the tennis Elo predictions (today only) to this board.
+      try {
+        const pr = await fetch(base + "/data/tennis-predictions.json", { headers: { "Cache-Control": "no-cache" } });
+        if (pr.ok) {
+          const pj = await pr.json();
+          if (pj && pj.date && pj.date === (tdt ? tdt[0] : d.date)) d.preds = { model: pj.model, generated: pj.generated, n: pj.n, skipped_n: pj.skipped_n, m: pj.m, skipped: pj.skipped, accuracy: pj.accuracy };
+        }
+      } catch (e) {}
       res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
       return res.status(200).json(d);
     }

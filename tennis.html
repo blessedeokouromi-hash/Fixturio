@@ -43,6 +43,7 @@ body .top>a.authlnk{margin-left:auto;flex:none;align-self:center;padding:8px 14p
 .chip.on{background:var(--tx);color:var(--ink);border-color:var(--tx)}
 .chip.lc{color:var(--live);border-color:rgba(255,91,91,.45)}
 .chip.lc.on{background:var(--live);color:#fff;border-color:var(--live)}
+.engchip{margin-top:4px;font-size:11.5px;font-weight:700;color:#d6ff4a;background:rgba(214,255,74,.09);border:1px solid rgba(214,255,74,.28);border-radius:8px;padding:3px 8px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cov{margin:0;padding:0 16px 6px;font-size:12px;color:var(--mu)}
 .cov:empty{display:none}
 .lgc{margin:12px 16px 0;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -238,14 +239,15 @@ body>#fxtzToggle{display:none!important}
 <main id="app">
 <div id="liveband"></div>
 <div id="lgcs"></div>
-<p class="fine">Scores and fixtures only for now: tennis predictions come in a later stage of this build. Where a score, time or round is missing, it shows a dash instead of a guess. Times are West Africa Time (WAT); this page refreshes a few times a day.</p>
+<p class="fine">Where a score, time or round is missing, it shows a dash instead of a guess. Times are West Africa Time (WAT); this page refreshes a few times a day.</p>
+<p class="fine" id="engfine"></p>
 </main>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DONE_RE=/finish|retire|walk|cancel|complete/i;
-let TN=null,off=0,q="",mode="all",lgsNow=[],lgClosed=new Set(),open=new Set(),panels={};
+let TN=null,off=0,q="",mode="all",lgsNow=[],lgClosed=new Set(),open=new Set(),panels={},PRED={},SKIP={};
 function matches(){return TN&&TN.m?TN.m:[];}
 function setQ(v){q=(v||"").toLowerCase().trim();draw();}
 function setMode(m){mode=m;draw();}
@@ -257,6 +259,7 @@ function keep(m){
   if(mode==="finished")return !m.live&&DONE_RE.test(m.status||"");
   if(mode==="upcoming")return !m.live&&!DONE_RE.test(m.status||"");
   if(mode==="all")return true;
+  if(mode==="picks")return !!PRED[String(m.id)];
   return m.tier===mode;
 }
 function chipRow(){
@@ -267,6 +270,7 @@ function chipRow(){
   if(lv)h+=chip("live","Live",lv," lc");
   if(up)h+=chip("upcoming","Upcoming",up);
   if(fn)h+=chip("finished","Finished",fn);
+  const pk=ms.filter(m=>PRED[String(m.id)]).length;if(pk)h+=chip("picks","Engine picks",pk);
   const tiers=TN&&TN.tiers?Object.keys(TN.tiers):[];
   ["ATP","WTA","Challenger","ITF","Exhibition","Other"].forEach(t=>{if(tiers.indexOf(t)>=0)h+=chip(t,t,TN.tiers[t]);});
   return h;
@@ -302,7 +306,16 @@ function row(m){
   const hasScore=!!(m.sets&&String(m.sets).trim());
   const gsm=m.games&&m.games!=="-"?'<small>'+esc(m.games)+'</small>':"";
   const scCell=hasScore?'<div class="sc'+(m.live?" live":"")+'"><div>'+esc(m.sets)+'</div>'+gsm+'</div>':'<div class="sc"><div>-</div></div>';
-  return '<div class="mw"><div class="m" onclick="tog('+m.id+')">'+stc+'<div class="tn"><div>'+nm(m.p1,w===1,serve1)+'</div><div>'+nm(m.p2,w===2,serve2)+'</div></div><div class="pr"><span class="'+(m.type==="Doubles"?"":"")+'typ">'+esc(m.type||"")+'</span></div><div class="sc2">'+scCell+'</div><button class="fav'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="fav(\''+m.id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+m.id+'"'+(open.has(String(m.id))?' style="display:block"':"")+'>'+(panels[m.id]||"")+'</div></div>';
+  return '<div class="mw"><div class="m" onclick="tog('+m.id+')">'+stc+'<div class="tn"><div>'+nm(m.p1,w===1,serve1)+'</div><div>'+nm(m.p2,w===2,serve2)+'</div>'+engchipHTML(m)+'</div><div class="pr"><span class="'+(m.type==="Doubles"?"":"")+'typ">'+esc(m.type||"")+'</span></div><div class="sc2">'+scCell+'</div><button class="fav'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="fav(\''+m.id+'\');event.stopPropagation()" aria-label="Save match">&#9733;</button></div><div class="pn" id="p'+m.id+'"'+(open.has(String(m.id))?' style="display:block"':"")+'>'+(panels[m.id]||"")+'</div></div>';
+}
+function engchipHTML(m){const p=PRED[String(m.id)];if(!p)return"";const pct=Math.round(Math.max(p.p1win,1-p.p1win)*100);return '<div class="engchip">Elo '+pct+'% &middot; '+(p.p1win>=0.5?esc(p.p1):esc(p.p2))+' to win</div>';}
+function engRows(m){
+  const p=PRED[String(m.id)];
+  if(p){const pct=Math.round(Math.max(p.p1win,1-p.p1win)*100);
+    return [["Engine pick",(p.p1win>=0.5?p.p1:p.p2)+" to win"],["Engine estimate","Elo "+pct+"%"],["Rating history",p.n1+" and "+p.n2+" rated matches"]];}
+  if((m.tier==="ATP"||m.tier==="WTA")&&m.type==="Singles"){const sk=SKIP[String(m.id)];
+    return [["Engine pick","none yet"+(sk&&sk.reason?": "+sk.reason:"")]];}
+  return [];
 }
 function panel(m){
   const w=winnerOf(m);
@@ -313,8 +326,7 @@ function panel(m){
     ["Result (sets)",m.sets||"not in yet"],
     ["Games by set",m.games&&m.games!=="-"?m.games:"not in yet"],
     ["Winner",w===1?(m.p1||""):w===2?(m.p2||""):"not decided yet"],
-    ["Point-by-point",m.pbp?"on file":"not in this build"]
-  ];
+    ["Point-by-point",m.pbp?"on file":"not in this build"]].concat(engRows(m));
   return rows.map(r=>'<div class="prow"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join("")+'<div class="pacts"><button class="star2'+(saved().indexOf("tn:"+m.id)>=0?" on":"")+'" onclick="pSave(\''+m.id+'\')">'+(saved().indexOf("tn:"+m.id)>=0?"\u2605 Saved":"\u2606 Save match")+'</button></div>';
 }
 function pSave(id){fav(id);const m=matches().find(x=>String(x.id)===String(id));if(m&&open.has(String(id)))panels[m.id]=panel(m);draw();}
@@ -341,6 +353,13 @@ function drawLive(){
 }
 function paint(d,dayOff){
   TN=d;off=dayOff;
+  PRED={};SKIP={};const pr=d.preds||{};
+  (pr.m||[]).forEach(p=>{PRED[String(p.id)]=p;});
+  (pr.skipped||[]).forEach(x=>{SKIP[String(x.id)]=x;});
+  const ef=$("engfine");
+  if(ef){const acc=pr.accuracy||{};
+    const rec=acc.graded?("Engine record: "+acc.correct+" of "+acc.graded+" picks graded correct since Dec 25, 2026"+(acc.acc!=null?" ("+Math.round(acc.acc*100)+"%)":"")+"."):"The engine record is empty so far; first picks grade as results come in.";
+    ef.textContent=(pr.model?pr.model+". ":"Predictions: Elo engine. ")+"Predictions cover ATP and WTA singles with 10+ rated matches per player; ITF, Challenger and doubles show none. Estimates come from results history only; bookmaker odds are not part of the calculation. "+rec;}
   drawLive();
   $("days").hidden=false;
   const ds=dstr(dayOff),lbl=new Date(ds+"T12:00:00Z");
