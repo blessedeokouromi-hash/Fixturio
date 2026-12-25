@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T00:29:19.750Z",
+ "generated": "2026-12-25T00:48:57.671Z",
  "date": "2026-12-25",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-24",
   "stale_days": 1,
-  "generated": "2026-12-25T00:29:19.750Z"
+  "generated": "2026-12-25T00:48:57.671Z"
  },
  "validation_summary": {
   "n": 9273,
@@ -65973,7 +65973,7 @@
    "kd": "2026-12-26",
    "ln": "Premier League",
    "cn": "Libya",
-   "ko": "2026-12-26T13:00:00+00:00",
+   "ko": "2026-12-26T13:30:00+00:00",
    "model": {
     "lh": 0.534,
     "la": 1.199
