@@ -43,10 +43,11 @@
     host.appendChild(s);
     track(zone);
   }
-  // Phase 0: settings live in Supabase and are served by /api/admin; the
+  // Phase 0: settings live in Supabase; /api/track?op=cfg serves the
+  // sanitized ads-only feed so the admin settings stay behind the token. The
   // static /ads.json file is the fallback while the table is empty or the
   // API is unreachable.
-  fetch("/api/admin", { cache: "no-store" })
+  fetch("/api/track?op=cfg", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { return d && d.config ? d.config : null; })
     .catch(function () { return null; })

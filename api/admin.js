@@ -1,5 +1,6 @@
-// Admin API for the site's advertising settings. GET is a public read of the
-// current config; POST requires the ADMIN_TOKEN environment variable.
+// Admin API for the site's advertising settings. GET and POST BOTH require the
+// ADMIN_TOKEN environment variable, so the dashboard shows nothing to a visitor.
+// The public ad loader reads a sanitized, ads-only feed from /api/track?op=cfg.
 // Phase 0 of the pre-launch audit: settings are saved to the admin_settings
 // table in Supabase instead of committing ads.json to the repository, so
 // saving no longer redeploys the site. The token is compared in constant time
@@ -10,6 +11,14 @@ const supa = require("../lib/supa");
 
 module.exports = async (req, res) => {
   try {
+    const tokenOk = () => {
+      const t = String(req.headers["x-admin-token"] || "");
+      return !!process.env.ADMIN_TOKEN && supa.sameToken(t, process.env.ADMIN_TOKEN);
+    };
+    if (req.method === "GET" && !tokenOk()) {
+      const over = await supa.hitRate("adminfail", supa.clientIp(req), 10, 900);
+      return res.status(over ? 429 : 401).json({ error: over ? "Too many attempts. Wait 15 minutes." : "Admin token missing or wrong." });
+    }
     if (req.method === "GET" && req.query.op === "videos") {
       if (!supa.configured()) return res.status(200).json({ connected: false });
       try {

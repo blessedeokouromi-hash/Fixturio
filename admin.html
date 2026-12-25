@@ -110,7 +110,10 @@ function load0(){
   $("st").textContent="Loading…";$("st").className="st";
   const t=$("tok").value.trim();
   if(t)localStorage.setItem("fixturio:admin",t);
-  fetch("/api/admin").then(r=>r.json()).then(d=>{
+  fetch("/api/admin",{headers:{"x-admin-token":tok()}}).then(r=>r.json().then(d=>({s:r.status,d}))).then(x=>{
+    if(x.s===401){$("st").textContent="Wrong or missing admin token. Type it above, then Load again.";$("st").className="st bad";return;}
+    if(x.s===429){$("st").textContent="Too many attempts. Wait 15 minutes.";$("st").className="st bad";return;}
+    const d=x.d;
     if(d.connected===false){$("st").textContent="Server not connected yet: add SUPABASE_SERVICE_ROLE_KEY in Vercel (see below), then redeploy.";$("st").className="st bad";return;}
     $("cfg").style.display="block";$("save").style.display="inline-block";
     $("cfg").value=JSON.stringify(d.config||{enabled:false},null,2);
@@ -133,10 +136,12 @@ function vidLoad(){
   const t=document.getElementById("tok").value.trim();if(t)localStorage.setItem("fixturio:admin",t);
   vst2("Loading\u2026");
   Promise.all([
-    fetch("/api/admin?op=videos",{headers:{"x-admin-token":tok()}}).then(r=>r.json()),
+    fetch("/api/admin?op=videos",{headers:{"x-admin-token":tok()}}).then(r=>r.json().then(d=>({s:r.status,d}))),
     fetch("/highlights.json").then(r=>r.json()).catch(()=>null)
   ]).then(res=>{
-    const cfg=res[0],hl=res[1];
+    if(res[0]&&res[0].s===401){vst2("Wrong or missing admin token.","bad");return;}
+    if(res[0]&&res[0].s===429){vst2("Too many attempts. Wait 15 minutes.","bad");return;}
+    const cfg=res[0]&&res[0].d,hl=res[1];
     if(cfg&&cfg.connected===false){vst2("Server not connected: add SUPABASE_SERVICE_ROLE_KEY in Vercel, redeploy.","bad");return;}
     vcfg=(cfg&&cfg.video)||{hidden:[],featured:[],broken:[]};
     vitems=(hl&&hl.items)||[];
