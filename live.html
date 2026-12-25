@@ -206,6 +206,16 @@ body>#fxtzToggle{display:none!important}
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fixturio.vercel.app/live.html">
 <meta property="og:image" content="https://fixturio.vercel.app/logo.png">
+<style id="fx-live-beginner">
+.lgh{cursor:pointer;-webkit-user-select:none;user-select:none}
+.lgh .chev{color:#98A2B0;font-style:normal;font-size:12px;margin-left:6px;transition:transform .15s}
+.lsec.closed .chev{transform:rotate(-90deg)}
+.lsec.closed .mrow{display:none}
+.mrow{display:flex;align-items:center}
+.mrow .mcard{flex:1;min-width:0}
+.lfav{flex:none;width:40px;height:40px;margin-left:2px;border:0;border-radius:50%;background:transparent;color:#98A2B0;font-size:17px;cursor:pointer;line-height:1;padding:0}
+.lfav.on{color:#F5B544}
+</style>
 </head>
 <body>
 <aside class="fx-side" id="fxside"><a class="brand" href="/"><i>F</i><span class="lbl">Fixturio</span></a><nav><span class="grp">Predictions</span><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></a><a href="/picks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 4M18 5h3a3 3 0 0 1-3 4"/></svg><span class="lbl">Top 10 picks</span></a><a href="/basketball.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span class="lbl">Basketball</span></a><a href="/tennis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5.6 6.9c2.8 1.8 2.8 8.4 0 10.2M18.4 6.9c-2.8 1.8-2.8 8.4 0 10.2"/></svg><span class="lbl">Tennis</span></a><a href="/betcode.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg><span class="lbl">Codes</span></a><span class="grp">Scores &amp; data</span><a href="/live.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span class="lbl">Live scores</span></a><a href="/standings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="lbl">Standings</span></a><span class="grp">Media &amp; tools</span><a href="/news.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="lbl">News</span></a><a href="/video.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span class="lbl">Video</span></a><a href="/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 1 0 4 4l3 3-2 2-3-3a4 4 0 0 1-4-4zM4 20l7-7"/></svg><span class="lbl">Tools</span></a><button class="fx-ai-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4 5.4 2.1-5.4 2.1L12 18l-2.1-5.4-5.4-2.1 5.4-2.1z"/></svg><span class="lbl">AI tools</span></button><a href="/corner-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Corner Kick AI</span></a><span class="grp">Account</span><a href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-4.5 6-4.5s6 1.5 6 4.5"/></svg><span class="lbl">Community</span></a><a href="/saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="lbl">Saved</span></a><a href="/wallet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span class="lbl">Wallet</span></a><a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg><span class="lbl">Profile</span></a></nav><div class="foot"><button class="fx-collapse" id="fxcollapse" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg><span class="lbl">Collapse</span></button></div></aside><header class="fx-topbar"><a class="fx-mbrand" href="/"><img src="/logo.png" alt="Fixturio"><b>Fixturio</b></a><div style="flex:1"></div><button class="fx-icon-btn" id="fxBellBtn" aria-label="Match notifications"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="fx-icon-btn" id="fxThemeBtn" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a id="authlnk" class="fx-authpill" href="/auth.html">Sign in</a></header>
@@ -221,7 +231,7 @@ body>#fxtzToggle{display:none!important}
   </div>
   <div id="newbie" style="margin:2px 16px 0;padding:12px 14px;border:1px solid rgba(140,153,171,.25);border-radius:14px;background:rgba(140,153,171,.06)">
   <b style="font-size:13.5px">New here?</b>
-  <p style="margin:4px 0 0;font-size:13px;color:#8C99AB;line-height:1.5">Red minute badges are matches in play; a plain time is a kick-off still to come. Scores update when you tap <b style="color:#EAF0F8">Refresh</b>, top right. Tap any match for full details, and use the pills below to show only live, upcoming or finished games.</p>
+  <p style="margin:4px 0 0;font-size:13px;color:#8C99AB;line-height:1.5">Red minute badges are matches in play; a plain time is a kick-off still to come. Scores refresh on their own every minute while matches are on, and the Refresh button forces an instant update. Tap the star to save a match, or the match itself for full details.</p>
 </div>
 <div class="fpills" role="tablist">
     <button class="fp on" data-f="all" onclick="setF('all')">All</button>
@@ -400,7 +410,7 @@ function card(m){
   const live=LIVE.includes(s);
   const hw=live&&h.name&&m.goals.home>m.goals.away,aw=live&&m.goals.away>m.goals.home;
   const hd=!live&&DONE.includes(s)&&m.goals.home!=null&&m.goals.away!=null;
-  return '<a class="mcard'+(live?" live":"")+'" href="/match.html?id='+encodeURIComponent(m.fixture.id)+'&h='+encodeURIComponent(h.name||"")+'&a='+encodeURIComponent(a.name||"")+'">'
+  var _c='<a class="mcard'+(live?" live":"")+'" href="/match.html?id='+encodeURIComponent(m.fixture.id)+'&h='+encodeURIComponent(h.name||"")+'&a='+encodeURIComponent(a.name||"")+'">'
     +'<div class="st">'+stCell(m)+'</div>'
     +'<div class="mrow2">'
       +'<div class="tm"><img src="'+esc(h.logo||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><b'+((hw||hd&&m.goals.home>m.goals.away)?' class="winside"':'')+'>'+esc(h.name)+'</b></div>'
@@ -408,6 +418,8 @@ function card(m){
     +'</div>'
     +scxCell(m)
     +'</a>';
+  var _id=m.fixture.id,_f=savedHasL(_id);
+  return '<div class="mrow">'+_c+'<button type="button" class="lfav'+(_f?" on":"")+'" data-fav="'+_id+'" aria-label="'+(_f?"Remove from saved":"Save match")+'" onclick="event.stopPropagation();favL(\''+_id+'\')">'+(_f?"\u2605":"\u2606")+'</button></div>';
 }
 function cat(s){if(LIVE.includes(s))return"live";if(DONE.includes(s))return"finished";if(["PST","CANC","ABD","SUSP"].includes(s))return"other";return"upcoming";}
 function fxdbg(e,ctx){try{console.warn("fxdbg",(ctx||""),(e&&e.message),(e&&e.stack||"").split("\n").slice(0,2).join(" | "));}catch(x){}}
@@ -452,13 +464,17 @@ function render(){
     const lgm=leagueMeta[key]||{};
     const name=lgm.name||key.split("|")[0];
     list.sort((a,b)=>(a.fixture.timestamp||0)-(b.fixture.timestamp||0));
-    html+='<section class="lsec"><div class="lgh">'+(lgm.logo?'<img src="'+esc(lgm.logo)+'" alt="" onerror="this.remove()">':'')+'<b>'+esc(name)+'</b>'+(lgm.country?'<span>'+esc(lgm.country)+'</span>':'')+'<i>'+list.length+'</i></div>'+list.map(function(mm){try{return card(mm);}catch(e){fxdbg(e,"card "+(mm&&mm.fixture&&mm.fixture.id));return "";}}).join("")+'</section>';
+    html+='<section class="lsec'+(closedLg[key]?" closed":"")+'" data-lg="'+esc(key)+'"><div class="lgh">'+(lgm.logo?'<img src="'+esc(lgm.logo)+'" alt="" onerror="this.remove()">':'')+'<b>'+esc(name)+'</b>'+(lgm.country?'<span>'+esc(lgm.country)+'</span>':'')+'<i>'+list.length+'</i><i class="chev">\u25BE</i></div>'+list.map(function(mm){try{return card(mm);}catch(e){fxdbg(e,"card "+(mm&&mm.fixture&&mm.fixture.id));return "";}}).join("")+'</section>';
   });
   app.innerHTML=html;
+  app.querySelectorAll('.lgh').forEach(function(h){h.addEventListener('click',function(){var sec=h.parentElement,k=sec.getAttribute('data-lg');if(k)closedLg[k]=!closedLg[k];sec.classList.toggle('closed');});});
   buildChips();
   if(window.slipRepaint)slipRepaint();
 }
 let leagueMeta={};
+let closedLg={};
+function savedHasL(id){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}return s.map(String).includes(String(id));}
+function favL(id){let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}id=String(id);const i=s.indexOf(id);if(i>=0)s.splice(i,1);else s.unshift(id);try{localStorage.setItem("fixturio:saved",JSON.stringify(s.slice(0,60)))}catch(e){}document.querySelectorAll('[data-fav="'+CSS.escape(id)+'"]').forEach(function(b){b.classList.toggle("on",i<0);b.textContent=i<0?"\u2605":"\u2606";});}
 function buildTools(){
   const lgs=new Map(),cns=new Map();
   data.forEach(m=>{
