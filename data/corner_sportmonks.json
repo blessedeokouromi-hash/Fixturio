@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-24T04:02:56Z",
+ "generated": "2026-12-25T00:35:53Z",
  "status": "active",
  "usage": {
-  "requests_this_run": 0,
-  "cache_hits": 13,
+  "requests_this_run": 12,
+  "cache_hits": 1,
   "cap": 20
  },
  "leagues": {
@@ -162,10 +162,6 @@
  ],
  "skipped_fixtures": [
   {
-   "id": 19735080,
-   "reason": "league outside the free-plan targets"
-  },
-  {
    "id": 19722051,
    "reason": "league outside the free-plan targets"
   },
@@ -235,6 +231,10 @@
   },
   {
    "id": 19722049,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722043,
    "reason": "league outside the free-plan targets"
   }
  ],

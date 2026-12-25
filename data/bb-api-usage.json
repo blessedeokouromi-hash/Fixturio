@@ -1,1 +1,1 @@
-{"date":"2026-12-24","total":0,"cap":100,"budget":{"fixtures":3,"odds":40,"results":15,"standings":0,"injuries":0,"emergency":10},"used":{},"log":[]}
+{"date":"2026-12-25","total":2,"cap":100,"budget":{"fixtures":3,"odds":40,"results":15,"standings":0,"injuries":0,"emergency":10},"used":{"fixtures":1,"odds":1},"log":[{"t":"2026-12-25T00:36:12.985Z","script":"basketball.js","cat":"fixtures","endpoint":"/games?date=2026-12-25","calls":1},{"t":"2026-12-25T00:36:20.772Z","script":"basketball.js","cat":"odds","endpoint":"/odds?game=512152","calls":1}]}
