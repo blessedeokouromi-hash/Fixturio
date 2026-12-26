@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T00:29:31.885Z",
+ "generated": "2026-12-26T03:37:49.743Z",
  "date": "2026-12-26",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 45,
   "store_last": "2026-12-25",
   "stale_days": 1,
-  "generated": "2026-12-26T00:29:31.885Z"
+  "generated": "2026-12-26T03:37:49.743Z"
  },
  "validation_summary": {
   "n": 9276,
@@ -2743,8 +2743,8 @@
   }
  },
  "counts": {
-  "fixtures_matched": 429,
-  "with_pick": 353,
+  "fixtures_matched": 427,
+  "with_pick": 352,
   "rejected": {
    "league_too_small": 1,
    "thin_team_history": 5,
@@ -58482,114 +58482,6 @@
     "away_n": 1
    }
   },
-  "1631071": {
-   "id": "1631071",
-   "nm": [
-    "Future Stars FC",
-    "Skyy"
-   ],
-   "lg": "divisiononeleague",
-   "kd": "2026-12-26",
-   "ln": "Division One League",
-   "cn": "Ghana",
-   "ko": "2026-12-26T15:00:00+00:00",
-   "model": {
-    "lh": 1.22,
-    "la": 0.633
-   },
-   "baseline": {
-    "avg_goals": 1.81,
-    "avg_home": 1.19,
-    "avg_away": 0.63,
-    "n": 27
-   },
-   "team_flags": {
-    "new_league_h": true,
-    "new_league_a": true
-   },
-   "probs": {
-    "pH": 0.4982,
-    "pD": 0.3154,
-    "pA": 0.1863,
-    "pO05": 0.8371,
-    "pU05": 0.1629,
-    "pO15": 0.5587,
-    "pU15": 0.4413,
-    "pO25": 0.2835,
-    "pU25": 0.7165,
-    "pO35": 0.1173,
-    "pU35": 0.8827,
-    "pO45": 0.0403,
-    "pU45": 0.9597,
-    "pBttsY": 0.3364,
-    "pBttsN": 0.6636,
-    "pDC1X": 0.8137,
-    "pDC12": 0.6846,
-    "pDCX2": 0.5018,
-    "pOdd": 0.4756,
-    "pEven": 0.5244,
-    "pHTO05": 0.7048,
-    "pHTU05": 0.2952,
-    "pHTO15": 0.3446,
-    "pHTU15": 0.6554,
-    "pATO05": 0.4687,
-    "pATU05": 0.5313,
-    "pATO15": 0.1327,
-    "pATU15": 0.8673,
-    "pDNBH": 0.7278,
-    "pDNBA": 0.2722,
-    "pEH1H": 0.229,
-    "pEH2H": 0.0792,
-    "pEH1A": 0.0496,
-    "pEH2A": 0.0094,
-    "pHCS": 0.5313,
-    "pACS": 0.2952,
-    "pWTNH": 0.3684,
-    "pWTNA": 0.1323,
-    "pXBH": 0.1299,
-    "pXBD": 0.1525,
-    "pXBA": 0.054,
-    "pXNH": 0.3684,
-    "pXND": 0.1629,
-    "pXNA": 0.1323,
-    "pEG0": 0.1629,
-    "pEG1": 0.2785,
-    "pEG2": 0.2752,
-    "pEG3": 0.1662,
-    "pEG4": 0.077,
-    "pHEG0": 0.2952,
-    "pHEG1": 0.3602,
-    "pHEG2": 0.2197,
-    "pHEG3": 0.0893,
-    "pAEG0": 0.5313,
-    "pAEG1": 0.336,
-    "pAEG2": 0.1063,
-    "pAEG3": 0.0224,
-    "pMG12": 0.5536,
-    "pMG23": 0.4414,
-    "pMG34": 0.2432,
-    "pMG45": 0.1055,
-    "pHMG12": 0.5799,
-    "pHMG23": 0.3091,
-    "pAMG12": 0.4423,
-    "pAMG23": 0.1287
-   },
-   "best": null,
-   "rejected": {
-    "reason": "thin_team_history",
-    "detail": "a team has only 1 match(es) on file in this league (need 3+)"
-   },
-   "alts": [],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 27,
-    "home_n": 1,
-    "away_n": 1
-   }
-  },
   "1631072": {
    "id": "1631072",
    "nm": [
@@ -69986,7 +69878,7 @@
    "kd": "2026-12-27",
    "ln": "Elite One",
    "cn": "Cameroon",
-   "ko": "2026-12-27T17:00:00+00:00",
+   "ko": "2026-12-27T15:00:00+00:00",
    "model": {
     "lh": 1.564,
     "la": 1.749
@@ -70405,222 +70297,6 @@
    "sample": {
     "lg_matches": 37,
     "home_n": 6,
-    "away_n": 5
-   }
-  },
-  "1645920": {
-   "id": "1645920",
-   "nm": [
-    "Stade Renard",
-    "Aigle Royal de Moungo"
-   ],
-   "lg": "eliteone",
-   "kd": "2026-12-27",
-   "ln": "Elite One",
-   "cn": "Cameroon",
-   "ko": "2026-12-27T14:30:00+00:00",
-   "model": {
-    "lh": 1.376,
-    "la": 0.62
-   },
-   "baseline": {
-    "avg_goals": 3.22,
-    "avg_home": 1.73,
-    "avg_away": 1.49,
-    "n": 37
-   },
-   "team_flags": {
-    "new_league_h": false,
-    "new_league_a": false
-   },
-   "probs": {
-    "pH": 0.5473,
-    "pD": 0.2906,
-    "pA": 0.1621,
-    "pO05": 0.8583,
-    "pU05": 0.1417,
-    "pO15": 0.5987,
-    "pU15": 0.4013,
-    "pO25": 0.3222,
-    "pU25": 0.6778,
-    "pO35": 0.1421,
-    "pU35": 0.8579,
-    "pO45": 0.0523,
-    "pU45": 0.9477,
-    "pBttsY": 0.3512,
-    "pBttsN": 0.6488,
-    "pDC1X": 0.8379,
-    "pDC12": 0.7094,
-    "pDCX2": 0.4527,
-    "pOdd": 0.4792,
-    "pEven": 0.5208,
-    "pHTO05": 0.7474,
-    "pHTU05": 0.2526,
-    "pHTO15": 0.3998,
-    "pHTU15": 0.6002,
-    "pATO05": 0.4621,
-    "pATU05": 0.5379,
-    "pATO15": 0.1286,
-    "pATU15": 0.8714,
-    "pDNBH": 0.7715,
-    "pDNBA": 0.2285,
-    "pEH1H": 0.2742,
-    "pEH2H": 0.1049,
-    "pEH1A": 0.0422,
-    "pEH2A": 0.0078,
-    "pHCS": 0.5379,
-    "pACS": 0.2526,
-    "pWTNH": 0.3962,
-    "pWTNA": 0.111,
-    "pXBH": 0.1511,
-    "pXBD": 0.1489,
-    "pXBA": 0.0511,
-    "pXNH": 0.3962,
-    "pXND": 0.1417,
-    "pXNA": 0.111,
-    "pEG0": 0.1417,
-    "pEG1": 0.2596,
-    "pEG2": 0.2765,
-    "pEG3": 0.1801,
-    "pEG4": 0.0899,
-    "pHEG0": 0.2526,
-    "pHEG1": 0.3476,
-    "pHEG2": 0.2391,
-    "pHEG3": 0.1096,
-    "pAEG0": 0.5379,
-    "pAEG1": 0.3336,
-    "pAEG2": 0.1034,
-    "pAEG3": 0.0214,
-    "pMG12": 0.5361,
-    "pMG23": 0.4565,
-    "pMG34": 0.2699,
-    "pMG45": 0.1257,
-    "pHMG12": 0.5867,
-    "pHMG23": 0.3487,
-    "pAMG12": 0.437,
-    "pAMG23": 0.1248
-   },
-   "best": {
-    "market": "DC",
-    "sel": "Home or draw",
-    "p": 0.8379,
-    "p_adj": 0.7143,
-    "confidence": {
-     "label": "High",
-     "tier": 0.679,
-     "validated_n": 28
-    }
-   },
-   "rejected": null,
-   "alts": [
-    {
-     "m": "O/U",
-     "sel": "Under 4.5",
-     "p": 0.9477,
-     "p_adj": 0.7939,
-     "t": "U4.5",
-     "label": "High",
-     "tier": 0.75,
-     "vN": 28
-    },
-    {
-     "m": "2H",
-     "sel": "2H Under 2.5",
-     "p": 0.9017,
-     "p_adj": 0.7592,
-     "t": "SHU25",
-     "label": "High",
-     "tier": 0.688,
-     "vN": 16
-    },
-    {
-     "m": "1H",
-     "sel": "1H Under 1.5",
-     "p": 0.7717,
-     "p_adj": 0.7572,
-     "t": "FHU15",
-     "label": "High",
-     "tier": 0.75,
-     "vN": 16
-    },
-    {
-     "m": "TT",
-     "sel": "Home over 0.5",
-     "p": 0.7474,
-     "p_adj": 0.7474,
-     "t": "HTO05",
-     "label": "High",
-     "tier": 0.75,
-     "vN": 28
-    },
-    {
-     "m": "1H",
-     "sel": "1H Home (no draw)",
-     "p": 0.7262,
-     "p_adj": 0.7262,
-     "t": "FHDNBH",
-     "label": "High",
-     "tier": 0.846,
-     "vN": 13
-    },
-    {
-     "m": "DC",
-     "sel": "Home or draw",
-     "p": 0.8379,
-     "p_adj": 0.7143,
-     "t": "DC1X",
-     "label": "High",
-     "tier": 0.679,
-     "vN": 28
-    },
-    {
-     "m": "DC",
-     "sel": "Home or away",
-     "p": 0.7094,
-     "p_adj": 0.7094,
-     "t": "DC12",
-     "label": "High",
-     "tier": 0.75,
-     "vN": 28
-    },
-    {
-     "m": "DNB",
-     "sel": "Home (no draw)",
-     "p": 0.7715,
-     "p_adj": 0.6958,
-     "t": "DNBH",
-     "label": "High",
-     "tier": 0.667,
-     "vN": 21
-    },
-    {
-     "m": "O/U",
-     "sel": "Under 3.5",
-     "p": 0.8579,
-     "p_adj": 0.6627,
-     "t": "U3.5",
-     "label": "Medium",
-     "tier": 0.607,
-     "vN": 28
-    },
-    {
-     "m": "2H",
-     "sel": "2H Home (no draw)",
-     "p": 0.7339,
-     "p_adj": 0.6245,
-     "t": "SHDNBH",
-     "label": "Medium",
-     "tier": 0.545,
-     "vN": 11
-    }
-   ],
-   "reserve": {
-    "h": false,
-    "a": false
-   },
-   "sample": {
-    "lg_matches": 37,
-    "home_n": 5,
     "away_n": 5
    }
   },
