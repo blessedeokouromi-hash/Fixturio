@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-27T00:37:03Z",
+ "generated": "2026-12-27T03:12:40Z",
  "status": "active",
  "usage": {
-  "requests_this_run": 11,
-  "cache_hits": 1,
+  "requests_this_run": 0,
+  "cache_hits": 12,
   "cap": 20
  },
  "leagues": {
