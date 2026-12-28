@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T03:05:53.867Z",
+ "generated": "2026-12-28T00:28:56.854Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
