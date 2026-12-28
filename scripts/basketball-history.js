@@ -168,4 +168,14 @@ async function probe2() {
   fs.writeFileSync(OUT, JSON.stringify(store));
   const cur = store.games.filter((g) => g.s === "cur").length, pri = store.games.filter((g) => g.s === "prior").length;
   console.log("Basketball history: +" + added + " results, " + calls + " API calls, " + pulled + " prior seasons pulled, " + blocked + " refused; store now " + cur + " current + " + pri + " prior-season results; quota left " + (rem.v != null ? rem.v : "unknown"));
-})().catch((e) => { console.error("Basketball history failed: " + (e && e.message ? e.message : e)); process.exit(1); });
+})().catch((e) => {
+  const msg = e && e.message ? e.message : String(e);
+  // Provider-side daily-quota suspensions are not a bug: skip quietly and let
+  // the rest of the daily workflow continue (history just waits for tomorrow).
+  if (/suspended/i.test(msg)) {
+    console.log("basketball history skipped: API account suspended (" + msg.slice(0, 140) + "). Existing history store untouched.");
+    process.exit(0);
+  }
+  console.error("Basketball history failed: " + msg);
+  process.exit(1);
+});
