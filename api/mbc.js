@@ -62,6 +62,16 @@ function headers() {
 
 function cleanCode(c) { return String(c || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
+// Stake share links carry the code as sport:NNNNNNN (typed directly, or pasted
+// as a whole stake.com URL with iid=sport%3A...). The colon must survive the
+// trip upstream, so pull the code out before the alnum-only cleaning.
+function stakeCode(raw) {
+  const s = String(raw || "");
+  if (!/sport/i.test(s) && !/stake\.com/i.test(s)) return null;
+  const m = s.match(/stake\.com[\s\S]*?iid=(?:sport%3[Aa]|sport:)(\d{6,12})/i) || s.match(/(?:^|[^a-z])sport\s*:?\s*(\d{6,12})(?:[^0-9]|$)/i);
+  return m ? "sport:" + m[1] : null;
+}
+
 // Tolerant parse: upstream may wrap lists in data / tracks / results.
 function listOf(d, ...names) {
   if (Array.isArray(d)) return d;
@@ -544,8 +554,9 @@ module.exports = async (req, res) => {
   if (!key()) { res.status(503).json({ error: "not_configured", message: "The bet-code service is not connected yet." }); return; }
 
   // Basic per-action validation before anything is spent.
-  const code = cleanCode(body.code);
-  if ((a === "convert" || a === "convert_all" || a === "view" || a === "view_image" || a === "split" || a === "track_start") && !/^[A-Z0-9]{4,32}$/.test(code)) {
+  const stakeRaw = stakeCode(body.code);
+  const code = stakeRaw || cleanCode(body.code);
+  if ((a === "convert" || a === "convert_all" || a === "view" || a === "view_image" || a === "split" || a === "track_start") && !stakeRaw && !/^[A-Z0-9]{4,32}$/.test(code)) {
     res.status(400).json({ error: "Enter a booking code (letters and numbers, 4-32 characters)." });
     return;
   }
@@ -599,7 +610,7 @@ module.exports = async (req, res) => {
       return forward(res, r, null, left);
     }
     if (a === "bulk") {
-      const r = await fetch(BASE + "/convert/bulk", { method: "POST", headers: headers(), body: JSON.stringify({ codes: body.codes.map(cleanCode), from: String(body.from).toLowerCase(), to: String(body.to).toLowerCase() }) });
+      const r = await fetch(BASE + "/convert/bulk", { method: "POST", headers: headers(), body: JSON.stringify({ codes: body.codes.map(function (c) { return stakeCode(c) || cleanCode(c); }), from: String(body.from).toLowerCase(), to: String(body.to).toLowerCase() }) });
       if (r.status >= 400) spent = false;
       return forward(res, r, null, left);
     }

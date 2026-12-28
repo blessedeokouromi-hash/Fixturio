@@ -233,9 +233,9 @@ body>#fxtzToggle{display:none!important}
 
 <div class="card" id="p-conv">
 <h3>Convert a bet code<span class="cost">₦50 per code</span></h3>
-<p class="note" style="margin-top:0">Move a booking code between bookmakers. Choose one target, fan out to every bookmaker, or convert a short list at once. Sign in first: your first conversion each day is free, then ₦50 from your wallet.</p>
+<p class="note" style="margin-top:0">Move a booking code between bookmakers. Choose one target, fan out to every bookmaker, or convert a short list at once. Stake works too: paste the whole stake.com share link (or its sport: code) as the source. Sign in first: your first conversion each day is free, then ₦50 from your wallet.</p>
 <div class="seg" id="cseg"><button data-m="one" class="on">One code</button><button data-m="all">To all</button><button data-m="bulk">Bulk list</button></div>
-<div id="row-code"><label for="code">Booking code</label><input id="code" autocomplete="off" maxlength="32" placeholder="e.g. 8XK2QP"></div>
+<div id="row-code"><label for="code">Booking code</label><input id="code" autocomplete="off" maxlength="300" placeholder="e.g. 8XK2QP or a stake.com link"></div>
 <div id="row-bulk" style="display:none"><label for="bulk">Codes, one per line (2 to 4)</label><textarea id="bulk" placeholder="8XK2QP&#10;QW7D3M"></textarea></div>
 <label for="from">From</label>
 <select id="from"><option value="">Select source</option></select>
@@ -768,7 +768,17 @@ body>#fxtzToggle{display:none!important}
       else { var i=document.createElement("input"); i.value=c; document.body.appendChild(i); i.select(); try{document.execCommand("copy")}catch(x){} document.body.removeChild(i); done(); }
     });
   }
-  function codeInput(el){ el.addEventListener("input",function(){ this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,""); }); }
+  function stakeFix(v){
+    var s=String(v||"");
+    if(!/stake\.com|sport/i.test(s)) return null;
+    var m=s.match(/stake\.com[\s\S]*?iid=(?:sport%3[Aa]|sport:)(\d{6,12})/i)||s.match(/(?:^|[^a-z])sport\s*:?\s*(\d{6,12})(?:[^0-9]|$)/i);
+    return m?("sport:"+m[1]):null;
+  }
+  function codeInput(el){ el.addEventListener("input",function(){
+    var s=stakeFix(this.value);
+    if(s){ this.value=s; return; }
+    this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  }); }
   codeInput($("code")); codeInput($("vcode")); codeInput($("scode")); codeInput($("tcode"));
 
   /* wallet: 1 free conversion a day, then ₦50 from the wallet (api/pay.js) */
@@ -803,7 +813,7 @@ body>#fxtzToggle{display:none!important}
     err("cerr");
     var from=$("from").value, payload;
     if(cmode==="bulk"){
-      var codes=$("bulk").value.split(/\n+/).map(function(s){return s.trim().toUpperCase().replace(/[^A-Z0-9]/g,"")}).filter(Boolean);
+      var codes=$("bulk").value.split(/\n+/).map(function(s){return stakeFix(s)||s.trim().toUpperCase().replace(/[^A-Z0-9]/g,"")}).filter(Boolean);
       if(!codes.length){ err("cerr","Paste at least 2 codes."); return; }
       payload={codes:codes,from:from};
     } else {
