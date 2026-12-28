@@ -510,4 +510,15 @@ function capPair(acc) {
   fs.writeFileSync(OUT, JSON.stringify(out));
   dated(out);
   console.log("basketball: " + priced.length / 2 + " priced games, " + picks.length + " picks, acca " + (acca ? acca.total + " (" + acca.legs.length + " legs, " + acca.joint + "%)" : "none") + ", " + nCalls + " api calls");
-})().catch(e => { console.error("Basketball build failed: " + (e && e.message ? e.message : e) + (e && e.stack ? " | " + String(e.stack).split("\n").slice(1, 4).join(" | ") : "")); process.exit(1); });
+})().catch(e => {
+  const msg = e && e.message ? e.message : String(e);
+  // Provider-side daily-quota suspensions ("Your account is suspended") are
+  // not a bug in this build: skip quietly, keep yesterday's data, and let the
+  // rest of the daily workflow (live alerts, pushes) continue.
+  if (/suspended/i.test(msg)) {
+    console.log("basketball skipped: API account suspended (" + msg.slice(0, 140) + "). Keeping yesterday's data; nothing fabricated.");
+    process.exit(0);
+  }
+  console.error("Basketball build failed: " + msg + (e && e.stack ? " | " + String(e.stack).split("\n").slice(1, 4).join(" | ") : ""));
+  process.exit(1);
+});
