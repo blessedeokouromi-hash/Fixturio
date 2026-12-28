@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T00:28:58.298Z",
+ "generated": "2026-12-28T01:12:22.561Z",
  "date": "2026-12-28",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 44,
   "store_last": "2026-12-26",
   "stale_days": 2,
-  "generated": "2026-12-28T00:28:58.298Z"
+  "generated": "2026-12-28T01:12:22.561Z"
  },
  "validation_summary": {
   "n": 9338,
@@ -2772,8 +2772,8 @@
    "lg": "proleague",
    "kd": "2026-12-28",
    "ln": "Pro League",
-   "cn": "Trinidad-And-Tobago",
-   "ko": "2026-12-28T00:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T00:00:00.000Z",
    "model": {
     "lh": 1.299,
     "la": 1.188
@@ -2880,8 +2880,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T00:00:00.000Z",
    "model": {
     "lh": 3.271,
     "la": 0.774
@@ -3116,8 +3116,8 @@
    "lg": "premierdivision",
    "kd": "2026-12-28",
    "ln": "Premier Division",
-   "cn": "Antigua-And-Barbuda",
-   "ko": "2026-12-28T00:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T00:00:00.000Z",
    "model": {
     "lh": 1.122,
     "la": 1.571
@@ -3224,8 +3224,8 @@
    "lg": "proleague",
    "kd": "2026-12-28",
    "ln": "Pro League",
-   "cn": "Trinidad-And-Tobago",
-   "ko": "2026-12-28T00:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T00:00:00.000Z",
    "model": {
     "lh": 2.066,
     "la": 1.04
@@ -3332,8 +3332,8 @@
    "lg": "aleaguewomen",
    "kd": "2026-12-28",
    "ln": "A-League Women",
-   "cn": "Australia",
-   "ko": "2026-12-28T06:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T06:00:00.000Z",
    "model": {
     "lh": 0.548,
     "la": 1.687
@@ -3568,8 +3568,8 @@
    "lg": "aleague",
    "kd": "2026-12-28",
    "ln": "A-League",
-   "cn": "Australia",
-   "ko": "2026-12-28T08:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T08:00:00.000Z",
    "model": {
     "lh": 1.008,
     "la": 1.376
@@ -3783,9 +3783,9 @@
    ],
    "lg": "liga",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Liga 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T08:30:00.000Z",
    "model": {
     "lh": 1.241,
     "la": 2.241
@@ -3999,9 +3999,9 @@
    ],
    "lg": "premierleagueu",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Premier League U22",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T10:45:00.000Z",
    "model": {
     "lh": null,
     "la": null
@@ -4104,9 +4104,9 @@
    ],
    "lg": "liga",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Liga 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T12:00:00.000Z",
    "model": {
     "lh": 1.337,
     "la": 0.688
@@ -4340,9 +4340,9 @@
    ],
    "lg": "division",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Division 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T12:30:00.000Z",
    "model": {
     "lh": 0.439,
     "la": 2.356
@@ -4577,8 +4577,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T12:30:00.000Z",
    "model": {
     "lh": 0.918,
     "la": 0.736
@@ -4772,9 +4772,9 @@
    ],
    "lg": "division",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Division 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T12:30:00.000Z",
    "model": {
     "lh": 1.809,
     "la": 1.924
@@ -4968,9 +4968,9 @@
    ],
    "lg": "premierleagueu",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Premier League U22",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T12:45:00.000Z",
    "model": {
     "lh": null,
     "la": null
@@ -5074,8 +5074,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 0.632,
     "la": 1.686
@@ -5280,8 +5280,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 0.775,
     "la": 0.767
@@ -5476,8 +5476,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 1.276,
     "la": 0.919
@@ -5702,8 +5702,8 @@
    "lg": "sudanipremierleague",
    "kd": "2026-12-28",
    "ln": "Sudani Premier League",
-   "cn": "Sudan",
-   "ko": "2026-12-28T14:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 0.789,
     "la": 1.452
@@ -5938,8 +5938,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 1.639,
     "la": 1.11
@@ -6154,8 +6154,8 @@
    "lg": "qslcup",
    "kd": "2026-12-28",
    "ln": "QSL Cup",
-   "cn": "Qatar",
-   "ko": "2026-12-28T15:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 2.375,
     "la": 2.101
@@ -6262,8 +6262,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 1.315,
     "la": 1.103
@@ -6478,8 +6478,8 @@
    "lg": "nationalsoccerleague",
    "kd": "2026-12-28",
    "ln": "National Soccer League",
-   "cn": "Rwanda",
-   "ko": "2026-12-28T13:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 0.935,
     "la": 1.226
@@ -6654,8 +6654,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:00:00.000Z",
    "model": {
     "lh": 1.204,
     "la": 0.675
@@ -6880,8 +6880,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T13:30:00.000Z",
    "model": {
     "lh": 0.916,
     "la": 0.848
@@ -7066,8 +7066,8 @@
    "lg": "sudanipremierleague",
    "kd": "2026-12-28",
    "ln": "Sudani Premier League",
-   "cn": "Sudan",
-   "ko": "2026-12-28T14:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T14:00:00.000Z",
    "model": {
     "lh": 1.102,
     "la": 1.188
@@ -7282,8 +7282,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T14:00:00.000Z",
    "model": {
     "lh": 1.085,
     "la": 0.624
@@ -7498,8 +7498,8 @@
    "lg": "sudanipremierleague",
    "kd": "2026-12-28",
    "ln": "Sudani Premier League",
-   "cn": "Sudan",
-   "ko": "2026-12-28T14:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T14:00:00.000Z",
    "model": {
     "lh": 0.954,
     "la": 0.456
@@ -7734,8 +7734,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T14:30:00.000Z",
    "model": {
     "lh": 1.077,
     "la": 0.702
@@ -7949,9 +7949,9 @@
    ],
    "lg": "division",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Division 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T14:50:00.000Z",
    "model": {
     "lh": 1.64,
     "la": 1.537
@@ -8156,8 +8156,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.583,
     "la": 1.339
@@ -8352,8 +8352,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.108,
     "la": 1.494
@@ -8538,8 +8538,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.808,
     "la": 0.848
@@ -8724,8 +8724,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.828,
     "la": 2.663
@@ -8940,8 +8940,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.253,
     "la": 1.965
@@ -9136,8 +9136,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.598,
     "la": 1.263
@@ -9352,8 +9352,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.264,
     "la": 2.556
@@ -9548,8 +9548,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 3.282,
     "la": 1.755
@@ -9774,8 +9774,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.241,
     "la": 1.551
@@ -9960,8 +9960,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.825,
     "la": 1.141
@@ -10176,8 +10176,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.662,
     "la": 1.195
@@ -10392,8 +10392,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.287,
     "la": 1.602
@@ -10588,8 +10588,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.032,
     "la": 1.458
@@ -10774,8 +10774,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.31,
     "la": 2.119
@@ -10960,8 +10960,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.193,
     "la": 1.845
@@ -11176,8 +11176,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.594,
     "la": 1.112
@@ -11392,8 +11392,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.497,
     "la": 0.623
@@ -11628,8 +11628,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.992,
     "la": 0.898
@@ -11864,8 +11864,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.491,
     "la": 1.232
@@ -12060,8 +12060,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.084,
     "la": 1.528
@@ -12236,8 +12236,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.854,
     "la": 1.504
@@ -12442,8 +12442,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.956,
     "la": 1.032
@@ -12638,8 +12638,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.253,
     "la": 1.164
@@ -12804,8 +12804,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.992,
     "la": 1.684
@@ -13000,8 +13000,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.789,
     "la": 0.789
@@ -13216,8 +13216,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.493,
     "la": 1.665
@@ -13412,8 +13412,8 @@
    "lg": "nationalleaguesouth",
    "kd": "2026-12-28",
    "ln": "National League - South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.752,
     "la": 1.241
@@ -13628,8 +13628,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.722,
     "la": 0.707
@@ -13844,8 +13844,8 @@
    "lg": "npfl",
    "kd": "2026-12-28",
    "ln": "NPFL",
-   "cn": "Nigeria",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.367,
     "la": 1.059
@@ -14070,8 +14070,8 @@
    "lg": "nonleaguepremiersouthernsouth",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Southern South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.118,
     "la": 1.077
@@ -14306,8 +14306,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.122,
     "la": 1.306
@@ -14512,8 +14512,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.165,
     "la": 2.309
@@ -14718,8 +14718,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.524,
     "la": 1.79
@@ -14914,8 +14914,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.564,
     "la": 1.418
@@ -15110,8 +15110,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.278,
     "la": 1.932
@@ -15316,8 +15316,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.8,
     "la": 1.448
@@ -15502,8 +15502,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.809,
     "la": 1.902
@@ -15698,8 +15698,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.397,
     "la": 1.399
@@ -15894,8 +15894,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.954,
     "la": 0.925
@@ -16110,8 +16110,8 @@
    "lg": "divisiononeleague",
    "kd": "2026-12-28",
    "ln": "Division One League",
-   "cn": "Ghana",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.22,
     "la": 0.633
@@ -16218,8 +16218,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.102,
     "la": 1.967
@@ -16424,8 +16424,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 0.967,
     "la": 1.647
@@ -16620,8 +16620,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.067,
     "la": 1.4
@@ -16856,8 +16856,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.76,
     "la": 2.3
@@ -17062,8 +17062,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.16,
     "la": 0.911
@@ -17228,8 +17228,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.02,
     "la": 1.546
@@ -17464,8 +17464,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.541,
     "la": 1.586
@@ -17670,8 +17670,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.851,
     "la": 1.122
@@ -17906,8 +17906,8 @@
    "lg": "nationalleague",
    "kd": "2026-12-28",
    "ln": "National League",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.57,
     "la": 1.32
@@ -18102,8 +18102,8 @@
    "lg": "nationalleaguenorth",
    "kd": "2026-12-28",
    "ln": "National League - North",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.372,
     "la": 0.988
@@ -18288,8 +18288,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.241,
     "la": 1.904
@@ -18494,8 +18494,8 @@
    "lg": "divisiononeleague",
    "kd": "2026-12-28",
    "ln": "Division One League",
-   "cn": "Ghana",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.191,
     "la": 0.633
@@ -18602,8 +18602,8 @@
    "lg": "nonleaguepremiersouthernsouth",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Southern South",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 2.591,
     "la": 1.185
@@ -18838,8 +18838,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.488,
     "la": 1.963
@@ -19034,8 +19034,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.654,
     "la": 1.61
@@ -19230,8 +19230,8 @@
    "lg": "nonleaguepremieristhmian",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Isthmian",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.758,
     "la": 1.266
@@ -19446,8 +19446,8 @@
    "lg": "nonleaguepremiersoutherncentral",
    "kd": "2026-12-28",
    "ln": "Non League Premier - Southern Central",
-   "cn": "England",
-   "ko": "2026-12-28T15:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.82,
     "la": 1.63
@@ -19642,8 +19642,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:00:00.000Z",
    "model": {
     "lh": 1.204,
     "la": 1.121
@@ -19838,8 +19838,8 @@
    "lg": "qslcup",
    "kd": "2026-12-28",
    "ln": "QSL Cup",
-   "cn": "Qatar",
-   "ko": "2026-12-28T15:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:30:00.000Z",
    "model": {
     "lh": 1.733,
     "la": 1.492
@@ -19945,9 +19945,9 @@
    ],
    "lg": "ligue",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Ligue 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T15:30:00.000Z",
    "model": {
     "lh": 1.218,
     "la": 1.095
@@ -20142,8 +20142,8 @@
    "lg": "ligaalef",
    "kd": "2026-12-28",
    "ln": "Liga Alef",
-   "cn": "Israel",
-   "ko": "2026-12-28T18:45:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:30:00.000Z",
    "model": {
     "lh": 1.409,
     "la": 1.695
@@ -20318,8 +20318,8 @@
    "lg": "qslcup",
    "kd": "2026-12-28",
    "ln": "QSL Cup",
-   "cn": "Qatar",
-   "ko": "2026-12-28T15:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T15:30:00.000Z",
    "model": {
     "lh": null,
     "la": null
@@ -20423,8 +20423,8 @@
    "lg": "gfaleague",
    "kd": "2026-12-28",
    "ln": "GFA League",
-   "cn": "Gambia",
-   "ko": "2026-12-28T16:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.476,
     "la": 0.766
@@ -20531,8 +20531,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.045,
     "la": 0.84
@@ -20747,8 +20747,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.135,
     "la": 1.204
@@ -20953,8 +20953,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 0.486,
     "la": 1.204
@@ -21189,8 +21189,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 0.877,
     "la": 0.812
@@ -21405,8 +21405,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.135,
     "la": 0.533
@@ -21631,8 +21631,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.826,
     "la": 0.988
@@ -21847,8 +21847,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 0.997,
     "la": 1.596
@@ -22053,8 +22053,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.505,
     "la": 1.045
@@ -22269,8 +22269,8 @@
    "lg": "premieredivision",
    "kd": "2026-12-28",
    "ln": "Première Division",
-   "cn": "Mali",
-   "ko": "2026-12-28T18:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.551,
     "la": 0.859
@@ -22445,8 +22445,8 @@
    "lg": "premieredivision",
    "kd": "2026-12-28",
    "ln": "Première Division",
-   "cn": "Mali",
-   "ko": "2026-12-28T18:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.79,
     "la": 0.643
@@ -22631,8 +22631,8 @@
    "lg": "gfaleague",
    "kd": "2026-12-28",
    "ln": "GFA League",
-   "cn": "Gambia",
-   "ko": "2026-12-28T16:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.286,
     "la": 0.476
@@ -22739,8 +22739,8 @@
    "lg": "gfaleague",
    "kd": "2026-12-28",
    "ln": "GFA League",
-   "cn": "Gambia",
-   "ko": "2026-12-28T16:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.286,
     "la": 0.531
@@ -22847,8 +22847,8 @@
    "lg": "gfaleague",
    "kd": "2026-12-28",
    "ln": "GFA League",
-   "cn": "Gambia",
-   "ko": "2026-12-28T16:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 1.286,
     "la": 0.476
@@ -22955,8 +22955,8 @@
    "lg": "iraqileague",
    "kd": "2026-12-28",
    "ln": "Iraqi League",
-   "cn": "Iraq",
-   "ko": "2026-12-28T16:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T16:00:00.000Z",
    "model": {
     "lh": 0.672,
     "la": 1.914
@@ -23191,8 +23191,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:00:00.000Z",
    "model": {
     "lh": 1.613,
     "la": 0.922
@@ -23427,8 +23427,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:00:00.000Z",
    "model": {
     "lh": 0.827,
     "la": 1.631
@@ -23642,9 +23642,9 @@
    ],
    "lg": "ligue",
    "kd": "2026-12-28",
-   "ln": "",
+   "ln": "Ligue 1",
    "cn": "",
-   "ko": "2026-12-28",
+   "ko": "2026-12-28T18:00:00.000Z",
    "model": {
     "lh": 0.846,
     "la": 0.711
@@ -23870,7 +23870,7 @@
    "kd": "2026-12-28",
    "ln": "Primeira Liga",
    "cn": "Portugal",
-   "ko": "2026-12-28T20:45:00+00:00",
+   "ko": "2026-12-28T18:00:00.000Z",
    "model": {
     "lh": 1.677,
     "la": 2.008
@@ -24055,8 +24055,8 @@
    "lg": "premieredivision",
    "kd": "2026-12-28",
    "ln": "Première Division",
-   "cn": "Mali",
-   "ko": "2026-12-28T18:30:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:30:00.000Z",
    "model": {
     "lh": 0.702,
     "la": 1.45
@@ -24241,8 +24241,8 @@
    "lg": "ligaalef",
    "kd": "2026-12-28",
    "ln": "Liga Alef",
-   "cn": "Israel",
-   "ko": "2026-12-28T18:45:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:35:00.000Z",
    "model": {
     "lh": 1.637,
     "la": 2.107
@@ -24407,8 +24407,8 @@
    "lg": "ligaalef",
    "kd": "2026-12-28",
    "ln": "Liga Alef",
-   "cn": "Israel",
-   "ko": "2026-12-28T18:45:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:40:00.000Z",
    "model": {
     "lh": 0.864,
     "la": 1.695
@@ -24604,7 +24604,7 @@
    "kd": "2026-12-28",
    "ln": "Primeira Liga",
    "cn": "Portugal",
-   "ko": "2026-12-28T20:45:00+00:00",
+   "ko": "2026-12-28T18:45:00.000Z",
    "model": {
     "lh": 1.365,
     "la": 1.246
@@ -24779,8 +24779,8 @@
    "lg": "ligaalef",
    "kd": "2026-12-28",
    "ln": "Liga Alef",
-   "cn": "Israel",
-   "ko": "2026-12-28T18:45:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T18:45:00.000Z",
    "model": {
     "lh": 1.758,
     "la": 1.141
@@ -25006,7 +25006,7 @@
    "kd": "2026-12-28",
    "ln": "Primeira Liga",
    "cn": "Portugal",
-   "ko": "2026-12-28T20:45:00+00:00",
+   "ko": "2026-12-28T20:45:00.000Z",
    "model": {
     "lh": 2.14,
     "la": 1.334
@@ -25201,8 +25201,8 @@
    "lg": "friendliesclubs",
    "kd": "2026-12-28",
    "ln": "Friendlies Clubs",
-   "cn": "World",
-   "ko": "2026-12-28T21:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T21:00:00.000Z",
    "model": {
     "lh": null,
     "la": null
@@ -25306,8 +25306,8 @@
    "lg": "premierleague",
    "kd": "2026-12-28",
    "ln": "Premier League",
-   "cn": "Egypt",
-   "ko": "2026-12-28T18:00:00+00:00",
+   "cn": "",
+   "ko": "2026-12-28T22:05:00.000Z",
    "model": {
     "lh": 1.569,
     "la": 1.467
