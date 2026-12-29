@@ -25,7 +25,18 @@
     }catch(e){}
   }
   function fxAuth_token(){return sb?sb.auth.getSession().then(function(g){return g&&g.data&&g.data.session?g.data.session.access_token:null;}):Promise.resolve(null);}
-  function emit(u){user=u;subs.forEach(function(f){try{f(u)}catch(e){}});try{paintWallet();}catch(e){}}
+  // Signed-in state must be visible on every page, not just the home page:
+  // flip the header pill from "Sign in" to "Account" wherever it appears.
+  function paintHeader(u){
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{paintHeader(u);}catch(e){}});return;}
+    try{
+      var a=document.getElementById('authlnk')||document.querySelector('a.authlnk')||document.querySelector('.fx-authpill');
+      if(!a)return;
+      if(u){a.textContent='Account';a.href='/profile.html';}
+      else{a.textContent='Sign in';a.href='/auth.html';}
+    }catch(e){}
+  }
+  function emit(u){user=u;subs.forEach(function(f){try{f(u)}catch(e){}});try{paintHeader(u);}catch(e){}try{paintWallet();}catch(e){}}
   function ready(){
     if(!readyProm){
       readyProm=fetch('/auth-config.json').then(function(r){return r.json();}).then(function(c){
