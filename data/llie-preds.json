@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T03:39:54.067Z",
- "date": "2026-12-28",
+ "generated": "2026-12-29T00:29:09.614Z",
+ "date": "2026-12-29",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -510,7 +510,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2026-12-29",
-   "st": "1-1, 2-1, 1-2",
+   "st": "1-1, 2-1, 1-0",
    "model": {
     "lh": 0.72,
     "la": 1.889
@@ -991,6 +991,66 @@
    }
   },
   {
+   "id": "fx_b6El5m_l_As1",
+   "nm": [
+    "Stockport County",
+    "Huddersfield"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2026-12-29",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.513,
+    "la": 0.884
+   },
+   "probs": {
+    "pH": 0.5139,
+    "pD": 0.2721,
+    "pA": 0.214,
+    "pO25": 0.4295,
+    "pU25": 0.5705,
+    "pBttsY": 0.4637,
+    "pBttsN": 0.5363
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 81,
+    "home_matches": 6,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_A4wB5aVdJjd8",
+   "nm": [
+    "Cambridge United",
+    "Doncaster"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2026-12-29",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.013,
+    "la": 1.785
+   },
+   "probs": {
+    "pH": 0.2075,
+    "pD": 0.2432,
+    "pA": 0.5494,
+    "pO25": 0.53,
+    "pU25": 0.47,
+    "pBttsY": 0.5354,
+    "pBttsN": 0.4646
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 81,
+    "home_matches": 6,
+    "away_matches": 7
+   }
+  },
+  {
    "id": "fx_8DFwN11ZDdAK",
    "nm": [
     "York",
@@ -1106,66 +1166,6 @@
    "pick": null,
    "sample": {
     "comp_matches": 78,
-    "home_matches": 6,
-    "away_matches": 7
-   }
-  },
-  {
-   "id": "fx_A4wB5aVdJjd8",
-   "nm": [
-    "Cambridge United",
-    "Doncaster"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-29",
-   "st": "1-1, 1-0, 2-1",
-   "model": {
-    "lh": 1.013,
-    "la": 1.785
-   },
-   "probs": {
-    "pH": 0.2075,
-    "pD": 0.2432,
-    "pA": 0.5494,
-    "pO25": 0.53,
-    "pU25": 0.47,
-    "pBttsY": 0.5354,
-    "pBttsN": 0.4646
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 81,
-    "home_matches": 6,
-    "away_matches": 7
-   }
-  },
-  {
-   "id": "fx_b6El5m_l_As1",
-   "nm": [
-    "Stockport County",
-    "Huddersfield"
-   ],
-   "lg": "leagueone",
-   "comp": "eng-league-one",
-   "kd": "2026-12-29",
-   "st": "1-1, 2-1, 1-0",
-   "model": {
-    "lh": 1.513,
-    "la": 0.884
-   },
-   "probs": {
-    "pH": 0.5139,
-    "pD": 0.2721,
-    "pA": 0.214,
-    "pO25": 0.4295,
-    "pU25": 0.5705,
-    "pBttsY": 0.4637,
-    "pBttsN": 0.5363
-   },
-   "pick": null,
-   "sample": {
-    "comp_matches": 81,
     "home_matches": 6,
     "away_matches": 7
    }
