@@ -450,7 +450,9 @@ function watchTeam(d,name){
   const n=norm2(name);let hit=null;
   Object.keys(d.teams).forEach(k=>{if(norm2(k)===n)hit=k;});
   if(hit)return hit;
-  Object.keys(d.teams).forEach(k=>{const t=norm2(k);if(!hit&&n&&t&&(t.indexOf(n)>-1||n.indexOf(t)>-1))hit=k;});
+  // containment only when the shorter name is specific enough (>=8 chars), so
+  // "Benfica B" can never pull the senior Benfica squad
+  Object.keys(d.teams).forEach(k=>{const t=norm2(k);if(!hit&&n&&t&&Math.min(n.length,t.length)>=8&&(t.indexOf(n)>-1||n.indexOf(t)>-1))hit=k;});
   return hit;
 }
 function pickLeague(leagues,ml){
