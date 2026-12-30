@@ -1,4 +1,9 @@
 const fs = require("fs");
+// Extra markets (team shots/corners/cards, half-based markets, 1 Up):
+// model-only probabilities with their sample sizes, never invented.
+const marketsExtra = require("./markets-extra");
+try { const _xd = marketsExtra.load(); marketsExtra._set(marketsExtra.halvesIndex(_xd.days), marketsExtra.statsIndex(_xd.stats)); }
+catch (e) { console.log("Extra markets disabled: " + e.message); }
 
 // Scoreline fallback: used only when all.json has no entry for a match. It fits
 // a Dixon-Coles Poisson to the blended 1X2 probabilities and picks the modal
@@ -208,7 +213,7 @@ function pxMarkets(bets) {
 // bookmakers (bets) are blended where both have a view: 60% model, 40% market,
 // each market's odds margin removed before blending. Matches with no odds at
 // all are priced model-only, flagged by modelOnly.
-function analyze(q, bets) {
+function analyze(q, bets, leagueName) { const _leagueName = leagueName; 
   const mh = q ? q.h / 100 : null, md = q ? q.d / 100 : null, ma = q ? q.a / 100 : null;
   const mo = q ? q.o / 100 : null; // over 2.5 from the model
   const mb = q ? q.b / 100 : null; // both teams to score, yes
@@ -252,7 +257,11 @@ function analyze(q, bets) {
     const mk = (lh, la) => { const g = []; let tot = 0; for (let i = 0; i <= N; i++) { g[i] = []; for (let j = 0; j <= N; j++) { g[i][j] = pois(lh, i) * pois(la, j); tot += g[i][j]; } } for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) g[i][j] /= tot; return g; };
     const sm = (g, f) => { let s = 0; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) if (f(i, j)) s += g[i][j]; return s; };
     const g = mk(q.x, q.y);
-    const hg = mk(q.x * 0.45, q.y * 0.45);
+    // First-half goal share comes from real half-time records for the
+    // league when enough are on file (about 45% of goals historically);
+    // otherwise the flat 45% fallback stands.
+    const hshare = marketsExtra.leagueShare ? marketsExtra.leagueShare(_leagueName, 0.45) : 0.45;
+    const hg = mk(q.x * hshare, q.y * hshare);
     const out = [];
     const add = (market, v) => { const e = entry(market, "single", v, null); if (e) out.push(e); };
     add("Home team over 0.5 goals", sm(g, (i) => i > 0));
@@ -427,7 +436,8 @@ function reason(m) {
       });
       continue;
     }
-    const a = analyze(q, bets || []);
+    const a = analyze(q, bets || [], c.league.name);
+    try { a.list = a.list.concat(marketsExtra.compute(c.teams.home.name, c.teams.away.name, c.league.name)); } catch (e) {}
     const fh = q && q.form ? String(q.form.h || "").replace(/ /g, "") : null;
     const fa = q && q.form ? String(q.form.a || "").replace(/ /g, "") : null;
     // Form as a share of points from the stored last five (3 for a win, 1 for
@@ -463,7 +473,10 @@ function reason(m) {
         prob: Math.round(x.prob * 1000) / 1000,
         kind: x.kind,
         odd: x.odd || null,
-        skip: !!x.skip
+        skip: !!x.skip,
+        n: x.n || null,
+        note: x.note || null,
+        tag: x.tag || null
       }))
     });
   }
@@ -491,7 +504,8 @@ function reason(m) {
         const q = pred && pred[f.fixture.id];
         if (!q) continue;
         const bets = oddsByFixture[f.fixture.id];
-        const a = analyze(q, bets || []);
+        const a = analyze(q, bets || [], f.league.name);
+        try { a.list = a.list.concat(marketsExtra.compute(f.teams.home.name, f.teams.away.name, f.league.name)); } catch (e) {}
         wideMatches.push({
           id: f.fixture.id, league: f.league.name, country: f.league.country,
           kickoff: f.fixture.date, home: f.teams.home.name, away: f.teams.away.name,
@@ -501,7 +515,7 @@ function reason(m) {
           why: q.why || null,
           n: q.n || null, dataQ: q.q || "unknown", cupish: !!q.cupish,
           modelOnly: !!a.modelOnly,
-          markets: a.list.map(x => ({ market: x.market, prob: Math.round(x.prob * 1000) / 1000, kind: x.kind, odd: x.odd || null, skip: !!x.skip })),
+          markets: a.list.map(x => ({ market: x.market, prob: Math.round(x.prob * 1000) / 1000, kind: x.kind, odd: x.odd || null, skip: !!x.skip, n: x.n || null, note: x.note || null, tag: x.tag || null })),
           wide: true
         });
       }
@@ -599,14 +613,14 @@ function reason(m) {
     // A match with no market above the bar contributes no pick at all.
     if (!(m.markets || []).length) return;
     const trivial = x => /over 0\.5|under 0\.5|first half/i.test(x.market);
-    let ranked = m.markets.filter(x => !x.skip && !trivial(x)).sort((x, y) => y.prob - x.prob);
+    let ranked = m.markets.filter(x => !x.skip && !x.tag && !trivial(x)).sort((x, y) => y.prob - x.prob);
     if (!ranked.length) ranked = m.markets.filter(x => !x.skip).sort((x, y) => y.prob - x.prob);
     const usable = ranked.filter(x => calib(x.prob) >= 0.70);
     if (!usable.length) return;
     const best = usable[0];
     // Second choice: the best other market on the same match, so a card never
     // repeats the one market the model happens to like everywhere that day.
-    const second = usable.find(x => x !== best && x.market !== best.market)
+    const second = usable.find(x => x !== best && !x.tag && x.market !== best.market)
       || usable.find(x => x !== best && x.kind === "single");
     const chosen = [best];
     if (second) chosen.push(second);
