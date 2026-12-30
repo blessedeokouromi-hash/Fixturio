@@ -45,21 +45,45 @@ function grade(market, h, a) {
   if (old.date >= today) { console.log("Previous picks are from today, nothing to check yet"); return; }
   if (hist.days.some(d => d.date === old.date)) { console.log("Already checked " + old.date); return; }
 
-  const r = await fetch("https://v3.football.api-sports.io/fixtures?date=" + old.date,
-    { headers: { "x-apisports-key": KEY } });
-  const fx = await r.json();
-  await sleep(7000);
-  if ((fx.errors && Object.keys(fx.errors).length) || !fx.response) {
-    console.error("Could not load results: " + JSON.stringify(fx.errors));
-    return;
+  // Results source, cheapest first: the build's own sweep saved yesterday's
+  // full fixture list minutes earlier (data/archive/<date>.json), so grade
+  // from that copy and spend an api-sports call only when no archive exists.
+  // This keeps the public tracker updating even while the provider's free
+  // account is throttled. Matches join by fixture id when the ids come from
+  // the same provider, otherwise by normalised team names.
+  let fx = null, resSrc = "";
+  const arch = load("data/archive/" + old.date + ".json", null);
+  if (arch && arch.date === old.date && arch.response && arch.response.length) {
+    fx = arch; resSrc = "archive(" + (arch.src || "archive") + ")";
   }
+  if (!fx && KEY) {
+    const r = await fetch("https://v3.football.api-sports.io/fixtures?date=" + old.date,
+      { headers: { "x-apisports-key": KEY } });
+    fx = await r.json();
+    await sleep(7000);
+    if ((fx.errors && Object.keys(fx.errors).length) || !fx.response) {
+      console.error("Could not load results: " + JSON.stringify(fx.errors));
+      return;
+    }
+    resSrc = "apisports";
+  }
+  if (!fx || !fx.response) { console.error("No results source for " + old.date); return; }
 
+  const normName = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
   const byId = {};
-  fx.response.forEach(m => { byId[m.fixture.id] = m; });
+  const byName = {};
+  fx.response.forEach(m => {
+    if (!m || !m.fixture || !m.teams) return;
+    byId[m.fixture.id] = m;
+    byName[normName(m.teams.home && m.teams.home.name) + "|" + normName(m.teams.away && m.teams.away.name)] = m;
+  });
+  console.log("Results source: " + resSrc);
   const FIN = ["FT", "AET", "PEN"];
   let won = 0, lost = 0, voided = 0;
   const picks = old.picks.map(p => {
-    const m = byId[p.fixture];
+    const parts = String(p.match || "").split(" vs ");
+    const m = byId[p.fixture] ||
+      (parts.length === 2 ? byName[normName(parts[0]) + "|" + normName(parts[1])] : null);
     let result = "void", score = null;
     if (m && FIN.indexOf(m.fixture.status.short) >= 0) {
       const ft = m.score && m.score.fulltime && m.score.fulltime.home !== null ? m.score.fulltime : m.goals;

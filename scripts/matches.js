@@ -28,6 +28,15 @@ async function api(path) {
     const date = new Date(Date.now() + o * 864e5).toISOString().slice(0, 10);
     let response = null, src = "apisports";
     const archPath = "data/archive/" + date + ".json";
+    // A past day's archive saved at midnight holds no final scores. Prefer a
+    // fresh fetch for such days so results, grading and past-day pages stay
+    // real; keep the archive whenever it already carries finished matches or
+    // when the fallback provider cannot provide a full list.
+    let arch = null;
+    try { if (fs.existsSync(archPath)) arch = JSON.parse(fs.readFileSync(archPath, "utf8")); } catch (e) {}
+    const FIN = ["FT", "AET", "PEN"];
+    const archOk = arch && arch.date === date && arch.response && arch.response.length &&
+      (o > 0 || arch.response.some(m => m && m.fixture && m.fixture.status && FIN.indexOf(m.fixture.status.short) >= 0));
     if (Math.abs(o) <= 1 && KEY) {
       const d = await api("/fixtures?date=" + date);
       if (d.errors && Object.keys(d.errors).length) {
@@ -52,13 +61,10 @@ async function api(path) {
     // A past day we already archived keeps its full data: the fallback
     // provider only carries a sliver of finished matches, so archived full
     // rows always win over a fresh thin fetch.
-    if ((!response || !response.length) && o !== 0 && fs.existsSync(archPath)) {
-      try {
-        const a = JSON.parse(fs.readFileSync(archPath, "utf8"));
-        if (a && a.date === date && a.response && a.response.length) { response = a.response; src = a.src || "archive"; }
-      } catch (e) {}
+    if ((!response || !response.length) && archOk && o !== 0) {
+      response = arch.response; src = arch.src || "archive";
     }
-    if ((!response || !response.length) && Math.abs(o) >= 2 && bbs) {
+    if ((!response || !response.length) && o !== 0 && bbs) {
       await sleep(1200);
       try {
         const rows = await bbs.fullFetch(date);
@@ -66,9 +72,13 @@ async function api(path) {
         // provider carries slivers (a handful of matches) for days outside
         // today, and a 3-match "day" reads as broken. Below the threshold the
         // day stays unsaved and the page shows its honest empty state.
-        if (rows && rows.length >= 25) { response = rows; src = "bigballs"; }
+        const minRows = o < 0 ? 8 : 25; // past days: even a short finished list beats nothing for grading
+        if (rows && rows.length >= minRows) { response = rows; src = "bigballs"; }
         else console.log("Skipped " + date + " (bigballs): only " + ((rows && rows.length) || 0) + " rows");
       } catch (e) { console.log("Skipped " + date + " (bigballs): " + (e && e.message || e)); }
+    }
+    if ((!response || !response.length) && arch && arch.date === date && arch.response && arch.response.length && o !== 0) {
+      response = arch.response; src = arch.src || "archive";
     }
     if (!response || !response.length) continue;
     fs.writeFileSync("data/d" + o + ".json", JSON.stringify({

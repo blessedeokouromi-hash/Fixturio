@@ -160,8 +160,8 @@ async function loadDetail(pid) {
       fixture: { id: d.id, timestamp: Math.floor(new Date(d.kickoff_utc).getTime() / 1000), date: d.kickoff_utc, status: { short, elapsed: null } },
       league: { name: d.league || "", country: "" },
       teams: {
-        home: { id: d.home && d.home.id, name: d.home && d.home.name, logo: d.home && d.home.logo_url },
-        away: { id: d.away && d.away.id, name: d.away && d.away.name, logo: d.away && d.away.logo_url }
+        home: { id: d.home && d.home.id, name: d.home && d.home.name, logo: fxLogo(d.home && d.home.logo_url) },
+        away: { id: d.away && d.away.id, name: d.away && d.away.name, logo: fxLogo(d.away && d.away.logo_url) }
       },
       goals: goalsOf(d),
       linescore: d.linescore || null,
@@ -261,8 +261,8 @@ async function loadApiSports(id) {
       },
       league: { name: (row.league && row.league.name) || "", country: (row.league && row.league.country) || "" },
       teams: {
-        home: { id: row.teams && row.teams.home && row.teams.home.id, name: row.teams && row.teams.home && row.teams.home.name, logo: row.teams && row.teams.home && row.teams.home.logo },
-        away: { id: row.teams && row.teams.away && row.teams.away.id, name: row.teams && row.teams.away && row.teams.away.name, logo: row.teams && row.teams.away && row.teams.away.logo }
+        home: { id: row.teams && row.teams.home && row.teams.home.id, name: row.teams && row.teams.home && row.teams.home.name, logo: fxLogo(row.teams && row.teams.home && row.teams.home.logo) },
+        away: { id: row.teams && row.teams.away && row.teams.away.id, name: row.teams && row.teams.away && row.teams.away.name, logo: fxLogo(row.teams && row.teams.away && row.teams.away.logo) }
       },
       goals: { home: row.goals && row.goals.home != null ? row.goals.home : null, away: row.goals && row.goals.away != null ? row.goals.away : null },
       linescore: null,
@@ -315,6 +315,12 @@ async function loadStandings(leagueName, season) {
   const body = { ok: true, code, standings: norm };
   mem.standings.set(ck, { at: Date.now(), body: body });
   return body;
+}
+
+// KickoffAPI's team-crest .webp route serves a generic placeholder for every
+// team; the plain .png route still serves the real crest.
+function fxLogo(u) {
+  return String(u || "").replace(/^(https:\/\/images\.kickoffapi\.com\/images\/teams\/[^?#]+)\.webp(?:\?.*)?$/, "$1.png");
 }
 
 module.exports = async function handler(req, res) {

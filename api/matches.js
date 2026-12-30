@@ -23,6 +23,14 @@ module.exports = async (req, res) => {
         if (!lg.logo && typeof lg.id === "string" && lg.id.indexOf("lg_") === 0) {
           lg.logo = "https://images.kickoffapi.com/images/leagues/" + lg.id + ".webp?format=webp";
         }
+        // Team crest rescue: KickoffAPI's .webp team-crest route currently
+        // returns one generic placeholder for every team, while the plain
+        // .png route still serves the real crest. Rewriting here also heals
+        // data saved before the fix, so today's stored files render real
+        // crests without waiting for a rebuild.
+        const t = m.teams || {};
+        if (t.home && t.home.logo) t.home.logo = String(t.home.logo).replace(/^(https:\/\/images\.kickoffapi\.com\/images\/teams\/[^?#]+)\.webp(?:\?.*)?$/, "$1.png");
+        if (t.away && t.away.logo) t.away.logo = String(t.away.logo).replace(/^(https:\/\/images\.kickoffapi\.com\/images\/teams\/[^?#]+)\.webp(?:\?.*)?$/, "$1.png");
       });
       return j;
     }
