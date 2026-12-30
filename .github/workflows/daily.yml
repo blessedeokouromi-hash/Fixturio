@@ -26,6 +26,11 @@ jobs:
         run: node scripts/stats-collect-bbs.js && node scripts/stats-engine.js
         env:
           BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
+      - name: Collect player stats (Highlightly)
+        continue-on-error: true
+        run: node scripts/stats-collect-hly.js && node scripts/player-stats-engine.js
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
           BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
       - name: Live-score alerts
         continue-on-error: true
