@@ -720,6 +720,7 @@ function findIt(){
   fetch("/api/matches?date="+isoOf(off)).then(r=>r.json()).then(d=>{
     let f=null;
     if(midNum)f=(d.response||[]).find(x=>String(x.fixture.id)===midNum);
+    if(!f&&mid)f=(d.response||[]).find(x=>String(x.fixture.id)===mid);
     if(!f&&(qHome||qAway))f=(d.response||[]).find(x=>
       norm2(x.teams.home.name)===norm2(qHome)&&norm2(x.teams.away.name)===norm2(qAway));
     if(f){m=f;findDate=isoOf(off);}
