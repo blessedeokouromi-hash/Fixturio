@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T03:59:09.463Z",
+ "generated": "2026-12-30T10:52:33.263Z",
  "date": "2026-12-30",
  "model": "universal-dixon-coles-v1 (rho=-0.05, shrinkage K=3, K=6 under 3 matches, K=8 reserve teams, per-league fit; shared league names are split per country branch; picks publish only when both teams have 3+ matches on file in the league)",
  "markets": [
@@ -24,7 +24,7 @@
   "store_days": 43,
   "store_last": "2026-12-29",
   "stale_days": 1,
-  "generated": "2026-12-30T03:59:09.463Z"
+  "generated": "2026-12-30T10:52:33.263Z"
  },
  "validation_summary": {
   "n": 9207,
