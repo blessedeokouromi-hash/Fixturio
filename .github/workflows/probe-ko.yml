@@ -10,7 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Highlightly box-score probe
+      - name: Player stats collector test
         env:
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
-        run: node scripts/probe-hly.js
+          PLAYER_CAP: 6
+        run: node scripts/stats-collect-hly.js && node scripts/player-stats-engine.js
