@@ -25,8 +25,14 @@ async function get(path) {
     const cutoff = Date.now() / 1000 - 2 * 3600;
     const done = rows.filter(x => x.state && x.state.description && /finish/i.test(x.state.description));
     console.log("finished (cutoff rule):", done.length, done.length ? JSON.stringify(done[0]).slice(0, 300) : "");
-    const pick = done[0];
+    const BIG = /premier league|championship|league one|primeira|pro league|premiership|ligue 1|eredivisie|s.rgers lig|first division/i;
+    const pick = done.find(x => BIG.test(String((x.league && (x.league.name || x.league)) || ""))) || done[0];
     if (pick) {
+      const lg = (pick.league && (pick.league.name || pick.league)) || "?";
+      console.log("picked:", lg, pick.homeTeam && pick.homeTeam.name, "v", pick.awayTeam && pick.awayTeam.name, "id", pick.id);
+      const lu = await get("/lineups/" + pick.id);
+      const luArr = (lu.j && lu.j.data) || lu.j || [];
+      console.log("lineups status:", lu.status, "teams:", Array.isArray(luArr) ? luArr.length : "?", "first side players:", Array.isArray(luArr) && luArr[0] && (luArr[0].players || luArr[0].startXI || []).length);
       const bs = await get("/box-score/" + pick.id);
       const arr = (bs.j && Array.isArray(bs.j) ? bs.j : (bs.j && bs.j.data)) || [];
       console.log("box-score", pick.id, "status:", bs.status, "teams:", arr.length);
