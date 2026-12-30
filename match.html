@@ -70,6 +70,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sd{width:14px;height:14px;border-radius:3px;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .sd.w{background:#16A66A}.sd.d{background:#98A2B0}.sd.l{background:#D64550}
 #pstand a{color:var(--amb);font-weight:700;text-decoration:none}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.wrow:first-of-type{border-top:0}
+.wrow b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .wn{color:var(--mu);font-size:11.5px;white-space:nowrap}
+.wrow .wstat{grid-column:1/-1;color:var(--mu);font-size:12.5px}
+.wteam{font-weight:800;margin:10px 0 0;font-size:14.5px}
 .xi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .xi>div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .xi b{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
@@ -306,6 +312,7 @@ function render(){
     +'<button class="mt" data-t="vid" onclick="mtSet(\'vid\')">Videos</button>'
     +'</div><div class="pane" id="pn-ov">';
   html+='<div class="card hidden" id="pstand"></div>';
+  html+='<div class="card hidden" id="pwatch"></div>';
   html+='<div class="card hidden" id="odds"></div>';
   html+='<div class="bet-cta" data-cta="match"></div>';
   html+='<div class="card hidden" id="info"></div>';
@@ -317,7 +324,7 @@ function render(){
   html+='<div class="pane hidden" id="pn-pr">'+(predHtml||'<div class="card"><h3>Model prediction</h3><p class="note">No prediction is stored for this match yet. Predictions cover the matches in today’s daily build.</p></div>')+'<div class="card hidden" id="cornersCard"></div></div>';
   html+='<div class="pane hidden" id="pn-vid"><div class="card" id="vidcard"><h3>Highlights &amp; videos</h3><p class="note">Loading&hellip;</p></div></div>';
   $("app").innerHTML=html;hlEmbed();uRender();
-  loadVote();loadStand();loadOdds();loadCorners();
+  loadVote();loadStand();loadOdds();loadCorners();loadWatch();
   mtRestore();updateDetailPanes();
   if(isLiveNow)loadDetail();
   let s=[];try{s=JSON.parse(localStorage.getItem("fixturio:saved")||"[]")}catch(e){}
@@ -409,6 +416,42 @@ function loadStand(){
     hh+='<p class="note" style="margin-top:10px"><a href="/standings.html">View all standings →</a></p>';
     el.innerHTML=hh;
   }).catch(function(){});
+}
+function loadWatch(){
+  fetch("/player-stats.json").then(r=>r.ok?r.json():null).then(d=>{
+    const el=$("pwatch");if(!el||!d||!d.teams||!m)return;
+    const hk=watchTeam(d,m.teams.home.name),ak=watchTeam(d,m.teams.away.name);
+    if(!hk&&!ak)return;
+    el.classList.remove("hidden");
+    let hh='<h3>Players to watch</h3><p class="note" style="margin:0 0 4px">Averages from each player\'s recent matches in our coverage (top European leagues, MLS, UCL). Missing numbers are unknown, not zero.</p>';
+    const f=o=>o&&o.avg!=null?o.avg.toFixed(1):null;
+    const row=id=>{
+      const p=d.players[id];if(!p)return"";
+      const st=p.stats||{},parts=[];
+      const sh=f(st.shots);if(sh!=null)parts.push(sh+" shots");
+      const so=f(st.sot);if(so!=null)parts.push(so+" on target");
+      const g=st.goals&&st.goals.avg!=null?st.goals.avg:null,a=st.assists&&st.assists.avg!=null?st.assists.avg:null;
+      if(g!=null||a!=null)parts.push(((g||0)+(a||0)).toFixed(1)+" goals+assists");
+      const rt=f(st.rating);if(rt!=null)parts.push(rt+" rating");
+      return '<div class="wrow"><b>'+esc(p.name)+'</b><span class="wn">'+p.n+' gms</span><span class="wstat">'+(parts.length?esc(parts.join(" · ")):"not enough data yet")+'</span></div>';
+    };
+    const sec=(label,key)=>{
+      if(!key)return"";
+      let h='<p class="wteam">'+esc(label)+'</p>';
+      for(const r of (d.teams[key]||[]).slice(0,4))h+=row(r.id);
+      return h;
+    };
+    if(hk)hh+=sec(m.teams.home.name,hk);
+    if(ak)hh+=sec(m.teams.away.name,ak);
+    el.innerHTML=hh;
+  }).catch(function(){});
+}
+function watchTeam(d,name){
+  const n=norm2(name);let hit=null;
+  Object.keys(d.teams).forEach(k=>{if(norm2(k)===n)hit=k;});
+  if(hit)return hit;
+  Object.keys(d.teams).forEach(k=>{const t=norm2(k);if(!hit&&n&&t&&(t.indexOf(n)>-1||n.indexOf(t)>-1))hit=k;});
+  return hit;
 }
 function pickLeague(leagues,ml){
   const nm=norm2(ml.name||""),cn=norm2(ml.country||"");if(!nm)return null;

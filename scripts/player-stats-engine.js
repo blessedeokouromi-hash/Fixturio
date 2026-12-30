@@ -41,5 +41,6 @@ const fs = require("fs");
     out.teams[tk] = out.teams[tk].slice(0, 15);
   }
   fs.writeFileSync("data/player-stats.json", JSON.stringify(out));
+  fs.writeFileSync("player-stats.json", JSON.stringify(out));
   console.log("player-stats: " + Object.keys(out.players).length + " players across " + Object.keys(out.teams).length + " teams");
 })();
