@@ -23,7 +23,7 @@ async function get(path) {
     console.log("raw row:", JSON.stringify(rows[0]).slice(0, 320));
     // finished: big leagues with kickoffs before now
     const cutoff = Date.now() / 1000 - 2 * 3600;
-    const done = rows.filter(x => x.startTimeTimestamp && x.startTimeTimestamp < cutoff && String(x.status).match(/^3$|finish/i));
+    const done = rows.filter(x => x.state && x.state.description && /finish/i.test(x.state.description));
     console.log("finished (cutoff rule):", done.length, done.length ? JSON.stringify(done[0]).slice(0, 300) : "");
     const pick = done[0];
     if (pick) {
