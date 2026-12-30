@@ -1,33 +1,33 @@
 name: KO past-date probe
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        with: { node-version: 20 }
       - name: Probe
-        run: |
-          node -e '
-          const KEY = process.env.KICKOFF_KEY;
-          (async () => {
-            for (const date of ["2026-12-27","2026-12-28","2026-12-29"]) {
-              try {
-                const r = await fetch("https://api.kickoffapi.com/api/v2/fixtures?date=" + date + "&limit=500", { headers: { "x-api-key": KEY } });
-                const left = r.headers.get("x-ratelimit-daily-remaining");
-                const d = await r.json();
-                const rows = (d && d.data) || [];
-                const fin = rows.filter(m => ["FT","AET","PEN"].includes(String((m.status && m.status.short) || "").toUpperCase()));
-                const scored = fin.filter(m => m.goals && m.goals.home != null);
-                console.log(date, "rows", rows.length, "finished", fin.length, "scored", scored.length, "quotaLeft", left);
-                console.log("sample", JSON.stringify(rows[0] || null).slice(0, 500));
-              } catch (e) { console.log(date, "ERR", e.message); }
-            }
-          })();'
         env:
-          KICKOFF_KEY: ${{ secrets.KICKOFF_KEY }}
+          BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
+        run: node -e '
+          const BASE="https://api.bigballsdata.com/v1";
+          const KEY=process.env.BIGBALLS_KEY;
+          async function call(qs){
+            const r=await fetch(BASE+"/matches?"+qs,{headers:{Authorization:"Bearer "+KEY},signal:AbortSignal.timeout(10000)});
+            const d=await r.json().catch(()=>null);
+            const rows=(d&&d.data)||[];
+            const src=(d&&d.meta&&d.meta.source)||"?";
+            const st={};rows.forEach(m=>{const s=String(m.status||"").toLowerCase();st[s]=(st[s]||0)+1});
+            console.log(qs,"->",r.status,"rows",rows.length,"src",src,"statuses",JSON.stringify(st));
+          }
+          (async()=>{
+            await call("sport=football&date=2026-12-30");
+            await call("sport=football&date=2026-12-30&status=finished");
+            await call("sport=football&date=2026-12-30&status=live");
+            await call("sport=football&date=2026-12-30&limit=200");
+            await call("sport=football&date=2026-12-30&limit=200&offset=200");
+          })().catch(e=>{console.log("ERR",e.message)});
+        '
