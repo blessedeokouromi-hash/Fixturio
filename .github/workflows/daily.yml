@@ -31,6 +31,11 @@ jobs:
         run: node scripts/stats-collect-hly.js && node scripts/player-stats-engine.js
         env:
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+      - name: Collect injuries and suspensions (api-sports, dormant until the key recovers)
+        continue-on-error: true
+        run: node scripts/injuries-collect.js
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
       - name: Live-score alerts
         continue-on-error: true
