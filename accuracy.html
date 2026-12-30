@@ -106,6 +106,17 @@ Promise.all([
       +statCard(m.brier!=null?(m.brier/100).toFixed(3):"-","Brier score, lower is better (0 is perfect)")
       +'</div></div>';
   }
+  var ex=t.extras;
+  if(ex&&ex.families&&ex.families.length){
+    out+='<div class="card"><h2>Extra markets record</h2><p>The newer markets on match pages (team shots, corners, cards, half-based markets, 1 Up), graded the next day like everything else. Where a result cannot be verified from stored records the line is left ungraded rather than guessed, and a 1 Up counts only leads visible at half-time or full-time, so its recorded rate runs slightly low.</p>'
+      +'<div class="stats">'
+      +statCard(ex.rate!=null?ex.rate+"%":"-",ex.won+" won / "+ex.lost+" lost across all extra markets")
+      +ex.families.map(function(f){return statCard(f.rate!=null?f.rate+"%":"-",esc(f.name)+": "+f.won+" won / "+f.lost+" lost");}).join("")
+      +'</div></div>';
+  }
+  else if(ex){
+    out+='<div class="card"><h2>Extra markets record</h2><p>The newer markets shown on match pages start being graded tomorrow. Nothing is shown here until real results land; no placeholder numbers.</p></div>';
+  }
   if(g&&g.days&&g.days.length){
     var acca=g.days.filter(function(d){return d.acca&&d.acca.result;});
     if(acca.length){
