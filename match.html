@@ -264,7 +264,7 @@ function render(){
   const h=m.teams.home,a=m.teams.away,pred=p?p[mid]:null;
   window.fxTMeta={id:String(midNum||mid),home:h.name,away:a.name,lg:m.league?m.league.name:"",cty:m.league&&m.league.country?m.league.country:"",ko:m.fixture&&m.fixture.date?m.fixture.date:""};
   document.title=h.name+" vs "+a.name+" | Fixturio";
-  let html='<div class="hero"><div class="lg2">'+(m.league.logo?'<img src="'+esc(m.league.logo)+'" alt="" loading="lazy">':'')+esc(m.league.name)+" · "+esc(m.league.country)+" · "+tm(m.fixture.date)+'</div>';
+  let html='<div class="hero"><div class="lg2">'+(m.league.logo?'<img src="'+esc(m.league.logo)+'" alt="" loading="lazy">':'')+[m.league.name,m.league.country].filter(Boolean).map(function(x){return esc(x);}).join(" · ")+" · "+tm(m.fixture.date)+'</div>';
   html+='<div class="trow"><div class="t">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':"")+"<b>"+esc(h.name)+"</b></div>";
   html+='<div id="hscore" class="score'+(LIVE.includes(m.fixture.status.short)?" live":"")+'">'+(m.goals.home===null?"v":m.goals.home+" – "+m.goals.away)+'<small id="hstat">'+esc(stTxt())+'</small></div>';
   html+='<div class="t">'+(a.logo?'<img src="'+esc(a.logo)+'" alt="">':"")+"<b>"+esc(a.name)+"</b></div></div>";
@@ -510,7 +510,7 @@ function loadOdds(){
     }
     const o={};
     dm.markets.forEach(mk=>{
-      if(mk.kind!=="single")return;
+      if(mk.kind!=="single"||mk.odd==null)return;
       const n=String(mk.market||"").toLowerCase();
       if(n.indexOf("home win")===0)o.h=mk.odd;
       else if(n.indexOf("draw")===0)o.d=mk.odd;
