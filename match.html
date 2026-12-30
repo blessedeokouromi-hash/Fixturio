@@ -314,6 +314,7 @@ function render(){
   html+='<div class="card hidden" id="pstand"></div>';
   html+='<div class="card hidden" id="pwatch"></div>';
   html+='<div class="card hidden" id="odds"></div>';
+  html+='<div class="card hidden" id="extras"></div>';
   html+='<div class="bet-cta" data-cta="match"></div>';
   html+='<div class="card hidden" id="info"></div>';
   html+='</div>';
@@ -492,9 +493,21 @@ function loadVote(){
 function loadOdds(){
   fetch("/daily.json").then(r=>r.ok?r.json():null).then(d=>{
     if(!d||!d.matches)return;
-    const dm=d.matches.find(x=>x.id===+midNum);
+    const dm=d.matches.find(x=>x.id===+midNum)||(m&&d.matches.find(x=>norm2(x.home)===norm2(m.teams.home.name)&&norm2(x.away)===norm2(m.teams.away.name)));
     if(!dm||!dm.markets)return;
     info=dm;
+    const exEl=$("extras");
+    if(exEl){
+      const ex=dm.markets.filter(mk=>mk.tag==="extra");
+      if(ex.length){
+        exEl.innerHTML='<h3>Extra markets</h3>'+ex.map(function(mk){
+          const pct=Math.round(mk.prob*100);
+          const sub=(mk.note?esc(mk.note)+" \u00B7 ":"")+(mk.n?mk.n+" matches on file":"estimate");
+          return '<div class="mrow"><span class="nm">'+esc(mk.market)+'<small style="display:block;color:var(--mu);font-weight:500;font-size:11px">'+sub+'</small></span><span class="pv">'+pct+'%</span></div>';
+        }).join("")+'<p class="note">Probabilities from our own results bank for this league, sample size with each line. We do not publish bookmaker odds for these markets yet. Estimates, not guarantees.</p>';
+        exEl.classList.remove("hidden");
+      }
+    }
     const o={};
     dm.markets.forEach(mk=>{
       if(mk.kind!=="single")return;

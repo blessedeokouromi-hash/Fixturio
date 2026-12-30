@@ -94,7 +94,118 @@ function grade(market, h, a) {
     return { match: p.match, market: p.market, probability: p.probability, result, score };
   });
 
-  hist.days.push({ date: old.date, won, lost, voided, picks });
+  // ---- Extra-markets ledger: grade every displayed extra market (team
+  // shots/corners/cards, half-based markets, 1 Up) against the same results
+  // response, so no extra API calls are spent. Half-time comes from the
+  // archive's score.halftime when the source stored it; without it the
+  // half-based lines stay void rather than guessed. Stats lines join the
+  // banked Highlightly match statistics by team names and stay void when the
+  // finished match is not banked yet. A 1 Up is won when the team led at
+  // half-time or full-time; a brief mid-half lead these records cannot see
+  // stays ungraded, never counted a loss.
+  const htScore = (m) => {
+    const sc = m.score || {};
+    if (sc.halftime && sc.halftime.home != null && sc.halftime.away != null) return [sc.halftime.home, sc.halftime.away];
+    return null;
+  };
+  const ftScore2 = (m) => {
+    const ft = (m.score && m.score.fulltime && m.score.fulltime.home !== null) ? m.score.fulltime : m.goals;
+    return ft && ft.home != null && ft.away != null ? [ft.home, ft.away] : null;
+  };
+  const statBank = {};
+  try {
+    const sb = JSON.parse(fs.readFileSync("data/store-stats-hly.json", "utf8"));
+    Object.values(sb.matches || {}).forEach((v) => {
+      if (v && v.home && v.away && v.ht && v.at) statBank[normName(v.home) + "|" + normName(v.away)] = { ht: v.ht, at: v.at };
+    });
+  } catch (e) {}
+  const sideOf = (tName, m) => {
+    const t = normName(tName || "");
+    if (t === normName(m.teams && m.teams.home && m.teams.home.name)) return "h";
+    if (t === normName(m.teams && m.teams.away && m.teams.away.name)) return "a";
+    return null;
+  };
+  const gradeExtra = (market, m, st) => {
+    const ft = ftScore2(m), ht = htScore(m);
+    let x;
+    if ((x = market.match(/^(First|Second) half to score more goals$/i))) {
+      if (!ht || !ft) return null;
+      return x[1].toLowerCase() === "first" ? ht[0] > ht[1] : (ft[0] - ht[0]) > (ft[1] - ht[1]);
+    }
+    if (market.indexOf("Equal goals in both halves") === 0) {
+      if (!ht || !ft) return null;
+      return (ft[0] - ht[0]) === (ft[1] - ht[1]);
+    }
+    if ((x = market.match(/^(First|Second) half (over|under) ([0-9.]+) goals$/i))) {
+      if (!ht || !ft) return null;
+      const seg = x[1].toLowerCase() === "first" ? ht : [ft[0] - ht[0], ft[1] - ht[1]];
+      const tot = seg[0] + seg[1], ln = parseFloat(x[3]);
+      return x[2].toLowerCase() === "over" ? tot > ln : tot < ln;
+    }
+    if ((x = market.match(/^(.*) to win either half$/i))) {
+      if (!ft) return null;
+      const side = sideOf(x[1], m);
+      if (!side) return null;
+      const my = side === "h" ? ft[0] : ft[1], op = side === "h" ? ft[1] : ft[0];
+      if (my > op) return true; // winning at full time means leading in the second half
+      if (!ht) return null;
+      const mh = side === "h" ? ht[0] : ht[1], oh = side === "h" ? ht[1] : ht[0];
+      return mh > oh;
+    }
+    if ((x = market.match(/^(.*) to lead by 1\+ goal at any time \(1 Up\)$/i))) {
+      if (!ft) return null;
+      const side = sideOf(x[1], m);
+      if (!side) return null;
+      const my = side === "h" ? ft[0] : ft[1], op = side === "h" ? ft[1] : ft[0];
+      if (my > op) return true; // won by any margin: a 1-goal lead existed
+      if (!ht) return null;
+      const mh = side === "h" ? ht[0] : ht[1], oh = side === "h" ? ht[1] : ht[0];
+      return mh > oh ? true : null; // trailing at both checkpoints: unverifiable, not a loss
+    }
+    // stats lines: team shots / shots on target / corners / cards
+    if (st) {
+      const side = sideOf(market.split(" over ")[0].split(" under ")[0], m);
+      if (!side) return null;
+      const mine = side === "h" ? st.ht : st.at;
+      if (!mine) return null;
+      let key = null, val = null;
+      if (market.indexOf("shots on target") >= 0) { key = "sot"; val = mine.sot; }
+      else if (market.indexOf(" shots") >= 0) { key = "shots"; val = mine.shots; }
+      else if (market.indexOf("corners") >= 0) { key = "corners"; val = mine.corners; }
+      else if (market.indexOf("cards") >= 0) { key = "yellow"; val = mine.yellow; }
+      if (key === null || val == null) return null;
+      const ln = parseFloat((market.match(/(?:over|under) ([0-9.]+) /) || [])[1]);
+      if (!Number.isFinite(ln)) return null;
+      return market.indexOf(" over ") >= 0 ? val > ln : val < ln;
+    }
+    return null;
+  };
+  const extras = [];
+  (old.matches || []).forEach((mm) => {
+    const ex = (mm.markets || []).filter((k) => k && k.tag === "extra");
+    if (!ex.length) return;
+    const m = byName[normName(mm.home) + "|" + normName(mm.away)];
+    if (!m || FIN.indexOf(m.fixture.status.short) < 0) return;
+    let st = statBank[normName(mm.home) + "|" + normName(mm.away)] || null;
+    if (!st) {
+      const hN = normName(mm.home), aN = normName(mm.away);
+      for (const k of Object.keys(statBank)) {
+        const pr = k.split("|");
+        if ((pr[0] === hN && pr[1] === aN) || (pr[0] === aN && pr[1] === hN)) { st = statBank[k]; break; }
+        if (!st && ((pr[0].indexOf(hN) >= 0 || hN.indexOf(pr[0]) >= 0) && (pr[1].indexOf(aN) >= 0 || aN.indexOf(pr[1]) >= 0))) { st = statBank[k]; break; }
+      }
+    }
+    ex.forEach((k) => {
+      const ok = gradeExtra(k.market, m, st);
+      const ft = ftScore2(m);
+      extras.push({ match: mm.home + " vs " + mm.away, market: k.market, probability: k.prob, n: k.n || null, result: ok === null ? "void" : (ok ? "won" : "lost"), score: ft ? ft[0] + "-" + ft[1] : null });
+    });
+  });
+  let exWon = 0, exLost = 0;
+  extras.forEach((x) => { if (x.result === "won") exWon++; else if (x.result === "lost") exLost++; });
+  if (extras.length) console.log("Extra markets graded: " + exWon + " won, " + exLost + " lost, " + (extras.length - exWon - exLost) + " void");
+
+  hist.days.push({ date: old.date, won, lost, voided, picks, extras, exWon, exLost });
   hist.days = hist.days.slice(-60);
   fs.writeFileSync("history.json", JSON.stringify(hist));
   // Public performance tracker, computed here in the daily job and served as a
@@ -106,8 +217,27 @@ function grade(market, h, a) {
     days.forEach(d => { w += d.won; l += d.lost; });
     return { won: w, lost: l, rate: (w + l) ? Math.round(w * 100 / (w + l)) : null };
   };
+  const exAgg = {};
+  hist.days.forEach((d) => (d.extras || []).forEach((x) => {
+    if (x.result === "void") return;
+    const f =
+      /half to score more goals|Equal goals in both halves/i.test(x.market) ? "Halves comparison" :
+      /(First|Second) half (over|under)/i.test(x.market) ? "Half goals" :
+      /to win either half/i.test(x.market) ? "Win either half" :
+      /1 Up/i.test(x.market) ? "1 Up" :
+      /shots on target/i.test(x.market) ? "Shots on target" :
+      /shots/i.test(x.market) ? "Shots" :
+      /corners/i.test(x.market) ? "Corners" :
+      /cards/i.test(x.market) ? "Cards" : "Other";
+    const o = exAgg[f] || (exAgg[f] = { won: 0, lost: 0 });
+    o[x.result === "won" ? "won" : "lost"]++;
+  }));
+  const fams = Object.keys(exAgg).map((k) => ({ name: k, won: exAgg[k].won, lost: exAgg[k].lost, rate: exAgg[k].won + exAgg[k].lost ? Math.round(exAgg[k].won * 100 / (exAgg[k].won + exAgg[k].lost)) : null }));
+  let exAllW = 0, exAllL = 0; fams.forEach((f) => { exAllW += f.won; exAllL += f.lost; });
+  const extrasAgg = { won: exAllW, lost: exAllL, rate: exAllW + exAllL ? Math.round(exAllW * 100 / (exAllW + exAllL)) : null, families: fams };
   fs.writeFileSync("track.json", JSON.stringify({
     updated: new Date().toISOString(),
+    extras: extrasAgg,
     d7: rate(hist.days.filter(d => d.date >= iso(now - 6 * 864e5))),
     d30: rate(hist.days.filter(d => d.date >= iso(now - 29 * 864e5))),
     days: hist.days.length,
