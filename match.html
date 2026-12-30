@@ -192,7 +192,7 @@ const USP=new URLSearchParams(location.search);
 const mid=USP.get("id")||"";
 const midNum=mid.replace(/\D/g,"");
 const qHome=USP.get("h")||"",qAway=USP.get("a")||"";
-let m=null,p=null,info=null;
+let m=null,p=null,info=null;var uShown=false;
 
 function star(){
   if(!midNum){msg("Saving needs a signed-in match page from the dashboard.");return;}
@@ -254,7 +254,7 @@ function tm(t){return new Date(t).toLocaleTimeString([],{timeZone:(window.FXTZ?F
 function stTxt(){const s=m.fixture.status.short;if(s==="HT")return "Half time";if(LIVE.includes(s))return (m.fixture.status.elapsed||"")+"′ live";if(s==="NS")return "Kick-off "+tm(m.fixture.date);if(s==="FT")return "Full time";return s;}
 
 function render(){
-  if(!m){$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';uRender();return;}
+  if(!m){if(!uShown)$("app").innerHTML='<p class="msg">'+(searchDone?"This match is not in our coverage for today or the neighbouring days.":"Loading match\u2026")+'</p>';uRender();return;}
   const h=m.teams.home,a=m.teams.away,pred=p?p[mid]:null;
   window.fxTMeta={id:String(midNum||mid),home:h.name,away:a.name,lg:m.league?m.league.name:"",cty:m.league&&m.league.country?m.league.country:"",ko:m.fixture&&m.fixture.date?m.fixture.date:""};
   document.title=h.name+" vs "+a.name+" | Fixturio";
@@ -720,6 +720,7 @@ fetch("/data/universal-preds.json").then(function(r){return r.ok?r.json():null;}
     try{document.title=hn+" vs "+an+" | Fixturio";}catch(e){}
     var ktx=koTxt(p);
     var hdr='<div class="hero"><div class="lg2">'+esc(p.ln||"")+(p.cn?" · "+esc(p.cn):"")+(ktx?" · "+ktx:"")+'</div><div class="trow"><div class="t"><b>'+esc(hn)+'</b></div><div class="score">v</div><div class="t"><b>'+esc(an)+'</b></div></div><p class="note" style="text-align:center">Engine pick. Live score, stats and line-ups are not tracked for this fixture yet.</p></div>';
+    uShown=true;
     document.getElementById("app").innerHTML=hdr+'<div class="card"><h3>Universal engine analysis</h3>'+inner+'</div>';
   }
 if(window.slipRepaint)slipRepaint();
