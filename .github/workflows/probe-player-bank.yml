@@ -1,0 +1,30 @@
+name: Player data bank
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect player stats (Highlightly)
+        run: node scripts/stats-collect-hly.js
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+      - name: Fold into per-player averages
+        run: node scripts/player-stats-engine.js
+      - name: Commit banked data
+        run: |
+          git config user.name "fixturio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/store-player.json data/player-stats.json player-stats.json
+          git commit -m "Bank player stats" || echo "No changes"
+          git pull --rebase origin main || true
+          git push
