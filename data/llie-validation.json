@@ -1,64 +1,64 @@
 {
- "generated": "2026-12-29T05:09:53.325Z",
+ "generated": "2026-12-30T00:28:31.229Z",
  "method": "walk-forward: each match graded with a model fitted only on earlier matches of the same competition; competitions need 5+ prior matches",
  "per_comp": {
   "eng-championship": {
-   "n": 78,
+   "n": 89,
    "markets": {
     "1X2": {
-     "n": 78,
-     "hits": 33,
-     "acc": 0.423
+     "n": 89,
+     "hits": 39,
+     "acc": 0.438
     },
     "O2.5": {
-     "n": 78,
-     "hits": 45,
-     "acc": 0.577
+     "n": 89,
+     "hits": 49,
+     "acc": 0.551
     },
     "BTTS": {
-     "n": 78,
-     "hits": 40,
-     "acc": 0.513
+     "n": 89,
+     "hits": 48,
+     "acc": 0.539
     }
    }
   },
   "eng-league-one": {
-   "n": 66,
+   "n": 78,
    "markets": {
     "1X2": {
-     "n": 66,
-     "hits": 35,
-     "acc": 0.53
+     "n": 78,
+     "hits": 41,
+     "acc": 0.526
     },
     "O2.5": {
-     "n": 66,
-     "hits": 37,
-     "acc": 0.561
+     "n": 78,
+     "hits": 44,
+     "acc": 0.564
     },
     "BTTS": {
-     "n": 66,
-     "hits": 33,
-     "acc": 0.5
+     "n": 78,
+     "hits": 41,
+     "acc": 0.526
     }
    }
   },
   "eng-league-two": {
-   "n": 64,
+   "n": 76,
    "markets": {
     "1X2": {
-     "n": 64,
-     "hits": 26,
-     "acc": 0.406
+     "n": 76,
+     "hits": 30,
+     "acc": 0.395
     },
     "O2.5": {
-     "n": 64,
-     "hits": 34,
-     "acc": 0.531
+     "n": 76,
+     "hits": 36,
+     "acc": 0.474
     },
     "BTTS": {
-     "n": 64,
-     "hits": 37,
-     "acc": 0.578
+     "n": 76,
+     "hits": 42,
+     "acc": 0.553
     }
    }
   },
@@ -264,22 +264,22 @@
   }
  },
  "overall": {
-  "n": 487,
+  "n": 522,
   "markets": {
    "1X2": {
-    "n": 487,
-    "hits": 227,
+    "n": 522,
+    "hits": 243,
     "acc": 0.466
    },
    "O2.5": {
-    "n": 487,
-    "hits": 268,
-    "acc": 0.55
+    "n": 522,
+    "hits": 281,
+    "acc": 0.538
    },
    "BTTS": {
-    "n": 487,
-    "hits": 250,
-    "acc": 0.513
+    "n": 522,
+    "hits": 271,
+    "acc": 0.519
    }
   }
  }
