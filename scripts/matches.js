@@ -37,7 +37,10 @@ async function api(path) {
     const FIN = ["FT", "AET", "PEN"];
     const archOk = arch && arch.date === date && arch.response && arch.response.length &&
       (o > 0 || arch.response.some(m => m && m.fixture && m.fixture.status && FIN.indexOf(m.fixture.status.short) >= 0));
-    if (Math.abs(o) <= 1 && KEY) {
+    // Also refetch a past day whose archive carries no finished scores
+    // (an outage gap): one api-sports call heals the archive, after which
+    // archOk turns true and the extra call stops.
+    if ((Math.abs(o) <= 1 || (o < 0 && !archOk)) && KEY) {
       const d = await api("/fixtures?date=" + date);
       if (d.errors && Object.keys(d.errors).length) {
         console.log("Skipped " + date + " (api-sports): " + JSON.stringify(d.errors));
