@@ -10,7 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Probe
+      - name: Stats collector test
         env:
           BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
-        run: node scripts/probe-bbs-day.js 2026-12-30
+          STATS_DAYS: 14
+          STATS_CAP: 40
+        run: node scripts/stats-collect-bbs.js && node scripts/stats-engine.js
