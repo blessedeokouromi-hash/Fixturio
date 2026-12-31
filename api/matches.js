@@ -3,6 +3,24 @@
 // costs one extra refresh.
 const RESCUE = module.exports._rescue || (module.exports._rescue = { map: {} });
 
+// League-country rescue: BigBalls and KickoffAPI rows carry no country, which
+// blanked the country labels under every league card once api-sports was
+// suspended. data/league-countries.json is a league-name to country map
+// banked from api-sports history, unambiguous names only: a name seen in two
+// countries stays blank, never guessed.
+let LG_COUNTRIES = null;
+try { LG_COUNTRIES = require("../data/league-countries.json"); } catch (e) {}
+function normLeagueKey(s) {
+  let t = String(s || "");
+  try { t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+  return t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function leagueCountry(name) {
+  if (!LG_COUNTRIES) return "";
+  const k = normLeagueKey(name);
+  return (k && LG_COUNTRIES[k]) || "";
+}
+
 module.exports = async (req, res) => {
   try {
     const now = new Date();
@@ -20,6 +38,10 @@ module.exports = async (req, res) => {
     function addLeagueLogos(j) {
       if (j && Array.isArray(j.response)) j.response.forEach(function (m) {
         const lg = m.league || {};
+        if (!lg.country && lg.name) {
+          const lc = leagueCountry(lg.name);
+          if (lc) lg.country = lc;
+        }
         if (!lg.logo && typeof lg.id === "string" && lg.id.indexOf("lg_") === 0) {
           lg.logo = "https://images.kickoffapi.com/images/leagues/" + lg.id + ".webp?format=webp";
         }
