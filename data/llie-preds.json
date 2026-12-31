@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T15:45:21.744Z",
- "date": "2026-12-30",
+ "generated": "2026-12-31T00:29:12.181Z",
+ "date": "2026-12-31",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -28,10 +28,1046 @@
   }
  },
  "counts": {
-  "fixtures_matched": 0,
+  "fixtures_matched": 30,
   "cup_excluded": 0,
-  "with_pick": 0
+  "with_pick": 15
  },
- "picks": [],
+ "picks": [
+  {
+   "id": "fx_suqjFvV1a9dT",
+   "nm": [
+    "Bromley",
+    "Stevenage"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 0.98,
+    "la": 0.719
+   },
+   "probs": {
+    "pH": 0.3982,
+    "pD": 0.3491,
+    "pA": 0.2527,
+    "pO25": 0.2426,
+    "pU25": 0.7574,
+    "pBttsY": 0.3268,
+    "pBttsN": 0.6732
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.7574,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_Tq1ReG29ssIF",
+   "nm": [
+    "Swindon Town",
+    "Crawley Town"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.822,
+    "la": 0.886
+   },
+   "probs": {
+    "pH": 0.3058,
+    "pD": 0.3525,
+    "pA": 0.3417,
+    "pO25": 0.2449,
+    "pU25": 0.7551,
+    "pBttsY": 0.336,
+    "pBttsN": 0.664
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.7551,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_T3grtn8MKinG",
+   "nm": [
+    "Southampton",
+    "Cardiff"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-2, 2-1",
+   "model": {
+    "lh": 1.836,
+    "la": 2.035
+   },
+   "probs": {
+    "pH": 0.3522,
+    "pD": 0.2176,
+    "pA": 0.4302,
+    "pO25": 0.7423,
+    "pU25": 0.2577,
+    "pBttsY": 0.7346,
+    "pBttsN": 0.2654
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.7423,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_NghhP8WiIhLf",
+   "nm": [
+    "Bristol City",
+    "West Ham"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-2, 0-1",
+   "model": {
+    "lh": 0.481,
+    "la": 1.852
+   },
+   "probs": {
+    "pH": 0.0838,
+    "pD": 0.2133,
+    "pA": 0.7029,
+    "pO25": 0.4125,
+    "pU25": 0.5875,
+    "pBttsY": 0.326,
+    "pBttsN": 0.674
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.7029,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.438,
+     "validated_n": 89
+    }
+   },
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_OQLNcLXnoUCU",
+   "nm": [
+    "Accrington ST",
+    "Shrewsbury"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 2.407,
+    "la": 1.038
+   },
+   "probs": {
+    "pH": 0.6718,
+    "pD": 0.1857,
+    "pA": 0.1425,
+    "pO25": 0.6689,
+    "pU25": 0.3311,
+    "pBttsY": 0.5918,
+    "pBttsN": 0.4082
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.6718,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.395,
+     "validated_n": 76
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_TIf8S4vKNN8a",
+   "nm": [
+    "Blackpool",
+    "Doncaster"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 0-1",
+   "model": {
+    "lh": 0.587,
+    "la": 1.502
+   },
+   "probs": {
+    "pH": 0.1387,
+    "pD": 0.2704,
+    "pA": 0.5909,
+    "pO25": 0.3475,
+    "pU25": 0.6525,
+    "pBttsY": 0.3507,
+    "pBttsN": 0.6493
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6525,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_LTe9SvJtBJJh",
+   "nm": [
+    "Reading",
+    "Milton Keynes Dons"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.87,
+    "la": 1.424
+   },
+   "probs": {
+    "pH": 0.476,
+    "pD": 0.2347,
+    "pA": 0.2894,
+    "pO25": 0.6393,
+    "pU25": 0.3607,
+    "pBttsY": 0.6471,
+    "pBttsN": 0.3529
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6471,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.526,
+     "validated_n": 78
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 6,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_IV6n6lVFbieM",
+   "nm": [
+    "Newport County",
+    "Barnet"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.207,
+    "la": 0.944
+   },
+   "probs": {
+    "pH": 0.4139,
+    "pD": 0.3052,
+    "pA": 0.2809,
+    "pO25": 0.364,
+    "pU25": 0.636,
+    "pBttsY": 0.4348,
+    "pBttsN": 0.5652
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.636,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_xyxDoB-vaztl",
+   "nm": [
+    "York",
+    "Salford City"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.728,
+    "la": 1.439
+   },
+   "probs": {
+    "pH": 0.4402,
+    "pD": 0.2435,
+    "pA": 0.3163,
+    "pO25": 0.6132,
+    "pU25": 0.3868,
+    "pBttsY": 0.6326,
+    "pBttsN": 0.3674
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6326,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.553,
+     "validated_n": 76
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_6C0gPe-Edth4",
+   "nm": [
+    "Birmingham",
+    "Portsmouth"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-2",
+   "model": {
+    "lh": 1.659,
+    "la": 1.46
+   },
+   "probs": {
+    "pH": 0.4193,
+    "pD": 0.2472,
+    "pA": 0.3335,
+    "pO25": 0.6029,
+    "pU25": 0.3971,
+    "pBttsY": 0.627,
+    "pBttsN": 0.373
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.627,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.539,
+     "validated_n": 89
+    }
+   },
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_EdkPMmxTPdmg",
+   "nm": [
+    "Crewe",
+    "Oldham"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.752,
+    "la": 1.371
+   },
+   "probs": {
+    "pH": 0.4601,
+    "pD": 0.2436,
+    "pA": 0.2963,
+    "pO25": 0.6036,
+    "pU25": 0.3964,
+    "pBttsY": 0.6219,
+    "pBttsN": 0.3781
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6219,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.553,
+     "validated_n": 76
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_-UzAAgVoV9Nt",
+   "nm": [
+    "Wigan",
+    "Bradford"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 0-1",
+   "model": {
+    "lh": 0.924,
+    "la": 1.322
+   },
+   "probs": {
+    "pH": 0.2549,
+    "pD": 0.2933,
+    "pA": 0.4518,
+    "pO25": 0.3895,
+    "pU25": 0.6105,
+    "pBttsY": 0.4487,
+    "pBttsN": 0.5513
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6105,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_em3Myc9nCZ5G",
+   "nm": [
+    "Derby",
+    "Blackburn"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 0-1",
+   "model": {
+    "lh": 1.111,
+    "la": 1.166
+   },
+   "probs": {
+    "pH": 0.337,
+    "pD": 0.2986,
+    "pA": 0.3644,
+    "pO25": 0.3977,
+    "pU25": 0.6023,
+    "pBttsY": 0.4683,
+    "pBttsN": 0.5317
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6023,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_sxbnmVsGahPf",
+   "nm": [
+    "Burnley",
+    "Sheffield Utd"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.023,
+    "la": 1.903
+   },
+   "probs": {
+    "pH": 0.1945,
+    "pD": 0.2317,
+    "pA": 0.5739,
+    "pO25": 0.5601,
+    "pU25": 0.4399,
+    "pBttsY": 0.5503,
+    "pBttsN": 0.4497
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.5739,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.438,
+     "validated_n": 89
+    }
+   },
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_3jDaBCiCiYPX",
+   "nm": [
+    "Walsall",
+    "Cheltenham"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.934,
+    "la": 1.09
+   },
+   "probs": {
+    "pH": 0.5651,
+    "pD": 0.2298,
+    "pA": 0.2051,
+    "pO25": 0.5821,
+    "pU25": 0.4179,
+    "pBttsY": 0.5728,
+    "pBttsN": 0.4272
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.5651,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.395,
+     "validated_n": 76
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 9,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_Ys59QtXSUVUy",
+   "nm": [
+    "Millwall",
+    "Wolves"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.107,
+    "la": 1.458
+   },
+   "probs": {
+    "pH": 0.281,
+    "pD": 0.2735,
+    "pA": 0.4455,
+    "pO25": 0.4728,
+    "pU25": 0.5272,
+    "pBttsY": 0.5199,
+    "pBttsN": 0.4801
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_0U3AMKgqUJaa",
+   "nm": [
+    "West Brom",
+    "Stoke City"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-2, 0-1",
+   "model": {
+    "lh": 1.039,
+    "la": 1.458
+   },
+   "probs": {
+    "pH": 0.263,
+    "pD": 0.2755,
+    "pA": 0.4615,
+    "pO25": 0.4553,
+    "pU25": 0.5447,
+    "pBttsY": 0.5019,
+    "pBttsN": 0.4981
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 8,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_GbMHsoWdG_Sx",
+   "nm": [
+    "Watford",
+    "QPR"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.322,
+    "la": 1.573
+   },
+   "probs": {
+    "pH": 0.3153,
+    "pD": 0.2573,
+    "pA": 0.4274,
+    "pO25": 0.553,
+    "pU25": 0.447,
+    "pBttsY": 0.5871,
+    "pBttsN": 0.4129
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_PEDz8L2lLep6",
+   "nm": [
+    "Wrexham",
+    "Bolton"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.311,
+    "la": 1.15
+   },
+   "probs": {
+    "pH": 0.3964,
+    "pD": 0.2843,
+    "pA": 0.3193,
+    "pO25": 0.4463,
+    "pU25": 0.5537,
+    "pBttsY": 0.5057,
+    "pBttsN": 0.4943
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 8,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_Us16QdEBSb1G",
+   "nm": [
+    "Wycombe",
+    "Leicester"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.376,
+    "la": 1.457
+   },
+   "probs": {
+    "pH": 0.3505,
+    "pD": 0.2626,
+    "pA": 0.3868,
+    "pO25": 0.5385,
+    "pU25": 0.4615,
+    "pBttsY": 0.5793,
+    "pBttsN": 0.4207
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 8,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_UUNpqLVbyMIg",
+   "nm": [
+    "Barnsley",
+    "Notts County"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 0.84,
+    "la": 1.559
+   },
+   "probs": {
+    "pH": 0.1962,
+    "pD": 0.2668,
+    "pA": 0.537,
+    "pO25": 0.4299,
+    "pU25": 0.5701,
+    "pBttsY": 0.4547,
+    "pBttsN": 0.5453
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 9,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_R2HzOoqRQesj",
+   "nm": [
+    "Sheffield Wednesday",
+    "Huddersfield"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.242,
+    "la": 1.457
+   },
+   "probs": {
+    "pH": 0.3163,
+    "pD": 0.2687,
+    "pA": 0.415,
+    "pO25": 0.5062,
+    "pU25": 0.4938,
+    "pBttsY": 0.5517,
+    "pBttsN": 0.4483
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 8,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_YIeraxi5IesM",
+   "nm": [
+    "AFC Wimbledon",
+    "Peterborough"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-2, 2-1",
+   "model": {
+    "lh": 1.13,
+    "la": 1.745
+   },
+   "probs": {
+    "pH": 0.2407,
+    "pD": 0.2472,
+    "pA": 0.5121,
+    "pO25": 0.5484,
+    "pU25": 0.4516,
+    "pBttsY": 0.5644,
+    "pBttsN": 0.4356
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_ZIj8UUJR7i4s",
+   "nm": [
+    "Leyton Orient",
+    "Oxford United"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.49,
+    "la": 1.402
+   },
+   "probs": {
+    "pH": 0.3899,
+    "pD": 0.2594,
+    "pA": 0.3507,
+    "pO25": 0.5523,
+    "pU25": 0.4477,
+    "pBttsY": 0.5899,
+    "pBttsN": 0.4101
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 8,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_Wsz9ngT0Utab",
+   "nm": [
+    "Swansea",
+    "Charlton"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.602,
+    "la": 1.058
+   },
+   "probs": {
+    "pH": 0.4939,
+    "pD": 0.2612,
+    "pA": 0.2449,
+    "pO25": 0.4965,
+    "pU25": 0.5035,
+    "pBttsY": 0.5272,
+    "pBttsN": 0.4728
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 10,
+    "away_matches": 9
+   }
+  },
+  {
+   "id": "fx_uykY19t5HUng",
+   "nm": [
+    "Colchester",
+    "Rotherham"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 1.83,
+    "la": 1.2
+   },
+   "probs": {
+    "pH": 0.516,
+    "pD": 0.2396,
+    "pA": 0.2444,
+    "pO25": 0.5834,
+    "pU25": 0.4166,
+    "pBttsY": 0.592,
+    "pBttsN": 0.408
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 8,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_aqUxZNbAtb1m",
+   "nm": [
+    "Middlesbrough",
+    "Preston"
+   ],
+   "lg": "championship",
+   "comp": "eng-championship",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-2, 2-1",
+   "model": {
+    "lh": 1.399,
+    "la": 1.208
+   },
+   "probs": {
+    "pH": 0.4075,
+    "pD": 0.2746,
+    "pA": 0.318,
+    "pO25": 0.4832,
+    "pU25": 0.5168,
+    "pBttsY": 0.5343,
+    "pBttsN": 0.4657
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 105,
+    "home_matches": 9,
+    "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_nhAoeDyVsE6s",
+   "nm": [
+    "Grimsby",
+    "Tranmere"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.121,
+    "la": 1.245
+   },
+   "probs": {
+    "pH": 0.3242,
+    "pD": 0.2913,
+    "pA": 0.3845,
+    "pO25": 0.4216,
+    "pU25": 0.5784,
+    "pBttsY": 0.4867,
+    "pBttsN": 0.5133
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_oB2S5F_Cdw0n",
+   "nm": [
+    "Rochdale",
+    "Chesterfield"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.379,
+    "la": 1.495
+   },
+   "probs": {
+    "pH": 0.3439,
+    "pD": 0.2602,
+    "pA": 0.3959,
+    "pO25": 0.548,
+    "pU25": 0.452,
+    "pBttsY": 0.5862,
+    "pBttsN": 0.4138
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_geiY_wUDn0cD",
+   "nm": [
+    "Port Vale",
+    "Fleetwood Town"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-01",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.507,
+    "la": 1.022
+   },
+   "probs": {
+    "pH": 0.4783,
+    "pD": 0.2711,
+    "pA": 0.2506,
+    "pO25": 0.4635,
+    "pU25": 0.5365,
+    "pBttsY": 0.5043,
+    "pBttsN": 0.4957
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 9,
+    "away_matches": 7
+   }
+  }
+ ],
  "cup_excluded": []
 }
