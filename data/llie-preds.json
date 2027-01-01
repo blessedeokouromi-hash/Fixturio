@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T04:31:19.524Z",
- "date": "2026-12-31",
+ "generated": "2027-01-01T00:31:28.676Z",
+ "date": "2027-01-01",
  "model": "llie-dixon-coles-v1 (rho=-0.05, shrinkage K=3, per-competition fit)",
  "confidence_scale": {
   "High": "pick probability >=0.65 and this market's walk-forward accuracy >=62% with enough sample",
@@ -28,11 +28,128 @@
   }
  },
  "counts": {
-  "fixtures_matched": 30,
+  "fixtures_matched": 57,
   "cup_excluded": 0,
-  "with_pick": 15
+  "with_pick": 37
  },
  "picks": [
+  {
+   "id": "fx_NpftvNjst-wA",
+   "nm": [
+    "Clyde",
+    "Stranraer"
+   ],
+   "lg": "leaguetwo",
+   "comp": "sco-league-two",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.824,
+    "la": 2.599
+   },
+   "probs": {
+    "pH": 0.2648,
+    "pD": 0.1903,
+    "pA": 0.5449,
+    "pO25": 0.8176,
+    "pU25": 0.1824,
+    "pBttsY": 0.7791,
+    "pBttsN": 0.2209
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.8176,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 15,
+    "home_matches": 4,
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "fx_fxS4WBGPu27I",
+   "nm": [
+    "Spezia",
+    "Grosseto"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 3.097,
+    "la": 0.838
+   },
+   "probs": {
+    "pH": 0.8145,
+    "pD": 0.1195,
+    "pA": 0.066,
+    "pO25": 0.752,
+    "pU25": 0.248,
+    "pBttsY": 0.5441,
+    "pBttsN": 0.4559
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.8145,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.405,
+     "validated_n": 126
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_lIRYBherWg8b",
+   "nm": [
+    "East Fife",
+    "Hamilton Academical"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.406,
+    "la": 2.129
+   },
+   "probs": {
+    "pH": 0.0547,
+    "pD": 0.171,
+    "pA": 0.7744,
+    "pO25": 0.465,
+    "pU25": 0.535,
+    "pBttsY": 0.2974,
+    "pBttsN": 0.7026
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.7744,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.619,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 26,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
   {
    "id": "fx_suqjFvV1a9dT",
    "nm": [
@@ -42,7 +159,7 @@
    "lg": "leagueone",
    "comp": "eng-league-one",
    "kd": "2027-01-01",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
     "lh": 0.98,
     "la": 0.719
@@ -112,6 +229,45 @@
    }
   },
   {
+   "id": "fx_xr-fHYqEioMV",
+   "nm": [
+    "Inverness CT",
+    "Dunfermline"
+   ],
+   "lg": "championship",
+   "comp": "sco-championship",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.704,
+    "la": 1.019
+   },
+   "probs": {
+    "pH": 0.2408,
+    "pD": 0.3444,
+    "pA": 0.4148,
+    "pO25": 0.2487,
+    "pU25": 0.7513,
+    "pBttsY": 0.3293,
+    "pBttsN": 0.6707
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.7513,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 4,
+    "away_matches": 5
+   }
+  },
+  {
    "id": "fx_T3grtn8MKinG",
    "nm": [
     "Southampton",
@@ -148,6 +304,84 @@
     "comp_matches": 105,
     "home_matches": 9,
     "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_taoi2jk7Fgpz",
+   "nm": [
+    "Torres",
+    "Livorno"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.153,
+    "la": 0.724
+   },
+   "probs": {
+    "pH": 0.4528,
+    "pD": 0.3228,
+    "pA": 0.2243,
+    "pO25": 0.2901,
+    "pU25": 0.7099,
+    "pBttsY": 0.3589,
+    "pBttsN": 0.6411
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.7099,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 6,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_S2umapiOpX9f",
+   "nm": [
+    "Northampton",
+    "Bristol Rovers"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.027,
+    "la": 0.85
+   },
+   "probs": {
+    "pH": 0.3815,
+    "pD": 0.3321,
+    "pA": 0.2864,
+    "pO25": 0.2902,
+    "pU25": 0.7098,
+    "pBttsY": 0.3744,
+    "pBttsN": 0.6256
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.7098,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 9,
+    "away_matches": 7
    }
   },
   {
@@ -190,6 +424,123 @@
    }
   },
   {
+   "id": "fx_VLHYQfDsXkHg",
+   "nm": [
+    "Pianese",
+    "Campobasso FC"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 2.444,
+    "la": 1.18
+   },
+   "probs": {
+    "pH": 0.6477,
+    "pD": 0.1881,
+    "pA": 0.1642,
+    "pO25": 0.7015,
+    "pU25": 0.2985,
+    "pBttsY": 0.6364,
+    "pBttsN": 0.3636
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.7015,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 5,
+    "away_matches": 6
+   }
+  },
+  {
+   "id": "fx_qlQRMU1JNgFH",
+   "nm": [
+    "Stenhousemuir",
+    "Partick"
+   ],
+   "lg": "championship",
+   "comp": "sco-championship",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.076,
+    "la": 2.478
+   },
+   "probs": {
+    "pH": 0.1424,
+    "pD": 0.1812,
+    "pA": 0.6764,
+    "pO25": 0.689,
+    "pU25": 0.311,
+    "pBttsY": 0.6074,
+    "pBttsN": 0.3926
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Over 2.5",
+    "p": 0.689,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_rKkkSF1Z-HHd",
+   "nm": [
+    "Savoia",
+    "AZ Picerno"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.651,
+    "la": 1.812
+   },
+   "probs": {
+    "pH": 0.3506,
+    "pD": 0.2328,
+    "pA": 0.4166,
+    "pO25": 0.6722,
+    "pU25": 0.3278,
+    "pBttsY": 0.6808,
+    "pBttsN": 0.3192
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6808,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.492,
+     "validated_n": 126
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 6,
+    "away_matches": 7
+   }
+  },
+  {
    "id": "fx_OQLNcLXnoUCU",
    "nm": [
     "Accrington ST",
@@ -226,6 +577,84 @@
     "comp_matches": 90,
     "home_matches": 7,
     "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_MNF53h0W0YFc",
+   "nm": [
+    "Stockport County",
+    "Burton Albion"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 2-1, 1-0",
+   "model": {
+    "lh": 2.099,
+    "la": 0.821
+   },
+   "probs": {
+    "pH": 0.6643,
+    "pD": 0.2048,
+    "pA": 0.1309,
+    "pO25": 0.5585,
+    "pU25": 0.4415,
+    "pBttsY": 0.496,
+    "pBttsN": 0.504
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.6643,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.526,
+     "validated_n": 78
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_stKMZHBipOq6",
+   "nm": [
+    "SS Monopoli",
+    "Team Altamura"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.372,
+    "la": 0.695
+   },
+   "probs": {
+    "pH": 0.5255,
+    "pD": 0.2913,
+    "pA": 0.1832,
+    "pO25": 0.3414,
+    "pU25": 0.6586,
+    "pBttsY": 0.3798,
+    "pBttsN": 0.6202
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6586,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 6,
+    "away_matches": 6
    }
   },
   {
@@ -268,6 +697,84 @@
    }
   },
   {
+   "id": "fx_uqKOUkhrYXeR",
+   "nm": [
+    "Queen of the South",
+    "Alloa Athletic"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.414,
+    "la": 1.907
+   },
+   "probs": {
+    "pH": 0.2812,
+    "pD": 0.2323,
+    "pA": 0.4865,
+    "pO25": 0.6448,
+    "pU25": 0.3552,
+    "pBttsY": 0.6493,
+    "pBttsN": 0.3507
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6493,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.571,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 26,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_Vbna0eMOKBog",
+   "nm": [
+    "Pineto",
+    "Latina"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.813,
+    "la": 1.292
+   },
+   "probs": {
+    "pH": 0.2283,
+    "pD": 0.3005,
+    "pA": 0.4712,
+    "pO25": 0.3516,
+    "pU25": 0.6484,
+    "pBttsY": 0.4099,
+    "pBttsN": 0.5901
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6484,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 7,
+    "away_matches": 5
+   }
+  },
+  {
    "id": "fx_LTe9SvJtBJJh",
    "nm": [
     "Reading",
@@ -276,7 +783,7 @@
    "lg": "leagueone",
    "comp": "eng-league-one",
    "kd": "2027-01-01",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
     "lh": 1.87,
     "la": 1.424
@@ -304,6 +811,45 @@
     "comp_matches": 93,
     "home_matches": 6,
     "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_TWaIAPUlz8H9",
+   "nm": [
+    "Montpellier",
+    "Guingamp"
+   ],
+   "lg": "ligue",
+   "comp": "fra-ligue-2",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.425,
+    "la": 1.857
+   },
+   "probs": {
+    "pH": 0.2917,
+    "pD": 0.2355,
+    "pA": 0.4728,
+    "pO25": 0.6369,
+    "pU25": 0.3631,
+    "pBttsY": 0.6459,
+    "pBttsN": 0.3541
+   },
+   "pick": {
+    "market": "BTTS",
+    "sel": "BTTS Yes",
+    "p": 0.6459,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.519,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 5,
+    "home_matches": 1,
+    "away_matches": 1
    }
   },
   {
@@ -343,6 +889,45 @@
     "comp_matches": 90,
     "home_matches": 7,
     "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_86afGzFYrE1n",
+   "nm": [
+    "Montrose",
+    "Cove Rangers"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.896,
+    "la": 2.046
+   },
+   "probs": {
+    "pH": 0.1511,
+    "pD": 0.2137,
+    "pA": 0.6352,
+    "pO25": 0.5637,
+    "pU25": 0.4363,
+    "pBttsY": 0.5203,
+    "pBttsN": 0.4797
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.6352,
+    "confidence": {
+     "label": "Medium",
+     "tier": 0.619,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 26,
+    "home_matches": 5,
+    "away_matches": 6
    }
   },
   {
@@ -463,6 +1048,84 @@
    }
   },
   {
+   "id": "fx_NcYTni9bzefZ",
+   "nm": [
+    "Forli",
+    "Sambenedettese"
+   ],
+   "lg": "seriecgironeb",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.896,
+    "la": 0.848
+   },
+   "probs": {
+    "pH": 0.6153,
+    "pD": 0.2278,
+    "pA": 0.1569,
+    "pO25": 0.5173,
+    "pU25": 0.4827,
+    "pBttsY": 0.4912,
+    "pBttsN": 0.5088
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.6153,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.405,
+     "validated_n": 126
+    }
+   },
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_QpsK6IvKbD7i",
+   "nm": [
+    "Airdrie United",
+    "East Kilbride"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.767,
+    "la": 1.478
+   },
+   "probs": {
+    "pH": 0.1884,
+    "pD": 0.2766,
+    "pA": 0.535,
+    "pO25": 0.3894,
+    "pU25": 0.6106,
+    "pBttsY": 0.4195,
+    "pBttsN": 0.5805
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6106,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 26,
+    "home_matches": 5,
+    "away_matches": 6
+   }
+  },
+  {
    "id": "fx_-UzAAgVoV9Nt",
    "nm": [
     "Wigan",
@@ -510,7 +1173,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2027-01-01",
-   "st": "1-1, 1-0, 0-1",
+   "st": "1-1, 0-1, 1-0",
    "model": {
     "lh": 1.111,
     "la": 1.166
@@ -538,6 +1201,45 @@
     "comp_matches": 105,
     "home_matches": 9,
     "away_matches": 10
+   }
+  },
+  {
+   "id": "fx_r6YIpxhPsxo7",
+   "nm": [
+    "Queen's Park",
+    "Ayr Utd"
+   ],
+   "lg": "championship",
+   "comp": "sco-championship",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.868,
+    "la": 1.416
+   },
+   "probs": {
+    "pH": 0.2243,
+    "pD": 0.2838,
+    "pA": 0.4919,
+    "pO25": 0.3997,
+    "pU25": 0.6003,
+    "pBttsY": 0.4457,
+    "pBttsN": 0.5543
+   },
+   "pick": {
+    "market": "O/U 2.5",
+    "sel": "Under 2.5",
+    "p": 0.6003,
+    "confidence": {
+     "label": "Low",
+     "tier": null,
+     "validated_n": 0
+    }
+   },
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 5,
+    "away_matches": 4
    }
   },
   {
@@ -580,6 +1282,84 @@
    }
   },
   {
+   "id": "fx_gsB6vS3xBgKx",
+   "nm": [
+    "Plymouth",
+    "Luton"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 2-1, 1-2",
+   "model": {
+    "lh": 1.093,
+    "la": 1.964
+   },
+   "probs": {
+    "pH": 0.2019,
+    "pD": 0.2271,
+    "pA": 0.571,
+    "pO25": 0.5894,
+    "pU25": 0.4106,
+    "pBttsY": 0.5765,
+    "pBttsN": 0.4235
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.571,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.526,
+     "validated_n": 78
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 8
+   }
+  },
+  {
+   "id": "fx_U0mfA0K-_TRk",
+   "nm": [
+    "Peterhead",
+    "Ross County"
+   ],
+   "lg": "leagueone",
+   "comp": "sco-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 0.863,
+    "la": 1.716
+   },
+   "probs": {
+    "pH": 0.1814,
+    "pD": 0.2485,
+    "pA": 0.5701,
+    "pO25": 0.4762,
+    "pU25": 0.5238,
+    "pBttsY": 0.4798,
+    "pBttsN": 0.5202
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Away win",
+    "p": 0.5701,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.619,
+     "validated_n": 21
+    }
+   },
+   "sample": {
+    "comp_matches": 26,
+    "home_matches": 5,
+    "away_matches": 5
+   }
+  },
+  {
    "id": "fx_3jDaBCiCiYPX",
    "nm": [
     "Walsall",
@@ -619,6 +1399,84 @@
    }
   },
   {
+   "id": "fx_ersx3fR5Kk_a",
+   "nm": [
+    "Gillingham",
+    "Exeter City"
+   ],
+   "lg": "leaguetwo",
+   "comp": "eng-league-two",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.756,
+    "la": 0.97
+   },
+   "probs": {
+    "pH": 0.5531,
+    "pD": 0.2457,
+    "pA": 0.2013,
+    "pO25": 0.5126,
+    "pU25": 0.4874,
+    "pBttsY": 0.5191,
+    "pBttsN": 0.4809
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.5531,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.395,
+     "validated_n": 76
+    }
+   },
+   "sample": {
+    "comp_matches": 90,
+    "home_matches": 7,
+    "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_iummsSUmdhit",
+   "nm": [
+    "Cambridge United",
+    "Mansfield Town"
+   ],
+   "lg": "leagueone",
+   "comp": "eng-league-one",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.542,
+    "la": 0.77
+   },
+   "probs": {
+    "pH": 0.5511,
+    "pD": 0.2683,
+    "pA": 0.1806,
+    "pO25": 0.4072,
+    "pU25": 0.5928,
+    "pBttsY": 0.428,
+    "pBttsN": 0.572
+   },
+   "pick": {
+    "market": "1X2",
+    "sel": "Home win",
+    "p": 0.5511,
+    "confidence": {
+     "label": "Low",
+     "tier": 0.526,
+     "validated_n": 78
+    }
+   },
+   "sample": {
+    "comp_matches": 93,
+    "home_matches": 7,
+    "away_matches": 9
+   }
+  },
+  {
    "id": "fx_Ys59QtXSUVUy",
    "nm": [
     "Millwall",
@@ -627,7 +1485,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2027-01-01",
-   "st": "1-1, 2-1, 1-0",
+   "st": "1-1, 1-0, 2-1",
    "model": {
     "lh": 1.107,
     "la": 1.458
@@ -687,7 +1545,7 @@
    "lg": "championship",
    "comp": "eng-championship",
    "kd": "2027-01-01",
-   "st": "1-1, 1-0, 2-1",
+   "st": "1-1, 1-0, 0-1",
    "model": {
     "lh": 1.322,
     "la": 1.573
@@ -837,7 +1695,7 @@
    "lg": "leagueone",
    "comp": "eng-league-one",
    "kd": "2027-01-01",
-   "st": "1-1, 1-2, 2-1",
+   "st": "1-1, 2-1, 1-2",
    "model": {
     "lh": 1.13,
     "la": 1.745
@@ -1066,6 +1924,156 @@
     "comp_matches": 90,
     "home_matches": 9,
     "away_matches": 7
+   }
+  },
+  {
+   "id": "fx_forB6hbimCIJ",
+   "nm": [
+    "Sorrento",
+    "Salernitana"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.625,
+    "la": 1.193
+   },
+   "probs": {
+    "pH": 0.4685,
+    "pD": 0.2569,
+    "pA": 0.2746,
+    "pO25": 0.5347,
+    "pU25": 0.4653,
+    "pBttsY": 0.5652,
+    "pBttsN": 0.4348
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 6,
+    "away_matches": 6
+   }
+  },
+  {
+   "id": "fx_aEMm1GsOpjPQ",
+   "nm": [
+    "Raith Rovers",
+    "Arbroath"
+   ],
+   "lg": "championship",
+   "comp": "sco-championship",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.112,
+    "la": 1.234
+   },
+   "probs": {
+    "pH": 0.3237,
+    "pD": 0.2928,
+    "pA": 0.3834,
+    "pO25": 0.4161,
+    "pU25": 0.5839,
+    "pBttsY": 0.4823,
+    "pBttsN": 0.5177
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 21,
+    "home_matches": 4,
+    "away_matches": 5
+   }
+  },
+  {
+   "id": "fx_MSTt7JqVKMA5",
+   "nm": [
+    "Edinburgh City",
+    "Elgin City"
+   ],
+   "lg": "leaguetwo",
+   "comp": "sco-league-two",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.101,
+    "la": 1.39
+   },
+   "probs": {
+    "pH": 0.2915,
+    "pD": 0.2798,
+    "pA": 0.4287,
+    "pO25": 0.454,
+    "pU25": 0.546,
+    "pBttsY": 0.5077,
+    "pBttsN": 0.4923
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 15,
+    "home_matches": 4,
+    "away_matches": 4
+   }
+  },
+  {
+   "id": "fx_y5L-n1PAhp0f",
+   "nm": [
+    "Forfar Athletic",
+    "Kelty Hearts"
+   ],
+   "lg": "leaguetwo",
+   "comp": "sco-league-two",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.312,
+    "la": 1.517
+   },
+   "probs": {
+    "pH": 0.3231,
+    "pD": 0.2616,
+    "pA": 0.4153,
+    "pO25": 0.5374,
+    "pU25": 0.4626,
+    "pBttsY": 0.5763,
+    "pBttsN": 0.4237
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 15,
+    "home_matches": 3,
+    "away_matches": 3
+   }
+  },
+  {
+   "id": "fx_HZBqbZ7sd7SC",
+   "nm": [
+    "Cosenza",
+    "Audace Cerignola"
+   ],
+   "lg": "seriecgironec",
+   "comp": "it-serie-c",
+   "kd": "2027-01-02",
+   "st": "1-1, 1-0, 2-1",
+   "model": {
+    "lh": 1.283,
+    "la": 1.551
+   },
+   "probs": {
+    "pH": 0.3098,
+    "pD": 0.2603,
+    "pA": 0.43,
+    "pO25": 0.5385,
+    "pU25": 0.4615,
+    "pBttsY": 0.5754,
+    "pBttsN": 0.4246
+   },
+   "pick": null,
+   "sample": {
+    "comp_matches": 166,
+    "home_matches": 5,
+    "away_matches": 6
    }
   }
  ],
