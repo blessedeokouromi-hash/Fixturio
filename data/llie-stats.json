@@ -1,39 +1,39 @@
 {
- "generated": "2027-01-01T04:48:45.958Z",
- "days_covered": 41,
+ "generated": "2027-01-02T00:29:06.733Z",
+ "days_covered": 42,
  "competitions": {
   "eng-championship": {
-   "matches": 105,
-   "avg_goals": 2.77,
-   "home_win_pct": 39,
-   "draw_pct": 31.4,
-   "btts_pct": 57.1,
-   "avg_home_goals": 1.43,
-   "avg_away_goals": 1.34,
+   "matches": 116,
+   "avg_goals": 2.82,
+   "home_win_pct": 41.4,
+   "draw_pct": 29.3,
+   "btts_pct": 58.6,
+   "avg_home_goals": 1.5,
+   "avg_away_goals": 1.32,
    "first": "2026-11-03",
-   "last": "2026-12-29"
+   "last": "2027-01-01"
   },
   "eng-league-one": {
-   "matches": 93,
-   "avg_goals": 2.65,
-   "home_win_pct": 32.3,
+   "matches": 102,
+   "avg_goals": 2.62,
+   "home_win_pct": 30.4,
    "draw_pct": 33.3,
-   "btts_pct": 58.1,
-   "avg_home_goals": 1.35,
-   "avg_away_goals": 1.29,
+   "btts_pct": 57.8,
+   "avg_home_goals": 1.3,
+   "avg_away_goals": 1.31,
    "first": "2026-11-03",
-   "last": "2026-12-29"
+   "last": "2027-01-01"
   },
   "eng-league-two": {
-   "matches": 90,
+   "matches": 98,
    "avg_goals": 2.71,
-   "home_win_pct": 46.7,
-   "draw_pct": 27.8,
-   "btts_pct": 55.6,
-   "avg_home_goals": 1.57,
-   "avg_away_goals": 1.14,
+   "home_win_pct": 46.9,
+   "draw_pct": 25.5,
+   "btts_pct": 55.1,
+   "avg_home_goals": 1.55,
+   "avg_away_goals": 1.16,
    "first": "2026-10-26",
-   "last": "2026-12-29"
+   "last": "2027-01-01"
   },
   "sco-championship": {
    "matches": 21,

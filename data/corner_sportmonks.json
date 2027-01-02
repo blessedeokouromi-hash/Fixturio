@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T04:54:00Z",
+ "generated": "2027-01-02T00:34:06Z",
  "status": "active",
  "usage": {
-  "requests_this_run": 0,
-  "cache_hits": 13,
+  "requests_this_run": 12,
+  "cache_hits": 1,
   "cap": 20
  },
  "leagues": {
@@ -32,12 +32,27 @@
  },
  "fixtures": [
   {
-   "id": 19722704,
-   "date": "2026-12-26",
+   "id": 19722706,
+   "date": "2026-12-27",
+   "home": "Hearts",
+   "away": "Hibernian",
+   "corners_home": 5.0,
+   "corners_away": 6.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722698,
+   "date": "2026-12-30",
    "home": "St. Johnstone",
-   "away": "Aberdeen",
-   "corners_home": 6.0,
-   "corners_away": 5.0,
+   "away": "Hearts",
+   "corners_home": 2.0,
+   "corners_away": 7.0,
    "league_id": 501,
    "stat_type": {
     "id": 34,
@@ -47,41 +62,26 @@
    }
   },
   {
-   "id": 19722707,
-   "date": "2026-12-26",
-   "home": "Falkirk",
-   "away": "Dundee United",
+   "id": 19722699,
+   "date": "2026-12-30",
+   "home": "Rangers",
+   "away": "Dundee",
+   "corners_home": 13.0,
+   "corners_away": 1.0,
+   "league_id": 501,
+   "stat_type": {
+    "id": 34,
+    "name": "Corners",
+    "code": "corners",
+    "group": null
+   }
+  },
+  {
+   "id": 19722700,
+   "date": "2026-12-30",
+   "home": "Kilmarnock",
+   "away": "Falkirk",
    "corners_home": 4.0,
-   "corners_away": 9.0,
-   "league_id": 501,
-   "stat_type": {
-    "id": 34,
-    "name": "Corners",
-    "code": "corners",
-    "group": null
-   }
-  },
-  {
-   "id": 19722708,
-   "date": "2026-12-26",
-   "home": "Dundee",
-   "away": "St. Mirren",
-   "corners_home": 4.0,
-   "corners_away": 5.0,
-   "league_id": 501,
-   "stat_type": {
-    "id": 34,
-    "name": "Corners",
-    "code": "corners",
-    "group": null
-   }
-  },
-  {
-   "id": 19722709,
-   "date": "2026-12-26",
-   "home": "Celtic",
-   "away": "Motherwell",
-   "corners_home": 7.0,
    "corners_away": 4.0,
    "league_id": 501,
    "stat_type": {
@@ -92,12 +92,12 @@
    }
   },
   {
-   "id": 19722705,
-   "date": "2026-12-26",
-   "home": "Kilmarnock",
-   "away": "Rangers",
-   "corners_home": 7.0,
-   "corners_away": 13.0,
+   "id": 19722701,
+   "date": "2026-12-30",
+   "home": "Hibernian",
+   "away": "St. Mirren",
+   "corners_home": 3.0,
+   "corners_away": 9.0,
    "league_id": 501,
    "stat_type": {
     "id": 34,
@@ -107,12 +107,12 @@
    }
   },
   {
-   "id": 19722706,
-   "date": "2026-12-27",
-   "home": "Hearts",
-   "away": "Hibernian",
+   "id": 19722702,
+   "date": "2026-12-30",
+   "home": "Dundee United",
+   "away": "Celtic",
    "corners_home": 5.0,
-   "corners_away": 6.0,
+   "corners_away": 7.0,
    "league_id": 501,
    "stat_type": {
     "id": 34,
@@ -162,34 +162,6 @@
  ],
  "skipped_fixtures": [
   {
-   "id": 19722043,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722034,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722037,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722039,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722040,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722038,
-   "reason": "league outside the free-plan targets"
-  },
-  {
-   "id": 19722035,
-   "reason": "league outside the free-plan targets"
-  },
-  {
    "id": 19722042,
    "reason": "league outside the free-plan targets"
   },
@@ -234,8 +206,36 @@
    "reason": "league outside the free-plan targets"
   },
   {
-   "id": 19722698,
+   "id": 19722703,
    "reason": "per-run fixture cap"
+  },
+  {
+   "id": 19722027,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722033,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722018,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722020,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722697,
+   "reason": "state 1, not finished"
+  },
+  {
+   "id": 19722014,
+   "reason": "league outside the free-plan targets"
+  },
+  {
+   "id": 19722015,
+   "reason": "league outside the free-plan targets"
   }
  ],
  "competitions_verified": [

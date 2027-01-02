@@ -1,15 +1,5 @@
 [
  {
-  "at": "2026-12-06T05:23:25.930Z",
-  "run": "predict",
-  "date": "2026-12-06",
-  "matched": 25,
-  "with_pick": 18,
-  "cup_excluded": 0,
-  "history_matches": 325,
-  "validation": "2026-12-06T05:23:25.871Z"
- },
- {
   "at": "2026-12-07T00:26:43.904Z",
   "run": "predict",
   "date": "2026-12-07",
@@ -598,5 +588,15 @@
   "cup_excluded": 0,
   "history_matches": 663,
   "validation": "2027-01-01T04:48:46.006Z"
+ },
+ {
+  "at": "2027-01-02T00:29:06.862Z",
+  "run": "predict",
+  "date": "2027-01-02",
+  "matched": 40,
+  "with_pick": 29,
+  "cup_excluded": 0,
+  "history_matches": 691,
+  "validation": "2027-01-02T00:29:06.803Z"
  }
 ]
